@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T22:38:13.786Z",
+ "updated": "2026-11-28T21:20:51.648Z",
  "source": "ESPN public schedules",
  "events": [
   {
@@ -22,6 +22,13 @@
    "venue": "Toyota Center",
    "vs": "Toronto Raptors",
    "start": "2026-12-02T01:30:00.000Z"
+  },
+  {
+   "team": "Rockets",
+   "emoji": "🏀",
+   "venue": "Toyota Center",
+   "vs": "Phoenix Suns",
+   "start": "2026-12-06T20:30:00.000Z"
   },
   {
    "team": "Rockets",
