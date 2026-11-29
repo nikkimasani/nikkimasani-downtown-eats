@@ -101,7 +101,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
     <select class="chip zonesel" id="nArea" aria-label="Area"></select>
     <select class="chip" id="nightSort"><option value="now">Best right now</option><option value="near">Closest to me</option><option value="az">A–Z</option></select>
     <button class="chip" id="nightMap">🗺️ Bars on the map</button>
-    <button class="chip clearf" id="nClear" hidden>✕ Clear</button>
+    <button class="chip clearf" id="nClear" disabled>✕ Clear filters</button>
     <span class="count" id="nightCount" style="margin:0 0 0 auto"></span>
   </div>
   <div class="grid" id="nightList" style="margin-top:10px"></div>
@@ -117,7 +117,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
     <select class="chip zonesel" id="cArea" aria-label="Area"></select>
     <select class="chip" id="coffeeSort"><option value="now">Open first</option><option value="near">Closest to me</option><option value="az">A–Z</option></select>
     <button class="chip" id="coffeeMap">🗺️ Coffee on the map</button>
-    <button class="chip clearf" id="cClear" hidden>✕ Clear</button>
+    <button class="chip clearf" id="cClear" disabled>✕ Clear filters</button>
     <span class="count" id="coffeeCount" style="margin:0 0 0 auto"></span>
   </div>
   <div class="grid" id="coffeeList" style="margin-top:10px"></div>
@@ -128,7 +128,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <div class="subtabs"><button data-v="browse" class="">🍽️ Food</button><button data-v="coffee" class="">☕ Coffee</button><button data-v="night" class="">🌙 Bars</button><button data-v="steak" class="">🥩 Steak</button><button data-v="ayce" class="on">🍣 AYCE</button></div>
   <h2>All you can eat</h2>
   <p class="sub" id="ayceSub"></p>
-  <div class="chips" id="ayceKinds"></div>
+  <div class="row" style="margin-top:4px;align-items:center"><div class="chips" id="ayceKinds" style="flex:1;min-width:0"></div><button class="chip clearf" id="aClear" disabled>✕ Clear filters</button></div>
   <div id="ayceList" style="margin-top:10px"></div>
   <p class="disclaim" id="ayceNote"></p>
 </section>
@@ -140,6 +140,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <div class="row" style="margin-top:10px;align-items:center">
     <select class="chip zonesel" id="sArea" aria-label="Area"></select>
     <button class="chip" id="steakMap">🗺️ On the map</button>
+    <button class="chip clearf" id="sClear" disabled>✕ Clear filters</button>
     <span class="count" id="steakCount" style="margin:0 0 0 auto"></span>
   </div>
   <div id="steakList" style="margin-top:10px"></div>
@@ -152,7 +153,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <input class="search" id="q" placeholder="Search name, cuisine, dish, street, tunnel…">
   <div class="row" style="margin-top:10px">
     <select class="chip zonesel" id="bArea" aria-label="Area"></select>
-    <button class="chip clearf" id="bClear" hidden>✕ Clear</button>
+    <button class="chip clearf" id="bClear" disabled>✕ Clear filters</button>
     <button class="chip" id="toggleF">Filters ▾</button>
     <button class="chip" id="openOnly">🟢 Open now</button>
     <button class="chip" id="hhOnly">🍹 Happy hour</button>

@@ -628,6 +628,7 @@ body.navving #v-map .mapchips,body.navving #v-map .backpill,body.navving #v-map 
 /* clear-filter buttons */
 .clearf{border-color:var(--accent) !important;color:var(--accent) !important;font-weight:700}
 .clearf[hidden]{display:none !important}
+.clearf:disabled{opacity:.4;border-color:var(--line) !important;color:inherit !important;font-weight:600;cursor:default}
 .pickfilters summary .clearf{margin-left:8px;flex:none;background:transparent;border:1px solid;border-radius:999px;padding:2px 9px;font:700 11.5px Inter,system-ui,sans-serif}
 #v-map .mchip.clr{border-color:#e8590c;color:#e8590c;font-weight:700}
 #v-map .sb-clear{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:inherit;font-size:12px;display:grid;place-items:center;padding:0}

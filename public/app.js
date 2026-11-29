@@ -417,7 +417,7 @@ function renderBrowse() {
   if (stq) $('#browse').insertAdjacentHTML('afterbegin', `<div class="card corner-card"${stq.kind === 'parallel' ? '' : ' data-corner="1"'}><h3>📍 ${esc(stq.label)}</h3><div class="meta">${stq.kind === 'parallel' ? 'Pick one street from each direction, like Main & Texas.' : 'Tap to see it on the map with every spot within a block'}</div></div>`);
   if (stq && !list.length) $('#bCount').textContent = 'Street search';
   for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1], ['#patOnly', pat1], ['#dogOnly', dog1]]) $(id).classList.toggle('on', on);
-  $('#bClear').hidden = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
+  $('#bClear').disabled = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
 }
 $('#q').oninput = (e) => { bq = e.target.value; renderBrowse(); };
 $('#browse').addEventListener('click', (e) => {
@@ -895,7 +895,7 @@ let nightF = new Set(), nightSort = 'now';
 function nightScore(r) { return (hhNow(r) ? 4 : 0) + (isOpen(r) === true ? 2 : 0) + (openLate(r) ? 1 : 0) + (r.bar && /bar|lounge|pub|club|saloon|brew/i.test(r.type) ? 0.5 : 0); }
 function renderNight() {
   const bars = DATA.filter((r) => r.night);
-  $('#nClear').hidden = !nightF.size && barea === 'any';
+  $('#nClear').disabled = !nightF.size && barea === 'any';
   $('#nightChips').innerHTML = NIGHT_F.map((f) => `<button class="chip ${nightF.has(f.k) ? 'on' : ''}" data-nf="${f.k}">${f.l}</button>`).join('');
   $('#nArea').value = barea; $('#nArea').classList.toggle('on', barea !== 'any');
   let list = bars.filter((r) => (barea === 'any' || areaOf(r) === barea) && [...nightF].every((k) => { const f = NIGHT_F.find((x) => x.k === k); return f.f ? f.f(r) : f.re.test(nightText(r)); }));
@@ -938,7 +938,7 @@ const COFFEE_F = [
 let coffeeF = new Set(), coffeeSort = 'now';
 function renderCoffee() {
   const all = DATA.filter(isCoffee);
-  $('#cClear').hidden = !coffeeF.size && barea === 'any';
+  $('#cClear').disabled = !coffeeF.size && barea === 'any';
   $('#coffeeChips').innerHTML = COFFEE_F.map((f) => `<button class="chip ${coffeeF.has(f.k) ? 'on' : ''}" data-cf="${f.k}">${f.l}</button>`).join('');
   $('#cArea').value = barea; $('#cArea').classList.toggle('on', barea !== 'any');
   const list = all.filter((r) => (barea === 'any' || areaOf(r) === barea) && [...coffeeF].every((k) => COFFEE_F.find((x) => x.k === k).f(r)));
@@ -981,6 +981,7 @@ async function renderSteak() {
   const today = steakToday(), day = steakDay === 'today' ? today : steakDay;
   $('#steakDays').innerHTML = [['today', `Tonight (${today})`], ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => [d, d]), ['all', 'All week']].map(([k, l]) => `<button class="chip ${steakDay === k ? 'on' : ''}" data-sd="${k}">${l}</button>`).join('');
   $('#sArea').value = barea; $('#sArea').classList.toggle('on', barea !== 'any');
+  $('#sClear').disabled = steakDay === 'today' && barea === 'any';
   const rows = STEAK.nights.map((x) => ({ ...x, r: steakSpot(x.m || x.n) })).filter((x) => barea === 'any' || (x.r && areaOf(x.r) === barea));
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = steakDay === 'all' ? order : [day];
   const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
@@ -997,6 +998,7 @@ async function renderSteak() {
   $('#steakCount').textContent = `${n} deal${n === 1 ? '' : 's'}`;
   $('#steakNote').textContent = `Checked ${STEAK.checked || ''} from CultureMap, DiningOut, venue pages and Instagram/Facebook posts. Deals change and some sell out early — "Call ahead" means the source is older or undated.`;
 }
+$('#sClear').onclick = () => { steakDay = 'today'; barea = 'any'; store.set('barea', barea); renderSteak(); };
 $('#steakDays').onclick = (e) => { const b = e.target.closest('[data-sd]'); if (!b) return; steakDay = b.dataset.sd; renderSteak(); };
 
 // ---------- all you can eat (sushi + Korean BBQ) ----------
@@ -1004,6 +1006,7 @@ let AYCE = null, ayceKind = 'loop';
 async function renderAyce() {
   if (!AYCE) { try { AYCE = await (await fetch('ayce.json')).json(); } catch { AYCE = { spots: [] }; } }
   const K = [['loop', '📍 Houston'], ['sushi', '🍣 Sushi'], ['kbbq', '🥓 Korean BBQ'], ['all', 'Everywhere']];
+  $('#aClear').disabled = ayceKind === 'loop';
   $('#ayceKinds').innerHTML = K.map(([k, l]) => `<button class="chip ${ayceKind === k ? 'on' : ''}" data-ak="${k}">${l}</button>`).join('');
   const rows = AYCE.spots.map((x) => ({ ...x, r: x.m ? steakSpot(x.m) : steakSpot(x.n) }))
     .filter((x) => ayceKind === 'all' || (ayceKind === 'loop' ? !x.out : x.kind === ayceKind))
@@ -1020,6 +1023,7 @@ async function renderAyce() {
   $('#ayceSub').textContent = `${AYCE.spots.length} all-you-can-eat sushi and Korean BBQ spots — ${inLoop} in Houston proper`;
   $('#ayceNote').textContent = `Checked ${AYCE.checked || ''}. ${AYCE.note || ''}`;
 }
+$('#aClear').onclick = () => { ayceKind = 'loop'; renderAyce(); };
 $('#ayceKinds').onclick = (e) => { const b = e.target.closest('[data-ak]'); if (!b) return; ayceKind = b.dataset.ak; renderAyce(); };
 document.addEventListener('click', (e) => { const o = e.target.closest('#ayceList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
 document.addEventListener('click', (e) => { const o = e.target.closest('#steakList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
