@@ -26503,5 +26503,26 @@
   "type": "Rooftop Bar",
   "note": "Rooftop bar and restaurant in the Medical Center.",
   "tryit": ""
+ },
+ {
+  "id": 1320,
+  "name": "Uptown Sporting Club",
+  "address": "1131 Uptown Park Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Cocktail Bar",
+  "note": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games.",
+  "tryit": ""
  }
 ]

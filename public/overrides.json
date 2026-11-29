@@ -8906,9 +8906,12 @@
       "notInDirectory": true
     },
     "Uptown Sporting Club": {
-      "hours": "Mon–Thu 4pm–1am, Fri–Sat 4pm–2am, Sun 4pm–12am",
+      "street": "1131 Uptown Park Blvd",
+      "lat": 29.756155,
+      "lng": -95.457641,
+      "source": "US Census geocoder",
       "checked": "2026-11-29",
-      "source": "Secret Houston opening coverage"
+      "notInDirectory": true
     }
   }
 }
