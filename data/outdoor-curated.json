@@ -46,7 +46,8 @@
    "Altitude Rooftop",
    "The Astorian",
    "Calhoun's Rooftop",
-   "Okra Charity Saloon"
+   "Okra Charity Saloon",
+   "Mojo Hookah Lounge"
   ]
  },
  "dog": {
@@ -117,6 +118,12 @@
    "Beer Market Co.",
    "L'Olivier",
    "Saint Arnold"
+  ]
+ },
+ "patio": {
+  "src": "Opening coverage and venue listings",
+  "names": [
+   "Uptown Sporting Club"
   ]
  }
 }

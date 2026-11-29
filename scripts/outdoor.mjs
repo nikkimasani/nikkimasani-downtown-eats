@@ -9,7 +9,7 @@ const add = (k, n) => { if (!out[k].includes(n)) out[k].push(n); };
 // match a guide name to pins: exact, or the pin's name starts with the guide name ("Barnaby's" → "Barnaby's Cafe Heights")
 const match = (g) => { const k = snorm(g); if (k.length < 4) return []; const hit = byN.get(k) || []; if (hit.length) return hit; return k.length >= 6 ? names.filter((n) => snorm(n).startsWith(k)) : []; };
 const C = JSON.parse(fs.readFileSync('data/outdoor-curated.json'));
-for (const k of ['rooftop', 'dog']) { out.src[k] = C[k].src; misses[k] = []; for (const g of C[k].names) { const m = match(g); m.forEach((n) => add(k, n)); if (!m.length) misses[k].push(g); } }
+for (const k of ['rooftop', 'dog', 'patio'].filter((k) => C[k])) { out.src[k] = out.src[k] || C[k].src; misses[k] = []; for (const g of C[k].names) { const m = match(g); m.forEach((n) => add(k, n)); if (!m.length) misses[k].push(g); } }
 // OpenStreetMap: only use a tag when the name is unique on the map, so one chain location doesn't tag them all
 try {
   const P = JSON.parse(fs.readFileSync('public/osm-pois.json')).pois, cnt = {};
