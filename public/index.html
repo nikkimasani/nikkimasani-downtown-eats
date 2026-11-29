@@ -256,7 +256,8 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <button data-v="browse" data-group="explore"><span>🔎</span>Explore</button>
   <button data-v="map"><span>🗺️</span>Map</button>
   <button data-v="week"><span>🗓️</span>Plan</button>
-  <button data-v="ask" id="askTab"><span>✨</span>Ask</button>
+  <button data-v="ask" id="askTab" style="display:none"><span>✨</span>Ask</button>
+  <script>try{if(localStorage.getItem('de_ask')==="1")document.getElementById('askTab').style.display='';}catch(e){}</script>
 </nav>
 
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>

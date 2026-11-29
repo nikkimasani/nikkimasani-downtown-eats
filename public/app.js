@@ -1184,13 +1184,14 @@ function show(v) {
 let ASK = null;
 async function setupAsk() {
   for (let i = 0; i < 20 && !window.claude; i++) await new Promise((r) => setTimeout(r, 100));
-  try { const c = window.claude && (await window.claude.use('sample')); if (c) { ASK = { text: async (p, onText) => (await c(p, { modelTier: 'default', onText: onText ? ({ text }) => onText(text) : undefined })).text }; return; } } catch (e) {}
+  try { const c = window.claude && (await window.claude.use('sample')); if (c) { ASK = { text: async (p, onText) => (await c(p, { modelTier: 'default', onText: onText ? ({ text }) => onText(text) : undefined })).text }; askShow(true); return; } } catch (e) {}
   try {
     const r = await fetch('api/ask', { method: 'GET' });
     if (r.ok && (await r.json()).ready) ASK = { text: async (p) => { const res = await fetch('api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt: p }) }); if (!res.ok) throw new Error('ask failed'); return (await res.json()).text; } };
   } catch (e) {}
-  if (!ASK) { $('#askTab').style.display = 'none'; }
+  askShow(!!ASK);
 }
+function askShow(on) { $('#askTab').style.display = on ? '' : 'none'; try { localStorage.setItem('de_ask', on ? '1' : '0'); } catch (_) {} }
 const IDEAS = ['Cold day, want soup or noodles', 'Quick lunch under $15 in the tunnels', 'Impress a client, not a steakhouse', 'Healthy but filling', 'Friday treat with a cocktail', 'Best happy hour near Discovery Green'];
 $('#askIdeas').innerHTML = IDEAS.map((i) => `<button class="chip">${esc(i)}</button>`).join('');
 $('#askIdeas').onclick = (e) => { if (e.target.matches('.chip')) $('#askTxt').value = e.target.textContent; };
