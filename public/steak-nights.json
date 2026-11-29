@@ -12,7 +12,8 @@
    "price": "$32",
    "src": "Houston Steak Night Guide (Google Doc)",
    "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
-   "as": "2026-11"
+   "as": "2026-11",
+   "addr": "3302 White Oak Dr"
   },
   {
    "n": "Jethro's Cocktail Lounge",
@@ -335,7 +336,8 @@
    "price": "$76–123",
    "src": "@foodiesinhouston Houston Steak Night Guide (Instagram)",
    "url": "https://www.instagram.com/foodiesinhouston/",
-   "as": "2026-10"
+   "as": "2026-10",
+   "addr": "1800 Post Oak Blvd"
   },
   {
    "n": "The Blind Goat",
@@ -395,7 +397,8 @@
    "price": "$18",
    "src": "Houston Steak Night Guide (Google Doc)",
    "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
-   "as": "2026-11"
+   "as": "2026-11",
+   "addr": "3503 W Dallas St"
   },
   {
    "n": "Monkey's Tail",
@@ -669,7 +672,8 @@
    "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
    "as": "2026-11",
    "verify": true,
-   "price": "$28"
+   "price": "$28",
+   "addr": "6603 Westcott St"
   },
   {
    "n": "BPD Memorial",
@@ -767,7 +771,9 @@
    "price": "$35",
    "src": "Houston Steak Night Guide (Google Doc)",
    "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
-   "as": "2026-11"
+   "as": "2026-11",
+   "addr": "6417 N Main St",
+   "m": "The Post"
   },
   {
    "n": "Maison Pucha Bistro",
@@ -813,7 +819,9 @@
    "src": "Houston Steak Night Guide (Google Doc)",
    "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
    "as": "2026-11",
-   "verify": true
+   "verify": true,
+   "addr": "5519 Allen St",
+   "m": "Ladybird's"
   },
   {
    "n": "Hey Darlin Saloon",

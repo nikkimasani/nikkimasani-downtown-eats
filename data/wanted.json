@@ -3319,6 +3319,36 @@
 "k": "bar",
 "c": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games",
 "a": "1131 Uptown Park Blvd"
+},
+{
+"n": "EZ's Liquor Lounge",
+"k": "bar",
+"c": "Heights dive bar from Agricole Hospitality with a steak night",
+"a": "3302 White Oak Dr"
+},
+{
+"n": "Ladybird's",
+"k": "bar",
+"c": "Family-owned neighborhood bar with a big patio",
+"a": "5519 Allen St"
+},
+{
+"n": "Canyon Creek",
+"k": "bar",
+"c": "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night",
+"a": "6603 Westcott St"
+},
+{
+"n": "Georgia James",
+"k": "rest",
+"c": "Modern American steakhouse on West Dallas",
+"a": "3503 W Dallas St"
+},
+{
+"n": "Turner's",
+"k": "rest",
+"c": "Berg Hospitality supper club with live piano",
+"a": "1800 Post Oak Blvd"
 }
 ]
 }
