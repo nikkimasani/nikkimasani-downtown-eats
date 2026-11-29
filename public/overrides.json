@@ -8912,6 +8912,46 @@
       "source": "US Census geocoder",
       "checked": "2026-11-29",
       "notInDirectory": true
+    },
+    "EZ's Liquor Lounge": {
+      "street": "3302 White Oak Dr",
+      "lat": 29.781598,
+      "lng": -95.393014,
+      "source": "US Census geocoder",
+      "checked": "2026-11-29",
+      "notInDirectory": true
+    },
+    "Ladybird's": {
+      "street": "5519 Allen St",
+      "lat": 29.774742,
+      "lng": -95.41814,
+      "source": "US Census geocoder",
+      "checked": "2026-11-29",
+      "notInDirectory": true
+    },
+    "Canyon Creek": {
+      "street": "6603 Westcott St",
+      "lat": 29.774961,
+      "lng": -95.427517,
+      "source": "US Census geocoder",
+      "checked": "2026-11-29",
+      "notInDirectory": true
+    },
+    "Georgia James": {
+      "street": "3503 W Dallas St",
+      "lat": 29.757163,
+      "lng": -95.403022,
+      "source": "US Census geocoder",
+      "checked": "2026-11-29",
+      "notInDirectory": true
+    },
+    "Turner's": {
+      "street": "1800 Post Oak Blvd",
+      "lat": 29.74731,
+      "lng": -95.461248,
+      "source": "US Census geocoder",
+      "checked": "2026-11-29",
+      "notInDirectory": true
     }
   }
 }

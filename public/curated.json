@@ -26524,5 +26524,108 @@
   "type": "Cocktail Bar",
   "note": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games.",
   "tryit": ""
+ },
+ {
+  "id": 1321,
+  "name": "EZ's Liquor Lounge",
+  "address": "3302 White Oak Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Heights dive bar from Agricole Hospitality with a steak night"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Lounge",
+  "note": "Heights dive bar from Agricole Hospitality with a steak night.",
+  "tryit": ""
+ },
+ {
+  "id": 1322,
+  "name": "Ladybird's",
+  "address": "5519 Allen St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Family-owned neighborhood bar with a big patio"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Family-owned neighborhood bar with a big patio.",
+  "tryit": ""
+ },
+ {
+  "id": 1323,
+  "name": "Canyon Creek",
+  "address": "6603 Westcott St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night.",
+  "tryit": ""
+ },
+ {
+  "id": 1324,
+  "name": "Georgia James",
+  "address": "3503 W Dallas St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Modern American steakhouse on West Dallas"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Modern American steakhouse on West Dallas restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1325,
+  "name": "Turner's",
+  "address": "1800 Post Oak Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Berg Hospitality supper club with live piano"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Berg Hospitality supper club with live piano restaurant.",
+  "tryit": ""
  }
 ]
