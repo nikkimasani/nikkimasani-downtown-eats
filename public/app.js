@@ -29,7 +29,7 @@ const MOODS = [
   { k: 'sports', e: '⚾', l: 'Game day' }, { k: 'veg', e: '🌱', l: 'Veg-friendly' }];
 const MEALS = ['Any', 'Breakfast', 'Brunch', 'Lunch', 'Dinner', 'Happy Hour', 'Late Night'];
 const BUDGET = [{ k: 0, l: 'Any' }, { k: 1, l: 'Under $15' }, { k: 2, l: 'Under $30' }, { k: 3, l: 'Under $60' }];
-const EXTRAS = [{ k: 'open', l: '🟢 Open now' }, { k: 'tunnel', l: '🚇 In the tunnels' }, { k: 'street', l: '🏙️ Street level' }, { k: 'Patio', l: '☀️ Patio' }, { k: 'Pet Friendly', l: '🐶 Pet friendly' }, { k: 'Food Hall', l: '🏛️ Food hall' }, { k: 'Full Service', l: '🍽️ Sit-down' }, { k: 'notfav', l: '🆕 Somewhere new' }];
+const EXTRAS = [{ k: 'open', l: '🟢 Open now' }, { k: 'tunnel', l: '🚇 In the tunnels' }, { k: 'street', l: '🏙️ Street level' }, { k: 'Patio', l: '☀️ Patio' }, { k: 'Rooftop', l: '🏙️ Rooftop' }, { k: 'Pet Friendly', l: '🐶 Dog friendly' }, { k: 'Food Hall', l: '🏛️ Food hall' }, { k: 'Full Service', l: '🍽️ Sit-down' }, { k: 'notfav', l: '🆕 Somewhere new' }];
 // neighbourhoods, as lat/lng boxes [south, west, north, east]; the first box a spot falls in wins
 const AREAS = [
   { k: 'downtown', l: 'Central downtown', e: '🏙️', b: [29.7480, -95.3745, 29.7672, -95.3580] },
@@ -139,6 +139,7 @@ function matches(r, opt = {}) {
   return true;
 }
 // what suits right now: the time of day and the weather outside
+let OUTDOOR_SRC = {};
 const isPatio = (r) => r.meals.includes('Patio') || /patio|rooftop|terrace|garden|deck/i.test((r.note || '') + ' ' + (r.type || ''));
 function timeFit(r, d = new Date()) {
   const h = d.getHours() + d.getMinutes() / 60, has = (m) => r.meals.includes(m);
@@ -217,7 +218,7 @@ function weightedPick(list, avoid = new Set()) {
 // ---------- cards ----------
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
-  return `${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -397,13 +398,13 @@ function didYouMean(q) {
 }
 
 // ---------- Browse ----------
-let barea = store.get('barea', 'any'), bq = '', fav1 = false, tun1 = false, open1 = false, hh1 = false, fc = new Set(), sortBy = 'name';
+let barea = store.get('barea', 'any'), bq = '', fav1 = false, tun1 = false, open1 = false, hh1 = false, pat1 = false, dog1 = false, fc = new Set(), sortBy = 'name';
 function renderBrowse() {
   const cuis = [...new Set(FOOD.flatMap((r) => r.cuisines))].sort();
   $('#fCuisine').innerHTML = cuis.map((c) => `<button class="chip ${fc.has(c) ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const t = bq.trim();
   const sc = new Map();
-  let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || r.cuisines.some((c) => fc.has(c))) && (barea === 'any' || areaOf(r) === barea))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
+  let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || r.cuisines.some((c) => fc.has(c))) && (barea === 'any' || areaOf(r) === barea))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
   list.sort(sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
   $('#bCount').textContent = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : `${list.length} of ${FOOD.length} spots`;
   if (!list.length && t) {
@@ -415,15 +416,15 @@ function renderBrowse() {
   const stq = t && parseStreetQuery(t);
   if (stq) $('#browse').insertAdjacentHTML('afterbegin', `<div class="card corner-card"${stq.kind === 'parallel' ? '' : ' data-corner="1"'}><h3>📍 ${esc(stq.label)}</h3><div class="meta">${stq.kind === 'parallel' ? 'Pick one street from each direction, like Main & Texas.' : 'Tap to see it on the map with every spot within a block'}</div></div>`);
   if (stq && !list.length) $('#bCount').textContent = 'Street search';
-  for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1]]) $(id).classList.toggle('on', on);
-  $('#bClear').hidden = !(t || fav1 || tun1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
+  for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1], ['#patOnly', pat1], ['#dogOnly', dog1]]) $(id).classList.toggle('on', on);
+  $('#bClear').hidden = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
 }
 $('#q').oninput = (e) => { bq = e.target.value; renderBrowse(); };
 $('#browse').addEventListener('click', (e) => {
   const rv = e.target.closest('[data-review]'); if (rv) { openSheet(+rv.dataset.review); return; }
   if (e.target.closest('[data-corner]')) { const q = parseStreetQuery(bq); show('map'); setTimeout(() => runFind({ st: q }), 60); return; }
   const b = e.target.closest('[data-sug]'); if (b) { $('#q').value = bq = b.dataset.sug; renderBrowse(); } });
-$('#bClear').onclick = () => { bq = ''; $('#q').value = ''; fav1 = tun1 = open1 = hh1 = false; fc.clear(); barea = 'any'; store.set('barea', barea); sortBy = 'name'; $('#sort').value = 'name'; renderBrowse(); };
+$('#bClear').onclick = () => { bq = ''; $('#q').value = ''; fav1 = tun1 = open1 = hh1 = pat1 = dog1 = false; fc.clear(); barea = 'any'; store.set('barea', barea); sortBy = 'name'; $('#sort').value = 'name'; renderBrowse(); };
 $('#toggleF').onclick = () => $('#filters').classList.toggle('on');
 $('#favOnly').onclick = () => { fav1 = !fav1; renderBrowse(); };
 for (const id of ['#bArea', '#nArea', '#cArea', '#sArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
@@ -432,6 +433,8 @@ $('#nArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea
 $('#sArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderSteak(); };
 $('#cArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderCoffee(); };
 $('#tunOnly').onclick = () => { tun1 = !tun1; renderBrowse(); };
+$('#patOnly').onclick = () => { pat1 = !pat1; renderBrowse(); };
+$('#dogOnly').onclick = () => { dog1 = !dog1; renderBrowse(); };
 $('#openOnly').onclick = () => { open1 = !open1; renderBrowse(); };
 $('#hhOnly').onclick = () => { hh1 = !hh1; renderBrowse(); };
 $('#sort').onchange = (e) => { sortBy = e.target.value; renderBrowse(); };
@@ -884,7 +887,7 @@ const NIGHT_F = [
   { k: 'cocktail', l: '🍸 Cocktails', re: /cocktail|speakeasy|lounge|spirit|bandista|angel share|bad news|foxheart|henke|behind closed/i }, { k: 'beer', l: '🍺 Beer', re: /pub|brew|tap|saloon|beer|ale|saucer|dive|icehouse/i },
   { k: 'wine', l: '🍷 Wine', re: /wine|vino|cellar/i }, { k: 'whiskey', l: '🥃 Whiskey', re: /bourbon|whiske?y|bottle|moonshin/i }, { k: 'sports', l: '📺 Sports', re: /sports|biggio|pub|saloon|tavern/i },
   { k: 'music', l: '🎶 Music & DJs', re: /blues|music|dj|jazz|piano|concert|club|cherry|distrito|bauhaus|dipper/i }, { k: 'club', l: '💃 Dance', re: /nightclub|club|dance|cherry|distrito/i },
-  { k: 'patio', l: '🌇 Patio & rooftop', re: /patio|rooftop|roof|terrace|garden|lawn/i },
+  { k: 'patio', l: '☀️ Patio', re: /patio|rooftop|roof|terrace|garden|lawn/i }, { k: 'roof', l: '🏙️ Rooftop', f: (r) => (r.meals || []).includes('Rooftop') }, { k: 'dog', l: '🐶 Dogs OK', f: (r) => (r.meals || []).includes('Pet Friendly') },
 ];
 const nightText = (r) => [r.name, r.type, r.note, ...(r.cuisines || []), ...(r.meals || []), ...(r.vibes || [])].join(' ');
 function openLate(r) { const d = new Date(); d.setDate(d.getDate() + (d.getHours() < 5 ? 0 : 1)); d.setHours(0, 45, 0, 0); return isOpen(r, d) === true || r.lateListed; }
@@ -910,7 +913,7 @@ function barCard(r) {
   <button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${favs.has(r.name) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${favs.has(r.name) ? '♥' : '♡'}</button>
   <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
   <div class="meta">${esc(r.type)} · ${esc((r.address || '').replace(', Houston, TX', ''))}${r.tunnel ? ' · 🚇 tunnel' : ''}</div></div></div>
-  <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
+  <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
   ${h ? `<div class="hhbox ${hn ? 'on' : ''}"><b>🍹 ${hn ? 'Happy hour now' + (hn.closesAt ? ' · till ' + esc(hn.closesAt) : '') : esc(h.when)}</b><span>${esc(h.deals)}</span>${h.confidence === 'verify' ? '<em>Double-check before you go</em>' : ''}</div>`
       : r.hhListed ? `<div class="hhbox"><b>🍹 Listed for happy hour</b><span>Times and prices aren't published yet — check with the bar.</span></div>` : ''}
   <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">🧭 Walk there</button></div></div>`;
@@ -1224,6 +1227,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   try { $('#moods').innerHTML = MOODS.map((m) => `<button data-m="${m.k}" class="${st.moods.has(m.k) ? 'on' : ''}"><b>${m.e}</b>${m.l}</button>`).join(''); } catch (_) {}
   try {
     // the big map files (~900 KB) load alongside, but the lists don't wait for them
+    const odP = fetch('outdoor.json').then((r) => r.json()).catch(() => null);
     const [pj, hj, oj, ms] = await Promise.all([fetch('places.json').then((r) => r.json()), fetch('happyhour.json').then((r) => r.json()).catch(() => ({ spots: {} })), fetch('overrides.json').then((r) => r.json()).catch(() => ({ spots: {} })), fetch('metro-static.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
     metroStatic = ms;
     META = { refreshed: pj.refreshed }; HH = hj;
@@ -1240,6 +1244,9 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     DATA = DATA.filter((r) => r.status !== 'closed' && popupOn(r) !== false).map((r, i) => ({ ...r, id: i }));
     loadSteak().then(() => { if ($('#v-night').classList.contains('on')) renderNight(); });
     for (const r of DATA) if (HFIX[r.name]) { r.hours = HFIX[r.name]; r.corrected = 'your fix'; }   // fixes you chose in the hours review   // closed for good: drop, then renumber
+    { const od = await odP; if (od) { const S = (k) => new Set(od[k] || []); const P = S('patio'), R = S('rooftop'), D = S('dog');
+      for (const r of DATA) { r.meals = r.meals || []; const add = (m) => { if (!r.meals.includes(m)) r.meals.push(m); };
+        if (R.has(r.name)) { r.rooftop = true; add('Rooftop'); add('Patio'); } if (P.has(r.name)) add('Patio'); if (D.has(r.name)) add('Pet Friendly'); } OUTDOOR_SRC = od.src || {}; } }
     DATA.forEach((r) => {
       const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
       const food = (r.meals || []).some((x) => /breakfast|brunch|lunch|dinner|full service|fast casual/i.test(x)) || !(barish || /bars?\b|nightlife|brew/i.test(r.type || ''));   // a steakhouse or diner with no meal tags still serves food

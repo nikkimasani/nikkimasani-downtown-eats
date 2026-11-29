@@ -3217,6 +3217,102 @@
 "k": "rest",
 "c": "AYCE Korean BBQ",
 "a": "2805 White Oak Dr"
+},
+{
+"n": "Patterson Park",
+"k": "bar",
+"c": "Multi-level Heights patio bar with a rooftop deck; dog-friendly",
+"a": "2205 Patterson St"
+},
+{
+"n": "Padre's Wine",
+"k": "bar",
+"c": "Wine bar with a dog-friendly back patio",
+"a": "3522 White Oak Dr"
+},
+{
+"n": "Badolina",
+"k": "rest",
+"c": "Bakery and cafe with a dog-friendly patio",
+"a": "5555 Morningside Dr"
+},
+{
+"n": "The Pit Room",
+"k": "rest",
+"c": "Texas barbecue with a big dog-friendly patio",
+"a": "1201 Richmond Ave"
+},
+{
+"n": "Empire Cafe",
+"k": "rest",
+"c": "Montrose cafe with a shaded, dog-friendly courtyard patio",
+"a": "1732 Westheimer Rd"
+},
+{
+"n": "Backstreet Cafe",
+"k": "rest",
+"c": "New American in a 1930s house with a dog-friendly garden patio",
+"a": "1103 S Shepherd Dr"
+},
+{
+"n": "Jimmie's Ice House",
+"k": "bar",
+"c": "Heights ice house with a dog-friendly patio",
+"a": "2803 White Oak Dr"
+},
+{
+"n": "Star Pizza",
+"k": "rest",
+"c": "Classic Houston pizza with a dog-friendly patio",
+"a": "2111 Norfolk St"
+},
+{
+"n": "Mia's Table",
+"k": "rest",
+"c": "Comfort food with a covered, dog-friendly patio",
+"a": "3131 Argonne St"
+},
+{
+"n": "Strato 550",
+"k": "bar",
+"c": "Rooftop lounge on the 43rd floor of the Wedge tower",
+"a": "1415 Louisiana St"
+},
+{
+"n": "Highline Park",
+"k": "bar",
+"c": "Rooftop bar above Shepherd Dr",
+"a": "600 N Shepherd Dr"
+},
+{
+"n": "Skylawn at POST Houston",
+"k": "bar",
+"c": "Huge rooftop park and bar at POST Houston",
+"a": "401 Franklin St"
+},
+{
+"n": "Altitude Rooftop",
+"k": "bar",
+"c": "Marriott Marquis rooftop with the Texas-shaped lazy river",
+"a": "1777 Walker St"
+},
+{
+"n": "RISE Rooftop",
+"k": "bar",
+"c": "Midtown rooftop bar and club",
+"a": "2600 Travis St"
+},
+{
+"n": "Bar 9 Rooftop Lounge",
+"k": "bar",
+"c": "Medical Center rooftop lounge",
+"a": "6633 Travis St"
+},
+{
+"n": "Terrace 54",
+"k": "bar",
+"c": "Rooftop bar and restaurant in the Medical Center",
+"a": "1709 Dryden Rd"
 }
 ]
 }

@@ -689,3 +689,5 @@ header#top.brandbar h1{font-family:Fraunces,serif;font-weight:800;font-size:27px
 .hstats .st.open b{color:var(--green)}
 .hstats .st.open{color:var(--green)}
 .hstats .st .dot{display:none}
+
+.tag.out{background:color-mix(in srgb,#2f9e44 14%,transparent);color:inherit}
