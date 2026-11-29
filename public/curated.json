@@ -26173,5 +26173,335 @@
   "type": "Restaurant",
   "note": "AYCE Korean BBQ restaurant.",
   "tryit": ""
+ },
+ {
+  "id": 1304,
+  "name": "Patterson Park",
+  "address": "2205 Patterson St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Multi-level Heights patio bar with a rooftop deck; dog-friendly"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Multi-level Heights patio bar with a rooftop deck; dog-friendly.",
+  "tryit": ""
+ },
+ {
+  "id": 1305,
+  "name": "Padre's Wine",
+  "address": "3522 White Oak Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Wine bar with a dog-friendly back patio"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Wine Bar",
+  "note": "Wine bar with a dog-friendly back patio.",
+  "tryit": ""
+ },
+ {
+  "id": 1306,
+  "name": "Badolina",
+  "address": "5555 Morningside Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Bakery and cafe with a dog-friendly patio"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Bakery and cafe with a dog-friendly patio restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1307,
+  "name": "The Pit Room",
+  "address": "1201 Richmond Ave, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Texas barbecue with a big dog-friendly patio"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Texas barbecue with a big dog-friendly patio restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1308,
+  "name": "Empire Cafe",
+  "address": "1732 Westheimer Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Montrose cafe with a shaded, dog-friendly courtyard patio"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Montrose cafe with a shaded, dog-friendly courtyard patio restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1309,
+  "name": "Backstreet Cafe",
+  "address": "1103 S Shepherd Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "New American in a 1930s house with a dog-friendly garden patio"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "New American in a 1930s house with a dog-friendly garden patio restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1310,
+  "name": "Jimmie's Ice House",
+  "address": "2803 White Oak Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Heights ice house with a dog-friendly patio"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Heights ice house with a dog-friendly patio.",
+  "tryit": ""
+ },
+ {
+  "id": 1311,
+  "name": "Star Pizza",
+  "address": "2111 Norfolk St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Classic Houston pizza with a dog-friendly patio"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Classic Houston pizza with a dog-friendly patio restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1312,
+  "name": "Mia's Table",
+  "address": "3131 Argonne St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Comfort food with a covered, dog-friendly patio"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Comfort food with a covered, dog-friendly patio restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1313,
+  "name": "Strato 550",
+  "address": "1415 Louisiana St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Rooftop lounge on the 43rd floor of the Wedge tower"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Rooftop lounge on the 43rd floor of the Wedge tower.",
+  "tryit": ""
+ },
+ {
+  "id": 1314,
+  "name": "Highline Park",
+  "address": "600 N Shepherd Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Rooftop bar above Shepherd Dr"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Rooftop bar above Shepherd Dr.",
+  "tryit": ""
+ },
+ {
+  "id": 1315,
+  "name": "Skylawn at POST Houston",
+  "address": "401 Franklin St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Huge rooftop park and bar at POST Houston"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Huge rooftop park and bar at POST Houston.",
+  "tryit": ""
+ },
+ {
+  "id": 1316,
+  "name": "Altitude Rooftop",
+  "address": "1777 Walker St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Marriott Marquis rooftop with the Texas-shaped lazy river"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Marriott Marquis rooftop with the Texas-shaped lazy river.",
+  "tryit": ""
+ },
+ {
+  "id": 1317,
+  "name": "RISE Rooftop",
+  "address": "2600 Travis St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Midtown rooftop bar and club"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Midtown rooftop bar and club.",
+  "tryit": ""
+ },
+ {
+  "id": 1318,
+  "name": "Bar 9 Rooftop Lounge",
+  "address": "6633 Travis St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Medical Center rooftop lounge"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Medical Center rooftop lounge.",
+  "tryit": ""
+ },
+ {
+  "id": 1319,
+  "name": "Terrace 54",
+  "address": "1709 Dryden Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Rooftop bar and restaurant in the Medical Center"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Rooftop Bar",
+  "note": "Rooftop bar and restaurant in the Medical Center.",
+  "tryit": ""
  }
 ]
