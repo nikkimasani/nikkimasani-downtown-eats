@@ -8909,9 +8909,10 @@
       "street": "1131 Uptown Park Blvd",
       "lat": 29.756155,
       "lng": -95.457641,
-      "source": "US Census geocoder",
+      "source": "Secret Houston opening coverage",
       "checked": "2026-11-29",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "hours": "Mon–Thu 4pm–1am, Fri–Sat 4pm–2am, Sun 4pm–12am"
     },
     "EZ's Liquor Lounge": {
       "street": "3302 White Oak Dr",
@@ -8957,9 +8958,12 @@
       "street": "812 Main St",
       "lat": 29.758348,
       "lng": -95.363896,
-      "source": "US Census geocoder",
+      "source": "CultureMap (Nov 4, 2026) and the hotel",
       "checked": "2026-11-30",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "hours": "Daily 11am–10pm",
+      "soon": "Opens Tue, Dec 1",
+      "soonUntil": "2026-12-01"
     },
     "Main Kitchen & 806 Lounge": {
       "rename": "The Foundry",

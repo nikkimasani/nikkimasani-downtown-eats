@@ -50,7 +50,8 @@ for (const w of W) {
   const rec = { id: ++id, name: w.n, address: street ? (/,/.test(street) ? `${street}, TX` : `${street}, Houston, TX`) : 'Houston, TX', tunnel: null, cuisines: [w.c], meals: w.k === 'bar' ? ['Happy Hour', 'Late Night'] : w.k === 'coffee' ? ['Breakfast', 'Lunch'] : ['Lunch', 'Dinner'], price: 2,
     vibes: w.k === 'bar' ? ['drinks', 'nightlife'] : w.k === 'coffee' ? ['coffee', 'work'] : ['casual'], type: TYPE[w.k](w.c), note: `${w.c}${w.k === 'rest' ? ' restaurant' : ''}.`, tryit: '' };
   C.push(rec); P.places.push({ ...rec, official: null });
-  O[w.n] = { ...(street ? { street } : {}), lat: g.lat, lng: g.lng, source: w.a ? 'US Census geocoder' : 'OpenStreetMap Nominatim', checked: new Date().toISOString().slice(0, 10), notInDirectory: true };
+  // keep anything already saved for this place (hours, opening date, notes); only add the location
+  O[w.n] = { ...(O[w.n] || {}), ...(street ? { street } : {}), lat: g.lat, lng: g.lng, geocodedBy: w.a ? 'US Census geocoder' : 'OpenStreetMap Nominatim', notInDirectory: true, checked: (O[w.n] || {}).checked || new Date().toISOString().slice(0, 10) };
   have.add(norm(w.n)); added++; console.log('added', w.n, g.lat, g.lng);
 }
 if (added) { fs.writeFileSync('public/curated.json', JSON.stringify(C, null, 1) + '\n'); fs.writeFileSync('public/overrides.json', JSON.stringify(OF, null, 2) + '\n'); fs.writeFileSync('public/places.json', JSON.stringify(P)); }
