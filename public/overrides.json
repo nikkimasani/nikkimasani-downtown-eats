@@ -8952,6 +8952,19 @@
       "source": "US Census geocoder",
       "checked": "2026-11-29",
       "notInDirectory": true
+    },
+    "The Perch": {
+      "hours": "Daily 11am–10pm",
+      "soon": "Opens Tue, Dec 1",
+      "soonUntil": "2026-12-01",
+      "checked": "2026-11-30",
+      "source": "CultureMap (Nov 4, 2026) and the hotel"
+    },
+    "Main Kitchen & 806 Lounge": {
+      "rename": "The Foundry",
+      "note": "JW Marriott Houston Downtown restaurant, renamed from Main Kitchen & 806 Lounge in Nov 2026.",
+      "checked": "2026-11-30",
+      "source": "CultureMap (Nov 4, 2026)"
     }
   }
 }
