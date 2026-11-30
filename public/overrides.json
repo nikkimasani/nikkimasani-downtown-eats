@@ -8954,11 +8954,12 @@
       "notInDirectory": true
     },
     "The Perch": {
-      "hours": "Daily 11am–10pm",
-      "soon": "Opens Tue, Dec 1",
-      "soonUntil": "2026-12-01",
+      "street": "812 Main St",
+      "lat": 29.758348,
+      "lng": -95.363896,
+      "source": "US Census geocoder",
       "checked": "2026-11-30",
-      "source": "CultureMap (Nov 4, 2026) and the hotel"
+      "notInDirectory": true
     },
     "Main Kitchen & 806 Lounge": {
       "rename": "The Foundry",

@@ -26627,5 +26627,25 @@
   "type": "Restaurant",
   "note": "Berg Hospitality supper club with live piano restaurant.",
   "tryit": ""
+ },
+ {
+  "id": 1326,
+  "name": "The Perch",
+  "address": "812 Main St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner."
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner. restaurant.",
+  "tryit": ""
  }
 ]
