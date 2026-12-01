@@ -1426,8 +1426,9 @@
 {
 "n": "Betsy's at Evelyn's Park",
 "k": "rest",
-"c": "Breakfast tacos & American",
-"a": "4400 Bellaire Blvd, Bellaire"
+"c": "American",
+"a": "4400 Bellaire Blvd, Bellaire",
+"d": "Breakfast tacos & American"
 },
 {
 "n": "Blood Bros BBQ",
@@ -1581,8 +1582,9 @@
 {
 "n": "Capone's Oven & Bar",
 "k": "bar",
-"c": "Pizza, cocktails & live jazz",
-"a": "2303 Richmond Ave"
+"c": "Pizza Bar",
+"a": "2303 Richmond Ave",
+"d": "Pizza, cocktails & live jazz"
 },
 {
 "n": "Stone's Throw",
@@ -1745,8 +1747,9 @@
 {
 "n": "The Savoy",
 "k": "bar",
-"c": "Bar & grill with heated patio",
-"a": "4402 Emancipation Ave"
+"c": "Cocktail Bar",
+"a": "4402 Emancipation Ave",
+"d": "Bar & grill with heated patio"
 },
 {
 "n": "DBar Houston",
@@ -1781,8 +1784,9 @@
 {
 "n": "The Doshi House",
 "k": "coffee",
-"c": "Coffeehouse & vegetarian kitchen",
-"a": "3419 Emancipation Ave"
+"c": "Coffee Shop",
+"a": "3419 Emancipation Ave",
+"d": "Coffeehouse & vegetarian kitchen"
 },
 {
 "n": "The Bar at 4212",
@@ -1811,14 +1815,16 @@
 {
 "n": "Quad HTX Sports Lounge",
 "k": "bar",
-"c": "Southern food & sports lounge",
-"a": "4608 Almeda Rd"
+"c": "Sports Bar",
+"a": "4608 Almeda Rd",
+"d": "Southern food & sports lounge"
 },
 {
 "n": "Day and Night Almeda",
 "k": "rest",
-"c": "24-hour breakfast & brunch, full bar",
-"a": "5101 Almeda Rd"
+"c": "Vietnamese",
+"a": "5101 Almeda Rd",
+"d": "24-hour breakfast & brunch, full bar"
 },
 {
 "n": "The Tipsy Lounge",
@@ -1829,8 +1835,9 @@
 {
 "n": "BLVD Park",
 "k": "bar",
-"c": "Heights bar & game-day hangout",
-"a": "1119 W 20th St"
+"c": "Beer Garden",
+"a": "1119 W 20th St",
+"d": "Heights bar & game-day hangout"
 },
 {
 "n": "Baso",
@@ -1853,8 +1860,9 @@
 {
 "n": "Love Croissants Heights",
 "k": "coffee",
-"c": "Croissant bakery & drive-thru",
-"a": "801 W 16th St"
+"c": "Bakery Cafe",
+"a": "801 W 16th St",
+"d": "Croissant bakery & drive-thru"
 },
 {
 "n": "Love Croissants Midtown",
@@ -1895,8 +1903,9 @@
 {
 "n": "The Address",
 "k": "bar",
-"c": "Restaurant, sports bar & pool",
-"a": "3333 Raleigh St"
+"c": "Cocktail Lounge",
+"a": "3333 Raleigh St",
+"d": "Restaurant, sports bar & pool"
 },
 {
 "n": "Ray's Real Pit BBQ Shack",
@@ -1907,8 +1916,9 @@
 {
 "n": "Kenneally's Irish Pub",
 "k": "bar",
-"c": "Irish pub & thin-crust pizza",
-"a": "2111 S Shepherd Dr"
+"c": "Irish Pub",
+"a": "2111 S Shepherd Dr",
+"d": "Irish pub & thin-crust pizza"
 },
 {
 "n": "Rumi's Kitchen",
@@ -1937,8 +1947,9 @@
 {
 "n": "Marfreless",
 "k": "bar",
-"c": "Hidden lounge behind the blue door",
-"a": "2006 Peden St"
+"c": "Cocktail Bar",
+"a": "2006 Peden St",
+"d": "Hidden lounge behind the blue door"
 },
 {
 "n": "Fluff Bake Bar",
@@ -1949,14 +1960,16 @@
 {
 "n": "Hughie's Tavern & Viet Grill",
 "k": "rest",
-"c": "Vietnamese-American tavern",
-"a": "1802 W 18th St"
+"c": "Vietnamese",
+"a": "1802 W 18th St",
+"d": "Vietnamese-American tavern"
 },
 {
 "n": "Hughie's Heights",
 "k": "rest",
-"c": "Vietnamese-American tavern",
-"a": "4721 N Main St"
+"c": "Vietnamese",
+"a": "4721 N Main St",
+"d": "Vietnamese-American tavern"
 },
 {
 "n": "Monkey's Tail",
@@ -1991,8 +2004,9 @@
 {
 "n": "Harold's Chicken & Sports Bar",
 "k": "bar",
-"c": "Chicago-style fried chicken & sports bar",
-"a": "5334 Washington Ave"
+"c": "Sports Bar",
+"a": "5334 Washington Ave",
+"d": "Chicago-style fried chicken & sports bar"
 },
 {
 "n": "Eureka Heights Brew Co",
@@ -2057,8 +2071,9 @@
 {
 "n": "Leemoo Health Bar",
 "k": "coffee",
-"c": "Smoothies, acai & healthy bites",
-"a": "908 Westheimer Rd"
+"c": "Juice & Smoothies",
+"a": "908 Westheimer Rd",
+"d": "Smoothies, acai & healthy bites"
 },
 {
 "n": "La La Land Kind Cafe MKT",
@@ -2141,8 +2156,9 @@
 {
 "n": "Moxies",
 "k": "rest",
-"c": "American, brunch & happy hour",
-"a": "5000 Westheimer Rd"
+"c": "American",
+"a": "5000 Westheimer Rd",
+"d": "American, brunch & happy hour"
 },
 {
 "n": "The Audrey",
@@ -2159,8 +2175,9 @@
 {
 "n": "Bloom & Bee",
 "k": "rest",
-"c": "Brunch & American at The Post Oak Hotel",
-"a": "1600 West Loop S"
+"c": "American",
+"a": "1600 West Loop S",
+"d": "Brunch & American at The Post Oak Hotel"
 },
 {
 "n": "Lombardi Cucina Italiana",
@@ -2171,20 +2188,23 @@
 {
 "n": "Cactus Club Cafe",
 "k": "rest",
-"c": "Canadian \"elevated casual\" — sushi to burgers",
-"a": "1700 Post Oak Blvd"
+"c": "Canadian",
+"a": "1700 Post Oak Blvd",
+"d": "Canadian \"elevated casual\" — sushi to burgers"
 },
 {
 "n": "Casa Nomad",
 "k": "rest",
-"c": "Mexican cocktails & dinner",
-"a": "600 N Shepherd Dr"
+"c": "Mexican",
+"a": "600 N Shepherd Dr",
+"d": "Mexican cocktails & dinner"
 },
 {
 "n": "Buttermilk Baby",
 "k": "coffee",
-"c": "Soft-serve, pie & fried chicken sandwiches",
-"a": "600 N Shepherd Dr"
+"c": "Bakery Cafe",
+"a": "600 N Shepherd Dr",
+"d": "Soft-serve, pie & fried chicken sandwiches"
 },
 {
 "n": "Mendocino Farms MKT",
@@ -2201,20 +2221,23 @@
 {
 "n": "STK Steakhouse",
 "k": "rest",
-"c": "Steakhouse with a DJ, lounge vibe",
-"a": "5251 Westheimer Rd"
+"c": "Steakhouse",
+"a": "5251 Westheimer Rd",
+"d": "Steakhouse with a DJ, lounge vibe"
 },
 {
 "n": "Montrose Cheese & Wine",
 "k": "bar",
-"c": "Wine & cheese shop and bar",
-"a": "1618 Westheimer Rd"
+"c": "Wine Bar",
+"a": "1618 Westheimer Rd",
+"d": "Wine & cheese shop and bar"
 },
 {
 "n": "Eataly Houston",
 "k": "rest",
-"c": "Italian marketplace, restaurants & bar",
-"a": "5000 Westheimer Rd"
+"c": "Italian",
+"a": "5000 Westheimer Rd",
+"d": "Italian marketplace, restaurants & bar"
 },
 {
 "n": "Terry Black's Barbecue",
@@ -2243,8 +2266,9 @@
 {
 "n": "No Tsu Oh",
 "k": "bar",
-"c": "Downtown bar, back on Main",
-"a": "316 Main St"
+"c": "Dive Bar",
+"a": "316 Main St",
+"d": "Downtown bar, back on Main"
 },
 {
 "n": "Zalat Pizza Montrose",
@@ -2321,8 +2345,9 @@
 {
 "n": "The Vue",
 "k": "rest",
-"c": "Downtown restaurant & lounge",
-"a": "413 Travis St"
+"c": "American",
+"a": "413 Travis St",
+"d": "Downtown restaurant & lounge"
 },
 {
 "n": "Ductwork",
@@ -2693,8 +2718,9 @@
 {
 "n": "Park HiFi",
 "k": "rest",
-"c": "Restaurant & listening bar",
-"a": "2901 Emancipation Ave"
+"c": "Thai",
+"a": "2901 Emancipation Ave",
+"d": "Restaurant & listening bar"
 },
 {
 "n": "Creole in the City",
@@ -3041,8 +3067,9 @@
 {
 "n": "Rivas Coffee Cocktails & Kitchen",
 "k": "rest",
-"c": "Coffee, cocktails & kitchen",
-"a": "903 Studewood St"
+"c": "Cafe",
+"a": "903 Studewood St",
+"d": "Coffee, cocktails & kitchen"
 },
 {
 "n": "Goodies Soul Kitchen",
@@ -3155,38 +3182,44 @@
 {
 "n": "PJ's Sports Bar",
 "k": "bar",
-"c": "Sports bar with Wednesday steak night",
-"a": "614 W Gray St"
+"c": "Sports Bar",
+"a": "614 W Gray St",
+"d": "Sports bar with Wednesday steak night"
 },
 {
 "n": "Trash Panda Drinking Club",
 "k": "bar",
-"c": "Near Northside cocktail bar — Thursday steak night",
-"a": "4203 Edison St"
+"c": "Cocktail Bar",
+"a": "4203 Edison St",
+"d": "Near Northside cocktail bar — Thursday steak night"
 },
 {
 "n": "Cedar Creek",
 "k": "bar",
-"c": "Heights bar & grill — Mon & Thu steak nights",
-"a": "1034 W 20th St"
+"c": "Bar & Grill",
+"a": "1034 W 20th St",
+"d": "Heights bar & grill — Mon & Thu steak nights"
 },
 {
 "n": "Heights Drive Inn",
 "k": "bar",
-"c": "Neighborhood bar — Thursday steak night",
-"a": "6714 N Main St"
+"c": "Bar & Grill",
+"a": "6714 N Main St",
+"d": "Neighborhood bar — Thursday steak night"
 },
 {
 "n": "Better Luck Tomorrow",
 "k": "bar",
-"c": "Heights bar from Justin Yu & Bobby Heugel — Wednesday steak",
-"a": "544 Yale St"
+"c": "Cocktail Bar",
+"a": "544 Yale St",
+"d": "Heights bar from Justin Yu & Bobby Heugel — Wednesday steak"
 },
 {
 "n": "Henderson & Kane",
 "k": "rest",
-"c": "Sixth Ward grocery & barbecue — Monday steak night",
-"a": "1901 Hogan St"
+"c": "Barbecue",
+"a": "1901 Hogan St",
+"d": "Sixth Ward grocery & barbecue — Monday steak night"
 },
 {
 "n": "Axelrad Beer Garden",
@@ -3197,14 +3230,16 @@
 {
 "n": "Onion Creek",
 "k": "bar",
-"c": "Heights coffee house & bar — Mon & Wed steak nights",
-"a": "3106 White Oak Dr"
+"c": "Bar & Grill",
+"a": "3106 White Oak Dr",
+"d": "Heights coffee house & bar — Mon & Wed steak nights"
 },
 {
 "n": "Glitter Karaoke",
 "k": "bar",
-"c": "Midtown karaoke bar with steak-night pop-ups",
-"a": "2621 Milam St"
+"c": "Karaoke Bar",
+"a": "2621 Milam St",
+"d": "Midtown karaoke bar with steak-night pop-ups"
 },
 {
 "n": "GEN Korean BBQ House Midtown",
@@ -3221,146 +3256,170 @@
 {
 "n": "Patterson Park",
 "k": "bar",
-"c": "Multi-level Heights patio bar with a rooftop deck; dog-friendly",
-"a": "2205 Patterson St"
+"c": "Rooftop Bar",
+"a": "2205 Patterson St",
+"d": "Multi-level Heights patio bar with a rooftop deck; dog-friendly"
 },
 {
 "n": "Padre's Wine",
 "k": "bar",
-"c": "Wine bar with a dog-friendly back patio",
-"a": "3522 White Oak Dr"
+"c": "Wine Bar",
+"a": "3522 White Oak Dr",
+"d": "Wine bar with a dog-friendly back patio"
 },
 {
 "n": "Badolina",
 "k": "rest",
-"c": "Bakery and cafe with a dog-friendly patio",
-"a": "5555 Morningside Dr"
+"c": "Bakery Cafe",
+"a": "5555 Morningside Dr",
+"d": "Bakery and cafe with a dog-friendly patio"
 },
 {
 "n": "The Pit Room",
 "k": "rest",
-"c": "Texas barbecue with a big dog-friendly patio",
-"a": "1201 Richmond Ave"
+"c": "Barbecue",
+"a": "1201 Richmond Ave",
+"d": "Texas barbecue with a big dog-friendly patio"
 },
 {
 "n": "Empire Cafe",
 "k": "rest",
-"c": "Montrose cafe with a shaded, dog-friendly courtyard patio",
-"a": "1732 Westheimer Rd"
+"c": "Cafe",
+"a": "1732 Westheimer Rd",
+"d": "Montrose cafe with a shaded, dog-friendly courtyard patio"
 },
 {
 "n": "Backstreet Cafe",
 "k": "rest",
-"c": "New American in a 1930s house with a dog-friendly garden patio",
-"a": "1103 S Shepherd Dr"
+"c": "New American",
+"a": "1103 S Shepherd Dr",
+"d": "New American in a 1930s house with a dog-friendly garden patio"
 },
 {
 "n": "Jimmie's Ice House",
 "k": "bar",
-"c": "Heights ice house with a dog-friendly patio",
-"a": "2803 White Oak Dr"
+"c": "Icehouse",
+"a": "2803 White Oak Dr",
+"d": "Heights ice house with a dog-friendly patio"
 },
 {
 "n": "Star Pizza",
 "k": "rest",
-"c": "Classic Houston pizza with a dog-friendly patio",
-"a": "2111 Norfolk St"
+"c": "Pizza",
+"a": "2111 Norfolk St",
+"d": "Classic Houston pizza with a dog-friendly patio"
 },
 {
 "n": "Mia's Table",
 "k": "rest",
-"c": "Comfort food with a covered, dog-friendly patio",
-"a": "3131 Argonne St"
+"c": "Comfort Food",
+"a": "3131 Argonne St",
+"d": "Comfort food with a covered, dog-friendly patio"
 },
 {
 "n": "Strato 550",
 "k": "bar",
-"c": "Rooftop lounge on the 43rd floor of the Wedge tower",
-"a": "1415 Louisiana St"
+"c": "Rooftop Bar",
+"a": "1415 Louisiana St",
+"d": "Rooftop lounge on the 43rd floor of the Wedge tower"
 },
 {
 "n": "Highline Park",
 "k": "bar",
-"c": "Rooftop bar above Shepherd Dr",
-"a": "600 N Shepherd Dr"
+"c": "Rooftop Bar",
+"a": "600 N Shepherd Dr",
+"d": "Rooftop bar above Shepherd Dr"
 },
 {
 "n": "Skylawn at POST Houston",
 "k": "bar",
-"c": "Huge rooftop park and bar at POST Houston",
-"a": "401 Franklin St"
+"c": "Rooftop Bar",
+"a": "401 Franklin St",
+"d": "Huge rooftop park and bar at POST Houston"
 },
 {
 "n": "Altitude Rooftop",
 "k": "bar",
-"c": "Marriott Marquis rooftop with the Texas-shaped lazy river",
-"a": "1777 Walker St"
+"c": "Rooftop Bar",
+"a": "1777 Walker St",
+"d": "Marriott Marquis rooftop with the Texas-shaped lazy river"
 },
 {
 "n": "RISE Rooftop",
 "k": "bar",
-"c": "Midtown rooftop bar and club",
-"a": "2600 Travis St"
+"c": "Rooftop Bar",
+"a": "2600 Travis St",
+"d": "Midtown rooftop bar and club"
 },
 {
 "n": "Bar 9 Rooftop Lounge",
 "k": "bar",
-"c": "Medical Center rooftop lounge",
-"a": "6633 Travis St"
+"c": "Rooftop Bar",
+"a": "6633 Travis St",
+"d": "Medical Center rooftop lounge"
 },
 {
 "n": "Terrace 54",
 "k": "bar",
-"c": "Rooftop bar and restaurant in the Medical Center",
-"a": "1709 Dryden Rd"
+"c": "Rooftop Bar",
+"a": "1709 Dryden Rd",
+"d": "Rooftop bar and restaurant in the Medical Center"
 },
 {
 "n": "Uptown Sporting Club",
 "k": "bar",
-"c": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games",
-"a": "1131 Uptown Park Blvd"
+"c": "Sports Bar",
+"a": "1131 Uptown Park Blvd",
+"d": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games"
 },
 {
 "n": "EZ's Liquor Lounge",
 "k": "bar",
-"c": "Heights dive bar from Agricole Hospitality with a steak night",
-"a": "3302 White Oak Dr"
+"c": "Dive Bar",
+"a": "3302 White Oak Dr",
+"d": "Heights dive bar from Agricole Hospitality with a steak night"
 },
 {
 "n": "Ladybird's",
 "k": "bar",
-"c": "Family-owned neighborhood bar with a big patio",
-"a": "5519 Allen St"
+"c": "Neighborhood Bar",
+"a": "5519 Allen St",
+"d": "Family-owned neighborhood bar with a big patio"
 },
 {
 "n": "Canyon Creek",
 "k": "bar",
-"c": "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night",
-"a": "6603 Westcott St"
+"c": "Bar & Grill",
+"a": "6603 Westcott St",
+"d": "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night"
 },
 {
 "n": "Georgia James",
 "k": "rest",
-"c": "Modern American steakhouse on West Dallas",
-"a": "3503 W Dallas St"
+"c": "Steakhouse",
+"a": "3503 W Dallas St",
+"d": "Modern American steakhouse on West Dallas"
 },
 {
 "n": "Turner's",
 "k": "rest",
-"c": "Berg Hospitality supper club with live piano",
-"a": "1800 Post Oak Blvd"
+"c": "Supper Club",
+"a": "1800 Post Oak Blvd",
+"d": "Berg Hospitality supper club with live piano"
 },
 {
 "n": "The Perch",
 "k": "rest",
-"c": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner.",
-"a": "812 Main St"
+"c": "Latin Rooftop",
+"a": "812 Main St",
+"d": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner."
 },
 {
 "n": "Som Boon Thai Kitchen",
 "k": "rest",
-"c": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping.",
-"a": "1801 Durham Dr"
+"c": "Thai",
+"a": "1801 Durham Dr",
+"d": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping."
 }
 ]
 }

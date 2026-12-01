@@ -40,6 +40,7 @@ async function nominatim(name) {
   }
   return null;
 }
+// wanted.json fields: n name, k kind (rest/bar/coffee), c SHORT cuisine label (e.g. 'Thai', 'Rooftop Bar'), a street address, d optional card description
 const TYPE = { bar: (c) => /rooftop/i.test(c) ? 'Rooftop Bar' : /cocktail/i.test(c) ? 'Cocktail Bar' : /wine/i.test(c) ? 'Wine Bar' : /pub/i.test(c) ? 'Pub' : /sports/i.test(c) ? 'Sports Bar' : /beer garden|icehouse/i.test(c) ? 'Beer Garden' : /nightclub/i.test(c) ? 'Nightclub' : /lounge|dive/i.test(c) ? 'Lounge' : 'Bar', coffee: (c) => /bakery/i.test(c) ? 'Bakery & Café' : 'Coffee Shop', rest: () => 'Restaurant' };
 let id = Math.max(...C.map((c) => c.id)), added = 0; const misses = [];
 for (const w of W) {
@@ -48,7 +49,7 @@ for (const w of W) {
   if (!g || !inBox(g.lat, g.lng)) { misses.push(w.n); console.log('not found', w.n); continue; }
   const street = w.a || g.street || '';
   const rec = { id: ++id, name: w.n, address: street ? (/,/.test(street) ? `${street}, TX` : `${street}, Houston, TX`) : 'Houston, TX', tunnel: null, cuisines: [w.c], meals: w.k === 'bar' ? ['Happy Hour', 'Late Night'] : w.k === 'coffee' ? ['Breakfast', 'Lunch'] : ['Lunch', 'Dinner'], price: 2,
-    vibes: w.k === 'bar' ? ['drinks', 'nightlife'] : w.k === 'coffee' ? ['coffee', 'work'] : ['casual'], type: TYPE[w.k](w.c), note: `${w.c}${w.k === 'rest' ? ' restaurant' : ''}.`, tryit: '' };
+    vibes: w.k === 'bar' ? ['drinks', 'nightlife'] : w.k === 'coffee' ? ['coffee', 'work'] : ['casual'], type: TYPE[w.k](w.c), note: w.d || `${w.c}${w.k === 'rest' ? ' restaurant' : ''}.`, tryit: '' };
   C.push(rec); P.places.push({ ...rec, official: null });
   // keep anything already saved for this place (hours, opening date, notes); only add the location
   O[w.n] = { ...(O[w.n] || {}), ...(street ? { street } : {}), lat: g.lat, lng: g.lng, geocodedBy: w.a ? 'US Census geocoder' : 'OpenStreetMap Nominatim', notInDirectory: true, checked: (O[w.n] || {}).checked || new Date().toISOString().slice(0, 10) };

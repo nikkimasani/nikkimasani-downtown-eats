@@ -12198,7 +12198,7 @@
   "address": "4400 Bellaire Blvd, Bellaire, TX",
   "tunnel": null,
   "cuisines": [
-   "Breakfast tacos & American"
+   "American"
   ],
   "meals": [
    "Lunch",
@@ -12208,8 +12208,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Breakfast tacos & American restaurant.",
+  "type": "American",
+  "note": "Breakfast tacos & American.",
   "tryit": ""
  },
  {
@@ -12359,7 +12359,7 @@
   "address": "2303 Richmond Ave, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Pizza, cocktails & live jazz"
+   "Pizza Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -12370,7 +12370,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Cocktail Bar",
+  "type": "Bar",
   "note": "Pizza, cocktails & live jazz.",
   "tryit": ""
  },
@@ -12894,7 +12894,7 @@
   "address": "4608 Almeda Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Southern food & sports lounge"
+   "Sports Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -12915,7 +12915,7 @@
   "address": "5101 Almeda Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "24-hour breakfast & brunch, full bar"
+   "Vietnamese"
   ],
   "meals": [
    "Lunch",
@@ -12925,8 +12925,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "24-hour breakfast & brunch, full bar restaurant.",
+  "type": "Vietnamese",
+  "note": "24-hour breakfast & brunch, full bar.",
   "tryit": ""
  },
  {
@@ -12956,7 +12956,7 @@
   "address": "4402 Emancipation Ave, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Bar & grill with heated patio"
+   "Cocktail Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -12967,7 +12967,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
+  "type": "Cocktail Bar",
   "note": "Bar & grill with heated patio.",
   "tryit": ""
  },
@@ -13141,7 +13141,7 @@
   "address": "1119 W 20th St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Heights bar & game-day hangout"
+   "Beer Garden"
   ],
   "meals": [
    "Happy Hour",
@@ -13152,7 +13152,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
+  "type": "Beer Garden",
   "note": "Heights bar & game-day hangout.",
   "tryit": ""
  },
@@ -13222,7 +13222,7 @@
   "address": "801 W 16th St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Croissant bakery & drive-thru"
+   "Bakery Cafe"
   ],
   "meals": [
    "Breakfast",
@@ -13233,7 +13233,7 @@
    "coffee",
    "work"
   ],
-  "type": "Bakery & Café",
+  "type": "Bakery Cafe",
   "note": "Croissant bakery & drive-thru.",
   "tryit": ""
  },
@@ -13364,7 +13364,7 @@
   "address": "3333 Raleigh St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Restaurant, sports bar & pool"
+   "Cocktail Lounge"
   ],
   "meals": [
    "Happy Hour",
@@ -13375,7 +13375,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Sports Bar",
+  "type": "Cocktail Bar",
   "note": "Restaurant, sports bar & pool.",
   "tryit": ""
  },
@@ -13405,7 +13405,7 @@
   "address": "2111 S Shepherd Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Irish pub & thin-crust pizza"
+   "Irish Pub"
   ],
   "meals": [
    "Happy Hour",
@@ -13507,7 +13507,7 @@
   "address": "2006 Peden St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Hidden lounge behind the blue door"
+   "Cocktail Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -13518,7 +13518,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Lounge",
+  "type": "Cocktail Bar",
   "note": "Hidden lounge behind the blue door.",
   "tryit": ""
  },
@@ -13549,7 +13549,7 @@
   "address": "1802 W 18th St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Vietnamese-American tavern"
+   "Vietnamese"
   ],
   "meals": [
    "Lunch",
@@ -13559,8 +13559,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Vietnamese-American tavern restaurant.",
+  "type": "Vietnamese",
+  "note": "Vietnamese-American tavern.",
   "tryit": ""
  },
  {
@@ -13569,7 +13569,7 @@
   "address": "4721 N Main St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Vietnamese-American tavern"
+   "Vietnamese"
   ],
   "meals": [
    "Lunch",
@@ -13579,8 +13579,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Vietnamese-American tavern restaurant.",
+  "type": "Vietnamese",
+  "note": "Vietnamese-American tavern.",
   "tryit": ""
  },
  {
@@ -13693,7 +13693,7 @@
   "address": "5334 Washington Ave, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Chicago-style fried chicken & sports bar"
+   "Sports Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -13923,7 +13923,7 @@
   "address": "908 Westheimer Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Smoothies, acai & healthy bites"
+   "Juice & Smoothies"
   ],
   "meals": [
    "Breakfast",
@@ -13934,7 +13934,7 @@
    "coffee",
    "work"
   ],
-  "type": "Coffee Shop",
+  "type": "Cafe",
   "note": "Smoothies, acai & healthy bites.",
   "tryit": ""
  },
@@ -14245,7 +14245,7 @@
   "address": "1600 West Loop S, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Brunch & American at The Post Oak Hotel"
+   "American"
   ],
   "meals": [
    "Lunch",
@@ -14255,8 +14255,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Brunch & American at The Post Oak Hotel restaurant.",
+  "type": "American",
+  "note": "Brunch & American at The Post Oak Hotel.",
   "tryit": ""
  },
  {
@@ -22562,7 +22562,7 @@
   "address": "1700 Post Oak Blvd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Canadian \"elevated casual\" — sushi to burgers"
+   "Canadian"
   ],
   "meals": [
    "Lunch",
@@ -22572,8 +22572,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Canadian \"elevated casual\" — sushi to burgers restaurant.",
+  "type": "Canadian",
+  "note": "Canadian \"elevated casual\" — sushi to burgers.",
   "tryit": ""
  },
  {
@@ -22582,7 +22582,7 @@
   "address": "600 N Shepherd Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Mexican cocktails & dinner"
+   "Mexican"
   ],
   "meals": [
    "Lunch",
@@ -22592,8 +22592,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Mexican cocktails & dinner restaurant.",
+  "type": "Mexican",
+  "note": "Mexican cocktails & dinner.",
   "tryit": ""
  },
  {
@@ -22602,7 +22602,7 @@
   "address": "600 N Shepherd Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Soft-serve, pie & fried chicken sandwiches"
+   "Bakery Cafe"
   ],
   "meals": [
    "Breakfast",
@@ -22613,7 +22613,7 @@
    "coffee",
    "work"
   ],
-  "type": "Coffee Shop",
+  "type": "Bakery Cafe",
   "note": "Soft-serve, pie & fried chicken sandwiches.",
   "tryit": ""
  },
@@ -22663,7 +22663,7 @@
   "address": "5251 Westheimer Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Steakhouse with a DJ, lounge vibe"
+   "Steakhouse"
   ],
   "meals": [
    "Lunch",
@@ -22673,8 +22673,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Steakhouse with a DJ, lounge vibe restaurant.",
+  "type": "Steakhouse",
+  "note": "Steakhouse with a DJ, lounge vibe.",
   "tryit": ""
  },
  {
@@ -22766,7 +22766,7 @@
   "address": "1618 Westheimer Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Wine & cheese shop and bar"
+   "Wine Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -22787,7 +22787,7 @@
   "address": "5000 Westheimer Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Italian marketplace, restaurants & bar"
+   "Italian"
   ],
   "meals": [
    "Lunch",
@@ -22797,8 +22797,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Italian marketplace, restaurants & bar restaurant.",
+  "type": "Italian",
+  "note": "Italian marketplace, restaurants & bar.",
   "tryit": ""
  },
  {
@@ -23132,7 +23132,7 @@
   "address": "413 Travis St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Downtown restaurant & lounge"
+   "American"
   ],
   "meals": [
    "Lunch",
@@ -23142,8 +23142,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Downtown restaurant & lounge restaurant.",
+  "type": "American",
+  "note": "Downtown restaurant & lounge.",
   "tryit": ""
  },
  {
@@ -24374,7 +24374,7 @@
   "address": "2901 Emancipation Ave, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Restaurant & listening bar"
+   "Thai"
   ],
   "meals": [
    "Lunch",
@@ -24384,8 +24384,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Restaurant & listening bar restaurant.",
+  "type": "Thai",
+  "note": "Restaurant & listening bar.",
   "tryit": ""
  },
  {
@@ -25561,7 +25561,7 @@
   "address": "903 Studewood St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Coffee, cocktails & kitchen"
+   "Cafe"
   ],
   "meals": [
    "Lunch",
@@ -25571,8 +25571,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Coffee, cocktails & kitchen restaurant.",
+  "type": "Cafe",
+  "note": "Coffee, cocktails & kitchen.",
   "tryit": ""
  },
  {
@@ -25931,7 +25931,7 @@
   "address": "614 W Gray St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Sports bar with Wednesday steak night"
+   "Sports Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -25973,7 +25973,7 @@
   "address": "4203 Edison St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Near Northside cocktail bar — Thursday steak night"
+   "Cocktail Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -25994,7 +25994,7 @@
   "address": "1034 W 20th St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Heights bar & grill — Mon & Thu steak nights"
+   "Bar & Grill"
   ],
   "meals": [
    "Happy Hour",
@@ -26015,7 +26015,7 @@
   "address": "6714 N Main St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Neighborhood bar — Thursday steak night"
+   "Bar & Grill"
   ],
   "meals": [
    "Happy Hour",
@@ -26036,7 +26036,7 @@
   "address": "544 Yale St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Heights bar from Justin Yu & Bobby Heugel — Wednesday steak"
+   "Cocktail Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26047,7 +26047,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
+  "type": "Cocktail Bar",
   "note": "Heights bar from Justin Yu & Bobby Heugel — Wednesday steak.",
   "tryit": ""
  },
@@ -26057,7 +26057,7 @@
   "address": "1901 Hogan St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Sixth Ward grocery & barbecue — Monday steak night"
+   "Barbecue"
   ],
   "meals": [
    "Lunch",
@@ -26067,8 +26067,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Sixth Ward grocery & barbecue — Monday steak night restaurant.",
+  "type": "Barbecue",
+  "note": "Sixth Ward grocery & barbecue — Monday steak night.",
   "tryit": ""
  },
  {
@@ -26098,7 +26098,7 @@
   "address": "3106 White Oak Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Heights coffee house & bar — Mon & Wed steak nights"
+   "Bar & Grill"
   ],
   "meals": [
    "Happy Hour",
@@ -26119,7 +26119,7 @@
   "address": "2621 Milam St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Midtown karaoke bar with steak-night pop-ups"
+   "Karaoke Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26180,7 +26180,7 @@
   "address": "2205 Patterson St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Multi-level Heights patio bar with a rooftop deck; dog-friendly"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26201,7 +26201,7 @@
   "address": "3522 White Oak Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Wine bar with a dog-friendly back patio"
+   "Wine Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26222,7 +26222,7 @@
   "address": "5555 Morningside Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Bakery and cafe with a dog-friendly patio"
+   "Bakery Cafe"
   ],
   "meals": [
    "Lunch",
@@ -26232,8 +26232,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Bakery and cafe with a dog-friendly patio restaurant.",
+  "type": "Bakery Cafe",
+  "note": "Bakery and cafe with a dog-friendly patio.",
   "tryit": ""
  },
  {
@@ -26242,7 +26242,7 @@
   "address": "1201 Richmond Ave, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Texas barbecue with a big dog-friendly patio"
+   "Barbecue"
   ],
   "meals": [
    "Lunch",
@@ -26252,8 +26252,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Texas barbecue with a big dog-friendly patio restaurant.",
+  "type": "Barbecue",
+  "note": "Texas barbecue with a big dog-friendly patio.",
   "tryit": ""
  },
  {
@@ -26262,7 +26262,7 @@
   "address": "1732 Westheimer Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Montrose cafe with a shaded, dog-friendly courtyard patio"
+   "Cafe"
   ],
   "meals": [
    "Lunch",
@@ -26272,8 +26272,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Montrose cafe with a shaded, dog-friendly courtyard patio restaurant.",
+  "type": "Cafe",
+  "note": "Montrose cafe with a shaded, dog-friendly courtyard patio.",
   "tryit": ""
  },
  {
@@ -26282,7 +26282,7 @@
   "address": "1103 S Shepherd Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "New American in a 1930s house with a dog-friendly garden patio"
+   "New American"
   ],
   "meals": [
    "Lunch",
@@ -26292,8 +26292,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "New American in a 1930s house with a dog-friendly garden patio restaurant.",
+  "type": "New American",
+  "note": "New American in a 1930s house with a dog-friendly garden patio.",
   "tryit": ""
  },
  {
@@ -26302,7 +26302,7 @@
   "address": "2803 White Oak Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Heights ice house with a dog-friendly patio"
+   "Icehouse"
   ],
   "meals": [
    "Happy Hour",
@@ -26313,7 +26313,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
+  "type": "Beer Garden",
   "note": "Heights ice house with a dog-friendly patio.",
   "tryit": ""
  },
@@ -26323,7 +26323,7 @@
   "address": "2111 Norfolk St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Classic Houston pizza with a dog-friendly patio"
+   "Pizza"
   ],
   "meals": [
    "Lunch",
@@ -26333,8 +26333,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Classic Houston pizza with a dog-friendly patio restaurant.",
+  "type": "Pizza",
+  "note": "Classic Houston pizza with a dog-friendly patio.",
   "tryit": ""
  },
  {
@@ -26343,7 +26343,7 @@
   "address": "3131 Argonne St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Comfort food with a covered, dog-friendly patio"
+   "Comfort Food"
   ],
   "meals": [
    "Lunch",
@@ -26353,8 +26353,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Comfort food with a covered, dog-friendly patio restaurant.",
+  "type": "Comfort Food",
+  "note": "Comfort food with a covered, dog-friendly patio.",
   "tryit": ""
  },
  {
@@ -26363,7 +26363,7 @@
   "address": "1415 Louisiana St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Rooftop lounge on the 43rd floor of the Wedge tower"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26384,7 +26384,7 @@
   "address": "600 N Shepherd Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Rooftop bar above Shepherd Dr"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26405,7 +26405,7 @@
   "address": "401 Franklin St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Huge rooftop park and bar at POST Houston"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26426,7 +26426,7 @@
   "address": "1777 Walker St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Marriott Marquis rooftop with the Texas-shaped lazy river"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26447,7 +26447,7 @@
   "address": "2600 Travis St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Midtown rooftop bar and club"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26468,7 +26468,7 @@
   "address": "6633 Travis St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Medical Center rooftop lounge"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26489,7 +26489,7 @@
   "address": "1709 Dryden Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Rooftop bar and restaurant in the Medical Center"
+   "Rooftop Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26510,7 +26510,7 @@
   "address": "1131 Uptown Park Blvd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games"
+   "Sports Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26521,7 +26521,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Cocktail Bar",
+  "type": "Sports Bar",
   "note": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games.",
   "tryit": ""
  },
@@ -26531,7 +26531,7 @@
   "address": "3302 White Oak Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Heights dive bar from Agricole Hospitality with a steak night"
+   "Dive Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26542,7 +26542,7 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Lounge",
+  "type": "Bar",
   "note": "Heights dive bar from Agricole Hospitality with a steak night.",
   "tryit": ""
  },
@@ -26552,7 +26552,7 @@
   "address": "5519 Allen St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Family-owned neighborhood bar with a big patio"
+   "Neighborhood Bar"
   ],
   "meals": [
    "Happy Hour",
@@ -26573,7 +26573,7 @@
   "address": "6603 Westcott St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night"
+   "Bar & Grill"
   ],
   "meals": [
    "Happy Hour",
@@ -26594,7 +26594,7 @@
   "address": "3503 W Dallas St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Modern American steakhouse on West Dallas"
+   "Steakhouse"
   ],
   "meals": [
    "Lunch",
@@ -26604,8 +26604,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Modern American steakhouse on West Dallas restaurant.",
+  "type": "Steakhouse",
+  "note": "Modern American steakhouse on West Dallas.",
   "tryit": ""
  },
  {
@@ -26614,7 +26614,7 @@
   "address": "1800 Post Oak Blvd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Berg Hospitality supper club with live piano"
+   "Supper Club"
   ],
   "meals": [
    "Lunch",
@@ -26624,8 +26624,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Berg Hospitality supper club with live piano restaurant.",
+  "type": "Supper Club",
+  "note": "Berg Hospitality supper club with live piano.",
   "tryit": ""
  },
  {
@@ -26634,7 +26634,7 @@
   "address": "812 Main St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner."
+   "Latin Rooftop"
   ],
   "meals": [
    "Lunch",
@@ -26644,8 +26644,8 @@
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner. restaurant.",
+  "type": "Latin Rooftop",
+  "note": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner.",
   "tryit": ""
  },
  {
@@ -26654,18 +26654,18 @@
   "address": "1801 Durham Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping."
+   "Thai"
   ],
   "meals": [
    "Lunch",
    "Dinner"
   ],
-  "price": 2,
+  "price": 1,
   "vibes": [
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping. restaurant.",
+  "type": "Thai",
+  "note": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping.",
   "tryit": ""
  }
 ]
