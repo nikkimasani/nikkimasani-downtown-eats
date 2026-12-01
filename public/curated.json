@@ -26647,5 +26647,25 @@
   "type": "Restaurant",
   "note": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner. restaurant.",
   "tryit": ""
+ },
+ {
+  "id": 1327,
+  "name": "Som Boon Thai Kitchen",
+  "address": "1801 Durham Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping."
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping. restaurant.",
+  "tryit": ""
  }
 ]
