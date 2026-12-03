@@ -991,7 +991,7 @@ document.addEventListener('click', (e) => { const o = e.target.closest('#coffeeL
 const SDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], SDAY_L = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 let STEAK = null, steakDay = 'today';
 const snorm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
-const steakSpot = (n) => { const k = snorm(n); return DATA.find((r) => snorm(r.name) === k) || null; };
+const steakSpot = (n, addr) => { const k = snorm(n), num = (addr || '').match(/^\d+/)?.[0]; const L = DATA.filter((r) => snorm(r.name) === k); return (num && L.find((r) => (r.address || '').startsWith(num + ' '))) || L[0] || null; };   // same-name chains: the address number picks the right location
 const steakToday = () => SDAYS[new Date().getDay()];
 // Seasonal pop-ups: overrides carry popup {from:'MM-DD', to:'MM-DD', label}. popupOn → true in season, false out of season, null if not a pop-up.
 function popupOn(r) { const p = r && r.popup; if (!p) return null; const t = new Date(), md = String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); return p.from <= p.to ? md >= p.from && md <= p.to : md >= p.from || md <= p.to; }
@@ -1004,7 +1004,7 @@ async function renderSteak() {
   $('#steakDays').innerHTML = [['today', `Tonight (${today})`], ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => [d, d]), ['all', 'All week']].map(([k, l]) => `<button class="chip ${steakDay === k ? 'on' : ''}" data-sd="${k}">${l}</button>`).join('');
   $('#sArea').value = barea; $('#sArea').classList.toggle('on', barea !== 'any');
   $('#sClear').disabled = steakDay === 'today' && barea === 'any';
-  const rows = STEAK.nights.map((x) => ({ ...x, r: steakSpot(x.m || x.n) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
+  const rows = STEAK.nights.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = steakDay === 'all' ? order : [day];
   const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#a33">🥩</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>

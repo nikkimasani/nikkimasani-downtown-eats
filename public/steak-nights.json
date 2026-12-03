@@ -1126,6 +1126,20 @@
    "src": "DiningOut, Houston's best steak nights",
    "url": "https://diningout.com/houston/houstons-best-steak-nights-from-monday-through-friday/",
    "as": "2026-12"
+  },
+  {
+   "n": "Fusion Eats & Taco (Heights)",
+   "m": "Fusion Taco",
+   "addr": "4706 N Main St",
+   "days": [
+    "Wed"
+   ],
+   "time": "from 5pm",
+   "deal": "14-oz ribeye or 7-oz filet with two sides; $6 Old Fashioneds all day, $15 select wine bottles",
+   "price": "$24.99",
+   "src": "@fusioneatstaco on Instagram",
+   "url": "https://www.instagram.com/fusioneatstaco/",
+   "as": "2026-12"
   }
  ]
 }
