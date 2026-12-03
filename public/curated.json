@@ -26668,5 +26668,290 @@
   "type": "Thai",
   "note": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping.",
   "tryit": ""
+ },
+ {
+  "id": 1328,
+  "name": "Memorial Trail Ice House",
+  "address": "6202 Washington Ave, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Icehouse"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Beer Garden",
+  "note": "Patio bar in a renovated 1932 building by Memorial Park, with 18 beers on tap and cocktails.",
+  "tryit": ""
+ },
+ {
+  "id": 1329,
+  "name": "Almost Famous",
+  "address": "807 W 19th St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Neighborhood Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Heights bar on 19th St; Friday steak nights with Amexicun.",
+  "tryit": ""
+ },
+ {
+  "id": 1330,
+  "name": "Teotihuacan Mexican Cafe Irvington #2",
+  "address": "3707 Irvington Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mexican"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Second Irvington location of the Northside Tex-Mex institution.",
+  "tryit": ""
+ },
+ {
+  "id": 1331,
+  "name": "Loro Heights",
+  "address": "1001 W 11th St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Asian Smokehouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Uchi x Franklin Barbecue Asian smokehouse in a converted 1940s church, with a dog-friendly patio.",
+  "tryit": ""
+ },
+ {
+  "id": 1332,
+  "name": "Loro Kirby",
+  "address": "5333 Kirby Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Asian Smokehouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Second Houston Loro near Rice Village: smoked meats with Southeast Asian flavors and boozy slushies.",
+  "tryit": ""
+ },
+ {
+  "id": 1333,
+  "name": "Grand Prize Bar",
+  "address": "1010 Banks St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Cocktail Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Cocktail Bar",
+  "note": "Two-story Museum District bar with a long daily happy hour.",
+  "tryit": ""
+ },
+ {
+  "id": 1334,
+  "name": "Brennan's of Houston",
+  "address": "3300 Smith St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Creole"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Classic Texas Creole fine dining in a historic Midtown courtyard building.",
+  "tryit": ""
+ },
+ {
+  "id": 1335,
+  "name": "Hotel Saint Augustine",
+  "address": "4 Kensington Pl, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hotel Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Boutique Montrose hotel next to the Menil with a lounge and French-style apéro hour.",
+  "tryit": ""
+ },
+ {
+  "id": 1336,
+  "name": "Ramen Tatsu-ya",
+  "address": "1722 California St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Ramen"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Austin ramen favorite in Montrose; happy hour twice a day.",
+  "tryit": ""
+ },
+ {
+  "id": 1337,
+  "name": "Bar Buena",
+  "address": "2002 W Gray St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Cocktail Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Cocktail Bar",
+  "note": "Mexican-inspired bar near River Oaks with micheladas, tacos and $2 oyster Wednesdays.",
+  "tryit": ""
+ },
+ {
+  "id": 1338,
+  "name": "The Marigold Club",
+  "address": "2531 Kuester St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "British Supper Club"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Glamorous British-French supper club; half-off martinis at Golden Hour.",
+  "tryit": ""
+ },
+ {
+  "id": 1339,
+  "name": "Brasa's Brazilian Steakhouse",
+  "address": "705 Main St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Brazilian Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Downtown churrascaria: all-you-can-eat meats carved tableside, salad and cheese bar.",
+  "tryit": ""
+ },
+ {
+  "id": 1340,
+  "name": "Casa do Brasil",
+  "address": "2800 Sage Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Brazilian Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Brazilian steakhouse from College Station near the Galleria: buffet plus rodizio.",
+  "tryit": ""
+ },
+ {
+  "id": 1341,
+  "name": "Happy Lamb Hot Pot",
+  "address": "5901 Westheimer Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hot Pot"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "All-you-can-eat Mongolian-style hot pot.",
+  "tryit": ""
  }
 ]
