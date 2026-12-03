@@ -19649,19 +19649,23 @@
   "address": "928 Main St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Restaurant"
+   "Mexican",
+   "Bar"
   ],
   "meals": [
-   "Lunch",
-   "Dinner"
+   "Dinner",
+   "Late Night"
   ],
   "price": 2,
   "vibes": [
-   "casual"
+   "casual",
+   "drinks",
+   "nightlife",
+   "sports"
   ],
-  "type": "Restaurant",
-  "note": "Restaurant with a full bar (Texas mixed-beverage permit).",
-  "tryit": ""
+  "type": "Michelada Bar",
+  "note": "Main Street michelada bar with darts and games on the TVs, $5 specials, and Saturday lotería with a Tacos de Castillo taco pop-up until midnight.",
+  "tryit": "A michelada, shrimp nachos; tacos on Saturdays"
  },
  {
   "id": 984,
