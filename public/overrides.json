@@ -9098,6 +9098,204 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-03"
+    },
+    "Kirkwood": {
+      "street": "11720 Katy Fwy",
+      "lat": 29.785296,
+      "lng": -95.591606,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-03"
+    },
+    "Christian's Tailgate Energy Corridor": {
+      "street": "1010 Highway 6 N",
+      "lat": 29.797069,
+      "lng": -95.644973,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-03"
+    },
+    "Resilience Viet Kitchen & Bar": {
+      "street": "1140 Eldridge Pkwy",
+      "lat": 29.767896,
+      "lng": -95.623837,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-03"
+    },
+    "Lomonte's Italian Restaurant & Bar": {
+      "street": "14510 Grisby Rd",
+      "lat": 29.782618,
+      "lng": -95.64194,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-03"
+    },
+    "Lynn's Steakhouse": {
+      "street": "955 Dairy Ashford Rd",
+      "lat": 29.777601,
+      "lng": -95.606427,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-03"
+    },
+    "Kirby Ice House Memorial": {
+      "street": "1015 Gessner Rd",
+      "lat": 29.751827,
+      "lng": -95.539616,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Credence": {
+      "street": "9757 Katy Fwy",
+      "lat": 29.78377,
+      "lng": -95.534095,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Sidebar at Credence": {
+      "street": "9757 Katy Fwy",
+      "lat": 29.78377,
+      "lng": -95.534095,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Perry's Steakhouse & Grille Memorial City": {
+      "street": "9827 Katy Fwy",
+      "lat": 29.78379,
+      "lng": -95.536371,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Brenner's Steakhouse Katy Freeway": {
+      "street": "10911 Katy Fwy",
+      "lat": 29.783953,
+      "lng": -95.570267,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Eddie V's City Centre": {
+      "street": "12848 Queensbury Ln",
+      "lat": 29.778692,
+      "lng": -95.560012,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "The Capital Grille CityCentre": {
+      "street": "840 W Sam Houston Pkwy N",
+      "lat": 29.753303,
+      "lng": -95.558468,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Fleming's Town & Country": {
+      "street": "788 W Sam Houston Pkwy N",
+      "lat": 29.753829,
+      "lng": -95.558475,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Texas de Brazil": {
+      "street": "822 Town & Country Blvd",
+      "lat": 29.779458,
+      "lng": -95.558018,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Latuli": {
+      "street": "8900 Gaylord Dr",
+      "lat": 29.782784,
+      "lng": -95.507314,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "Jonathan's The Rub Campbell Place": {
+      "street": "9061 Gaylord Dr",
+      "lat": 29.782007,
+      "lng": -95.512533,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
+    },
+    "The Hideaway on Dunvale": {
+      "street": "3122 Dunvale Rd",
+      "lat": 29.731446,
+      "lng": -95.514165,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "westchase",
+      "checked": "2026-12-03"
+    },
+    "Fogo de Chão": {
+      "street": "8250 Westheimer Rd",
+      "lat": 29.737607,
+      "lng": -95.51275,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "westchase",
+      "checked": "2026-12-03"
+    },
+    "Mikiya Wagyu Shabu House": {
+      "street": "9896 Bellaire Blvd",
+      "lat": 29.704661,
+      "lng": -95.555384,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "chinatown",
+      "checked": "2026-12-03"
+    },
+    "Shabu Zone": {
+      "street": "11201 Bellaire Blvd",
+      "lat": 29.703806,
+      "lng": -95.575445,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "chinatown",
+      "checked": "2026-12-03"
+    },
+    "Hongdae 33": {
+      "street": "9889 Bellaire Blvd",
+      "lat": 29.704552,
+      "lng": -95.555272,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "chinatown",
+      "checked": "2026-12-03"
+    },
+    "Seven Sushi & Robata Chinatown": {
+      "street": "9889 Bellaire Blvd",
+      "lat": 29.704552,
+      "lng": -95.555272,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "chinatown",
+      "checked": "2026-12-03"
     }
   }
 }

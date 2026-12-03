@@ -26973,5 +26973,471 @@
   "type": "Restaurant",
   "note": "Upscale Mexican at Autry Park with a bar and patio happy hour.",
   "tryit": ""
+ },
+ {
+  "id": 1343,
+  "name": "Kirkwood",
+  "address": "11720 Katy Fwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Supper Club"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Mac Haik Restaurant Group supper club in Energy Tower II: Astrodome-replica entry, wraparound glass bar and Houston sports memorabilia.",
+  "tryit": "",
+  "beyond": "energy"
+ },
+ {
+  "id": 1344,
+  "name": "Christian's Tailgate Energy Corridor",
+  "address": "1010 Highway 6 N, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Sports Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Sports Bar",
+  "note": "Christian's only location outside the Loop: burgers, 35 local taps and plenty of TVs.",
+  "tryit": "",
+  "beyond": "energy"
+ },
+ {
+  "id": 1345,
+  "name": "Resilience Viet Kitchen & Bar",
+  "address": "1140 Eldridge Pkwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Vietnamese"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Stylish Vietnamese kitchen and bar: pho, banh mi, vermicelli and craft cocktails, with a popular happy hour.",
+  "tryit": "",
+  "beyond": "energy"
+ },
+ {
+  "id": 1346,
+  "name": "Lomonte's Italian Restaurant & Bar",
+  "address": "14510 Grisby Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Italian"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Family-run Sicilian restaurant since 1986 with a heated covered patio. Closed Sundays.",
+  "tryit": "",
+  "beyond": "energy"
+ },
+ {
+  "id": 1347,
+  "name": "Lynn's Steakhouse",
+  "address": "955 Dairy Ashford Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Long-running west side steakhouse with an award-winning wine list.",
+  "tryit": "",
+  "beyond": "energy"
+ },
+ {
+  "id": 1348,
+  "name": "Kirby Ice House Memorial",
+  "address": "1015 Gessner Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Icehouse"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Beer Garden",
+  "note": "The original Kirby Ice House backyard: huge patio, long bar, food trucks and plenty of screens.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1349,
+  "name": "Credence",
+  "address": "9757 Katy Fwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Southern"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Southern-inspired restaurant in Memorial City; its hidden cocktail bar Sidebar is reservation-only.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1350,
+  "name": "Sidebar at Credence",
+  "address": "9757 Katy Fwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Speakeasy"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 3,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Hidden cocktail bar inside Credence. Reservations required.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1351,
+  "name": "Perry's Steakhouse & Grille Memorial City",
+  "address": "9827 Katy Fwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Perry's flagship-style steakhouse in Memorial City, famous for its pork chop; Bar 79 opens to the patio.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1352,
+  "name": "Brenner's Steakhouse Katy Freeway",
+  "address": "10911 Katy Fwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Classic Landry's steakhouse with a cocktail bar.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1353,
+  "name": "Eddie V's City Centre",
+  "address": "12848 Queensbury Ln, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Seafood & Steak"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Upscale seafood and steaks with live jazz in the V Lounge.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1354,
+  "name": "The Capital Grille CityCentre",
+  "address": "840 W Sam Houston Pkwy N, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Dry-aged steaks and a big wine list at CityCentre.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1355,
+  "name": "Fleming's Town & Country",
+  "address": "788 W Sam Houston Pkwy N, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Prime steakhouse by Town & Country with a wine bar.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1356,
+  "name": "Texas de Brazil",
+  "address": "822 Town & Country Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Brazilian Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Churrascaria with endless tableside carvings and a big salad area.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1357,
+  "name": "Latuli",
+  "address": "8900 Gaylord Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mexican"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Memorial-area restaurant with an adults-only bar and patio happy hour.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1358,
+  "name": "Jonathan's The Rub Campbell Place",
+  "address": "9061 Gaylord Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "American"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Jonathan's The Rub's Campbell Place location; Thursday steak night.",
+  "tryit": "",
+  "beyond": "memorialcity"
+ },
+ {
+  "id": 1359,
+  "name": "The Hideaway on Dunvale",
+  "address": "3122 Dunvale Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Neighborhood Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Westchase neighborhood bar with a steak night.",
+  "tryit": "",
+  "beyond": "westchase"
+ },
+ {
+  "id": 1360,
+  "name": "Fogo de Chão",
+  "address": "8250 Westheimer Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Brazilian Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Rodizio churrascaria with a Market Table; all-day happy hour Mon–Thu.",
+  "tryit": "",
+  "beyond": "westchase"
+ },
+ {
+  "id": 1361,
+  "name": "Mikiya Wagyu Shabu House",
+  "address": "9896 Bellaire Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hot Pot"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "All-you-can-eat wagyu shabu-shabu in four tiers, 90-minute seatings.",
+  "tryit": "",
+  "beyond": "chinatown"
+ },
+ {
+  "id": 1362,
+  "name": "Shabu Zone",
+  "address": "11201 Bellaire Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hot Pot"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "All-you-can-eat shabu-shabu with individual induction pots.",
+  "tryit": "",
+  "beyond": "chinatown"
+ },
+ {
+  "id": 1363,
+  "name": "Hongdae 33",
+  "address": "9889 Bellaire Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Korean BBQ"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "All-you-can-eat Korean BBQ from the Duck N Bao team in Dun Huang Plaza.",
+  "tryit": "",
+  "beyond": "chinatown"
+ },
+ {
+  "id": 1364,
+  "name": "Seven Sushi & Robata Chinatown",
+  "address": "9889 Bellaire Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Sushi"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "The original Seven Sushi: all-you-can-eat sushi and robata in Dun Huang Plaza.",
+  "tryit": "",
+  "beyond": "chinatown"
  }
 ]
