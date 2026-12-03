@@ -9090,6 +9090,14 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-03"
+    },
+    "Mayahuel": {
+      "street": "811 Buffalo Park Dr",
+      "lat": 29.7617,
+      "lng": -95.3987,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-03"
     }
   }
 }

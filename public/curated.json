@@ -26953,5 +26953,25 @@
   "type": "Restaurant",
   "note": "All-you-can-eat Mongolian-style hot pot.",
   "tryit": ""
+ },
+ {
+  "id": 1342,
+  "name": "Mayahuel",
+  "address": "811 Buffalo Park Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mexican"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Upscale Mexican at Autry Park with a bar and patio happy hour.",
+  "tryit": ""
  }
 ]
