@@ -1,212 +1,452 @@
 {
-  "checked": "2026-11-18",
-  "note": "Happy hours and specials change often. Each entry links to where it was found; 'verify' means the source is older or listings disagree.",
-  "spots": {
-    "Xochi": {
-      "when": "Mon–Fri 4–6 PM · Sat 3–6 PM",
-      "deals": "$6 draft beers (Dos XX, Modelo, Victoria) plus happy hour rosé, white, red and sparkling; on Astros home game nights it starts two hours before first pitch",
-      "source": "https://xochihouston.com/",
-      "confidence": "restaurant site"
-    },
-    "Hearsay Market Square": {
-      "when": "Mon–Fri 3–6 PM",
-      "deals": "Appetizers ~$8, $5 domestic/local drafts, $6 select wine, $10 cocktails (another listing shows lower prices). Thursday: steak special $29.95 + $10 classic cocktails",
-      "source": "https://opentable.fr/r/hearsay-gastro-lounge-houston",
-      "confidence": "verify"
-    },
-    "Benihana": {
-      "when": "Mon–Fri 3–6 PM",
-      "deals": "$3 / $6 / $9 happy hour menu of drinks and bites. Weekday 45-minute Power Lunch from $15.95",
-      "source": "https://benihana.com/locations/houston-tx-ho",
-      "confidence": "restaurant site"
-    },
-    "Federal American Grill": {
-      "when": "Daily 4–7 PM (bar area)",
-      "deals": "$8 specialty cocktails, $6 select liquors (Jack Daniel's, Maker's Mark, Hendrick's and more)",
-      "source": "https://opentable.com/restaurant/profile/1341886",
-      "confidence": "OpenTable listing"
-    },
-    "McCormick & Schmick's": {
-      "when": "Mon–Fri 3:30–6:30 PM",
-      "deals": "Bar bites and cocktails; $2 oysters featured in a 2025 segment",
-      "source": "https://opentable.ie/r/mccormick-and-schmicks-houston-downtown-houston",
-      "confidence": "OpenTable listing"
-    },
-    "Toro Toro": {
-      "when": "Daily 3–6 PM",
-      "deals": "Bar, lounge and Suviche bar happy hour (bar and lounge stay open between lunch and dinner)",
-      "source": "https://fourseasons.com/houston/dining/restaurants/toro-toro",
-      "confidence": "hotel site"
-    },
-    "Bayou & Bottle": {
-      "when": "“Bayou Hour” daily 4–7 PM",
-      "deals": "Discounted spirits and house wines, $5 draft beer",
-      "source": "https://centralhouston.org/post/must-hit-happy-hours-downtown",
-      "confidence": "verify"
-    },
-    "MKT BAR": {
-      "when": "Mon–Fri 4–6 PM",
-      "deals": "Beer and wine specials plus appetizers; steak night on Thursdays",
-      "source": "https://centralhouston.org/post/must-hit-happy-hours-downtown",
-      "confidence": "verify"
-    },
-    "Flying Saucer": {
-      "when": "Weekdays 4–7 PM",
-      "deals": "$1 off any of 200+ beers",
-      "source": "https://centralhouston.org/post/must-hit-happy-hours-downtown",
-      "confidence": "verify"
-    },
-    "Guard & Grace": {
-      "when": "Social hour Tue–Fri 3–5:30 PM",
-      "deals": "Bar menu with queso lobster, smoked wagyu brisket tacos and beef-fat fries; discounted cocktails and drafts",
-      "source": "https://www.houstoncitybook.com/happy-hour-houston/?page=28",
-      "confidence": "verify"
-    },
-    "The Nash": {
-      "when": "Weekdays 5–6:30 PM",
-      "deals": "Happy hour drinks and bites",
-      "source": "https://www.houstoncitybook.com/happy-hour-houston/?page=73",
-      "confidence": "verify"
-    },
-    "La Calle": {
-      "when": "Weekday afternoons (check times) · Taco Tuesday",
-      "deals": "50% off the cantina food menu and select premiums, beer and margarita specials; Taco Tuesday $0.99 street tacos",
-      "source": "https://centralhouston.org/post/dine-downtown-la-calle",
-      "confidence": "verify"
-    },
-    "Osso & Kristalla": {
-      "when": "Mon–Thu 3–7 PM · all day Friday",
-      "deals": "Happy hour drinks and bites at the bar and patio",
-      "source": "https://lgbtq.visithoustontexas.com/listings/osso-%26-kristalla/30314/",
-      "confidence": "visitor bureau listing"
-    },
-    "Bungalow": {
-      "when": "Times to confirm at the new 909 Texas Ave spot",
-      "deals": "Moved from 405 Main St in Oct 2026; earlier happy hour featured $6 draft old fashioneds — confirm at the new spot",
-      "source": "https://houston.culturemap.com/news/restaurants-bars/bungalow-dining-new-location-opening/",
-      "confidence": "news, Oct 2026"
-    },
-    "The Grove": {
-      "when": "Weekdays (check times)",
-      "deals": "Known for discounted small plates and drinks on the deck facing Discovery Green",
-      "source": "https://www.houstonpress.com/?p=287171",
-      "confidence": "verify"
-    },
-    "Biggio's Sports Bar": {
-      "when": "Mon–Fri 4–6 PM",
-      "deals": "Happy hour drinks and bites at the Marriott Marquis sports bar (game-day specials during Astros season)",
-      "source": "https://www.houstoniamag.com/eat-and-drink/2017/01/biggio-s-is-the-ideal-destination-for-today-s-texans-game",
-      "confidence": "verify"
-    },
-    "Kulture": {
-      "when": "Wed–Fri 3–6 PM · Sat 3–5 PM",
-      "deals": "Happy hour on wine, signature cocktails and bar bites",
-      "source": "https://avenidahouston.com/dining/kulture/",
-      "confidence": "venue listing"
-    },
-    "Little Dipper": {
-      "when": "Daily from 4 PM",
-      "deals": "Cheap drink specials at the pinball bar; trivia Mondays 8 PM, DJs Fridays",
-      "source": "https://www.atly.com/location/LittleDipperBar",
-      "confidence": "verify"
-    },
-    "Birraporetti's": {
-      "when": "Daily 4–6 PM (bar)",
-      "deals": "Bar happy hour; half-price pizzas daily 2–4 PM",
-      "source": "https://www.cvent.com/venues/de-DE/houston/restaurant/birraporetti-s-downtown/venue-3f934692-c9e5-42a2-b2e6-877eef1b757a",
-      "confidence": "venue listing",
-      "checked": "2026-11-18"
-    },
-    "Hearsay on the Green": {
-      "when": "Mon–Fri 3–6 PM",
-      "deals": "$8 appetizers, $5 domestic/local drafts, $6 select red & white wine, $10 select classic cocktails",
-      "source": "https://hearsaygastrolounge.com/locations/green",
-      "confidence": "restaurant site",
-      "checked": "2026-11-18"
-    },
-    "The Palm": {
-      "when": "Sun–Fri 4–6:30 PM (bar)",
-      "deals": "PrimeTime bar menu: shrimp Bruno, lobster roll, crab cake sliders and drink specials",
-      "source": "https://www.thepalm.com/news-item/houston",
-      "confidence": "restaurant site",
-      "checked": "2026-11-18"
-    },
-    "Line & Lariat": {
-      "when": "Mon–Fri 4–6 PM (L&L Bar)",
-      "deals": "Wine, beer and specialty cocktail specials at the L&L Bar",
-      "source": "https://hotelicon.com/dining",
-      "confidence": "hotel site",
-      "checked": "2026-11-18"
-    },
-    "Tavern By Hearsay": {
-      "when": "Mon–Wed 3–6 PM · Thu 3–10:30 PM · Fri 3–6 PM",
-      "deals": "$9 appetizers, $10 pizza, $7 beer, $7 wine, $11 cocktails",
-      "source": "https://www.opentable.com/restaurant/profile/1334647/reserve",
-      "confidence": "OpenTable listing",
-      "checked": "2026-11-18"
-    },
-    "Grotto Ristorante": {
-      "when": "Mon–Fri 3–7 PM",
-      "deals": "Small plates and drink specials at the bar",
-      "source": "https://www.mylocalservices.com/Grotto+Downtown-Houston-Texas-20878134.html",
-      "confidence": "verify",
-      "checked": "2026-11-18"
-    },
-    "Tom's Watch Bar": {
-      "when": "Mon–Thu open–7 PM and 9 PM–close (non-event days)",
-      "deals": "$5 select drafts, wines, well drinks and cocktails",
-      "source": "https://tomswatchbar.com/?p=14157",
-      "confidence": "bar site",
-      "checked": "2026-11-18"
-    },
-    "Reserve 101": {
-      "when": "Mon–Sat 2–6 PM",
-      "deals": "Half-price draft beer, $20 bottles of wine, $5 premium cocktails (listings disagree on times)",
-      "source": "https://houston.culturemap.com/news/restaurants-bars/11-12-15-houstons-10-hottest-happy-hours-drink-and-eat-on-the-cheap-at-new-spots-and-old-faves",
-      "confidence": "verify",
-      "checked": "2026-11-18"
-    },
-    "Z on 23": {
-      "when": "Mon–Fri 4–6 PM",
-      "deals": "“Golden Hour” on the 23rd-floor rooftop",
-      "source": "https://www.opentable.co.uk/restaurant/profile/1004095",
-      "confidence": "OpenTable listing",
-      "checked": "2026-11-18"
-    },
-    "Warren's Inn": {
-      "when": "Mon–Fri 4–7 PM · Sat–Sun all day",
-      "deals": "Cheap, strong pours at the classic Market Square bar",
-      "source": "https://www.atly.com/location/Warren's-Inn",
-      "confidence": "verify",
-      "checked": "2026-11-18"
-    },
-    "Concrete Rose": {
-      "when": "Mon–Fri 5–7 PM",
-      "deals": "“Golden Hour”: half-off food and bottles of wine, $9 classic cocktails like palomas and negronis",
-      "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
-      "confidence": "news, Jul 2026",
-      "checked": "2026-11-18"
-    },
-    "La Carafe": {
-      "when": "Daily 4–7 PM",
-      "deals": "50¢ off all drinks at Houston's oldest bar (cash only, beer and wine)",
-      "source": "https://www.houstonpress.com/?p=297221",
-      "confidence": "verify",
-      "checked": "2026-11-18"
-    },
-    "Lone Star Saloon": {
-      "when": "Mon 1–7 PM · Tue–Fri 4–7 PM · Sun 2–7 PM",
-      "deals": "Cheap buckets and daily shot/cocktail specials",
-      "source": "https://www.houstonpress.com/?p=296697",
-      "confidence": "verify",
-      "checked": "2026-11-18"
-    },
-    "Saltgrass Steak House": {
-      "when": "Mon–Fri 3–7 PM",
-      "deals": "Bar menu food and drink specials (chain says times vary by location)",
-      "source": "https://www.saltgrass.com/faq",
-      "confidence": "verify",
-      "checked": "2026-11-18"
-    }
+ "checked": "2026-12-02",
+ "note": "Happy hours and specials change often. Each entry links to where it was found; 'verify' means the source is older or listings disagree.",
+ "spots": {
+  "Xochi": {
+   "when": "Mon–Fri 4–6 PM · Sat 3–6 PM",
+   "deals": "$6 draft beers (Dos XX, Modelo, Victoria) plus happy hour rosé, white, red and sparkling; on Astros home game nights it starts two hours before first pitch",
+   "source": "https://xochihouston.com/",
+   "confidence": "restaurant site"
+  },
+  "Hearsay Market Square": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "Appetizers ~$8, $5 domestic/local drafts, $6 select wine, $10 cocktails (another listing shows lower prices). Thursday: steak special $29.95 + $10 classic cocktails",
+   "source": "https://opentable.fr/r/hearsay-gastro-lounge-houston",
+   "confidence": "verify"
+  },
+  "Benihana": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "$3 / $6 / $9 happy hour menu of drinks and bites. Weekday 45-minute Power Lunch from $15.95",
+   "source": "https://benihana.com/locations/houston-tx-ho",
+   "confidence": "restaurant site"
+  },
+  "Federal American Grill": {
+   "when": "Daily 4–7 PM (bar area)",
+   "deals": "$8 specialty cocktails, $6 select liquors (Jack Daniel's, Maker's Mark, Hendrick's and more)",
+   "source": "https://opentable.com/restaurant/profile/1341886",
+   "confidence": "OpenTable listing"
+  },
+  "McCormick & Schmick's": {
+   "when": "Mon–Fri 3:30–6:30 PM",
+   "deals": "Bar bites and cocktails; $2 oysters featured in a 2025 segment",
+   "source": "https://opentable.ie/r/mccormick-and-schmicks-houston-downtown-houston",
+   "confidence": "OpenTable listing"
+  },
+  "Toro Toro": {
+   "when": "Daily 3–6 PM",
+   "deals": "Bar, lounge and Suviche bar happy hour (bar and lounge stay open between lunch and dinner)",
+   "source": "https://fourseasons.com/houston/dining/restaurants/toro-toro",
+   "confidence": "hotel site"
+  },
+  "Bayou & Bottle": {
+   "when": "“Bayou Hour” daily 4–7 PM",
+   "deals": "Discounted spirits and house wines, $5 draft beer",
+   "source": "https://centralhouston.org/post/must-hit-happy-hours-downtown",
+   "confidence": "verify"
+  },
+  "MKT BAR": {
+   "when": "Mon–Fri 4–6 PM",
+   "deals": "Beer and wine specials plus appetizers; steak night on Thursdays",
+   "source": "https://centralhouston.org/post/must-hit-happy-hours-downtown",
+   "confidence": "verify"
+  },
+  "Flying Saucer": {
+   "when": "Weekdays 4–7 PM",
+   "deals": "$1 off any of 200+ beers",
+   "source": "https://centralhouston.org/post/must-hit-happy-hours-downtown",
+   "confidence": "verify"
+  },
+  "Guard & Grace": {
+   "when": "Social hour Tue–Fri 3–5:30 PM",
+   "deals": "Bar menu with queso lobster, smoked wagyu brisket tacos and beef-fat fries; discounted cocktails and drafts",
+   "source": "https://www.houstoncitybook.com/happy-hour-houston/?page=28",
+   "confidence": "verify"
+  },
+  "The Nash": {
+   "when": "Weekdays 5–6:30 PM",
+   "deals": "Happy hour drinks and bites",
+   "source": "https://www.houstoncitybook.com/happy-hour-houston/?page=73",
+   "confidence": "verify"
+  },
+  "La Calle": {
+   "when": "Weekday afternoons (check times) · Taco Tuesday",
+   "deals": "50% off the cantina food menu and select premiums, beer and margarita specials; Taco Tuesday $0.99 street tacos",
+   "source": "https://centralhouston.org/post/dine-downtown-la-calle",
+   "confidence": "verify"
+  },
+  "Osso & Kristalla": {
+   "when": "Mon–Thu 3–7 PM · all day Friday",
+   "deals": "Happy hour drinks and bites at the bar and patio",
+   "source": "https://lgbtq.visithoustontexas.com/listings/osso-%26-kristalla/30314/",
+   "confidence": "visitor bureau listing"
+  },
+  "Bungalow": {
+   "when": "Times to confirm at the new 909 Texas Ave spot",
+   "deals": "Moved from 405 Main St in Oct 2026; earlier happy hour featured $6 draft old fashioneds — confirm at the new spot",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/bungalow-dining-new-location-opening/",
+   "confidence": "news, Oct 2026"
+  },
+  "The Grove": {
+   "when": "Weekdays (check times)",
+   "deals": "Known for discounted small plates and drinks on the deck facing Discovery Green",
+   "source": "https://www.houstonpress.com/?p=287171",
+   "confidence": "verify"
+  },
+  "Biggio's Sports Bar": {
+   "when": "Mon–Fri 4–6 PM",
+   "deals": "Happy hour drinks and bites at the Marriott Marquis sports bar (game-day specials during Astros season)",
+   "source": "https://www.houstoniamag.com/eat-and-drink/2017/01/biggio-s-is-the-ideal-destination-for-today-s-texans-game",
+   "confidence": "verify"
+  },
+  "Kulture": {
+   "when": "Wed–Fri 3–6 PM · Sat 3–5 PM",
+   "deals": "Happy hour on wine, signature cocktails and bar bites",
+   "source": "https://avenidahouston.com/dining/kulture/",
+   "confidence": "venue listing"
+  },
+  "Little Dipper": {
+   "when": "Daily from 4 PM",
+   "deals": "Cheap drink specials at the pinball bar; trivia Mondays 8 PM, DJs Fridays",
+   "source": "https://www.atly.com/location/LittleDipperBar",
+   "confidence": "verify"
+  },
+  "Birraporetti's": {
+   "when": "Daily 4–6 PM (bar)",
+   "deals": "Bar happy hour; half-price pizzas daily 2–4 PM",
+   "source": "https://www.cvent.com/venues/de-DE/houston/restaurant/birraporetti-s-downtown/venue-3f934692-c9e5-42a2-b2e6-877eef1b757a",
+   "confidence": "venue listing",
+   "checked": "2026-11-18"
+  },
+  "Hearsay on the Green": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "$8 appetizers, $5 domestic/local drafts, $6 select red & white wine, $10 select classic cocktails",
+   "source": "https://hearsaygastrolounge.com/locations/green",
+   "confidence": "restaurant site",
+   "checked": "2026-11-18"
+  },
+  "The Palm": {
+   "when": "Sun–Fri 4–6:30 PM (bar)",
+   "deals": "PrimeTime bar menu: shrimp Bruno, lobster roll, crab cake sliders and drink specials",
+   "source": "https://www.thepalm.com/news-item/houston",
+   "confidence": "restaurant site",
+   "checked": "2026-11-18"
+  },
+  "Line & Lariat": {
+   "when": "Mon–Fri 4–6 PM (L&L Bar)",
+   "deals": "Wine, beer and specialty cocktail specials at the L&L Bar",
+   "source": "https://hotelicon.com/dining",
+   "confidence": "hotel site",
+   "checked": "2026-11-18"
+  },
+  "Tavern By Hearsay": {
+   "when": "Mon–Wed 3–6 PM · Thu 3–10:30 PM · Fri 3–6 PM",
+   "deals": "$9 appetizers, $10 pizza, $7 beer, $7 wine, $11 cocktails",
+   "source": "https://www.opentable.com/restaurant/profile/1334647/reserve",
+   "confidence": "OpenTable listing",
+   "checked": "2026-11-18"
+  },
+  "Grotto Ristorante": {
+   "when": "Mon–Fri 3–7 PM",
+   "deals": "Small plates and drink specials at the bar",
+   "source": "https://www.mylocalservices.com/Grotto+Downtown-Houston-Texas-20878134.html",
+   "confidence": "verify",
+   "checked": "2026-11-18"
+  },
+  "Tom's Watch Bar": {
+   "when": "Mon–Thu open–7 PM, 9 PM–close (non-event days)",
+   "deals": "$5 select drafts, wines, well drinks and cocktails",
+   "source": "https://tomswatchbar.com/?p=14157",
+   "confidence": "bar site",
+   "checked": "2026-11-18"
+  },
+  "Reserve 101": {
+   "when": "Mon–Sat 2–6 PM",
+   "deals": "Half-price draft beer, $20 bottles of wine, $5 premium cocktails (listings disagree on times)",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/11-12-15-houstons-10-hottest-happy-hours-drink-and-eat-on-the-cheap-at-new-spots-and-old-faves",
+   "confidence": "verify",
+   "checked": "2026-11-18"
+  },
+  "Z on 23": {
+   "when": "Mon–Fri 4–6 PM",
+   "deals": "“Golden Hour” on the 23rd-floor rooftop",
+   "source": "https://www.opentable.co.uk/restaurant/profile/1004095",
+   "confidence": "OpenTable listing",
+   "checked": "2026-11-18"
+  },
+  "Warren's Inn": {
+   "when": "Mon–Fri 4–7 PM · Sat–Sun all day",
+   "deals": "Cheap, strong pours at the classic Market Square bar",
+   "source": "https://www.atly.com/location/Warren's-Inn",
+   "confidence": "verify",
+   "checked": "2026-11-18"
+  },
+  "Concrete Rose": {
+   "when": "Mon–Fri 5–7 PM",
+   "deals": "“Golden Hour”: half-off food and bottles of wine, $9 classic cocktails like palomas and negronis",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "news, Jul 2026",
+   "checked": "2026-11-18"
+  },
+  "La Carafe": {
+   "when": "Daily 4–7 PM",
+   "deals": "50¢ off all drinks at Houston's oldest bar (cash only, beer and wine)",
+   "source": "https://www.houstonpress.com/?p=297221",
+   "confidence": "verify",
+   "checked": "2026-11-18"
+  },
+  "Lone Star Saloon": {
+   "when": "Mon 1–7 PM · Tue–Fri 4–7 PM · Sun 2–7 PM",
+   "deals": "Cheap buckets and daily shot/cocktail specials",
+   "source": "https://www.houstonpress.com/?p=296697",
+   "confidence": "verify",
+   "checked": "2026-11-18"
+  },
+  "Saltgrass Steak House": {
+   "when": "Mon–Fri 3–7 PM",
+   "deals": "Bar menu food and drink specials (chain says times vary by location)",
+   "source": "https://www.saltgrass.com/faq",
+   "confidence": "verify",
+   "checked": "2026-11-18"
+  },
+  "Azumi": {
+   "when": "Daily 3–6 PM",
+   "deals": "$2 snacks, $4 nigiri, $14 rolls and crudos, $5 martinis",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Doris Metropolitan": {
+   "when": "Mon 5–9 PM · Tue–Sat 5–7 PM (bar only)",
+   "deals": "$10 cocktails, $10 wine by the glass, discounted bar menu incl. Doris Burger; Burger & Bottle $50",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Boheme": {
+   "when": "Tue–Fri 11 AM–6 PM",
+   "deals": "$7 food, $7 drinks",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Better Luck Tomorrow": {
+   "when": "Mon–Fri 2–5 PM",
+   "deals": "Half off house cocktails, beer and wines by the glass",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Loch Bar": {
+   "when": "Mon–Fri 3–7 PM · Sun–Mon 10 PM–1 AM",
+   "deals": "$10 burger and snacks, $2 oyster shooters, $9 frozen cocktails",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Clark's Oyster Bar": {
+   "when": "Mon–Fri 3–5 PM",
+   "deals": "Half-price burgers and martinis, 50¢ off oysters, $5 oyster shooter",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Under the Volcano": {
+   "when": "Mon–Fri 2–7 PM",
+   "deals": "$5–8 appetizers, $1 off cocktails and draft beer, $7.25 frozen screwdrivers",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "The Den": {
+   "when": "Mon–Fri 3–7 PM",
+   "deals": "$5 mules, $4 beers, $7 jumbo margaritas, $15 burger + fries + pint, daily specials",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Bludorn": {
+   "when": "Mon–Fri 4–6 PM",
+   "deals": "$10 select cocktails and house wine, $3 oysters, $7 potato wedges, $18 burger",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Grand Prize Bar": {
+   "when": "Daily 4–8 PM",
+   "deals": "$5 draft beer, $3 wells, $8 beer and shot, $10 cocktails",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "The Savoy": {
+   "when": "Mon–Thu 4–8 PM · Fri 4–10 PM",
+   "deals": "$7 frozens, $5 draft cocktails, $3 beers, $6 premium liquors, half-off sliders",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Aiko": {
+   "when": "Daily 11 AM–3 PM, 5–6:30 PM",
+   "deals": "$3–10 hot dishes, $5 hot sake, $10 cocktails",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Hugo's": {
+   "when": "Tue–Fri 3–6 PM",
+   "deals": "$8–9 cocktails, $6–9 tacos, discounted appetizers",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Tiny Champions": {
+   "when": "Mon–Thu 5–6 PM",
+   "deals": "Half-off wine by the glass and select pizzas, $6 cocktails, $3 beers",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Trash Panda Drinking Club": {
+   "when": "Daily 4–7 PM",
+   "deals": "$8 original cocktails, half-off wine bottles, $5 draft beer, $6 tacos",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Lucille's": {
+   "when": "Tue–Thu 4–6 PM",
+   "deals": "$3 beer, $5 wine, $5 margaritas, $3 wells, $6–8 appetizers",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Brennan's of Houston": {
+   "when": "Mon–Fri 2–6 PM",
+   "deals": "$8 cocktails and wine by the glass, $5–8 bar bites",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Winnie's": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "$6 house cocktails, $6 snacks, daily specials",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Hotel Saint Augustine": {
+   "when": "Daily 2–5 PM · Thu 5–7 PM (L'Apero)",
+   "deals": "$7 bites and drinks incl. a mini freezer martini; $13 French cocktails at L'Apero",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/happy-hours-houston-fall-2026/",
+   "confidence": "CultureMap, new happy hours (Nov 2026)"
+  },
+  "Little Bird": {
+   "when": "Fri–Sun 2–4 PM (oyster hour)",
+   "deals": "$1.50 Gulf oysters, $2 farm oysters, 25% off sparkling bottles, $14 mini martini + oysters",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/happy-hours-houston-fall-2026/",
+   "confidence": "CultureMap, new happy hours (Nov 2026)"
+  },
+  "Mack Allen's": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "Social hour food, cocktails, wine and beer",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/happy-hours-houston-fall-2026/",
+   "confidence": "CultureMap, new happy hours (Nov 2026)"
+  },
+  "Sol7": {
+   "when": "Thu–Sun 4–7 PM",
+   "deals": "$10 wine, $12 specialty cocktails, seasonal bites",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/happy-hours-houston-fall-2026/",
+   "confidence": "CultureMap, new happy hours (Nov 2026)"
+  },
+  "By The Wayside": {
+   "when": "Mon–Fri 4–6 PM",
+   "deals": "$8 Ranch Waters, $7 two chicken tacos, $9 two brisket tacos, $6 drafts, $7 wells",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Camaraderie": {
+   "when": "Wed–Fri 5–6 PM, 9–10 PM · Sun 5–9 PM",
+   "deals": "25% off cocktails",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Kira": {
+   "when": "Mon all day · Tue–Fri 4–6 PM · Sat–Sun 3–5 PM",
+   "deals": "25% off drinks, $7 crudo, $5 temaki, $12 kakigori",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Ramen Tatsu-ya": {
+   "when": "Daily 3–5 PM, 9 PM–close (dine-in)",
+   "deals": "$10 Kirin pitchers, $2.50 frozen and NA drinks, $5 munchies",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Toga": {
+   "when": "Wed all day · Tue–Fri 4–6 PM",
+   "deals": "$7 onigiri, $15 wagyu burger, $4 Sapporo, $8–10 cocktails",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Uptown Sporting Club": {
+   "when": "Mon–Fri 4–7 PM",
+   "deals": "$10 martini, $7 truffle fries, three flatbreads for $8, $5 drafts",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Yuma": {
+   "when": "Mon, Wed–Fri 4–6 PM",
+   "deals": "$10 cocktails, $5 NA drinks, three sides for $10",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Succulent Fine Dining": {
+   "when": "Daily (downstairs bar and patio)",
+   "deals": "$4 off wines by the glass, $8–10 cocktails",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Bar Buena": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "$4 beers, $5 micheladas, $9 bebidas, taco specials, $2 oysters Wed",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Jethro's Cocktail Lounge": {
+   "when": "Mon 4 PM–close · Tue–Fri 4–6 PM",
+   "deals": "$8 drinks; $7 smashburger before 7 PM daily",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Mayahuel": {
+   "when": "Mon–Fri 3–6 PM (bar and patio)",
+   "deals": "$10 select cocktails and wine, $6 beer, tuna tostada, carnitas croquettes",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Mi Luna": {
+   "when": "Daily 3–6 PM",
+   "deals": "$7 sangria or tinto de verano, $5–10 beers and cocktails, tapas specials",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Zaranda": {
+   "when": "Mon–Fri 4–6 PM · Sat 3–6 PM (bar only)",
+   "deals": "$15 half-dozen roasted oysters, $13 lamb empanadas, $8 tacos, drinks $10 or less",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Hamsa": {
+   "when": "Tue–Sun 3–6 PM (bar and patio)",
+   "deals": "$8 wines, $5 Estrella Damm, $9 spirits, $6–8 bites, pitale + bottle $35",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "The Marigold Club": {
+   "when": "Tue–Sun 5–6 PM (Golden Hour)",
+   "deals": "Half-off martinis and bottled Champagne, $12 oysters and shrimp cocktail",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Marmo": {
+   "when": "Daily 3–6 PM (bar, lounge, patio)",
+   "deals": "$5 beers, $6 wines, $8 spirits, $2 oysters, $5 meatballs, $8 fried chicken",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Loro Heights": {
+   "when": "Mon–Fri 2–6 PM",
+   "deals": "$5–8 bar bites, $5 boozy slushies, $5 select beer and wine",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Loro Kirby": {
+   "when": "Mon–Fri 2–6 PM",
+   "deals": "Happy hour food and drink discounts, incl. boozy slushies",
+   "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
+   "confidence": "The Infatuation, best happy hours (2026)"
   }
+ }
 }

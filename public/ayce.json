@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-27",
+ "checked": "2026-12-02",
  "note": "Prices per adult before tax and tip; lunch rules vary — confirm before you go.",
  "spots": [
   {
@@ -395,6 +395,159 @@
    "addr": "3434 Hwy 6",
    "note": "",
    "out": true
+  },
+  {
+   "n": "Wagyu House",
+   "kind": "hotpot",
+   "region": "Galleria",
+   "m": "Wagyu House Houston",
+   "addr": "The Galleria, 5085 Westheimer Rd",
+   "prices": "Price not published — check before you go",
+   "note": "All-you-can-eat wagyu yakiniku (tabletop grill) and shabu-shabu with Japanese, Australian and American wagyu; meals also include sushi and dumplings.",
+   "src": "CultureMap, Wagyu House opening (Apr 2026)",
+   "url": "https://houston.culturemap.com/news/restaurants-bars/wagyu-house-restaurant-opening-galleria/"
+  },
+  {
+   "n": "Happy Lamb Hot Pot",
+   "kind": "hotpot",
+   "region": "Westheimer near the Galleria (also Chinatown)",
+   "m": "Happy Lamb Hot Pot",
+   "addr": "5901 Westheimer Rd",
+   "prices": "$22 lunch · $28 dinner",
+   "note": "Mongolian-style hot pot with bone-marrow broth simmered for hours.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850"
+  },
+  {
+   "n": "Mikiya Wagyu Shabu House",
+   "kind": "hotpot",
+   "region": "Chinatown",
+   "addr": "9896 Bellaire Blvd",
+   "prices": "$45 basic to $98 diamond (90 minutes)",
+   "note": "All-you-can-eat wagyu shabu-shabu in four tiers.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850",
+   "out": true
+  },
+  {
+   "n": "Shabu Zone",
+   "kind": "hotpot",
+   "region": "Chinatown",
+   "addr": "11201 Bellaire Blvd",
+   "prices": "$23 weekday lunch (11am–3pm) · $33 dinner",
+   "note": "Individual shabu-shabu pots with premium meats and seafood.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850",
+   "out": true
+  },
+  {
+   "n": "Brasa's Brazilian Steakhouse",
+   "kind": "brazilian",
+   "region": "Downtown",
+   "m": "Brasa's Brazilian Steakhouse",
+   "addr": "705 Main St",
+   "prices": "Fixed price rodizio — check current rate",
+   "note": "Churrascaria with 15+ cuts carved tableside, plus a salad and cheese bar.",
+   "src": "Brasa’s listing",
+   "url": "https://www.google.com/maps/search/Brasa%27s+Brazilian+Steakhouse+705+Main+St+Houston"
+  },
+  {
+   "n": "Chama Gaúcha",
+   "kind": "brazilian",
+   "region": "Galleria",
+   "m": "Chama Gaucha Brazilian Steakhouse - Houston",
+   "addr": "5865 Westheimer Rd",
+   "prices": "Fixed price rodizio — check current rate",
+   "note": "15 meats carved tableside plus a 30-plus-item salad bar.",
+   "src": "DiningOut, best Brazilian steakhouses",
+   "url": "https://diningout.com/houston/where-to-find-the-best-brazilian-steakhouses-in-houston-for-a-true-churrascaria-experience/"
+  },
+  {
+   "n": "Casa do Brasil",
+   "kind": "brazilian",
+   "region": "Galleria",
+   "m": "Casa do Brasil",
+   "addr": "2800 Sage Rd",
+   "prices": "Fixed price rodizio · Tue couples night $139",
+   "note": "College Station import; buffet plus rodizio.",
+   "src": "DiningOut, best Brazilian steakhouses",
+   "url": "https://diningout.com/houston/where-to-find-the-best-brazilian-steakhouses-in-houston-for-a-true-churrascaria-experience/"
+  },
+  {
+   "n": "Fogo de Chão",
+   "kind": "brazilian",
+   "region": "Westheimer, west of the Galleria",
+   "addr": "8250 Westheimer Rd",
+   "prices": "Fixed price rodizio — check current rate",
+   "note": "Global churrascaria chain with a Market Table and all-day happy hour Mon–Thu.",
+   "src": "DiningOut, best Brazilian steakhouses",
+   "url": "https://diningout.com/houston/where-to-find-the-best-brazilian-steakhouses-in-houston-for-a-true-churrascaria-experience/",
+   "out": true
+  },
+  {
+   "n": "Texas de Brazil",
+   "kind": "brazilian",
+   "region": "Town & Country",
+   "addr": "822 Town & Country Blvd",
+   "prices": "Fixed price rodizio — check current rate",
+   "note": "Churrascaria with an extensive salad area.",
+   "src": "DiningOut, best Brazilian steakhouses",
+   "url": "https://diningout.com/houston/where-to-find-the-best-brazilian-steakhouses-in-houston-for-a-true-churrascaria-experience/",
+   "out": true
+  },
+  {
+   "n": "Kim Son",
+   "kind": "buffet",
+   "region": "Chinatown & Stafford (EaDo location closed)",
+   "prices": "$21 lunch · $32 dinner",
+   "note": "Daily Vietnamese and Chinese-American buffet.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850",
+   "out": true
+  },
+  {
+   "n": "India's",
+   "kind": "buffet",
+   "region": "Galleria area",
+   "m": "India's Restaurant",
+   "addr": "5704 Richmond Ave",
+   "prices": "$20 lunch buffet",
+   "note": "Indian lunch buffet.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850"
+  },
+  {
+   "n": "Picos",
+   "kind": "buffet",
+   "region": "Upper Kirby",
+   "m": "Picos",
+   "addr": "3601 Kirby Dr",
+   "prices": "$48 Sunday brunch buffet",
+   "note": "Sunday Tex-Mex brunch buffet.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850"
+  },
+  {
+   "n": "Hugo's",
+   "kind": "buffet",
+   "region": "Montrose",
+   "m": "Hugo's",
+   "addr": "1600 Westheimer Rd",
+   "prices": "$45 Sunday brunch buffet",
+   "note": "Regional Mexican Sunday brunch buffet.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850"
+  },
+  {
+   "n": "Nobu",
+   "kind": "buffet",
+   "region": "Galleria",
+   "m": "Nobu Houston",
+   "addr": "5115 Westheimer Rd",
+   "prices": "$68 Sunday brunch buffet",
+   "note": "Sushi, salads, sweets and chef stations.",
+   "src": "DiningOut, Houston's best buffets and all-you-can-eat",
+   "url": "https://houston.diningout.com/?p=12850"
   }
  ]
 }

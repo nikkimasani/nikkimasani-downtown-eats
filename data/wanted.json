@@ -3420,6 +3420,118 @@
 "c": "Thai",
 "a": "1801 Durham Dr",
 "d": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping."
+},
+{
+"n": "Memorial Trail Ice House",
+"k": "bar",
+"c": "Icehouse",
+"a": "6202 Washington Ave",
+"d": "Patio bar in a renovated 1932 building by Memorial Park, with 18 beers on tap and cocktails."
+},
+{
+"n": "Almost Famous",
+"k": "bar",
+"c": "Neighborhood Bar",
+"a": "807 W 19th St",
+"d": "Heights bar on 19th St; Friday steak nights with Amexicun."
+},
+{
+"n": "Teotihuacan Mexican Cafe Irvington #2",
+"k": "rest",
+"c": "Mexican",
+"a": "3707 Irvington Blvd",
+"d": "Second Irvington location of the Northside Tex-Mex institution."
+},
+{
+"n": "Loro Heights",
+"k": "rest",
+"c": "Asian Smokehouse",
+"a": "1001 W 11th St",
+"d": "Uchi x Franklin Barbecue Asian smokehouse in a converted 1940s church, with a dog-friendly patio."
+},
+{
+"n": "Loro Kirby",
+"k": "rest",
+"c": "Asian Smokehouse",
+"a": "5333 Kirby Dr",
+"d": "Second Houston Loro near Rice Village: smoked meats with Southeast Asian flavors and boozy slushies."
+},
+{
+"n": "Grand Prize Bar",
+"k": "bar",
+"c": "Cocktail Bar",
+"a": "1010 Banks St",
+"d": "Two-story Museum District bar with a long daily happy hour."
+},
+{
+"n": "Brennan's of Houston",
+"k": "rest",
+"c": "Creole",
+"a": "3300 Smith St",
+"d": "Classic Texas Creole fine dining in a historic Midtown courtyard building."
+},
+{
+"n": "Hotel Saint Augustine",
+"k": "bar",
+"c": "Hotel Bar",
+"a": "4 Kensington Pl",
+"d": "Boutique Montrose hotel next to the Menil with a lounge and French-style apéro hour."
+},
+{
+"n": "Ramen Tatsu-ya",
+"k": "rest",
+"c": "Ramen",
+"a": "1722 California St",
+"d": "Austin ramen favorite in Montrose; happy hour twice a day."
+},
+{
+"n": "Bar Buena",
+"k": "bar",
+"c": "Cocktail Bar",
+"a": "2002 W Gray St",
+"d": "Mexican-inspired bar near River Oaks with micheladas, tacos and $2 oyster Wednesdays."
+},
+{
+"n": "Mayahuel",
+"k": "rest",
+"c": "Mexican",
+"a": "811 Buffalo Park Dr",
+"d": "Upscale Mexican at Autry Park with a bar and patio happy hour."
+},
+{
+"n": "The Marigold Club",
+"k": "rest",
+"c": "British Supper Club",
+"a": "2531 Kuester St",
+"d": "Glamorous British-French supper club; half-off martinis at Golden Hour."
+},
+{
+"n": "Brasa's Brazilian Steakhouse",
+"k": "rest",
+"c": "Brazilian Steakhouse",
+"a": "705 Main St",
+"d": "Downtown churrascaria: all-you-can-eat meats carved tableside, salad and cheese bar."
+},
+{
+"n": "Casa do Brasil",
+"k": "rest",
+"c": "Brazilian Steakhouse",
+"a": "2800 Sage Rd",
+"d": "Brazilian steakhouse from College Station near the Galleria: buffet plus rodizio."
+},
+{
+"n": "Happy Lamb Hot Pot",
+"k": "rest",
+"c": "Hot Pot",
+"a": "5901 Westheimer Rd",
+"d": "All-you-can-eat Mongolian-style hot pot."
+},
+{
+"n": "Picos",
+"k": "rest",
+"c": "Tex-Mex",
+"a": "3601 Kirby Dr",
+"d": "Upper Kirby Mexican institution known for margaritas and its Sunday brunch buffet."
 }
 ]
 }

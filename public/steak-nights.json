@@ -221,11 +221,12 @@
     "Fri"
    ],
    "time": "6–10pm",
-   "deal": "Amexicun steak pop-up: sirloin $30, NY strip $38 or ribeye $45. Starts 6pm, steaks first come first served. Fri Nov 27 (A&M vs Texas game night): mention the @amexicun post for 15% off.",
-   "price": "$30–45",
+   "deal": "Amexicun steak pop-up: sirloin from $30, NY strip $38, ribeye $45, up to a $125 tomahawk, with chef's choice starch and seasonal vegetable. Starts 6pm; steaks are first come, first served.",
+   "price": "$30–125",
    "src": "@amexicun on Instagram (Nov 26 post), plus the Houston Steak Night Guide",
    "url": "https://www.instagram.com/amexicun/",
-   "as": "2026-11"
+   "as": "2026-11",
+   "addr": "807 W 19th St"
   },
   {
    "n": "Around the Corner",
@@ -638,9 +639,9 @@
    "days": [
     "Tue"
    ],
-   "time": "evening",
+   "time": "4–10pm",
    "deal": "Steak night",
-   "price": "$31",
+   "price": "$29",
    "src": "Tip from a comment on the @foodiesinhouston guide",
    "url": "https://www.instagram.com/foodiesinhouston/",
    "as": "2026-10",
@@ -1062,6 +1063,67 @@
    "url": "https://www.tiktok.com/@elleforlcherelle",
    "as": "2026-12",
    "verify": true
+  },
+  {
+   "n": "Doris Metropolitan",
+   "days": [
+    "Mon"
+   ],
+   "time": "evening, extended happy hour 5–9pm",
+   "deal": "Half off select wagyu cuts: 8-oz American Wagyu classified cut or 10-oz Japanese Wagyu striploin",
+   "price": "half off",
+   "src": "DiningOut, Houston's best steak nights",
+   "url": "https://diningout.com/houston/houstons-best-steak-nights-from-monday-through-friday/",
+   "as": "2026-12"
+  },
+  {
+   "n": "Memorial Trail Ice House",
+   "days": [
+    "Mon"
+   ],
+   "time": "evening",
+   "deal": "Ribeye with bacon-smashed mozzarella potatoes and salad",
+   "price": "$21",
+   "src": "CultureMap, 12 Houston steak nights (Aug 2026)",
+   "url": "https://houston.culturemap.com/news/restaurants-bars/12-houston-steak-nights-2026/",
+   "as": "2026-12"
+  },
+  {
+   "n": "Confessions",
+   "days": [
+    "Wed"
+   ],
+   "time": "evening",
+   "deal": "All-you-can-eat ribeye and fries, plus $5 glasses and $20 bottles of wine. Hookah lounge and restaurant upstairs at 3200 Kirby.",
+   "price": "$45",
+   "src": "CultureMap, 12 Houston steak nights (Aug 2026)",
+   "url": "https://houston.culturemap.com/news/restaurants-bars/12-houston-steak-nights-2026/",
+   "as": "2026-12"
+  },
+  {
+   "n": "KP's Kitchen",
+   "days": [
+    "Wed"
+   ],
+   "time": "all day",
+   "deal": "Prime rib night: first glass of red wine $1, all-day happy hour with $7 drinks and $7 appetizers",
+   "src": "CultureMap, 12 Houston steak nights (Aug 2026)",
+   "url": "https://houston.culturemap.com/news/restaurants-bars/12-houston-steak-nights-2026/",
+   "verify": true,
+   "as": "2026-12"
+  },
+  {
+   "n": "Teotihuacan Mexican Cafe Irvington #2",
+   "days": [
+    "Wed"
+   ],
+   "time": "dinner",
+   "deal": "Ribeye with mashed potatoes, chimichurri, a green vegetable and charred jalapeño",
+   "price": "$30",
+   "addr": "3707 Irvington Blvd",
+   "src": "DiningOut, Houston's best steak nights",
+   "url": "https://diningout.com/houston/houstons-best-steak-nights-from-monday-through-friday/",
+   "as": "2026-12"
   }
  ]
 }

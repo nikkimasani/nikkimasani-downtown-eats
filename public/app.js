@@ -1007,24 +1007,25 @@ $('#steakDays').onclick = (e) => { const b = e.target.closest('[data-sd]'); if (
 
 // ---------- all you can eat (sushi + Korean BBQ) ----------
 let AYCE = null, ayceKind = 'loop';
+const AYK = { sushi: ['🍣', 'AYCE sushi', '#1f6f8b'], kbbq: ['🥓', 'AYCE Korean BBQ', '#a3401f'], hotpot: ['🍲', 'AYCE hot pot & shabu', '#b5651d'], brazilian: ['🔥', 'Brazilian rodizio', '#2f7d32'], buffet: ['🍛', 'Buffet', '#7a4fa0'] };
 async function renderAyce() {
   if (!AYCE) { try { AYCE = await (await fetch('ayce.json')).json(); } catch { AYCE = { spots: [] }; } }
-  const K = [['loop', '📍 Houston'], ['sushi', '🍣 Sushi'], ['kbbq', '🥓 Korean BBQ'], ['all', 'Everywhere']];
+  const K = [['loop', '📍 Houston'], ['sushi', '🍣 Sushi'], ['kbbq', '🥓 Korean BBQ'], ['hotpot', '🍲 Hot pot & shabu'], ['brazilian', '🔥 Brazilian'], ['buffet', '🍛 Buffets & brunch'], ['all', 'Everywhere']];
   $('#aClear').disabled = ayceKind === 'loop';
   $('#ayceKinds').innerHTML = K.map(([k, l]) => `<button class="chip ${ayceKind === k ? 'on' : ''}" data-ak="${k}">${l}</button>`).join('');
   const rows = AYCE.spots.map((x) => ({ ...x, r: x.m ? steakSpot(x.m) : steakSpot(x.n) }))
     .filter((x) => ayceKind === 'all' || (ayceKind === 'loop' ? !x.out : x.kind === ayceKind))
     .sort((a, b) => !!a.out - !!b.out || !a.r - !b.r || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99));
   const card = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null;
-    return `<div class="card bar"><div class="chead">${r ? tile(r) : `<span class="ctile" style="--tc:${x.kind === 'sushi' ? '#1f6f8b' : '#a3401f'}">${x.kind === 'sushi' ? '🍣' : '🥓'}</span>`}<div><h3>${esc(x.n)}</h3>
-    <div class="meta">${x.kind === 'sushi' ? 'AYCE sushi' : 'AYCE Korean BBQ'} · ${esc(x.region)}${x.addr ? ' · ' + esc(x.addr) : ''}</div></div></div>
+    return `<div class="card bar"><div class="chead">${r ? tile(r) : `<span class="ctile" style="--tc:${AYK[x.kind]?.[2] || '#a3401f'}">${AYK[x.kind]?.[0] || '🍽️'}</span>`}<div><h3>${esc(x.n)}</h3>
+    <div class="meta">${AYK[x.kind]?.[1] || 'All you can eat'} · ${esc(x.region)}${x.addr ? ' · ' + esc(x.addr) : ''}</div></div></div>
     <div class="meta" style="margin-top:6px"><b>${esc(x.prices)}</b></div>${x.note ? `<div class="meta" style="margin-top:4px">${esc(x.note)}</div>` : ''}
     <div class="tags">${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.out ? '<span class="tag">Outside the Loop</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">🧭 Walk there</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || x.region) + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
   $('#ayceList').innerHTML = `<div class="grid">${rows.map(card).join('') || '<div class="empty">Nothing here yet.</div>'}</div>`;
   const inLoop = AYCE.spots.filter((x) => !x.out).length;
-  $('#ayceSub').textContent = `${AYCE.spots.length} all-you-can-eat sushi and Korean BBQ spots — ${inLoop} in Houston proper`;
+  $('#ayceSub').textContent = `${AYCE.spots.length} all-you-can-eat spots (sushi, Korean BBQ, hot pot, Brazilian and buffets) — ${inLoop} in Houston proper`;
   $('#ayceNote').textContent = `Checked ${AYCE.checked || ''}. ${AYCE.note || ''}`;
 }
 $('#aClear').onclick = () => { ayceKind = 'loop'; renderAyce(); };
