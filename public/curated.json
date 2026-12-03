@@ -9576,20 +9576,21 @@
   "address": "223 Westheimer Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Mexican"
+   "Mexican",
+   "Cocktail Bar"
   ],
   "meals": [
    "Happy Hour",
    "Late Night"
   ],
-  "price": 2,
+  "price": 3,
   "vibes": [
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
-  "note": "Mexican.",
-  "tryit": ""
+  "type": "Cocktail Bar",
+  "note": "Mexico City-inspired dinner bar in Montrose: moody, intimate room with CDMX ceramics, inventive cocktails, mezcal and tequila, and dishes like blue corn tetelas and Texas wagyu tacos. Reservations recommended.",
+  "tryit": "Taco de la Central (Texas wagyu)"
  },
  {
   "id": 489,
