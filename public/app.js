@@ -1280,7 +1280,8 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
       const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
       const food = (r.meals || []).some((x) => /breakfast|brunch|lunch|dinner|full service|fast casual/i.test(x)) || !(barish || /bars?\b|nightlife|brew/i.test(r.type || ''));   // a steakhouse or diner with no meal tags still serves food
       const barName = /\bbar\b|lounge|tavern|\bpub\b|saloon|moonshin|bottle|cellar|hearsay|speakeasy|club/i.test(r.name);
-      r.food = food;   // serves meals (not just drinks)
+      const drinksOnly = (r.cuisines || []).length > 0 && r.cuisines.every((c) => /^(bars?|nightlife|bars & nightlife|cocktails|beer|wine|lounge|nightclub|drinks)$/i.test(c)) && /^(drinks|cocktails|beer|wine)?$/i.test((r.tryit || '').trim());
+      r.food = food && !drinksOnly;   // serves meals (not just drinks), even when a listing tags a bar 'Lunch'
       r.night = r.bar && (barish || barName || !food);            // night map: bars, lounges, clubs
       r.day = true;   // the day map shows every spot (bars too — many open in the afternoon); the night map highlights the bars
     });
