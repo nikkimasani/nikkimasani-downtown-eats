@@ -11,6 +11,9 @@ const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-
 const have = new Set([...C.map((c) => norm(c.name)), ...P.places.map((p) => norm(p.name))]);
 const BOX = { s: 29.645, w: -95.495, n: 29.815, e: -95.262 };   // the whole 610 Loop, out to the Galleria, Bellaire and Meyerland
 const inBox = (la, lo) => la > BOX.s && la < BOX.n && lo > BOX.w && lo < BOX.e;
+// 'Beyond the Loop' spots (wanted.json field b = area key, e.g. 'energy') may sit anywhere in Greater Houston; they're listed but not drawn on the 3D map
+const BIG = { s: 29.45, w: -95.95, n: 30.2, e: -95.0 };
+const inBig = (la, lo) => la > BIG.s && la < BIG.n && lo > BIG.w && lo < BIG.e;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = { 'user-agent': 'downtown-eats personal dining map (github.com/nikkimasani/nikkimasani-downtown-eats)' };
 // Emancipation Ave was Dowling St until 2017 and the Census street file still uses the old name in places
@@ -40,20 +43,21 @@ async function nominatim(name) {
   }
   return null;
 }
-// wanted.json fields: n name, k kind (rest/bar/coffee), c SHORT cuisine label (e.g. 'Thai', 'Rooftop Bar'), a street address, d optional card description
+// wanted.json fields: n name, k kind (rest/bar/coffee), c SHORT cuisine label (e.g. 'Thai', 'Rooftop Bar'), a street address, d optional card description,
+//   ll optional [lat, lng], b optional Beyond-the-Loop area key (energy, westchase, memorial, chinatown, springbranch), p optional price level 1-4
 const TYPE = { bar: (c) => /rooftop/i.test(c) ? 'Rooftop Bar' : /cocktail/i.test(c) ? 'Cocktail Bar' : /wine/i.test(c) ? 'Wine Bar' : /pub/i.test(c) ? 'Pub' : /sports/i.test(c) ? 'Sports Bar' : /beer garden|icehouse/i.test(c) ? 'Beer Garden' : /nightclub/i.test(c) ? 'Nightclub' : /lounge|dive/i.test(c) ? 'Lounge' : 'Bar', coffee: (c) => /bakery/i.test(c) ? 'Bakery & Café' : 'Coffee Shop', rest: () => 'Restaurant' };
 let id = Math.max(...C.map((c) => c.id)), added = 0; const misses = [];
 for (const w of W) {
   if (have.has(norm(w.n))) continue;
   // ll: [lat, lng] for brand-new addresses the geocoders don't know yet
   let g = w.ll ? { lat: w.ll[0], lng: w.ll[1], street: w.a } : w.a ? await census(w.a) : null; if (g && !g.street) g.street = w.a; if (!g) g = await nominatim(w.n);
-  if (!g || !inBox(g.lat, g.lng)) { misses.push(w.n); console.log('not found', w.n); continue; }
+  if (!g || !(w.b ? inBig(g.lat, g.lng) : inBox(g.lat, g.lng))) { misses.push(w.n); console.log('not found', w.n); continue; }
   const street = w.a || g.street || '';
   const rec = { id: ++id, name: w.n, address: street ? (/,/.test(street) ? `${street}, TX` : `${street}, Houston, TX`) : 'Houston, TX', tunnel: null, cuisines: [w.c], meals: w.k === 'bar' ? ['Happy Hour', 'Late Night'] : w.k === 'coffee' ? ['Breakfast', 'Lunch'] : ['Lunch', 'Dinner'], price: 2,
-    vibes: w.k === 'bar' ? ['drinks', 'nightlife'] : w.k === 'coffee' ? ['coffee', 'work'] : ['casual'], type: TYPE[w.k](w.c), note: w.d || `${w.c}${w.k === 'rest' ? ' restaurant' : ''}.`, tryit: '' };
+    vibes: w.k === 'bar' ? ['drinks', 'nightlife'] : w.k === 'coffee' ? ['coffee', 'work'] : ['casual'], type: TYPE[w.k](w.c), note: w.d || `${w.c}${w.k === 'rest' ? ' restaurant' : ''}.`, tryit: '', ...(w.b ? { beyond: w.b } : {}), ...(w.p ? { price: w.p } : {}) };
   C.push(rec); P.places.push({ ...rec, official: null });
   // keep anything already saved for this place (hours, opening date, notes); only add the location
-  O[w.n] = { ...(O[w.n] || {}), ...(street ? { street } : {}), lat: g.lat, lng: g.lng, geocodedBy: w.a ? 'US Census geocoder' : 'OpenStreetMap Nominatim', notInDirectory: true, checked: (O[w.n] || {}).checked || new Date().toISOString().slice(0, 10) };
+  O[w.n] = { ...(O[w.n] || {}), ...(street ? { street } : {}), lat: g.lat, lng: g.lng, geocodedBy: w.a ? 'US Census geocoder' : 'OpenStreetMap Nominatim', notInDirectory: true, ...(w.b ? { beyond: w.b } : {}), checked: (O[w.n] || {}).checked || new Date().toISOString().slice(0, 10) };
   have.add(norm(w.n)); added++; console.log('added', w.n, g.lat, g.lng);
 }
 if (added) { fs.writeFileSync('public/curated.json', JSON.stringify(C, null, 1) + '\n'); fs.writeFileSync('public/overrides.json', JSON.stringify(OF, null, 2) + '\n'); fs.writeFileSync('public/places.json', JSON.stringify(P)); }

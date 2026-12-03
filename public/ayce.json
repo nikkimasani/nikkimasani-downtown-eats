@@ -19,7 +19,8 @@
    "prices": "Lunch $22 · Dinner $37 · Premium $57",
    "src": "Houston AYCE sushi guide (Google Doc)",
    "url": "https://docs.google.com/document/d/1-7S6DN8Sd7dCsDjC6UHesy04OfxQc2bk9S0_d8HcRT8/mobilebasic",
-   "m": "Seven Sushi & Robata"
+   "m": "Seven Sushi & Robata",
+   "note": ""
   },
   {
    "n": "Nara Sushi",
@@ -295,7 +296,8 @@
    "url": "https://docs.google.com/document/d/113B65I1TutpRFvDoXUSMULDc87EsGt9kR8A2iaUWqZM/mobilebasic",
    "addr": "",
    "note": "",
-   "out": true
+   "out": true,
+   "m": "Hongdae 33"
   },
   {
    "n": "Bon KBBQ",
@@ -427,7 +429,8 @@
    "note": "All-you-can-eat wagyu shabu-shabu in four tiers.",
    "src": "DiningOut, Houston's best buffets and all-you-can-eat",
    "url": "https://houston.diningout.com/?p=12850",
-   "out": true
+   "out": true,
+   "m": "Mikiya Wagyu Shabu House"
   },
   {
    "n": "Shabu Zone",
@@ -438,7 +441,8 @@
    "note": "Individual shabu-shabu pots with premium meats and seafood.",
    "src": "DiningOut, Houston's best buffets and all-you-can-eat",
    "url": "https://houston.diningout.com/?p=12850",
-   "out": true
+   "out": true,
+   "m": "Shabu Zone"
   },
   {
    "n": "Brasa's Brazilian Steakhouse",
@@ -482,7 +486,8 @@
    "note": "Global churrascaria chain with a Market Table and all-day happy hour Mon–Thu.",
    "src": "DiningOut, best Brazilian steakhouses",
    "url": "https://diningout.com/houston/where-to-find-the-best-brazilian-steakhouses-in-houston-for-a-true-churrascaria-experience/",
-   "out": true
+   "out": true,
+   "m": "Fogo de Chão"
   },
   {
    "n": "Texas de Brazil",
@@ -493,7 +498,8 @@
    "note": "Churrascaria with an extensive salad area.",
    "src": "DiningOut, best Brazilian steakhouses",
    "url": "https://diningout.com/houston/where-to-find-the-best-brazilian-steakhouses-in-houston-for-a-true-churrascaria-experience/",
-   "out": true
+   "out": true,
+   "m": "Texas de Brazil"
   },
   {
    "n": "Kim Son",

@@ -447,6 +447,36 @@
    "deals": "Happy hour food and drink discounts, incl. boozy slushies",
    "source": "https://www.theinfatuation.com/houston/guides/best-happy-hour-houston",
    "confidence": "The Infatuation, best happy hours (2026)"
+  },
+  "Kirkwood": {
+   "when": "Mon–Fri 3–6 PM",
+   "deals": "$6 draft beer, $7 wells, $8–11 wine, $14 fried oysters, $12 tenderloin sliders",
+   "source": "https://houston.culturemap.com/news/restaurants-bars/houston-happy-hours-summer-2026/",
+   "confidence": "CultureMap, new happy hours (Jul 2026)"
+  },
+  "Christian's Tailgate Energy Corridor": {
+   "when": "Daily 2–7 PM",
+   "deals": "$5 drinks (reverse happy hour); Monday steak night",
+   "source": "https://www.atly.com/united-states/texas/houston/energy-corridor/best-happy-hour",
+   "confidence": "verify"
+  },
+  "Resilience Viet Kitchen & Bar": {
+   "when": "Daily 3–6 PM · Mon all day",
+   "deals": "Food and drink specials, craft cocktails",
+   "source": "https://www.atly.com/location/Resilience-Viet-Kitchen-Bar",
+   "confidence": "verify"
+  },
+  "Latuli": {
+   "when": "Daily 3–6 PM (adults-only bar)",
+   "deals": "$10 margaritas, Ranch Waters and Mexican Martinis, $2 oysters, $4 sliders, $10 margherita pizza",
+   "source": "https://diningout.com/houston/houstons-best-happy-hours-where-to-drink-and-dine-for-less/",
+   "confidence": "DiningOut, Houston's best happy hours"
+  },
+  "Kirby Ice House Memorial": {
+   "when": "Daily 2–7 PM",
+   "deals": "$7 Crown Royal, Bulleit or Don Julio Silver, $6 house wine, $5 Deep Eddy cocktails, $1 off drafts",
+   "source": "https://www.houstonpress.com/?p=380439",
+   "confidence": "Houston Press"
   }
  }
 }

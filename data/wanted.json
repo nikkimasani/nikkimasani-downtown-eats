@@ -3536,6 +3536,213 @@
 "c": "Tex-Mex",
 "a": "3601 Kirby Dr",
 "d": "Upper Kirby Mexican institution known for margaritas and its Sunday brunch buffet."
+},
+{
+"n": "Kirkwood",
+"k": "rest",
+"c": "Supper Club",
+"a": "11720 Katy Fwy",
+"d": "Mac Haik Restaurant Group supper club in Energy Tower II: Astrodome-replica entry, wraparound glass bar and Houston sports memorabilia.",
+"b": "energy",
+"p": 3
+},
+{
+"n": "Christian's Tailgate Energy Corridor",
+"k": "bar",
+"c": "Sports Bar",
+"a": "1010 Highway 6 N",
+"d": "Christian's only location outside the Loop: burgers, 35 local taps and plenty of TVs.",
+"b": "energy",
+"p": 2
+},
+{
+"n": "Resilience Viet Kitchen & Bar",
+"k": "rest",
+"c": "Vietnamese",
+"a": "1140 Eldridge Pkwy",
+"d": "Stylish Vietnamese kitchen and bar: pho, banh mi, vermicelli and craft cocktails, with a popular happy hour.",
+"b": "energy",
+"p": 2
+},
+{
+"n": "Lomonte's Italian Restaurant & Bar",
+"k": "rest",
+"c": "Italian",
+"a": "14510 Grisby Rd",
+"d": "Family-run Sicilian restaurant since 1986 with a heated covered patio. Closed Sundays.",
+"b": "energy",
+"p": 2
+},
+{
+"n": "Lynn's Steakhouse",
+"k": "rest",
+"c": "Steakhouse",
+"a": "955 Dairy Ashford Rd",
+"d": "Long-running west side steakhouse with an award-winning wine list.",
+"b": "energy",
+"p": 4
+},
+{
+"n": "Kirby Ice House Memorial",
+"k": "bar",
+"c": "Icehouse",
+"a": "1015 Gessner Rd",
+"d": "The original Kirby Ice House backyard: huge patio, long bar, food trucks and plenty of screens.",
+"b": "memorialcity",
+"p": 2
+},
+{
+"n": "Credence",
+"k": "rest",
+"c": "Southern",
+"a": "9757 Katy Fwy",
+"d": "Southern-inspired restaurant in Memorial City; its hidden cocktail bar Sidebar is reservation-only.",
+"b": "memorialcity",
+"p": 3
+},
+{
+"n": "Sidebar at Credence",
+"k": "bar",
+"c": "Speakeasy",
+"a": "9757 Katy Fwy",
+"d": "Hidden cocktail bar inside Credence. Reservations required.",
+"b": "memorialcity",
+"p": 3
+},
+{
+"n": "Perry's Steakhouse & Grille Memorial City",
+"k": "rest",
+"c": "Steakhouse",
+"a": "9827 Katy Fwy",
+"d": "Perry's flagship-style steakhouse in Memorial City, famous for its pork chop; Bar 79 opens to the patio.",
+"b": "memorialcity",
+"p": 4
+},
+{
+"n": "Brenner's Steakhouse Katy Freeway",
+"k": "rest",
+"c": "Steakhouse",
+"a": "10911 Katy Fwy",
+"d": "Classic Landry's steakhouse with a cocktail bar.",
+"b": "memorialcity",
+"p": 4
+},
+{
+"n": "Eddie V's City Centre",
+"k": "rest",
+"c": "Seafood & Steak",
+"a": "12848 Queensbury Ln",
+"d": "Upscale seafood and steaks with live jazz in the V Lounge.",
+"b": "memorialcity",
+"p": 4
+},
+{
+"n": "The Capital Grille CityCentre",
+"k": "rest",
+"c": "Steakhouse",
+"a": "840 W Sam Houston Pkwy N",
+"d": "Dry-aged steaks and a big wine list at CityCentre.",
+"b": "memorialcity",
+"p": 4
+},
+{
+"n": "Fleming's Town & Country",
+"k": "rest",
+"c": "Steakhouse",
+"a": "788 W Sam Houston Pkwy N",
+"d": "Prime steakhouse by Town & Country with a wine bar.",
+"b": "memorialcity",
+"p": 4
+},
+{
+"n": "Texas de Brazil",
+"k": "rest",
+"c": "Brazilian Steakhouse",
+"a": "822 Town & Country Blvd",
+"d": "Churrascaria with endless tableside carvings and a big salad area.",
+"b": "memorialcity",
+"p": 3
+},
+{
+"n": "Tipping Point at Hotel ZaZa",
+"k": "rest",
+"c": "New American",
+"a": "9787 Gaylord Dr",
+"d": "Hotel ZaZa Memorial City restaurant and terrace overlooking the beach club.",
+"b": "memorialcity",
+"p": 3
+},
+{
+"n": "Latuli",
+"k": "rest",
+"c": "Mexican",
+"a": "8900 Gaylord Dr",
+"d": "Memorial-area restaurant with an adults-only bar and patio happy hour.",
+"b": "memorialcity",
+"p": 3
+},
+{
+"n": "Jonathan's The Rub Campbell Place",
+"k": "rest",
+"c": "American",
+"a": "9061 Gaylord Dr",
+"d": "Jonathan's The Rub's Campbell Place location; Thursday steak night.",
+"b": "memorialcity",
+"p": 3
+},
+{
+"n": "The Hideaway on Dunvale",
+"k": "bar",
+"c": "Neighborhood Bar",
+"a": "3122 Dunvale Rd",
+"d": "Westchase neighborhood bar with a steak night.",
+"b": "westchase",
+"p": 2
+},
+{
+"n": "Fogo de Chão",
+"k": "rest",
+"c": "Brazilian Steakhouse",
+"a": "8250 Westheimer Rd",
+"d": "Rodizio churrascaria with a Market Table; all-day happy hour Mon–Thu.",
+"b": "westchase",
+"p": 4
+},
+{
+"n": "Mikiya Wagyu Shabu House",
+"k": "rest",
+"c": "Hot Pot",
+"a": "9896 Bellaire Blvd",
+"d": "All-you-can-eat wagyu shabu-shabu in four tiers, 90-minute seatings.",
+"b": "chinatown",
+"p": 3
+},
+{
+"n": "Shabu Zone",
+"k": "rest",
+"c": "Hot Pot",
+"a": "11201 Bellaire Blvd",
+"d": "All-you-can-eat shabu-shabu with individual induction pots.",
+"b": "chinatown",
+"p": 2
+},
+{
+"n": "Hongdae 33",
+"k": "rest",
+"c": "Korean BBQ",
+"a": "9889 Bellaire Blvd",
+"d": "All-you-can-eat Korean BBQ from the Duck N Bao team in Dun Huang Plaza.",
+"b": "chinatown",
+"p": 2
+},
+{
+"n": "Seven Sushi & Robata Chinatown",
+"k": "rest",
+"c": "Sushi",
+"a": "9889 Bellaire Blvd",
+"d": "The original Seven Sushi: all-you-can-eat sushi and robata in Dun Huang Plaza.",
+"b": "chinatown",
+"p": 2
 }
 ]
 }
