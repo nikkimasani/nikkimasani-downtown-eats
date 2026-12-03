@@ -27469,20 +27469,22 @@
   "id": 1366,
   "name": "Steak Spot Tunnel",
   "address": "1001 McKinney St, Houston, TX",
-  "tunnel": null,
+  "tunnel": "E. McKinney Tunnel",
   "cuisines": [
-   "Halal Steak"
+   "American",
+   "Steak",
+   "Halal"
   ],
   "meals": [
-   "Lunch",
-   "Dinner"
+   "Lunch"
   ],
   "price": 1,
   "vibes": [
-   "casual"
+   "quick",
+   "comfort"
   ],
-  "type": "Restaurant",
+  "type": "Halal Steak",
   "note": "Weekday lunch counter in the downtown tunnel serving Zabiha halal steaks, burgers, sandwiches and salad bowls. Steak plates run about $10–20.",
-  "tryit": ""
+  "tryit": "Ribeye with chimichurri, asparagus or fries; burgers and bowls"
  }
 ]
