@@ -9306,6 +9306,14 @@
       "notInDirectory": true,
       "beyond": "memorialcity",
       "checked": "2026-12-03"
+    },
+    "Steak Spot Tunnel": {
+      "street": "1001 McKinney St",
+      "lat": 29.756974,
+      "lng": -95.364824,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-03"
     }
   }
 }

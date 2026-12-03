@@ -27464,5 +27464,25 @@
   "note": "Hotel ZaZa Memorial City restaurant and terrace overlooking the beach club.",
   "tryit": "",
   "beyond": "memorialcity"
+ },
+ {
+  "id": 1366,
+  "name": "Steak Spot Tunnel",
+  "address": "1001 McKinney St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Halal Steak"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 1,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Weekday lunch counter in the downtown tunnel serving Zabiha halal steaks, burgers, sandwiches and salad bowls. Steak plates run about $10–20.",
+  "tryit": ""
  }
 ]
