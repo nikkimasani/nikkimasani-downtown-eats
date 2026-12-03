@@ -131,6 +131,14 @@ const DIETS = [{ k: 'veg', l: '🌱 Vegetarian', re: /vegetarian|veggie|vegan|pl
 let DIET = new Set(store.get('diet', []));
 const dietText = (r) => [r.type, r.note, r.tryit, ...(r.cuisines || []), ...(r.vibes || []), ...(r.meals || [])].join(' ');
 const dietOk = (r) => [...DIET].every((k) => { const d = DIETS.find((x) => x.k === k); return d && (d.re.test(dietText(r)) || (k === 'veg' && (r.vibes || []).includes('veg'))); });
+const MEAL_AT = { Breakfast: 8.5, Brunch: 11.5, Lunch: 12.5, Dinner: 19 };
+const _serves = new Map();
+function servesAt(r, meal) {   // open at that hour on at least one day this week (unknown hours count as yes)
+  const k = r.id + '|' + meal; if (_serves.has(k)) return _serves.get(k);
+  const h = MEAL_AT[meal], d = new Date(); d.setHours(Math.floor(h), (h % 1) * 60, 0, 0); let ok = false;
+  for (let i = 0; i < 7 && !ok; i++) { if (isOpen(r, d) !== false) ok = true; d.setDate(d.getDate() + 1); }
+  _serves.set(k, ok); return ok;
+}
 function matches(r, opt = {}) {
   if (DIET.size && !dietOk(r)) return false;
   const meal = opt.meal ?? st.meal;
@@ -138,6 +146,7 @@ function matches(r, opt = {}) {
     if (meal === 'Happy Hour' && hhFor(r)) {/* verified happy hour counts */ }
     else if (r.meals.length && !r.meals.includes(meal)) return false;
     else if (!r.meals.length && ['Breakfast', 'Brunch', 'Late Night', 'Happy Hour'].includes(meal)) return false;
+    if (MEAL_AT[meal] != null && (r.food === false || !servesAt(r, meal))) return false;   // a drinks-only bar isn't lunch, and a spot that opens at 4:30 can't do lunch
   }
   if (st.budget && r.price > st.budget) return false;
   if (!areaOk(r, st.area)) return false;
@@ -1271,6 +1280,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
       const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
       const food = (r.meals || []).some((x) => /breakfast|brunch|lunch|dinner|full service|fast casual/i.test(x)) || !(barish || /bars?\b|nightlife|brew/i.test(r.type || ''));   // a steakhouse or diner with no meal tags still serves food
       const barName = /\bbar\b|lounge|tavern|\bpub\b|saloon|moonshin|bottle|cellar|hearsay|speakeasy|club/i.test(r.name);
+      r.food = food;   // serves meals (not just drinks)
       r.night = r.bar && (barish || barName || !food);            // night map: bars, lounges, clubs
       r.day = true;   // the day map shows every spot (bars too — many open in the afternoon); the night map highlights the bars
     });
