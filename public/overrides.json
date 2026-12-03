@@ -9296,6 +9296,15 @@
       "notInDirectory": true,
       "beyond": "chinatown",
       "checked": "2026-12-03"
+    },
+    "Tipping Point at Hotel ZaZa": {
+      "street": "9787 Gaylord Dr",
+      "lat": 29.7818,
+      "lng": -95.5437,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-03"
     }
   }
 }

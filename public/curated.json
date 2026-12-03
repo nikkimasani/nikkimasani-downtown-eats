@@ -27439,5 +27439,26 @@
   "note": "The original Seven Sushi: all-you-can-eat sushi and robata in Dun Huang Plaza.",
   "tryit": "",
   "beyond": "chinatown"
+ },
+ {
+  "id": 1365,
+  "name": "Tipping Point at Hotel ZaZa",
+  "address": "9787 Gaylord Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "New American"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Hotel ZaZa Memorial City restaurant and terrace overlooking the beach club.",
+  "tryit": "",
+  "beyond": "memorialcity"
  }
 ]
