@@ -12,7 +12,8 @@ const have = new Set([...C.map((c) => norm(c.name)), ...P.places.map((p) => norm
 const BOX = { s: 29.645, w: -95.495, n: 29.815, e: -95.262 };   // the whole 610 Loop, out to the Galleria, Bellaire and Meyerland
 const inBox = (la, lo) => la > BOX.s && la < BOX.n && lo > BOX.w && lo < BOX.e;
 // 'Beyond the Loop' spots (wanted.json field b = area key, e.g. 'energy') may sit anywhere in Greater Houston; they're listed but not drawn on the 3D map
-const BIG = { s: 29.45, w: -95.95, n: 30.2, e: -95.0 };
+// Beyond the Loop stays close-in: Beltway 8 ring, west to Hwy 6 for the Energy Corridor. No far suburbs.
+const BIG = { s: 29.62, w: -95.66, n: 29.88, e: -95.2 };
 const inBig = (la, lo) => la > BIG.s && la < BIG.n && lo > BIG.w && lo < BIG.e;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = { 'user-agent': 'downtown-eats personal dining map (github.com/nikkimasani/nikkimasani-downtown-eats)' };

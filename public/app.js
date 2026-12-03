@@ -64,7 +64,6 @@ const AREAS = [
   { k: 'westchase', l: 'Westchase & Westheimer West', e: '🏢', beyond: true },
   { k: 'chinatown', l: 'Chinatown & Bellaire Blvd', e: '🥢', beyond: true },
   { k: 'springbranch', l: 'Spring Branch', e: '🌳', beyond: true },
-  { k: 'suburbs', l: 'Suburbs (Katy, Sugar Land, Pearland…)', e: '🏡', beyond: true },
 ];
 const MAP_AREAS = AREAS.filter((a) => !a.beyond);
 // 'any' means inside the Loop; 'beyond' means any Beyond-the-Loop area
