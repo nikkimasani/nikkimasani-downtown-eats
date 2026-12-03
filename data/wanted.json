@@ -3670,7 +3670,11 @@
 "a": "9787 Gaylord Dr",
 "d": "Hotel ZaZa Memorial City restaurant and terrace overlooking the beach club.",
 "b": "memorialcity",
-"p": 3
+"p": 3,
+"ll": [
+29.7818,
+-95.5437
+]
 },
 {
 "n": "Latuli",
