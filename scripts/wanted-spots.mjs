@@ -45,7 +45,8 @@ const TYPE = { bar: (c) => /rooftop/i.test(c) ? 'Rooftop Bar' : /cocktail/i.test
 let id = Math.max(...C.map((c) => c.id)), added = 0; const misses = [];
 for (const w of W) {
   if (have.has(norm(w.n))) continue;
-  let g = w.a ? await census(w.a) : null; if (g) g.street = w.a; else g = await nominatim(w.n);
+  // ll: [lat, lng] for brand-new addresses the geocoders don't know yet
+  let g = w.ll ? { lat: w.ll[0], lng: w.ll[1], street: w.a } : w.a ? await census(w.a) : null; if (g && !g.street) g.street = w.a; if (!g) g = await nominatim(w.n);
   if (!g || !inBox(g.lat, g.lng)) { misses.push(w.n); console.log('not found', w.n); continue; }
   const street = w.a || g.street || '';
   const rec = { id: ++id, name: w.n, address: street ? (/,/.test(street) ? `${street}, TX` : `${street}, Houston, TX`) : 'Houston, TX', tunnel: null, cuisines: [w.c], meals: w.k === 'bar' ? ['Happy Hour', 'Late Night'] : w.k === 'coffee' ? ['Breakfast', 'Lunch'] : ['Lunch', 'Dinner'], price: 2,

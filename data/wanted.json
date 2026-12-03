@@ -3496,7 +3496,11 @@
 "k": "rest",
 "c": "Mexican",
 "a": "811 Buffalo Park Dr",
-"d": "Upscale Mexican at Autry Park with a bar and patio happy hour."
+"d": "Upscale Mexican at Autry Park with a bar and patio happy hour.",
+"ll": [
+29.7617,
+-95.3987
+]
 },
 {
 "n": "The Marigold Club",
