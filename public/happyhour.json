@@ -477,6 +477,12 @@
    "deals": "$7 Crown Royal, Bulleit or Don Julio Silver, $6 house wine, $5 Deep Eddy cocktails, $1 off drafts",
    "source": "https://www.houstonpress.com/?p=380439",
    "confidence": "Houston Press"
+  },
+  "Pour Behavior": {
+   "when": "Tue–Fri 4–7 PM",
+   "deals": "Happy hour drink and bite specials",
+   "source": "https://www.instagram.com/pourbehaviortx/",
+   "confidence": "@pourbehaviortx on Instagram (Sep 2026)"
   }
  }
 }
