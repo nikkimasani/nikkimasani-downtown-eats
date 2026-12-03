@@ -1,6 +1,6 @@
 {
  "note": "Weekly steak nights in and around downtown, checked by hand. 'as' is the date of the source; anything marked verify is from an older or undated source, so call or check their Instagram first. Deals change often.",
- "checked": "2026-11-27",
+ "checked": "2026-12-02",
  "nights": [
   {
    "n": "EZ's Liquor Lounge",
@@ -109,12 +109,12 @@
    "days": [
     "Wed"
    ],
-   "time": "dinner",
-   "deal": "Bistro steak with potato purée, onion rings and truffle gravy",
-   "price": "$28",
-   "src": "@foodiesinhouston Houston Steak Night Guide (Instagram)",
-   "url": "https://www.instagram.com/foodiesinhouston/",
-   "as": "2026-10"
+   "time": "lunch and dinner",
+   "deal": "Rotating steak special that changes every couple of weeks. Lately: chicken-fried steak with mashed potatoes and mushroom gravy ($20). Earlier versions: bistro steak with potato purée, onion rings and truffle gravy ($28).",
+   "price": "$20–28",
+   "src": "@prettygirleatshouston on TikTok, CultureMap and DiningOut",
+   "url": "https://www.tiktok.com/@prettygirleatshouston",
+   "as": "2026-12"
   },
   {
    "n": "Dan Electro's",
@@ -538,12 +538,11 @@
    "days": [
     "Thu"
    ],
-   "time": "evening",
+   "time": "6–9pm",
    "deal": "14–16-oz ribeye with two sides",
-   "src": "Houston Steak Night Guide (Google Doc)",
-   "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
-   "as": "2026-11",
-   "verify": true,
+   "src": "@no1blends on TikTok, plus the Houston Steak Night Guide",
+   "url": "https://www.tiktok.com/@no1blends",
+   "as": "2026-12",
    "price": "$29.95"
   },
   {
@@ -1050,6 +1049,18 @@
    "src": "Houston Steak Night Guide (Google Doc)",
    "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
    "as": "2026-11",
+   "verify": true
+  },
+  {
+   "n": "Roots Wine Bar",
+   "days": [
+    "Wed"
+   ],
+   "time": "evening (opens 4pm)",
+   "deal": "Wednesday steak night at the EaDo self-pour wine bar: sliced steak with a peppercorn-style sauce over potato purée. Pair it with 1, 3 or 5-oz pours from 56 wine taps.",
+   "src": "@elleforlcherelle on TikTok",
+   "url": "https://www.tiktok.com/@elleforlcherelle",
+   "as": "2026-12",
    "verify": true
   }
  ]
