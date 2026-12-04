@@ -142,6 +142,7 @@ function servesAt(r, meal) {   // open at that hour on at least one day this wee
 function matches(r, opt = {}) {
   if (DIET.size && !dietOk(r)) return false;
   const meal = opt.meal ?? st.meal;
+  if (meal.includes('|')) return meal.split('|').some((m) => matches(r, { ...opt, meal: m }));   // several times picked: any of them
   if (meal !== 'Any') {
     if (meal === 'Happy Hour' && hhFor(r)) {/* verified happy hour counts */ }
     else if (r.meals.length && !r.meals.includes(meal)) return false;
@@ -149,7 +150,7 @@ function matches(r, opt = {}) {
     if (MEAL_AT[meal] != null && (r.food === false || !servesAt(r, meal))) return false;   // a drinks-only bar isn't lunch, and a spot that opens at 4:30 can't do lunch
   }
   if (st.budget && r.price > st.budget) return false;
-  if (!areaOk(r, st.area)) return false;
+  if (!st.area.split('|').some((k) => areaOk(r, k))) return false;   // several areas picked: any of them
   for (const x of st.extras) {
     if (x === 'tunnel') { if (!r.tunnel) return false; }
     else if (x === 'street') { if (r.tunnel) return false; }
@@ -224,7 +225,7 @@ function score(r) {
   if (favs.has(r.name)) s += 1; if (isOpen(r)) s += 0.5; return Math.max(0.1, s + timeFit(r) * 0.6 + weatherFit(r) * 0.6 + historyFit(r) * 0.6);
 }
 function ranked(opt) {
-  const list = ((opt?.meal ?? st.meal) === 'Happy Hour' ? DATA : FOOD).filter((r) => matches(r, opt));   // happy hour: bars count too
+  const list = ((opt?.meal ?? st.meal).split('|').includes('Happy Hour') ? DATA : FOOD).filter((r) => matches(r, opt));   // happy hour: bars count too
   if (!st.moods.size) {   // no mood picked: open now first, then happy hour, favourites, closest
     const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (favs.has(r.name) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r);
     return list.map((r) => [r, 1 + (isOpen(r) ? 0.5 : 0), k(r)]).sort((x, y) => y[2] - x[2] || x[0].name.localeCompare(y[0].name)).map(([r, s]) => [r, s]);
@@ -289,17 +290,25 @@ function morePicks(n) {
 $('#matches').addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b) return; e.stopPropagation(); morePicks(b.dataset.more === 'all' ? 1e9 : 30); });
 const moreObs = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting) && pickShown < pickList.length && $('#v-pick').classList.contains('on')) morePicks(30); }, { rootMargin: '400px' }) : null;
 new MutationObserver(() => { const m = $('#matches .morebar'); if (m && moreObs) { moreObs.disconnect(); moreObs.observe(m); } }).observe($('#matches'), { childList: true });
+// tap to add or remove; the 'Any' chip clears the rest; nothing left means 'Any'
+function multiPick(cur, x, any) {
+  if (x === any) return any;
+  const s = new Set(cur === any ? [] : cur.split('|'));
+  s.has(x) ? s.delete(x) : s.add(x);
+  return s.size ? [...s].join('|') : any;
+}
+const areaLabel = (k) => (k === 'beyond' ? 'Beyond the Loop' : AREAS.find((a) => a.k === k)?.l || '');
 function renderPick() {
   $('#moods').innerHTML = MOODS.map((m) => `<button data-m="${m.k}" class="${st.moods.has(m.k) ? 'on' : ''}"><b>${m.e}</b>${m.l}</button>`).join('');
-  chipRow($('#meal'), MEALS, (x) => x === st.meal, (x) => (st.meal = x));
+  chipRow($('#meal'), MEALS, (x) => (x === 'Any' ? st.meal === 'Any' : st.meal.split('|').includes(x)), (x) => (st.meal = multiPick(st.meal, x, 'Any')));
   chipRow($('#budget'), BUDGET, (x) => x.k === st.budget, (x) => (st.budget = x.k));
   $('#diet').innerHTML = DIETS.map((d) => `<button class="chip ${DIET.has(d.k) ? 'on' : ''}" data-diet="${d.k}">${d.l}</button>`).join('');
-  chipRow($('#area'), AREA_OPTS, (x) => x.k === st.area, (x) => (st.area = x.k));
+  chipRow($('#area'), AREA_OPTS, (x) => (x.k === 'any' ? st.area === 'any' : st.area.split('|').includes(x.k)), (x) => (st.area = multiPick(st.area, x.k, 'any')));
   chipRow($('#extras'), EXTRAS, (x) => st.extras.has(x.k), (x) => (st.extras.has(x.k) ? st.extras.delete(x.k) : st.extras.add(x.k)));
   const ex0 = DIET.size ? ` · ${[...DIET].map((k) => DIETS.find((d) => d.k === k).l.split(' ').pop()).join(', ')}` : '';
-  const ex = ex0 + (st.area !== 'any' ? ` · ${st.area === 'beyond' ? 'Beyond the Loop' : AREAS.find((a) => a.k === st.area)?.l || ''}` : '') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
+  const ex = ex0 + (st.area !== 'any' ? ` · ${st.area.split('|').map(areaLabel).join(' + ')}` : '') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
   $('#pickClear').hidden = !(st.moods.size || st.meal !== 'Any' || st.budget || DIET.size || st.extras.size || st.area !== 'any');
-  const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${st.meal === 'Any' ? 'Any time' : st.meal} · ${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
+  const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${st.meal === 'Any' ? 'Any time' : st.meal.split('|').join(' + ')} · ${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
   const list = ranked();
   $('#matchCount').textContent = list.length ? `${list.length} spots match — best for right now first` : '';
   $('#wxLine').textContent = [wxLine(), eventLine(), historyLine()].filter(Boolean).join('  ·  ');
@@ -333,7 +342,7 @@ $('#pickBtn').onclick = () => {
   lastPick = r.name;
   $('#pickOut').innerHTML = card(r, true) + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${r.beyond ? '<span>🚗</span>Directions' : '<span>🧭</span>Walk there'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
   $('#sharePick').onclick = () => sharePlace(r);
-  $('#calPick').onclick = () => { const d = nextSlot(); downloadIcs('downtown-eats.ics', [{ r, start: d, mins: st.meal === 'Happy Hour' ? 90 : 60 }]); };
+  $('#calPick').onclick = () => { const d = nextSlot(); downloadIcs('downtown-eats.ics', [{ r, start: d, mins: st.meal.split('|')[0] === 'Happy Hour' ? 90 : 60 }]); };
   $('#again').onclick = () => $('#pickBtn').click();
   $('#seeMap').onclick = () => walkTo(r);
   $('#going').onclick = () => logVisit(r);
@@ -497,7 +506,7 @@ $('#week').onclick = (e) => {
   if (o) openSheet(+o.dataset.open);
 };
 // calendar: an .ics file your phone opens straight into Calendar, with the walk built in
-function nextSlot(slot = st.meal) { const d = new Date(), at = { Breakfast: 8, Brunch: 11, Lunch: 12, Dinner: 19, 'Happy Hour': 17, 'Late Night': 22 }[slot]; if (at == null) { d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15 + 15, 0, 0); return d; } d.setHours(at, 0, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1); return d; }
+function nextSlot(slot = st.meal.split('|')[0]) { const d = new Date(), at = { Breakfast: 8, Brunch: 11, Lunch: 12, Dinner: 19, 'Happy Hour': 17, 'Late Night': 22 }[slot]; if (at == null) { d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15 + 15, 0, 0); return d; } d.setHours(at, 0, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1); return d; }
 function downloadIcs(file, items) {
   const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), esc2 = (s) => String(s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
   const ev = items.map(({ r, start, mins }) => { const w = walkMinsTo(r), s = new Date(start.getTime() - (w || 0) * 60e3), e = new Date(start.getTime() + mins * 60e3);
