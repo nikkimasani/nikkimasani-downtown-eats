@@ -603,12 +603,13 @@
    "days": [
     "Tue"
    ],
-   "time": "evening",
-   "deal": "Steak night",
-   "src": "Tip from a comment on the @foodiesinhouston guide",
-   "url": "https://www.instagram.com/foodiesinhouston/",
-   "as": "2026-10",
-   "verify": true
+   "time": "4–11pm",
+   "deal": "Steak plate with salad and mashed potatoes; $20 bottles of wine",
+   "src": "@thekennedyhouston on Instagram",
+   "url": "https://www.instagram.com/thekennedyhouston/",
+   "as": "2026-11",
+   "price": "$28",
+   "addr": "3210 W Dallas St"
   },
   {
    "n": "Velvet Oak Tavern",
