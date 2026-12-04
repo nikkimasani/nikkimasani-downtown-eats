@@ -1,6 +1,6 @@
 // Offline support: the app shell and libraries come from the cache instantly; data files try the network first
 // (so hours and happy hours stay fresh) and fall back to the last copy when there's no signal.
-const V = 'de-v33';
+const V = 'de-v34';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'map.js', 'pov.js', 'hours.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'vendor/three.module.min.js'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -17,7 +17,11 @@ self.addEventListener('fetch', (e) => {
   // the page and its code always come from the network when there's any signal, so you never get an old version;
   // the saved copy is used only when the phone is offline
   if (e.request.mode === 'navigate' || /\.(js|css|html)$/.test(u.pathname) || u.pathname.endsWith('/')) {
-    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => put(e.request, r)).catch(() => caches.match(e.request, { ignoreSearch: true }).then((m) => m || caches.match('index.html'))));
+    // a plain URL fetch with no-store: some Safari versions mishandle re-fetching a navigation request with options,
+    // which used to drop through to the saved copy and show an old version
+    const nav = e.request.mode === 'navigate', key = nav ? 'index.html' : e.request;
+    e.respondWith(fetch(u.href, { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? put(key, r) : r))
+      .catch(() => caches.match(key, { ignoreSearch: true }).then((m) => m || caches.match('index.html'))));
     return;
   }
   const fresh = /\.json$/.test(u.pathname);

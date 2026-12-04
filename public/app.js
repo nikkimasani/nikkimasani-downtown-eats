@@ -1,4 +1,4 @@
-const APP_V = 'de-v33';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v34';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1347,7 +1347,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   if (h.startsWith('plan=')) { const [slot, ...names] = decodeURIComponent(h.slice(5)).split('|'); week.slot = slot || week.slot; DAYS.forEach((d, i) => { const r = DATA.find((x) => x.name === names[i]); if (r) week.days[d] = { name: r.name, address: r.address, lock: true }; }); save(); show('week'); toast('Plan loaded — 🔒 days are from the link'); }
   loadWeather(); syncPull();
   setupAsk();
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|claudeusercontent/.test(location.hostname)) { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((g) => g.update()).catch(() => {});
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude|claudeusercontent/.test(location.hostname)) { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((g) => g.update()).catch(() => {});
     // if a newer version takes over in the first seconds after opening, switch to it right away instead of on the next open
     const t0 = Date.now(), had = !!navigator.serviceWorker.controller; let done = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done && Date.now() - t0 < 10000) { done = true; location.reload(); } }); }
@@ -1362,6 +1362,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     location.reload();   // pages and code are network-first in sw.js, so the reload gets the live version
   }).catch(() => {});
   setTimeout(checkVersion, 1500);
+  { const bt = $('#buildTag'); if (bt) bt.textContent = 'Inner Loop Eats · version ' + APP_V.replace('de-v', ''); }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkVersion(); });
   window.addEventListener('pageshow', (e) => { if (e.persisted) checkVersion(); });
   // build the street model quietly so Explore cards can show where each place is
