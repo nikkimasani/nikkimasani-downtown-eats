@@ -300,7 +300,7 @@ function multiPick(cur, x, any) {
 const areaLabel = (k) => (k === 'beyond' ? 'Beyond the Loop' : AREAS.find((a) => a.k === k)?.l || '');
 function renderPick() {
   $('#moods').innerHTML = MOODS.map((m) => `<button data-m="${m.k}" class="${st.moods.has(m.k) ? 'on' : ''}"><b>${m.e}</b>${m.l}</button>`).join('');
-  chipRow($('#meal'), MEALS, (x) => (x === 'Any' ? st.meal === 'Any' : st.meal.split('|').includes(x)), (x) => (st.meal = multiPick(st.meal, x, 'Any')));
+  chipRow($('#meal'), MEALS, (x) => (x === 'Any' ? st.meal === 'Any' : st.meal.split('|').includes(x)), (x) => { st.meal = multiPick(st.meal, x, 'Any'); if (st.meal !== 'Any') st.meal = st.meal.split('|').sort((p, q) => MEALS.indexOf(p) - MEALS.indexOf(q)).join('|'); });
   chipRow($('#budget'), BUDGET, (x) => x.k === st.budget, (x) => (st.budget = x.k));
   $('#diet').innerHTML = DIETS.map((d) => `<button class="chip ${DIET.has(d.k) ? 'on' : ''}" data-diet="${d.k}">${d.l}</button>`).join('');
   chipRow($('#area'), AREA_OPTS, (x) => (x.k === 'any' ? st.area === 'any' : st.area.split('|').includes(x.k)), (x) => (st.area = multiPick(st.area, x.k, 'any')));
