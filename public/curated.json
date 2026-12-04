@@ -27551,5 +27551,25 @@
   "type": "Beer Garden",
   "note": "Icehouse beside White Oak Music Hall and Little White Oak Bayou: big picnic-table patio with cornhole and TVs, a covered pavilion for local acts, and the six-story tower with a deck up top.",
   "tryit": ""
+ },
+ {
+  "id": 1370,
+  "name": "Din Tai Fung",
+  "address": "5085 Westheimer Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Taiwanese"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Coming to The Galleria: the Taiwanese chain famous for hand-folded xiao long bao (soup dumplings), noodles and wontons. It would be Din Tai Fung's first Texas location; permits were filed in Oct 2026 and no opening date is set.",
+  "tryit": ""
  }
 ]

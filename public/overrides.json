@@ -9345,6 +9345,14 @@
       "notInDirectory": true,
       "checked": "2026-12-04",
       "hours": "Mon–Fri 4pm–11:45pm, Sat–Sun 12pm–11:45pm"
+    },
+    "Din Tai Fung": {
+      "street": "5085 Westheimer Rd",
+      "lat": 29.740671,
+      "lng": -95.462286,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-04"
     }
   }
 }
