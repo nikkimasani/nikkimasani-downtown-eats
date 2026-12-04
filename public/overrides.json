@@ -9314,6 +9314,24 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-03"
+    },
+    "Aye Candy": {
+      "street": "1849 Bingle Rd",
+      "lat": 29.804701,
+      "lng": -95.500959,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "springbranch",
+      "checked": "2026-12-04"
+    },
+    "Hidden Cellar at Aye Candy": {
+      "street": "1849 Bingle Rd",
+      "lat": 29.804701,
+      "lng": -95.500959,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "springbranch",
+      "checked": "2026-12-04"
     }
   }
 }

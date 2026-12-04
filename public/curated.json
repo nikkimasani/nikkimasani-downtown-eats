@@ -27486,5 +27486,49 @@
   "type": "Halal Steak",
   "note": "Weekday lunch counter in the downtown tunnel serving Zabiha halal steaks, burgers, sandwiches and salad bowls. Steak plates run about $10–20.",
   "tryit": "Ribeye with chimichurri, asparagus or fries; burgers and bowls"
+ },
+ {
+  "id": 1367,
+  "name": "Aye Candy",
+  "address": "1849 Bingle Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Speakeasy"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Speakeasy hidden behind a vintage candy shop: walk through a door disguised as a candy shelf into a dim 1920s-style cocktail lounge. 25+, dress code (no hats, flip-flops or athletic shorts).",
+  "tryit": "",
+  "beyond": "springbranch"
+ },
+ {
+  "id": 1368,
+  "name": "Hidden Cellar at Aye Candy",
+  "address": "1849 Bingle Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Wine & Whiskey"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 3,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Wine Bar",
+  "note": "A speakeasy inside a speakeasy: wine and whiskey bar behind a painting inside Aye Candy, with private lockers for regulars. Opened Nov 7, 2026.",
+  "tryit": "",
+  "beyond": "springbranch"
  }
 ]
