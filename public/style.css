@@ -692,3 +692,15 @@ header#top.brandbar h1{font-family:Fraunces,serif;font-weight:800;font-size:27px
 .hstats .st .dot{display:none}
 
 .tag.out{background:color-mix(in srgb,#2f9e44 14%,transparent);color:inherit}
+
+/* Pick: When? always visible, Filters stands out, vibe last */
+#v-pick .pickh{margin:14px 0 8px;font-size:17px}
+#v-pick .pickh:first-child{margin-top:4px}
+#v-pick .pickh small{font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:0}
+#v-pick .whenrow{display:flex;flex-wrap:wrap;gap:6px}
+#v-pick .whenrow::-webkit-scrollbar{display:none}
+#v-pick .whenrow .chip{flex:0 0 auto}
+.pickfilters{border-width:1.5px}
+.pickfilters.active{border-color:var(--accent)}
+.pickfilters summary>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pickfilters .fcount{background:var(--accent);color:#fff;border-radius:999px;min-width:20px;height:20px;padding:0 6px;font:700 12px/20px Inter,system-ui,sans-serif;text-align:center}

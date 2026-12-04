@@ -25,7 +25,7 @@ const MOODS = [
   { k: 'quick', e: '⚡', l: 'Quick bite' }, { k: 'healthy', e: '🥗', l: 'Light & healthy' }, { k: 'comfort', e: '🍔', l: 'Comfort food' },
   { k: 'spicy', e: '🌶️', l: 'Spicy' }, { k: 'adventurous', e: '🧭', l: 'Adventurous' }, { k: 'date', e: '🕯️', l: 'Date night' },
   { k: 'client', e: '💼', l: 'Client / work' }, { k: 'upscale', e: '🥩', l: 'Treat myself' }, { k: 'drinks', e: '🍸', l: 'Drinks too' },
-  { k: 'group', e: '👯', l: 'Group outing' }, { k: 'sweet', e: '🍰', l: 'Something sweet' }, { k: 'caffeine', e: '☕', l: 'Coffee fix' },
+  { k: 'girls', e: '💃', l: "Girls' night" }, { k: 'group', e: '👯', l: 'Group outing' }, { k: 'sweet', e: '🍰', l: 'Something sweet' }, { k: 'caffeine', e: '☕', l: 'Coffee fix' },
   { k: 'sports', e: '⚾', l: 'Game day' }, { k: 'veg', e: '🌱', l: 'Veg-friendly' }];
 const MEALS = ['Any', 'Breakfast', 'Brunch', 'Lunch', 'Dinner', 'Happy Hour', 'Late Night'];
 const BUDGET = [{ k: 0, l: 'Any' }, { k: 1, l: 'Under $15' }, { k: 2, l: 'Under $30' }, { k: 3, l: 'Under $60' }];
@@ -142,7 +142,7 @@ function servesAt(r, meal) {   // open at that hour on at least one day this wee
 function matches(r, opt = {}) {
   if (DIET.size && !dietOk(r)) return false;
   const meal = opt.meal ?? st.meal;
-  if (meal.includes('|')) return meal.split('|').some((m) => matches(r, { ...opt, meal: m }));   // several times picked: any of them
+  if (meal.includes('|')) { const ms = meal.split('|'), food = ms.filter((m) => MEAL_AT[m] != null); return (food.length ? food : ms).some((m) => matches(r, { ...opt, meal: m })); }   // a meal plus Happy Hour / Late Night: the meal is required, the drinks times only rank (see drinkFit)
   if (meal !== 'Any') {
     if (meal === 'Happy Hour' && hhFor(r)) {/* verified happy hour counts */ }
     else if (r.meals.length && !r.meals.includes(meal)) return false;
@@ -219,15 +219,29 @@ function logVisit(r, spent) {
   visits[r.name] = (visits[r.name] || 0) + 1; LOG.push({ n: r.name, t: Date.now(), c: kind(r), $: spent || null }); LOG = LOG.slice(-400); store.set('log', LOG); _missed = null; save();
   buzz(12); toast('Logged — enjoy ' + r.name + '!'); askSpend(r);
 }
+const NICE = ['date', 'upscale', 'client', 'girls'];
+const barFirst = (r) => r.night || /beer garden|bier ?garten|brewery|brewing|taproom|ice ?house|sports bar|wine bar|cocktail bar|lounge|\bpub\b|dive bar|arcade bar|night ?club/i.test(r.type || '');   // dressed-up moods: sit-down food first, not counters or bars
+const mealPick = () => { const ms = st.meal === 'Any' ? [] : st.meal.split('|'); return { food: ms.filter((m) => MEAL_AT[m] != null), drink: ms.filter((m) => MEAL_AT[m] == null) }; };
+function drinkFit(r) {   // with a meal picked, Happy Hour / Late Night pull matching spots up instead of letting bars in
+  const { food, drink } = mealPick(); if (!food.length) return 0;
+  let s = barFirst(r) ? -2 : 0;   // a meal was asked for: bar-first places sink
+  if (drink.includes('Happy Hour') && (hhFor(r) || r.meals.includes('Happy Hour'))) s += 1.5;
+  if (drink.includes('Late Night') && r.meals.includes('Late Night')) s += 1;
+  return s;
+}
 function score(r) {
+  if (barFirst(r) && !st.moods.has('drinks') && NICE.some((m) => st.moods.has(m)) && mealPick().food.length) return 0.1;   // dinner + date/girls/treat/client: no beer gardens or breweries
   let s = 0; for (const m of st.moods) if (r.vibes.includes(m)) s += 3;
+  if (st.moods.has('girls') && (['date', 'upscale', 'group', 'client'].some((v) => r.vibes.includes(v)) || r.price >= 3) && !barFirst(r)) s += 3;
+  if (NICE.some((m) => st.moods.has(m))) { if (r.price <= 1) s -= 3; if (r.vibes.includes('quick')) s -= 2; if (barFirst(r) && !st.moods.has('drinks')) s -= 2; if (r.price >= 2) s += 0.5; }
+  s += drinkFit(r);
   if (st.moods.has('upscale') && r.price >= 3) s += 1; if (st.moods.has('quick') && r.price <= 1) s += 1;
   if (favs.has(r.name)) s += 1; if (isOpen(r)) s += 0.5; return Math.max(0.1, s + timeFit(r) * 0.6 + weatherFit(r) * 0.6 + historyFit(r) * 0.6);
 }
 function ranked(opt) {
-  const list = ((opt?.meal ?? st.meal).split('|').includes('Happy Hour') ? DATA : FOOD).filter((r) => matches(r, opt));   // happy hour: bars count too
+  const ms0 = (opt?.meal ?? st.meal).split('|'); const list = ((ms0.includes('Happy Hour') && !ms0.some((m) => MEAL_AT[m] != null)) ? DATA : FOOD).filter((r) => matches(r, opt));   // happy hour: bars count too
   if (!st.moods.size) {   // no mood picked: open now first, then happy hour, favourites, closest
-    const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (favs.has(r.name) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r);
+    const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (favs.has(r.name) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r) + drinkFit(r);
     return list.map((r) => [r, 1 + (isOpen(r) ? 0.5 : 0), k(r)]).sort((x, y) => y[2] - x[2] || x[0].name.localeCompare(y[0].name)).map(([r, s]) => [r, s]);
   }
   return list.map((r) => [r, score(r)]).filter((x) => x[1] >= 1).sort((a, b) => b[1] - a[1]);
@@ -299,16 +313,18 @@ function multiPick(cur, x, any) {
 }
 const areaLabel = (k) => (k === 'beyond' ? 'Beyond the Loop' : AREAS.find((a) => a.k === k)?.l || '');
 function renderPick() {
-  $('#moods').innerHTML = MOODS.map((m) => `<button data-m="${m.k}" class="${st.moods.has(m.k) ? 'on' : ''}"><b>${m.e}</b>${m.l}</button>`).join('');
+  $('#moods').innerHTML = [...MOODS].sort((p, q) => st.moods.has(q.k) - st.moods.has(p.k)).map((m) => `<button data-m="${m.k}" class="${st.moods.has(m.k) ? 'on' : ''}"><b>${m.e}</b>${m.l}</button>`).join('');
   chipRow($('#meal'), MEALS, (x) => (x === 'Any' ? st.meal === 'Any' : st.meal.split('|').includes(x)), (x) => { st.meal = multiPick(st.meal, x, 'Any'); if (st.meal !== 'Any') st.meal = st.meal.split('|').sort((p, q) => MEALS.indexOf(p) - MEALS.indexOf(q)).join('|'); });
   chipRow($('#budget'), BUDGET, (x) => x.k === st.budget, (x) => (st.budget = x.k));
   $('#diet').innerHTML = DIETS.map((d) => `<button class="chip ${DIET.has(d.k) ? 'on' : ''}" data-diet="${d.k}">${d.l}</button>`).join('');
   chipRow($('#area'), AREA_OPTS, (x) => (x.k === 'any' ? st.area === 'any' : st.area.split('|').includes(x.k)), (x) => (st.area = multiPick(st.area, x.k, 'any')));
   chipRow($('#extras'), EXTRAS, (x) => st.extras.has(x.k), (x) => (st.extras.has(x.k) ? st.extras.delete(x.k) : st.extras.add(x.k)));
   const ex0 = DIET.size ? ` · ${[...DIET].map((k) => DIETS.find((d) => d.k === k).l.split(' ').pop()).join(', ')}` : '';
-  const ex = ex0 + (st.area !== 'any' ? ` · ${st.area.split('|').map(areaLabel).join(' + ')}` : '') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
+  const areas = st.area === 'any' ? [] : st.area.split('|');
+  const ex = ex0 + (areas.length ? ` · ${areas.length > 2 ? areas.length + ' areas' : areas.map(areaLabel).join(' + ')}` : ' · Anywhere') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
   $('#pickClear').hidden = !(st.moods.size || st.meal !== 'Any' || st.budget || DIET.size || st.extras.size || st.area !== 'any');
-  const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${st.meal === 'Any' ? 'Any time' : st.meal.split('|').join(' + ')} · ${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
+  const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
+  const nf = (st.budget ? 1 : 0) + DIET.size + areas.length + st.extras.size; $('#filtCount').hidden = !nf; $('#filtCount').textContent = nf; $('#filtBox').classList.toggle('active', nf > 0);
   const list = ranked();
   $('#matchCount').textContent = list.length ? `${list.length} spots match — best for right now first` : '';
   $('#wxLine').textContent = [wxLine(), eventLine(), historyLine()].filter(Boolean).join('  ·  ');

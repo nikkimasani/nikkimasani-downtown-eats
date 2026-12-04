@@ -38,20 +38,20 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 </header>
 
 <section class="view on" id="v-pick">
-  <h2>What are you feeling?</h2>
-  <div class="mood" id="moods"></div>
-  <details class="pickfilters" id="filtBox"><summary><span>⚙️ Filters</span><em id="filtSum">Any time · Any budget</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
-    <h3>When?</h3>
-    <div class="chips" id="meal"></div>
+  <h2 class="pickh">When?</h2>
+  <div class="chips whenrow" id="meal"></div>
+  <details class="pickfilters" id="filtBox"><summary><span>⚙️ Filters<b class="fcount" id="filtCount" hidden></b></span><em id="filtSum">Any budget · Anywhere</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
     <h3>Budget</h3>
     <div class="chips" id="budget"></div>
     <h3>Diet <small class="meta">— stays on · best guess from listings</small></h3>
     <div class="chips" id="diet"></div>
-    <h3>Area <small class="meta">— e.g. somewhere you can walk to from the office</small></h3>
+    <h3>Area <small class="meta">— pick one or several</small></h3>
     <div class="chips" id="area"></div>
-    <h3>Extras</h3>
+    <h3>Extras <small class="meta">— spots must have all of these</small></h3>
     <div class="chips" id="extras"></div>
   </details>
+  <h2 class="pickh">Vibe <small class="meta">— optional, picks the best fits first</small></h2>
+  <div class="mood" id="moods"></div>
   <div style="margin-top:18px" class="row pickrow">
     <button class="btn big" id="pickBtn">🎲 Pick for me</button>
     <button class="btn ghost big" id="groupBtn" title="Pick for a group">👯 Group</button>
