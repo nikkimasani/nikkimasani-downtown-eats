@@ -9343,7 +9343,8 @@
       "lng": -95.368891,
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
-      "checked": "2026-12-04"
+      "checked": "2026-12-04",
+      "hours": "Mon–Fri 4pm–11:45pm, Sat–Sun 12pm–11:45pm"
     }
   }
 }
