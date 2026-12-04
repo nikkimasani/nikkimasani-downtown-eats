@@ -1,3 +1,4 @@
+const APP_V = 'de-v33';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1350,6 +1351,19 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     // if a newer version takes over in the first seconds after opening, switch to it right away instead of on the next open
     const t0 = Date.now(), had = !!navigator.serviceWorker.controller; let done = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done && Date.now() - t0 < 10000) { done = true; location.reload(); } }); }
+  // stale-copy guard: home-screen apps and in-app tabs (like the toolbox) can keep an old copy open for days.
+  // On open and whenever the app comes back to the screen, ask the server which version is live; if it's newer, reload once.
+  const checkVersion = () => fetch('sw.js?check=' + Date.now(), { cache: 'no-store' }).then((x) => x.text()).then((t) => {
+    const live = (t.match(/const V = '([^']+)'/) || [])[1];
+    if (!live || live === APP_V) return;
+    let tried = ''; try { tried = sessionStorage.getItem('de_reload_for') || ''; } catch {}
+    if (tried === live) return;   // already reloaded for this version once; don't loop
+    try { sessionStorage.setItem('de_reload_for', live); } catch {}
+    location.reload();   // pages and code are network-first in sw.js, so the reload gets the live version
+  }).catch(() => {});
+  setTimeout(checkVersion, 1500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkVersion(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) checkVersion(); });
   // build the street model quietly so Explore cards can show where each place is
   const bg = () => { if (!city) { initMap(); if (!$('#v-map').classList.contains('on')) { city.paused = true; city._bgBuilt = true; } SPOTOF = null; if ($('#v-browse').classList.contains('on')) renderBrowse(); } };
   loadGeo().then(() => (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(bg, { timeout: 2500 }));
