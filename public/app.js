@@ -545,6 +545,25 @@ $('#copyWeek').onclick = async () => {
 // ---------- detail sheet ----------
 let sheetFrom = null;
 const hostOf = (u) => { try { return new URL(u).hostname; } catch { return u; } };
+// parking: closest public lots and garages from OpenStreetMap (scripts/parking.mjs) plus hand-written notes; loads the first time a card opens
+let PARK = null, parkP = null;
+const parkFor = (r) => PARK && (PARK[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]] || PARK[r.name + '|']);
+function parkText(r) {
+  if (!PARK) return null;
+  const p = parkFor(r), walk = (d) => `${Math.max(1, Math.round(d / 80))} min walk`;
+  const KL = { own: 'Their own lot', lot: 'Lot', garage: 'Garage', street: 'Street parking' };
+  const parts = (p?.o || []).map((x) => [x.n && x.k !== 'own' ? x.n : KL[x.k], x.k === 'own' ? 'on site' : walk(x.d), x.f === 'free' ? 'free' : x.f === 'paid' ? 'paid' : ''].filter(Boolean).join(' · '));
+  const lines = [];
+  if (p?.note) lines.push(p.note);
+  lines.push(...parts);
+  if (r.tunnel) lines.push('Downtown tunnel: park in any garage connected to the tunnel and walk underground');
+  if (!lines.length) return r.beyond ? 'No lots mapped nearby; check before you go' : 'No public lots mapped nearby; likely street or meter parking';
+  return lines.map(esc).join('<br>');
+}
+function loadParking() {
+  if (!parkP) parkP = fetch('parking.json').then((x) => x.json()).then((j) => { PARK = j.spots || {}; }).catch(() => { PARK = {}; });
+  return parkP;
+}
 function openSheet(id, from = null) {
   if (!metroLast && !openSheet._m) { openSheet._m = true; fetch('api/metro', { cache: 'no-store' }).then((x) => x.json()).then(async (j) => { metroLast = j; if (!metroStatic) metroStatic = await fetch('metro-static.json').then((y) => y.json()).catch(() => null); if ($('#sheet').classList.contains('on')) openSheet(id, from); }).catch(() => {}); }
   sheetFrom = from;
@@ -570,6 +589,7 @@ function openSheet(id, from = null) {
   <div class="ds-card">
     <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
     <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected ? ' · from the restaurant' : ''}</div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
+    <div class="ds-row"><span>🅿️</span><div><b>Parking</b><div class="meta" id="sPark">${parkText(r) ?? 'Looking for nearby lots…'}</div><a class="meta" href="https://www.google.com/maps/search/${encodeURIComponent('parking near ' + r.address)}" target="_blank" rel="noopener">Find parking nearby ›</a></div></div>
     ${r.phone ? `<div class="ds-row"><span>📞</span><div><a href="tel:${esc(tel)}">${esc(r.phone)}</a></div></div>` : ''}
     ${r.website ? `<div class="ds-row"><span>🌐</span><div><a href="${esc(r.website)}" target="_blank" rel="noopener">${esc(r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 38))}</a></div></div>` : ''}
   </div>
@@ -607,6 +627,7 @@ function openSheet(id, from = null) {
   $('#sGo').onclick = () => { visits[r.name] = (visits[r.name] || 0) + 1; save(); toast('Logged'); openSheet(id); };
   $('#sDay').onclick = () => { const d = DAYS[new Date().getDay() - 1] || 'Mon'; week.days[d] = { name: r.name, address: r.address, lock: true }; save(); renderWeek(); toast('Added to ' + d); };
   $('#sMap').onclick = (e) => { e.preventDefault(); if (r.beyond) { window.open(links(r).maps, '_blank', 'noopener'); return; } closeSheet(); show('map'); if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); city?.setPick(r.id); };
+  if (!PARK) loadParking().then(() => { const el = $('#sPark'); if (el && DATA[id] === r) el.innerHTML = parkText(r); });
   $('#sNav').onclick = () => { if (r.beyond) { walkTo(r); return; } closeSheet(); if (povCtl) { const sp = city.spotForPlace(r.id); if (!sp) return; if (!(city.user?.inside && !city.user.virtual)) { const w = povCtl.where(); city.user = { x: w.x, y: w.y, inside: true, acc: 5, heading: null, virtual: true }; } city.startNav({ x: sp.x, y: sp.y, label: r.name, tunnel: !!r.tunnel, id: r.id, lat: r.lat, lng: r.lng }); toast('🧭 Follow the arrows on the sidewalk'); return; } walkTo(r); };
   $('#sPov').onclick = () => { closeSheet(); if (povCtl) { povCtl.close(); setTimeout(() => openStreetView(r), 50); return; } show('map'); if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); openStreetView(r); };
   if (ASK) { const b = $('#sAsk'); b.style.display = 'block'; b.onclick = () => aboutPlace(r); }

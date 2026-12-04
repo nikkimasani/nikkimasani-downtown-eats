@@ -1,12 +1,12 @@
 // Offline support: the app shell and libraries come from the cache instantly; data files try the network first
 // (so hours and happy hours stay fresh) and fall back to the last copy when there's no signal.
-const V = 'de-v28';
+const V = 'de-v29';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'map.js', 'pov.js', 'hours.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'vendor/three.module.min.js'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 // Big map and restaurant files (they change at most daily) come straight from the cache and refresh in the background.
 // Everything else tries the network first but gives up after 2 s and uses the last copy, so a weak signal never stalls the app.
-const STALE_OK = /\/(buildings|streets|homes|osm-pois|metro-static|places|curated|overrides|happyhour|hours-check|events|steak-nights|ayce|outdoor)\.json$/;
+const STALE_OK = /\/(buildings|streets|homes|osm-pois|metro-static|places|curated|overrides|happyhour|hours-check|events|steak-nights|ayce|outdoor|parking)\.json$/;
 const put = (req, r) => { if (r && r.ok) { const c = r.clone(); caches.open(V).then((ch) => ch.put(req, c)); } return r; };
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;

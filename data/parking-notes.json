@@ -1,0 +1,12 @@
+{
+ "about": "Hand-written parking notes shown on a spot's card, keyed by pin name (or 'Name|street number' when a name has several locations). Add the source next to each one.",
+ "notes": {
+  "Aye Candy": "Valet",
+  "Hidden Cellar at Aye Candy": "Valet (shared with Aye Candy)",
+  "The Raven Tower": "Large lot shared with White Oak Music Hall; it fills up fast on weekends and show nights"
+ },
+ "sources": {
+  "Aye Candy": "OpenTable listing (Parking details: Valet)",
+  "The Raven Tower": "Visit Houston listing"
+ }
+}

@@ -3,7 +3,7 @@ name: Pin wanted spots
 on:
   workflow_dispatch:
   push:
-    paths: ['data/wanted.json', 'scripts/wanted-spots.mjs', 'data/outdoor-curated.json', 'scripts/outdoor.mjs']
+    paths: ['data/wanted.json', 'scripts/wanted-spots.mjs', 'data/outdoor-curated.json', 'scripts/outdoor.mjs', 'scripts/parking.mjs', 'data/parking-notes.json']
 permissions:
   contents: write
 concurrency: { group: wanted-spots, cancel-in-progress: false }
@@ -17,9 +17,10 @@ jobs:
       - run: node scripts/wanted-spots.mjs || true
       - run: node scripts/geocode.mjs || true
       - run: node scripts/outdoor.mjs || true
+      - run: node scripts/parking.mjs || true
       - name: Commit if changed
         run: |
           git config user.name "downtown-eats-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/places.json public/curated.json public/overrides.json public/outdoor.json data/wanted-misses.json 2>/dev/null || true
+          git add public/places.json public/curated.json public/overrides.json public/outdoor.json public/parking.json data/parking-osm.json data/wanted-misses.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Pin wanted spots" && (git push || (git pull --rebase -X theirs && git push)))
