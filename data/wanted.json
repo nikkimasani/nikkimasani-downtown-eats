@@ -3755,6 +3755,24 @@
 "a": "1001 McKinney St",
 "p": 1,
 "d": "Weekday lunch counter in the downtown tunnel serving Zabiha halal steaks, burgers, sandwiches and salad bowls. Steak plates run about $10–20."
+},
+{
+"n": "Aye Candy",
+"k": "bar",
+"c": "Speakeasy",
+"a": "1849 Bingle Rd",
+"b": "springbranch",
+"p": 2,
+"d": "Speakeasy hidden behind a vintage candy shop: walk through a door disguised as a candy shelf into a dim 1920s-style cocktail lounge. 25+, dress code (no hats, flip-flops or athletic shorts)."
+},
+{
+"n": "Hidden Cellar at Aye Candy",
+"k": "bar",
+"c": "Wine & Whiskey",
+"a": "1849 Bingle Rd",
+"b": "springbranch",
+"p": 3,
+"d": "A speakeasy inside a speakeasy: wine and whiskey bar behind a painting inside Aye Candy, with private lockers for regulars. Opened Nov 7, 2026."
 }
 ]
 }
