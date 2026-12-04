@@ -9336,6 +9336,14 @@
       "checked": "2026-12-04",
       "hours": "Tue–Wed 5pm–12am, Thu–Sat 5pm–2am",
       "instagram": "https://www.instagram.com/hiddencellarhtx/"
+    },
+    "The Raven Tower": {
+      "street": "310 North St",
+      "lat": 29.785781,
+      "lng": -95.368891,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-04"
     }
   }
 }

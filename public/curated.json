@@ -27530,5 +27530,26 @@
   "note": "A speakeasy inside a speakeasy: wine and whiskey bar behind a painting inside Aye Candy, with private lockers for regulars. Opened Nov 7, 2026.",
   "tryit": "",
   "beyond": "springbranch"
+ },
+ {
+  "id": 1369,
+  "name": "The Raven Tower",
+  "address": "310 North St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Icehouse"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Beer Garden",
+  "note": "Icehouse beside White Oak Music Hall and Little White Oak Bayou: big picnic-table patio with cornhole and TVs, a covered pavilion for local acts, and the six-story tower with a deck up top.",
+  "tryit": ""
  }
 ]
