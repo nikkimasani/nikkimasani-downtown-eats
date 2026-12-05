@@ -850,3 +850,13 @@ header#top.brandbar h1{font-size:clamp(21px,6.4vw,27px) !important}
 #toTop.on{opacity:1;pointer-events:auto;transform:none}
 .subtabs,#v-browse>.row,.mood,.al-areas,#coffeeChips,#nightChips,.exrow{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}
 @media(prefers-reduced-motion:reduce){#toTop{transition:none}}
+
+/* v54: map/filter segmented controls keep their pill layout (home 5-col grid rule must not leak) */
+#v-map .hud .seg,.al-row .seg,#sceneSeg,#layerSeg,#alKind{display:flex;grid-template-columns:none;gap:0;padding:2px;border-radius:999px;margin:0;width:max-content;max-width:100%}
+#v-map .hud .seg button,.al-row .seg button{display:block;flex-direction:row;font:700 12.5px Inter,system-ui,sans-serif;white-space:nowrap;padding:0 10px;height:28px;line-height:28px;border-radius:999px;gap:0}
+#v-map .hud .seg button span,.al-row .seg button span{font-size:inherit}
+
+/* v54: never let the page pan sideways while scrolling */
+html,body{overflow-x:clip;max-width:100%;touch-action:pan-y}
+.strip-row,.hscroll,.subtabs,.mood,.exrow,.mapchips,.al-areas,#coffeeChips,#nightChips,#v-browse>.row,.hstats{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.wrap{max-width:100%;overflow-x:clip}
