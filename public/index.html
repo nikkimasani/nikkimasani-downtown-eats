@@ -179,14 +179,14 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
     <button class="chip clearf" id="bClear" disabled>✕ Clear</button>
   </div>
   <div class="filters" id="filters">
-    <div class="fgroup"><label class="h">Show only</label><div class="chips">
-      <button class="chip" id="hhOnly">🍹 Happy hour</button>
-      <button class="chip" id="favOnly">♥ Favorites</button>
+    <div class="fgroup"><label class="h">Cuisine</label><div class="chips" id="fCuisine"></div></div>
+    <button class="chip" id="favOnly" hidden>♥ Favorites</button>
+    <div class="fgroup"><div class="chips"><button class="chip" id="hhOnly">🍹 Happy hour</button></div></div>
+    <details class="fmore" id="fMore"><summary>More filters</summary><div class="chips">
       <button class="chip" id="tunOnly">🚇 Tunnel</button>
       <button class="chip" id="patOnly">☀️ Patio</button>
       <button class="chip" id="dogOnly">🐶 Dogs OK</button>
-    </div></div>
-    <div class="fgroup"><label class="h">Cuisine</label><div class="chips" id="fCuisine"></div></div>
+    </div></details>
   </div>
   <div class="count" id="bCount"></div>
   <div class="grid" id="browse"></div>

@@ -1,4 +1,4 @@
-const APP_V = 'de-v66';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v67';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -655,6 +655,7 @@ function renderBrowse() {
   const stq = t && parseStreetQuery(t);
   if (stq) $('#browse').insertAdjacentHTML('afterbegin', `<div class="card corner-card"${stq.kind === 'parallel' ? '' : ' data-corner="1"'}><h3>📍 ${esc(stq.label)}</h3><div class="meta">${stq.kind === 'parallel' ? 'Pick one street from each direction, like Main & Texas.' : 'Tap to see it on the map with every spot within a block'}</div></div>`);
   if (stq && !list.length) $('#bCount').textContent = 'Street search';
+  if (tun1 || pat1 || dog1) $('#fMore').open = true;
   $('#favTop').classList.toggle('on', fav1); $('#compactBtn').classList.toggle('on', compact); $('#compactBtn').setAttribute('aria-pressed', compact);
   for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1], ['#patOnly', pat1], ['#dogOnly', dog1]]) $(id).classList.toggle('on', on);
   { const nf = [fav1, tun1, hh1, pat1, dog1].filter(Boolean).length + fc.size; $('#toggleF').textContent = nf ? `Filters · ${nf}` : 'Filters ▾'; $('#toggleF').classList.toggle('on', !!nf); }

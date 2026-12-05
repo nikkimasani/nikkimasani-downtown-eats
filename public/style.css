@@ -921,3 +921,8 @@ body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(20px,6vw,24px)
 .card .meta a{font-size:inherit}
 .card.bar .meta[style*="margin-top:6px"]:last-of-type{font-size:12px}
 .card .tags .tag,.card .tag{font-size:12.5px}
+
+/* v62: lighter filter panel */
+.fmore{margin-top:6px}.fmore summary{list-style:none;cursor:pointer;font:600 13.5px Inter,system-ui,sans-serif;color:var(--muted);padding:8px 2px}
+.fmore summary::-webkit-details-marker{display:none}.fmore summary::after{content:' ▾'}.fmore[open] summary::after{content:' ▴'}
+.fmore .chips{margin-bottom:6px}
