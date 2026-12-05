@@ -1,6 +1,11 @@
 {
   "note": "Hand-checked corrections applied on top of the Downtown Houston listing data (which the daily refresh rewrites). Key = restaurant name, or 'name|street number' when a name repeats.",
   "spots": {
+    "1": {
+      "status": "closed",
+      "note": "Unnamed map listing (no real name), hidden.",
+      "checked": "2026-12-05"
+    },
     "1111": {
       "street": "1111 Westheimer Rd",
       "lat": 29.744588,
@@ -28,13 +33,15 @@
       "keepHours": true
     },
     "Whataburger": {
-      "lat": 29.75684,
-      "lng": -95.3658,
+      "lat": 29.78392,
+      "lng": -95.599941,
       "hours": "Mon–Fri 7am–4pm",
-      "street": "1000 Main St STE T34",
+      "street": "12121 Katy Fwy",
       "source": "https://reviews.birdeye.com/whataburger-173504988706517",
-      "checked": "2026-11-17",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "energy"
     },
     "Guadalajara del Centro": {
       "lat": 29.75452,
@@ -417,13 +424,15 @@
       "source": "https://www.houstoniamag.com/restaurants/huynh"
     },
     "Koffeteria": {
-      "street": "1110 Hutchins St",
-      "checked": "2026-11-23",
+      "street": "1410 Brittmoore Rd",
+      "checked": "2026-12-05",
       "notInDirectory": true,
-      "lat": 29.749925,
-      "lng": -95.355357,
+      "lat": 29.797346,
+      "lng": -95.569556,
       "hours": "Mon 8am–2pm, Wed–Sun 8am–2pm",
-      "source": "https://toast.app/r/koffeteria-original-location-1110-hutchins-street/order"
+      "source": "https://toast.app/r/koffeteria-original-location-1110-hutchins-street/order",
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "Brothers Taco House": {
       "street": "1604 Emancipation Ave",
@@ -2784,11 +2793,14 @@
       "checked": "2026-11-25"
     },
     "Kirby Ice House": {
-      "street": "3333 Eastside St",
-      "lat": 29.7358093,
-      "lng": -95.4245071,
+      "street": "1015 Gessner Rd",
+      "lat": 29.786806,
+      "lng": -95.545697,
       "source": "OpenStreetMap",
-      "checked": "2026-11-25"
+      "checked": "2026-12-05",
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity"
     },
     "Local Foods": {
       "street": "714 Yale St",
@@ -3025,12 +3037,14 @@
       "notInDirectory": true
     },
     "Three Brothers Bakery": {
-      "street": "4036 S Braeswood Blvd",
-      "lat": 29.6898,
-      "lng": -95.441815,
+      "street": "12393 Kingsride Ln",
+      "lat": 29.778788,
+      "lng": -95.547376,
       "source": "US Census geocoder",
-      "checked": "2026-11-26",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "Coltivare": {
       "street": "3320 White Oak Dr",
@@ -4795,12 +4809,14 @@
       "notInDirectory": true
     },
     "Mambo Seafood": {
-      "street": "6697 Hillcroft St",
-      "lat": 29.707358,
-      "lng": -95.493018,
+      "street": "10002 Long Point Rd",
+      "lat": 29.794591,
+      "lng": -95.540446,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-11-26",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "Ramen Moto": {
       "street": "2320 W Alabama St",
@@ -4827,12 +4843,14 @@
       "notInDirectory": true
     },
     "By Popular Demand": {
-      "street": "2710 Bissonnet St",
-      "lat": 29.725487,
-      "lng": -95.420824,
+      "street": "12420 Memorial Dr",
+      "lat": 29.766811,
+      "lng": -95.549862,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-11-26",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "La Revolucion Sports Bar": {
       "street": "7705 Channelside St",
@@ -7946,12 +7964,14 @@
       "notInDirectory": true
     },
     "Slowpokes": {
-      "street": "3001 W 11th St",
-      "lat": 29.789177,
-      "lng": -95.434364,
+      "street": "13210 Memorial Dr Ste 500",
+      "lat": 29.77311,
+      "lng": -95.574138,
       "source": "US Census geocoder",
-      "checked": "2026-11-27",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "Petal & Pint": {
       "street": "140 S Heights Blvd",
@@ -8822,12 +8842,14 @@
       "notInDirectory": true
     },
     "The Pit Room": {
-      "street": "1201 Richmond Ave",
-      "lat": 29.734425,
-      "lng": -95.393755,
+      "street": "10301 Katy Fwy",
+      "lat": 29.782599,
+      "lng": -95.550695,
       "source": "US Census geocoder",
-      "checked": "2026-11-29",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "Empire Cafe": {
       "street": "1732 Westheimer Rd",
@@ -8862,12 +8884,14 @@
       "notInDirectory": true
     },
     "Mia's Table": {
-      "street": "3131 Argonne St",
-      "lat": 29.737516,
-      "lng": -95.417466,
+      "street": "1035 Gessner Rd Ste B",
+      "lat": 29.787539,
+      "lng": -95.544708,
       "source": "US Census geocoder",
-      "checked": "2026-11-29",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places",
+      "beyond": "memorialcity"
     },
     "Strato 550": {
       "street": "1415 Louisiana St",
@@ -9438,9 +9462,2938 @@
       "notInDirectory": true,
       "checked": "2026-12-05"
     },
-    "1": {
-      "status": "closed",
-      "note": "Unnamed map listing (no real name), hidden.",
+    "Seasons 52": {
+      "street": "842 W Sam Houston Pkwy N",
+      "lat": 29.780421,
+      "lng": -95.56188,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Escalante's Fine Tex-Mex": {
+      "street": "12821 Kimberley Ln",
+      "lat": 29.775829,
+      "lng": -95.561635,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Cyclone Anaya's Tex-Mex Kitchen": {
+      "street": "800 Town and Country Blvd",
+      "lat": 29.779946,
+      "lng": -95.560368,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The General Public": {
+      "street": "797 Sorella Ct Ste 118",
+      "lat": 29.778789,
+      "lng": -95.561825,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Jonathan's The Rub": {
+      "street": "12505 Memorial Dr",
+      "lat": 29.765793,
+      "lng": -95.551333,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Ember & Greens": {
+      "street": "9403 Katy Fwy #B",
+      "lat": 29.782593,
+      "lng": -95.524981,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Guadalajara Hacienda": {
+      "street": "9799 Katy Fwy",
+      "lat": 29.783468,
+      "lng": -95.534659,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Dish Society": {
+      "street": "12525 Memorial Dr #145",
+      "lat": 29.76576,
+      "lng": -95.55196,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Yard House": {
+      "street": "800 Sorella Ct Spc 116",
+      "lat": 29.780001,
+      "lng": -95.561306,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Daily Gather": {
+      "street": "800 Sorella Ct Ste 940",
+      "lat": 29.780442,
+      "lng": -95.561277,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Flying Biscuit Cafe": {
+      "street": "12389 Kingsride Ln",
+      "lat": 29.77879,
+      "lng": -95.547079,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Burger Joint": {
+      "street": "1016 Gessner Rd Ste B",
+      "lat": 29.786629,
+      "lng": -95.543695,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Liberty Kitchen & Oysterette - Memorial City": {
+      "street": "963 Bunker Hill Rd",
+      "lat": 29.782069,
+      "lng": -95.53212,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Impero Italiano": {
+      "street": "14028 Memorial Dr",
+      "lat": 29.772557,
+      "lng": -95.590633,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tree Garden": {
+      "street": "9504 Long Point Rd Ste A",
+      "lat": 29.797594,
+      "lng": -95.525681,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Empire Turkish Grill": {
+      "street": "12448 Memorial Dr",
+      "lat": 29.766705,
+      "lng": -95.549133,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Gyu-Kaku Japanese BBQ": {
+      "street": "11301 Katy Fwy",
+      "lat": 29.783808,
+      "lng": -95.581852,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Via 313 Pizza": {
+      "street": "10201 Katy Fwy Ste 350",
+      "lat": 29.783442,
+      "lng": -95.548133,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Roostar": {
+      "street": "1411 Gessner Rd Ste I",
+      "lat": 29.795678,
+      "lng": -95.545122,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Cheesecake Factory": {
+      "street": "600 Memorial City Mall",
+      "lat": 29.781573,
+      "lng": -95.542903,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Taste of Texas": {
+      "street": "10505 Katy Fwy",
+      "lat": 29.782816,
+      "lng": -95.556901,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Goode Company Seafood": {
+      "street": "10201 Katy Fwy #400",
+      "lat": 29.783355,
+      "lng": -95.548031,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Snooze, an A.M. Eatery": {
+      "street": "600 W Sam Houston Pkwy N #500",
+      "lat": 29.774069,
+      "lng": -95.561864,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Postino Town & Country": {
+      "street": "791 Town and Country Blvd Ste 146",
+      "lat": 29.777902,
+      "lng": -95.561011,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Goode Company BBQ": {
+      "street": "8911 Katy Fwy",
+      "lat": 29.78356,
+      "lng": -95.508399,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Flower Child": {
+      "street": "600 W Sam Houston Pkwy N Ste 600",
+      "lat": 29.774697,
+      "lng": -95.561784,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Ojos Locos Sports Cantina - Memorial": {
+      "street": "10516 Katy Fwy",
+      "lat": 29.786326,
+      "lng": -95.559223,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Churrascos Memorial City": {
+      "street": "947 Gessner Rd Ste B-290",
+      "lat": 29.783491,
+      "lng": -95.545808,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sweet Paris": {
+      "street": "797 Sorella Ct",
+      "lat": 29.779682,
+      "lng": -95.561809,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Union Kitchen": {
+      "street": "12538 Memorial Dr Spc 10",
+      "lat": 29.766985,
+      "lng": -95.552643,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "DAO'N Korean Modern Restaurant": {
+      "street": "9861 Long Point Rd",
+      "lat": 29.794327,
+      "lng": -95.53548,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Buzz & Bites": {
+      "street": "1444 Blalock Rd Ste G",
+      "lat": 29.796745,
+      "lng": -95.522896,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Velvet Taco": {
+      "street": "10201 Katy Fwy #100",
+      "lat": 29.783662,
+      "lng": -95.548143,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Korea Garden": {
+      "street": "9501 Long Point Rd",
+      "lat": 29.796692,
+      "lng": -95.526339,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "LongHorn Steakhouse": {
+      "street": "9401 Katy Fwy A",
+      "lat": 29.783465,
+      "lng": -95.524318,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fleming’s Prime Steakhouse & Wine Bar": {
+      "street": "788 W Sam Houston Pkwy N Ste 120",
+      "lat": 29.777923,
+      "lng": -95.56199,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Ciro's": {
+      "street": "9755 Katy Fwy",
+      "lat": 29.782896,
+      "lng": -95.533565,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "One Shot Pocha": {
+      "street": "9501 Long Point Rd K",
+      "lat": 29.796748,
+      "lng": -95.525655,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Relish Restaurant & Bar": {
+      "street": "12850 Memorial Dr Suite 1130",
+      "lat": 29.773747,
+      "lng": -95.56027,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "024 Grille": {
+      "street": "945 Gessner Rd",
+      "lat": 29.782234,
+      "lng": -95.544369,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The ToreOre": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.792558,
+      "lng": -95.520854,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Caliente": {
+      "street": "790 W Sam Houston Pkwy N Ste 112",
+      "lat": 29.778125,
+      "lng": -95.562023,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Blue Lagoon Club": {
+      "street": "1248 Witte Rd",
+      "lat": 29.791572,
+      "lng": -95.539836,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Lazy Oaks Beer Garden": {
+      "street": "10158 Long Point Rd",
+      "lat": 29.794542,
+      "lng": -95.548952,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Cowboy Surfer": {
+      "street": "827 Frostwood Dr",
+      "lat": 29.778564,
+      "lng": -95.548412,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Monarch Bar and Lounge": {
+      "street": "14129 Memorial Dr Ste E",
+      "lat": 29.769471,
+      "lng": -95.592705,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sidebar": {
+      "street": "9757 Katy Fwy",
+      "lat": 29.782897,
+      "lng": -95.532774,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Nikki's Irish Pub": {
+      "street": "10885 Katy Fwy",
+      "lat": 29.783674,
+      "lng": -95.569395,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Lucky Strike Houston": {
+      "street": "925 Bunker Hill Rd",
+      "lat": 29.780182,
+      "lng": -95.532003,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bowl & Barrel": {
+      "street": "797 Sorella Ct Ste 118",
+      "lat": 29.779049,
+      "lng": -95.561837,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bean & Bottle": {
+      "street": "9655 Katy Fwy Ste 100",
+      "lat": 29.782869,
+      "lng": -95.530567,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Goode Co. Kitchen & Cantina": {
+      "street": "9005 Katy Fwy",
+      "lat": 29.783708,
+      "lng": -95.510418,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Nice Winery": {
+      "street": "1220 Lumpkin Rd",
+      "lat": 29.791619,
+      "lng": -95.558258,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pickleball Social": {
+      "street": "1055 Conrad Sauer Dr",
+      "lat": 29.786949,
+      "lng": -95.54917,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Capital Grille": {
+      "street": "840 W Sam Houston Pkwy N",
+      "lat": 29.780101,
+      "lng": -95.561881,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bacaro Kitchen & Wine Bar": {
+      "street": "14021 Memorial Dr",
+      "lat": 29.77,
+      "lng": -95.590077,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Carrabba's Italian Grill": {
+      "street": "11339 Katy Fwy",
+      "lat": 29.783688,
+      "lng": -95.583527,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fellini": {
+      "street": "794 Sorella Ct",
+      "lat": 29.779248,
+      "lng": -95.561448,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tostada Regia Long Point": {
+      "street": "10066 Long Point Rd",
+      "lat": 29.794887,
+      "lng": -95.542834,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Kuu": {
+      "street": "947 Gessner Rd",
+      "lat": 29.7831,
+      "lng": -95.545383,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "RA Sushi - Houston (City Centre)": {
+      "street": "799 Town and Country Blvd",
+      "lat": 29.779588,
+      "lng": -95.560874,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Izakaya-Wa": {
+      "street": "12665 Memorial Dr",
+      "lat": 29.767464,
+      "lng": -95.558836,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Carrabba's - The Original on Voss": {
+      "street": "1399 S Voss Rd",
+      "lat": 29.75375,
+      "lng": -95.50065,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tree House": {
+      "street": "14008 Memorial Dr # B",
+      "lat": 29.771759,
+      "lng": -95.590173,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Kül Cafe & Co": {
+      "street": "1434 Sherwood Forest St",
+      "lat": 29.792171,
+      "lng": -95.579331,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Coffee Truck": {
+      "street": "10110 Long Point Rd",
+      "lat": 29.79451,
+      "lng": -95.54553,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pistachio's Coffee Shop": {
+      "street": "9406 Gaylord Dr #700",
+      "lat": 29.781724,
+      "lng": -95.524459,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Paris Baguette": {
+      "street": "1304 Blalock Rd Ste F",
+      "lat": 29.793163,
+      "lng": -95.520834,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Studio Coffee": {
+      "street": "1334 Brittmoore Rd #200",
+      "lat": 29.795603,
+      "lng": -95.568343,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Verbena Coffee": {
+      "street": "14029 Memorial Dr",
+      "lat": 29.769914,
+      "lng": -95.590438,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Kona Reserve Coffee Memorial": {
+      "street": "8800 Katy Fwy #102",
+      "lat": 29.783346,
+      "lng": -95.507513,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Barnes & noble café serving Starbucks": {
+      "street": "12799 Kimberley Ln",
+      "lat": 29.775506,
+      "lng": -95.56039,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tous Les Jours": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.792702,
+      "lng": -95.521,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Starbucks Coffee Company": {
+      "street": "14607 Memorial Drive Memorial &",
+      "lat": 29.76985,
+      "lng": -95.60716,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Cafe Express": {
+      "street": "780 W Sam Houston Pkwy N Ste 100",
+      "lat": 29.776954,
+      "lng": -95.561875,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Mitalena Coffee": {
+      "street": "1139 Brittmoore Rd #2",
+      "lat": 29.78933,
+      "lng": -95.570627,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "85°C Bakery Cafe-Houston (Blalock)": {
+      "street": "1027 Blalock Rd",
+      "lat": 29.785849,
+      "lng": -95.522239,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Maggie's Coffee": {
+      "street": "11720 Katy Fwy Ste 105",
+      "lat": 29.786061,
+      "lng": -95.591679,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Empire Cookies | Dessert Bar | Ice Cream | Coffee": {
+      "street": "9406 Gaylord Dr #300",
+      "lat": 29.781714,
+      "lng": -95.524614,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Don Pedro Coffee": {
+      "street": "1139 Brittmoore Rd #1",
+      "lat": 29.789247,
+      "lng": -95.57063,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Brewed Awakening": {
+      "street": "9805 Katy Fwy First Floor Lobby",
+      "lat": 29.783368,
+      "lng": -95.535564,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fiji Smoothies & Snacks": {
+      "street": "10085 Long Point Rd",
+      "lat": 29.794113,
+      "lng": -95.544031,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "BLACKSMITH - Memorial": {
+      "street": "820 Gessner Rd",
+      "lat": 29.777696,
+      "lng": -95.543154,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tiny’s Milk & Cookies Memorial": {
+      "street": "9655 Katy Fwy Ste 3100",
+      "lat": 29.781986,
+      "lng": -95.530063,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Life Cafe": {
+      "street": "815 Town & Country Ln",
+      "lat": 29.780772,
+      "lng": -95.559882,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Cake and Bacon": {
+      "street": "1243 Blalock Rd",
+      "lat": 29.791302,
+      "lng": -95.522609,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Common Bond On-The-Go - The Lawn at Memorial City": {
+      "street": "9755 Katy Fwy Bldg C",
+      "lat": 29.782559,
+      "lng": -95.53371,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sylvia's Cafe": {
+      "street": "11451 Katy Fwy",
+      "lat": 29.783732,
+      "lng": -95.585145,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "First Watch": {
+      "street": "9778 Katy Fwy Ste 600",
+      "lat": 29.785529,
+      "lng": -95.53716,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Henry": {
+      "street": "700 Town and Country Blvd Ste 2700",
+      "lat": 29.776064,
+      "lng": -95.560353,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Artisan & Vine Market": {
+      "street": "12699 Memorial Dr",
+      "lat": 29.767535,
+      "lng": -95.558191,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Amorino Gelato - Town & Country Village": {
+      "street": "700 Town and Country Blvd Ste 2650",
+      "lat": 29.776687,
+      "lng": -95.560217,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Kolache Shoppe - Memorial": {
+      "street": "10321 Katy Fwy D1",
+      "lat": 29.783233,
+      "lng": -95.551225,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Haos Sweets": {
+      "street": "10011 Long Point Rd # B",
+      "lat": 29.793905,
+      "lng": -95.54141,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "la Madeleine": {
+      "street": "770 W Sam Houston Pkwy N Ste 100",
+      "lat": 29.776381,
+      "lng": -95.561912,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "SWEET": {
+      "street": "801 Town and Country Blvd A120",
+      "lat": 29.779896,
+      "lng": -95.560986,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Le Peep": {
+      "street": "9807 Katy Fwy",
+      "lat": 29.783561,
+      "lng": -95.536785,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Roland's Swiss Pastry & Bakery": {
+      "street": "9434 Katy Fwy #310",
+      "lat": 29.788063,
+      "lng": -95.525119,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tres Amigos Bakery": {
+      "street": "10064 Long Point Rd",
+      "lat": 29.794921,
+      "lng": -95.542581,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Memorial Bakery": {
+      "street": "9415 Katy Fwy",
+      "lat": 29.782582,
+      "lng": -95.52541,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bread Zeppelin": {
+      "street": "9753 Katy Fwy Apt 120",
+      "lat": 29.783564,
+      "lng": -95.532834,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Dolce & Cannoli 303 Memorial City Way": {
+      "street": "303 Memorial City Way Ste 571",
+      "lat": 29.781014,
+      "lng": -95.541623,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Avalon Diner": {
+      "street": "8823 Katy Fwy",
+      "lat": 29.783122,
+      "lng": -95.507318,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Nothing Bundt Cakes": {
+      "street": "14555 Memorial Dr Ste 200",
+      "lat": 29.769659,
+      "lng": -95.60526,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "A Moveable Feast | Health Food Restaurant | Supplements & Herbs Store": {
+      "street": "9341 Katy Fwy",
+      "lat": 29.782836,
+      "lng": -95.52347,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "bellagreen": {
+      "street": "800B Town and Country Blvd",
+      "lat": 29.780413,
+      "lng": -95.560835,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Newk's Eatery": {
+      "street": "9448 Katy Fwy",
+      "lat": 29.78586,
+      "lng": -95.52682,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pizaro's Pizza Napoletana I": {
+      "street": "11177 Katy Fwy ste.e",
+      "lat": 29.783708,
+      "lng": -95.579041,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Crust Pizza Co. - Hedwig Village (Memorial)": {
+      "street": "9406 Gaylord Dr #900",
+      "lat": 29.78175,
+      "lng": -95.524409,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Talespin Pizza": {
+      "street": "11300 Katy Fwy Ste B700",
+      "lat": 29.785423,
+      "lng": -95.581886,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Grimaldi's Pizzeria": {
+      "street": "12848 Queensbury Ln Ste 101",
+      "lat": 29.778879,
+      "lng": -95.561255,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Murray's Pizza & Wine": {
+      "street": "9655 Katy Fwy Ste 3115",
+      "lat": 29.782004,
+      "lng": -95.530324,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pizza Fino": {
+      "street": "1020 Campbell Rd",
+      "lat": 29.786358,
+      "lng": -95.513618,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Wilcrest Pizza Fino": {
+      "street": "732 Wilcrest Rd",
+      "lat": 29.755852,
+      "lng": -95.576285,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sbarro": {
+      "street": "303 Memorial City Way #395C",
+      "lat": 29.782496,
+      "lng": -95.536464,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pizza Hut Express": {
+      "street": "984 Gessner Road Target - T1435",
+      "lat": 29.782703,
+      "lng": -95.541511,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "North Italia": {
+      "street": "818 Town and Country Blvd Ste 100",
+      "lat": 29.781843,
+      "lng": -95.56034,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Schlotzsky's Deli": {
+      "street": "14510 Memorial Dr",
+      "lat": 29.770507,
+      "lng": -95.603398,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Noma Pizza Co.": {
+      "street": "303 Memorial City Way #159",
+      "lat": 29.780682,
+      "lng": -95.539287,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Olive Garden Italian Restaurant": {
+      "street": "9750 Katy Fwy",
+      "lat": 29.78622,
+      "lng": -95.53574,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Handies Douzo - Spring Branch": {
+      "street": "9936 Westview Dr",
+      "lat": 29.79126,
+      "lng": -95.539576,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Mamasan Sushi": {
+      "street": "13624 Memorial Dr",
+      "lat": 29.773265,
+      "lng": -95.581318,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Papa Yu": {
+      "street": "1037 Blalock Rd",
+      "lat": 29.7858,
+      "lng": -95.522067,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fujisan Sushi": {
+      "street": "10488 Katy Fwy",
+      "lat": 29.787759,
+      "lng": -95.554514,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "SEOUL SPOON 서울스푼": {
+      "street": "1249 Blalock Rd Suite D",
+      "lat": 29.791637,
+      "lng": -95.522158,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Nori Sushi": {
+      "street": "770 W Sam Houston Pkwy N Suite 500",
+      "lat": 29.776626,
+      "lng": -95.561867,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sarku Japan": {
+      "street": "303 Memorial City Mall Space #395F",
+      "lat": 29.780406,
+      "lng": -95.540476,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Natalitas Mexican Grill": {
+      "street": "9427 Katy Fwy sta A",
+      "lat": 29.782051,
+      "lng": -95.527159,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Lupe Tortilla Mexican Restaurant": {
+      "street": "9313 Katy Fwy A",
+      "lat": 29.783463,
+      "lng": -95.522742,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "El Rey Cuban & Mexican Cuisine": {
+      "street": "9742 Katy Fwy #100",
+      "lat": 29.786278,
+      "lng": -95.534465,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "La Fiesta Kirkwood": {
+      "street": "11623 Katy Fwy",
+      "lat": 29.783299,
+      "lng": -95.589302,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Casa Linda Mexican Restaurant": {
+      "street": "9941 Long Point Rd",
+      "lat": 29.793656,
+      "lng": -95.539664,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Taqueria el D.F": {
+      "street": "1100 Wilcrest Dr 200 A",
+      "lat": 29.750696,
+      "lng": -95.572525,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fajita Pete's - Hedwig Village": {
+      "street": "8800 Katy Fwy",
+      "lat": 29.783335,
+      "lng": -95.507593,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Liberty Taco": {
+      "street": "12365 Kingsride Ln",
+      "lat": 29.77874,
+      "lng": -95.546491,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Freebirds World Burrito": {
+      "street": "9774 Katy Fwy Ste 700",
+      "lat": 29.786317,
+      "lng": -95.536732,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Chipotle Mexican Grill": {
+      "street": "1120 Eldridge Pkwy S",
+      "lat": 29.768376,
+      "lng": -95.624118,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Lupe Tortilla Corporate Headquarters": {
+      "street": "11111 Katy Fwy Suite 400",
+      "lat": 29.783559,
+      "lng": -95.578315,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "KURE": {
+      "street": "1411 Gessner Rd Ste A",
+      "lat": 29.795349,
+      "lng": -95.545135,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Korean Bbq": {
+      "street": "10017 Long Point Rd",
+      "lat": 29.794851,
+      "lng": -95.543295,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "BORI - Spring Branch": {
+      "street": "1453 Witte Rd",
+      "lat": 29.796535,
+      "lng": -95.540611,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Smalls Sliders": {
+      "street": "1337 Gessner Rd",
+      "lat": 29.793463,
+      "lng": -95.545092,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sam's Deli Diner": {
+      "street": "11637B Katy Fwy",
+      "lat": 29.782958,
+      "lng": -95.589963,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tasty Munch": {
+      "street": "11611 Katy Fwy b",
+      "lat": 29.783823,
+      "lng": -95.588622,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fuddruckers": {
+      "street": "10500 Town & Country Way",
+      "lat": 29.782144,
+      "lng": -95.556251,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Southwell's Hamburger Grill": {
+      "street": "9410 Gaylord Dr",
+      "lat": 29.782084,
+      "lng": -95.525301,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Shake Shack Town and Country": {
+      "street": "700 Town and Country Blvd Ste 2400",
+      "lat": 29.776945,
+      "lng": -95.560209,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Twisted Grilled Cheese (Memorial City Mall)": {
+      "street": "303 Memorial City Mall Ste 395g",
+      "lat": 29.780949,
+      "lng": -95.542739,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Burger Den": {
+      "street": "9766-B Katy Fwy",
+      "lat": 29.785683,
+      "lng": -95.535195,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Jody Grill's": {
+      "street": "870 Attingham Dr",
+      "lat": 29.780684,
+      "lng": -95.552279,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sonic Drive-In": {
+      "street": "1101 Dairy Ashford St",
+      "lat": 29.779958,
+      "lng": -95.607017,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Raising Cane's Chicken Fingers": {
+      "street": "1105 Dairy Ashford Rd",
+      "lat": 29.780272,
+      "lng": -95.606913,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Burger King": {
+      "street": "14504 Memorial Dr",
+      "lat": 29.77051,
+      "lng": -95.602644,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Denny's Restaurant": {
+      "street": "9766-B Katy Fwy",
+      "lat": 29.785678,
+      "lng": -95.535205,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Decoy": {
+      "street": "1222 Witte Rd",
+      "lat": 29.790623,
+      "lng": -95.539762,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Antony's Deli": {
+      "street": "10523 Katy Fwy",
+      "lat": 29.783345,
+      "lng": -95.558786,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Buffalo Grille": {
+      "street": "1301 S Voss Rd",
+      "lat": 29.754458,
+      "lng": -95.500104,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "LA Crawfish": {
+      "street": "1005 Blalock Rd",
+      "lat": 29.785698,
+      "lng": -95.522853,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sabor Catracho": {
+      "street": "9501 Long Point Rd Ste Y",
+      "lat": 29.796712,
+      "lng": -95.525847,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Il Me Jung": {
+      "street": "10017 Long Point Rd",
+      "lat": 29.79395,
+      "lng": -95.541728,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Fadi’s Mediterranean Grill - Memorial": {
+      "street": "10403 Katy Fwy #150",
+      "lat": 29.78271,
+      "lng": -95.554188,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Masraff's": {
+      "street": "9655 Katy Fwy Ste 190",
+      "lat": 29.783476,
+      "lng": -95.530486,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "K-Tang": {
+      "street": "1400 Blalock Rd Ste E",
+      "lat": 29.794318,
+      "lng": -95.52233,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Burger & Seafood Company (Food Truck)": {
+      "street": "1300 Brittmoore Rd",
+      "lat": 29.794654,
+      "lng": -95.568838,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Xeo Yum": {
+      "street": "10049 Long Point Rd",
+      "lat": 29.793997,
+      "lng": -95.543143,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Omaha Steaks": {
+      "street": "650 W Bough Ln #100",
+      "lat": 29.77267,
+      "lng": -95.558102,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Yori Yori": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.79246,
+      "lng": -95.520805,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bistro Thai": {
+      "street": "303 Memorial City Mall",
+      "lat": 29.780703,
+      "lng": -95.539983,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Kim Shabu": {
+      "street": "10016 Long Point Rd",
+      "lat": 29.794876,
+      "lng": -95.540942,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Daiya Foods": {
+      "street": "11939 Katy Fwy",
+      "lat": 29.783861,
+      "lng": -95.596256,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bistro Mistral - Memorial": {
+      "street": "13616 Memorial Dr",
+      "lat": 29.773185,
+      "lng": -95.580813,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Hunan Inn": {
+      "street": "9443 Katy Fwy",
+      "lat": 29.783282,
+      "lng": -95.527287,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Mama Chang": {
+      "street": "1304 Blalock Rd Ste M",
+      "lat": 29.793392,
+      "lng": -95.520825,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Cafe Chopstix": {
+      "street": "9930 Katy Fwy #300",
+      "lat": 29.785596,
+      "lng": -95.538367,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Rice Box": {
+      "street": "9201 Katy Fwy",
+      "lat": 29.783504,
+      "lng": -95.517957,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Your Kitchen": {
+      "street": "9785 Long Point Rd",
+      "lat": 29.794965,
+      "lng": -95.533216,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "San Dong": {
+      "street": "1005 Blalock Rd",
+      "lat": 29.785793,
+      "lng": -95.523259,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Shan hu": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.792314,
+      "lng": -95.521025,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Shanghai": {
+      "street": "11935 Katy Fwy",
+      "lat": 29.783577,
+      "lng": -95.59624,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Master Wok": {
+      "street": "303 Memorial City Mall Ste 395E",
+      "lat": 29.780515,
+      "lng": -95.540518,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Panda Express": {
+      "street": "9758 Katy Fwy Ste 100",
+      "lat": 29.785611,
+      "lng": -95.53366,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Asian Gourmet Kitchen": {
+      "street": "1005 Blalock Rd",
+      "lat": 29.785867,
+      "lng": -95.5231,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Paik's Noodle Houston (#1)": {
+      "street": "9355 Long Point Rd Ste J-1",
+      "lat": 29.797335,
+      "lng": -95.522906,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Saigon Hustle | Spring Branch": {
+      "street": "1223 Witte Rd",
+      "lat": 29.790531,
+      "lng": -95.540417,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pho I-10": {
+      "street": "1045 Blalock Rd #180",
+      "lat": 29.785772,
+      "lng": -95.521805,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pho Quynh": {
+      "street": "1005 Blalock Rd Unit C",
+      "lat": 29.785506,
+      "lng": -95.522906,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pho Saigon": {
+      "street": "10086 Long Point Rd C",
+      "lat": 29.79504,
+      "lng": -95.543716,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "E Tea": {
+      "street": "9355 Long Point Rd #J",
+      "lat": 29.797319,
+      "lng": -95.522901,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Nirvana Restaurant & Catering": {
+      "street": "14075 Memorial Dr",
+      "lat": 29.769909,
+      "lng": -95.590738,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Brassica on Voss": {
+      "street": "1413 S Voss Rd Ste A",
+      "lat": 29.751768,
+      "lng": -95.500676,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Dimassi's Mediterranean Buffet": {
+      "street": "9766 Katy Fwy Ste 200",
+      "lat": 29.785686,
+      "lng": -95.535113,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Jumma food": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.792127,
+      "lng": -95.520686,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Ziggle Ziggle korea": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.792914,
+      "lng": -95.520723,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Korea House": {
+      "street": "10078 Long Point Rd",
+      "lat": 29.794923,
+      "lng": -95.543155,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Manna Noodle House": {
+      "street": "9887 Long Point Rd",
+      "lat": 29.793967,
+      "lng": -95.536406,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Itaewon Pocha + Karaoke": {
+      "street": "1444 Blalock Rd Ste A",
+      "lat": 29.796879,
+      "lng": -95.522937,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Krisp": {
+      "street": "9486 Long Point Rd",
+      "lat": 29.797722,
+      "lng": -95.525493,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "SGD Tofu House": {
+      "street": "9875 Long Point Rd",
+      "lat": 29.794086,
+      "lng": -95.536137,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Oh K-Dog": {
+      "street": "1302 Blalock Rd",
+      "lat": 29.792135,
+      "lng": -95.520794,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Kong Ju Rice Bakery": {
+      "street": "10082 Long Point Rd",
+      "lat": 29.794907,
+      "lng": -95.543413,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bar.Kor.D": {
+      "street": "10020 Long Point Rd",
+      "lat": 29.794852,
+      "lng": -95.541112,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Little Maria's Cafe 2": {
+      "street": "11999 Katy Fwy #135",
+      "lat": 29.783553,
+      "lng": -95.596903,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tipping Point Restaurant and Terrace": {
+      "street": "9787 Katy Fwy",
+      "lat": 29.782708,
+      "lng": -95.534088,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Peppercinis Deli & Grill": {
+      "street": "575 N Dairy Ashford Rd",
+      "lat": 29.78634,
+      "lng": -95.616225,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Jersey Mike's Subs": {
+      "street": "1413 S Voss Rd D",
+      "lat": 29.751747,
+      "lng": -95.500445,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Firehouse Subs Echo Lane": {
+      "street": "9359 Katy Fwy",
+      "lat": 29.783548,
+      "lng": -95.52361,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Citiline Cafe": {
+      "street": "11750 Katy Fwy",
+      "lat": 29.786524,
+      "lng": -95.593676,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Honey Baked Ham Company": {
+      "street": "14054 Memorial Dr # B",
+      "lat": 29.771796,
+      "lng": -95.591234,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Costco Deli": {
+      "street": "1150 Bunker Hill Rd",
+      "lat": 29.788141,
+      "lng": -95.530736,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Walmart Deli": {
+      "street": "10750 Westview Dr",
+      "lat": 29.793238,
+      "lng": -95.564681,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "LITTY WINGZ": {
+      "street": "1005 Blalock Rd",
+      "lat": 29.785501,
+      "lng": -95.523437,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tumble 22 - Texas Chicken Joint": {
+      "street": "10403 Katy Fwy Ste. 100",
+      "lat": 29.78267,
+      "lng": -95.554072,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Plucker’s": {
+      "street": "10407 Katy Fwy",
+      "lat": 29.783527,
+      "lng": -95.554625,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Woody's Hideaway Kirkwood": {
+      "street": "11623 Katy Fwy A",
+      "lat": 29.783236,
+      "lng": -95.589049,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Board Room": {
+      "street": "800 Sorella Ct",
+      "lat": 29.780168,
+      "lng": -95.561359,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Bar Bludorn": {
+      "street": "9061 Gaylord Dr Ste 200",
+      "lat": 29.781752,
+      "lng": -95.512256,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "The Allegory Bar at The Moran Hotel": {
+      "street": "800 Sorella Ct",
+      "lat": 29.780168,
+      "lng": -95.561359,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Memorial Lounge": {
+      "street": "1333 Gessner Rd Ste B",
+      "lat": 29.792345,
+      "lng": -95.545099,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Marble Slab Creamery": {
+      "street": "9746 Katy Fwy",
+      "lat": 29.786184,
+      "lng": -95.535075,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Jeni's Splendid Ice Creams": {
+      "street": "801 Town and Country Blvd Bldg A",
+      "lat": 29.779939,
+      "lng": -95.560928,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Baskin-Robbins": {
+      "street": "14501 Memorial Dr",
+      "lat": 29.769932,
+      "lng": -95.60288,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Bahama Buck's - Houston, Katy Freeway": {
+      "street": "11300 Katy Fwy",
+      "lat": 29.785473,
+      "lng": -95.582631,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Catea&Gelato": {
+      "street": "1035 Blalock Rd",
+      "lat": 29.78579,
+      "lng": -95.522211,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "fresco": {
+      "street": "9710 Katy Fwy",
+      "lat": 29.787261,
+      "lng": -95.532201,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Crumbl Cookies": {
+      "street": "9774 Katy Fwy #400",
+      "lat": 29.785845,
+      "lng": -95.536712,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Ay Jalisco Paleteria Y Neveria": {
+      "street": "10064 A Long Point Rd",
+      "lat": 29.795018,
+      "lng": -95.542657,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "House of Mango": {
+      "street": "1506 Gessner Rd",
+      "lat": 29.797129,
+      "lng": -95.544467,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Mini Melts Ice Cream": {
+      "street": "303 Memorial City Way",
+      "lat": 29.78067,
+      "lng": -95.537994,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Dippin' Dots": {
+      "street": "303 Memorial City Way",
+      "lat": 29.781952,
+      "lng": -95.541534,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Moreliana Mexican Restaurant": {
+      "street": "10181 Westview Dr",
+      "lat": 29.790351,
+      "lng": -95.548617,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Sam's Club Bakery": {
+      "street": "10488 Katy Fwy",
+      "lat": 29.787534,
+      "lng": -95.554509,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Charleys Cheesesteaks": {
+      "street": "303 Memorial City Mall #395D",
+      "lat": 29.780946,
+      "lng": -95.542712,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Haywire": {
+      "street": "947 Gessner Rd Ste A 100",
+      "lat": 29.783408,
+      "lng": -95.544678,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Ramen Tatsu-Ya": {
+      "street": "600 W Sam Houston Pkwy N #605",
+      "lat": 29.774663,
+      "lng": -95.561976,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "El Pulgarcito Tipico": {
+      "street": "1315 Gessner Rd",
+      "lat": 29.791964,
+      "lng": -95.545064,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Taqueria El super taco": {
+      "street": "1418 Gessner Rd",
+      "lat": 29.795881,
+      "lng": -95.544288,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "CHILANGOS BROTHERS TACO SHOP #2": {
+      "street": "9355 Long Point Rd Ste K",
+      "lat": 29.797277,
+      "lng": -95.523027,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Taqueria Los 4 Primos (Food Truck)": {
+      "street": "11009 Katy Fwy",
+      "lat": 29.783803,
+      "lng": -95.574096,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tacos El Primo De Guerrero (Food Truck)": {
+      "street": "9620 Long Point Rd",
+      "lat": 29.796254,
+      "lng": -95.530192,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "La Michoacana": {
+      "street": "1413 Gessner Rd",
+      "lat": 29.795521,
+      "lng": -95.545204,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pupuseria Kimberly (Food Truck)": {
+      "street": "1315 Blalock Rd",
+      "lat": 29.792958,
+      "lng": -95.522264,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Pollos y Carne Asadas El Norteno": {
+      "street": "1375 Gessner Rd",
+      "lat": 29.79375,
+      "lng": -95.544937,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Tacos Yeiny": {
+      "street": "1080 Wilcrest Dr",
+      "lat": 29.751534,
+      "lng": -95.573119,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "HTX Taco": {
+      "street": "8800 Katy Fwy",
+      "lat": 29.783209,
+      "lng": -95.507017,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Arepas By Perla": {
+      "street": "303 Memorial City Mall Ste 727",
+      "lat": 29.780639,
+      "lng": -95.540316,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Costco Food Court": {
+      "street": "1150 Bunker Hill Rd #680b",
+      "lat": 29.787997,
+      "lng": -95.530271,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Desir Bakery": {
+      "street": "1005 Blalock Rd",
+      "lat": 29.785291,
+      "lng": -95.523432,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-05"
+    },
+    "Nowhere But Texas - Houston": {
+      "street": "14656 Grisby Rd",
+      "lat": 29.782776,
+      "lng": -95.64351,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Lupe Tortilla": {
+      "street": "318 Stafford St",
+      "lat": 29.782807,
+      "lng": -95.643076,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Pappy's Cafe": {
+      "street": "12313 Katy Fwy",
+      "lat": 29.783811,
+      "lng": -95.604756,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Olive Branch": {
+      "street": "1019 B Dairy Ashford Rd",
+      "lat": 29.778633,
+      "lng": -95.606887,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Chick Houz": {
+      "street": "14838 Park Row Blvd suite e",
+      "lat": 29.788609,
+      "lng": -95.646772,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Ginger Thai Cuisine": {
+      "street": "303 Grasshopper Ln",
+      "lat": 29.783185,
+      "lng": -95.643536,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Blue Agave Cantina": {
+      "street": "14555 Grisby Rd",
+      "lat": 29.782285,
+      "lng": -95.642599,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "DISTRICT7 MEMORIAL": {
+      "street": "15377 Memorial Dr Ste 122",
+      "lat": 29.778237,
+      "lng": -95.625096,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Becks Prime": {
+      "street": "1202 Dairy Ashford Rd",
+      "lat": 29.783496,
+      "lng": -95.606,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Cafe Benedicte": {
+      "street": "15455 Memorial Dr Ste 100",
+      "lat": 29.779389,
+      "lng": -95.628009,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Topgolf Houston - Katy": {
+      "street": "1030 Memorial Brook Blvd",
+      "lat": 29.786743,
+      "lng": -95.65005,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Original Napoli Pizza & Pasta": {
+      "street": "14743 Memorial Dr",
+      "lat": 29.770259,
+      "lng": -95.610869,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Zaab Der": {
+      "street": "14642 Memorial Dr",
+      "lat": 29.771346,
+      "lng": -95.608326,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Fajita Pete's - Energy Corridor": {
+      "street": "14627 Memorial Dr Ste A",
+      "lat": 29.769276,
+      "lng": -95.607462,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "La Hacienda": {
+      "street": "14759 Memorial Dr",
+      "lat": 29.770477,
+      "lng": -95.611429,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "North China Restaurant": {
+      "street": "14525 Katy Fwy",
+      "lat": 29.783617,
+      "lng": -95.642488,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Hungry's": {
+      "street": "14714 Memorial Dr",
+      "lat": 29.77063,
+      "lng": -95.609116,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Bar. B.Q Tonight": {
+      "street": "14838 Park Row Blvd",
+      "lat": 29.788645,
+      "lng": -95.646576,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Saigon Alley Restaurant": {
+      "street": "14741 Memorial Dr",
+      "lat": 29.77016,
+      "lng": -95.610602,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Houston Barbecue Company": {
+      "street": "1127 Eldridge Pkwy #400",
+      "lat": 29.767493,
+      "lng": -95.623127,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Hibachi Grill & Buffet": {
+      "street": "12183 Katy Fwy H",
+      "lat": 29.783291,
+      "lng": -95.601616,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Sylvia's Enchilada Kitchen": {
+      "street": "1140 Eldridge Pkwy",
+      "lat": 29.767681,
+      "lng": -95.624397,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Peacock Indian Restaurant": {
+      "street": "1275 Eldridge Pkwy Ste 130",
+      "lat": 29.763473,
+      "lng": -95.624582,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Joy Love Burgers": {
+      "street": "14625 Memorial Dr Ste b",
+      "lat": 29.769351,
+      "lng": -95.607294,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Brother's Pizzeria": {
+      "street": "1029 Hwy 6 #100",
+      "lat": 29.78689,
+      "lng": -95.64561,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Nihao Chinese Restaurant": {
+      "street": "15115 Memorial Dr",
+      "lat": 29.778355,
+      "lng": -95.619558,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Bao Bao Banh Mi": {
+      "street": "1127 Eldridge Pkwy #1030",
+      "lat": 29.76712,
+      "lng": -95.623602,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Poblano's Mexican Grill": {
+      "street": "1250 Eldridge Pkwy",
+      "lat": 29.766268,
+      "lng": -95.625253,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Palle Ruchi": {
+      "street": "14520 Memorial Dr #112",
+      "lat": 29.771553,
+      "lng": -95.60246,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Sushi Jin": {
+      "street": "14670 Memorial Dr",
+      "lat": 29.771691,
+      "lng": -95.608348,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Pinto Thai Restaurant": {
+      "street": "1005 Dairy Ashford Rd",
+      "lat": 29.778057,
+      "lng": -95.60687,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Adrians Mexican Street Food": {
+      "street": "14515 Katy Fwy #600",
+      "lat": 29.783603,
+      "lng": -95.642343,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Café on the Lake": {
+      "street": "13210 Katy Fwy",
+      "lat": 29.786423,
+      "lng": -95.619347,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Mikoto Ramen Sushi Bar": {
+      "street": "12155 Katy Fwy",
+      "lat": 29.783264,
+      "lng": -95.600988,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Garden Grille & Bar": {
+      "street": "12245 Katy Fwy #190",
+      "lat": 29.782256,
+      "lng": -95.60354,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Señor Burritos": {
+      "street": "1029 Hwy 6 #500",
+      "lat": 29.787106,
+      "lng": -95.645638,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Ninfa's": {
+      "street": "14737 Memorial Dr",
+      "lat": 29.770146,
+      "lng": -95.610249,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Waffle House": {
+      "street": "1015 Hwy 6",
+      "lat": 29.785635,
+      "lng": -95.645458,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Belly of the Beast Grill": {
+      "street": "12012 Wickchester Ln Ste 100",
+      "lat": 29.788831,
+      "lng": -95.598599,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "DaddyO's Pizza - Memorial": {
+      "street": "861 Dairy Ashford Rd",
+      "lat": 29.775759,
+      "lng": -95.606708,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Freddy's Frozen Custard & Steakburgers": {
+      "street": "1111 N Dairy Ashford Rd",
+      "lat": 29.780624,
+      "lng": -95.606988,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Firehouse Subs Ashford": {
+      "street": "14520 Memorial Dr Suite L",
+      "lat": 29.770392,
+      "lng": -95.604367,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Express Tacos & Gyros": {
+      "street": "802 S Texas 6",
+      "lat": 29.774867,
+      "lng": -95.64434,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Panera Bread": {
+      "street": "851 Dairy Ashford Rd",
+      "lat": 29.775355,
+      "lng": -95.606841,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Citiline Cafe Woodbranch": {
+      "street": "12140 Wickchester Ln #130",
+      "lat": 29.789071,
+      "lng": -95.60153,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Popeyes Louisiana Kitchen": {
+      "street": "14467 Memorial Dr",
+      "lat": 29.769888,
+      "lng": -95.601493,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Finn MacCool’s Irish Bar": {
+      "street": "1127 Eldridge Pkwy Suite 600",
+      "lat": 29.767241,
+      "lng": -95.623042,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "NextDoor Bar & Lounge": {
+      "street": "14714 Memorial Dr",
+      "lat": 29.770564,
+      "lng": -95.609173,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Black Gold Bar": {
+      "street": "13210 Katy Fwy",
+      "lat": 29.786359,
+      "lng": -95.619069,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Pavilion Lounge": {
+      "street": "12245 Katy Fwy #190",
+      "lat": 29.782388,
+      "lng": -95.603502,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "The Derrick": {
+      "street": "16011 Katy Fwy",
+      "lat": 29.783704,
+      "lng": -95.664119,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Black Rock Coffee Bar": {
+      "street": "901 Dairy Ashford Rd",
+      "lat": 29.776651,
+      "lng": -95.606846,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Mama Fontana": {
+      "street": "14779 Memorial Dr",
+      "lat": 29.77093,
+      "lng": -95.612059,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "CONCAFE": {
+      "street": "1396 Eldridge Pkwy Ste d",
+      "lat": 29.760656,
+      "lng": -95.626286,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Sacred Grounds Coffee & Co.": {
+      "street": "1035 Dairy Ashford Rd",
+      "lat": 29.779419,
+      "lng": -95.607158,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Chez Kobayashi Pastries": {
+      "street": "14522 Memorial Dr",
+      "lat": 29.771124,
+      "lng": -95.604515,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "cobi": {
+      "street": "14509 Memorial Dr",
+      "lat": 29.769557,
+      "lng": -95.602946,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Kolache Bar Energy Corridor": {
+      "street": "1275 Eldridge Pkwy",
+      "lat": 29.763489,
+      "lng": -95.624587,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Bobo Tea": {
+      "street": "1003 Dairy Ashford Rd Ste B",
+      "lat": 29.777995,
+      "lng": -95.606782,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Southern Maid Donuts": {
+      "street": "1029 Hwy 6",
+      "lat": 29.787102,
+      "lng": -95.645583,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Mrs. Donuts": {
+      "street": "14765 Memorial Dr",
+      "lat": 29.770632,
+      "lng": -95.611649,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Murphy's Deli (Eldridge & Memorial)": {
+      "street": "840 N Eldridge Pkwy #150",
+      "lat": 29.778404,
+      "lng": -95.617602,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Dairy Queen": {
+      "street": "735 S Texas 6",
+      "lat": 29.776393,
+      "lng": -95.64382,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Hi Pizza": {
+      "street": "1127 Eldridge Pkwy Suite 450",
+      "lat": 29.76738,
+      "lng": -95.623133,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Tonati Tacos & Ritas": {
+      "street": "12153 Katy Fwy",
+      "lat": 29.783104,
+      "lng": -95.600832,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Taqueria el Panchito": {
+      "street": "802 S Texas 6",
+      "lat": 29.774863,
+      "lng": -95.644679,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Chubbies Sliders": {
+      "street": "14775 Memorial Dr",
+      "lat": 29.770893,
+      "lng": -95.611942,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "King Seafood": {
+      "street": "12165 Katy Fwy",
+      "lat": 29.783326,
+      "lng": -95.60116,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Southern Standard": {
+      "street": "14775 Memorial Dr",
+      "lat": 29.770893,
+      "lng": -95.611942,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Devi Seafoods Inc.": {
+      "street": "14800 St Marys Ln",
+      "lat": 29.783322,
+      "lng": -95.610069,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Pho Ben Eldridge": {
+      "street": "1396 Eldridge Pkwy Ste A",
+      "lat": 29.760774,
+      "lng": -95.626149,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Kroger Deli": {
+      "street": "14344 Memorial Dr",
+      "lat": 29.771262,
+      "lng": -95.599045,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Peppercinis Deli": {
+      "street": "15021 Katy Fwy",
+      "lat": 29.783345,
+      "lng": -95.648856,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Peppercinis Deli and Grill": {
+      "street": "15375 Memorial Dr",
+      "lat": 29.77935,
+      "lng": -95.625404,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Cana Deli": {
+      "street": "12012 Wickchester Ln #110",
+      "lat": 29.788841,
+      "lng": -95.5986,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Alonti Catering Cafe": {
+      "street": "1101 S Texas 6",
+      "lat": 29.76786,
+      "lng": -95.643409,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "It's Just Wings": {
+      "street": "12131 Katy Fwy",
+      "lat": 29.783856,
+      "lng": -95.600886,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Parkway Bar & Grill": {
+      "street": "1112 Eldridge Pkwy",
+      "lat": 29.768643,
+      "lng": -95.625054,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-05"
+    },
+    "Kroger Bakery": {
+      "street": "14344 Memorial Dr",
+      "lat": 29.771135,
+      "lng": -95.599231,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
       "checked": "2026-12-05"
     }
   }
