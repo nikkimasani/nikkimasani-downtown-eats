@@ -903,3 +903,12 @@ body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(20px,6vw,24px)
 .htile{min-width:0}.htile>span{min-width:0}.htile b,.htile small{overflow-wrap:anywhere}
 @media(max-width:380px){.htile{padding-left:10px;padding-right:10px;gap:8px}}
 .htile b{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.15}
+
+/* v60: Explore controls wrap onto two lines instead of scrolling sideways (no accidental taps while swiping) */
+#v-browse>.exrow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:8px}
+#v-browse>.exrow .zonesel{flex:1 1 100%;order:0}
+#v-browse>.exrow #openOnly,#v-browse>.exrow #favTop{flex:1 1 0;order:1;justify-content:center}
+#v-browse>.exrow #compactBtn,#v-browse>.exrow #toggleF{flex:1 1 0;order:2;justify-content:center}
+#v-browse>.exrow #sort{flex:1 1 100%;order:3}
+#v-browse>.exrow #bClear{flex:1 1 100%;order:4}
+#v-browse>.exrow #bClear:disabled{display:none}
