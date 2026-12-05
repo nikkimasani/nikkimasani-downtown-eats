@@ -1,4 +1,4 @@
-const APP_V = 'de-v55';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v56';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -72,12 +72,12 @@ const areaOk = (r, k, includeBeyond) => (k === 'any' || !k) ? (includeBeyond || 
 const inGrid = (r) => { let c = null; try { c = city; } catch (e) { return null; } if (!c?.avenues) return null; const [x, y] = city.proj(r.lat, r.lng), A = city.avenues.map((a) => a.x), C = city.cross.map((c) => c.y); return x >= Math.min(...A) && x <= Math.max(...A) && y >= Math.min(...C) && y <= Math.max(...C); };
 const areaOf = (r) => { if (r.beyond) return r.beyond; if (r.lat == null) return null; if (r._area !== undefined && r._areaK === r.lat + r.lng) return r._area; const g = inGrid(r); const v = g ? 'downtown' : areaBox(r, g === null); if (g !== null) { r._area = v; r._areaK = r.lat + r.lng; } return v; };
 // US-59 is the line between downtown and EaDo / Midtown; the convention-center blocks (GRB, Avenida, Discovery Green hotels) sit just inside it
-const DT_EDGE = [29.7522, -95.3600, 29.7600, -95.3557];
+const DT_EDGE = [29.7522, -95.3600, 29.7600, -95.3557], DT_EDGE2 = [29.7625, -95.3745, 29.7672, -95.3645];   // edge 2: the bayou-front strip (Downtown Aquarium, Allen's Landing)
 // Spur 527 / Bagby St is the real line between Midtown and Montrose: the Midtown box is drawn generously, so anything west of the spur is Montrose
 const SPUR527 = [[29.7300, -95.3885], [29.7343, -95.3851], [29.7377, -95.3819], [29.7441, -95.3814], [29.7458, -95.3815], [29.7477, -95.3812], [29.7487, -95.3805], [29.7496, -95.3800], [29.7530, -95.3790]]; // south of Westheimer: the spur; north of it: just west of Bagby St
 const westOfSpur = (lat, lng) => { for (let i = 1; i < SPUR527.length; i++) { const [a0, b0] = SPUR527[i - 1], [a1, b1] = SPUR527[i]; if (lat >= a0 && lat <= a1) return lng < b0 + (b1 - b0) * ((lat - a0) / (a1 - a0)); } return false; };
 const areaBox = (r, useDowntownBox) => { const k = areaBox0(r, useDowntownBox); return k === 'midtown' && westOfSpur(r.lat, r.lng) ? 'montrose' : k; };
-const areaBox0 = (r, useDowntownBox) => { { const [s0, w0, n0, e0] = DT_EDGE; if (r.lat >= s0 && r.lat <= n0 && r.lng >= w0 && r.lng <= e0) return 'downtown'; } for (const a of MAP_AREAS) { if (a.k === 'downtown' && !useDowntownBox) continue; const [s0, w0, n0, e0] = a.b; if (r.lat >= s0 && r.lat <= n0 && r.lng >= w0 && r.lng <= e0) return a.k; } return null; };
+const areaBox0 = (r, useDowntownBox) => { for (const [s0, w0, n0, e0] of [DT_EDGE, DT_EDGE2]) if (r.lat >= s0 && r.lat <= n0 && r.lng >= w0 && r.lng <= e0) return 'downtown'; for (const a of MAP_AREAS) { if (a.k === 'downtown' && !useDowntownBox) continue; const [s0, w0, n0, e0] = a.b; if (r.lat >= s0 && r.lat <= n0 && r.lng >= w0 && r.lng <= e0) return a.k; } return null; };
 const areaTag = (r) => { const a = AREAS.find((x) => x.k === areaOf(r)); return a ? `${a.e} ${a.l.split(/,| &/)[0]}` : ''; };
 const AREA_OPTS = [{ k: 'any', l: '📍 Anywhere' }, ...MAP_AREAS.map((a) => ({ k: a.k, l: `${a.e} ${a.l}` })), { k: 'beyond', l: '🚗 Beyond the Loop (all)' }, ...AREAS.filter((a) => a.beyond).map((a) => ({ k: a.k, l: `${a.e} ${a.l}` }))];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
