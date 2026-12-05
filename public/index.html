@@ -52,7 +52,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 </section>
 
 <section class="view" id="v-pick">
-  <h2 class="pickh">When?</h2>
+  <h2 class="pickh">What are you after?</h2>
   <div class="chips whenrow" id="meal"></div>
   <details class="pickfilters" id="filtBox"><summary><span>⚙️ Filters<b class="fcount" id="filtCount" hidden></b></span><em id="filtSum">Any budget · Anywhere</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
     <h3>Budget</h3>
@@ -64,7 +64,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
     <h3>Extras <small class="meta">— spots must have all of these</small></h3>
     <div class="chips" id="extras"></div>
   </details>
-  <h2 class="pickh">Vibe <small class="meta">— optional, picks the best fits first</small></h2>
+  <h2 class="pickh">Vibe <small class="meta">optional</small></h2>
   <div class="mood" id="moods"></div>
   <div style="margin-top:18px" class="row pickrow">
     <button class="btn big" id="pickBtn">🎲 Pick for me</button>
@@ -79,8 +79,8 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   </div>
   <div class="reel small" id="pickReel" aria-hidden="true" hidden><div class="slot"><div class="strip"><span>🌮</span></div></div><div class="slot"><div class="strip"><span>🏙️</span></div></div><div class="slot"><div class="strip"><span>$$</span></div></div></div>
   <div id="pickOut" style="margin-top:14px"></div>
-  <div class="count" id="matchCount"></div>
-  <div class="grid" id="matches"></div>
+  <details class="matchbox" id="matchBox"><summary id="matchCount"></summary>
+  <div class="grid" id="matches"></div></details>
   <p class="buildtag" id="buildTag"></p>
 </section>
 

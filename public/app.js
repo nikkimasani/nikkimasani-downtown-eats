@@ -1,4 +1,4 @@
-const APP_V = 'de-v42';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v44';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -333,7 +333,8 @@ function renderPick() {
   const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
   const nf = (st.budget ? 1 : 0) + DIET.size + areas.length + st.extras.size; $('#filtCount').hidden = !nf; $('#filtCount').textContent = nf; $('#filtBox').classList.toggle('active', nf > 0);
   const list = ranked();
-  $('#matchCount').textContent = list.length ? `${list.length} spots match — best for right now first` : '';
+  $('#matchCount').textContent = list.length ? `See all ${list.length} matches` : '';
+  if (list.length && list.length < 6) $('#matchBox').open = true;
   $('#wxLine').textContent = [wxLine(), eventLine(), historyLine()].filter(Boolean).join('  ·  ');
   pickList = list; pickShown = 0;
   $('#matches').innerHTML = list.length ? '' : '<div class="empty">Nothing matches all of that.</div>';
@@ -360,10 +361,11 @@ $('#moods').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) r
 let lastPick = null;
 $('#pickBtn').onclick = () => {
   buzz([6, 30, 6, 30, 14]);
-  const r = weightedPick(ranked(), new Set(lastPick ? [lastPick] : []));
+  let pool = ranked(); { const openNow = pool.filter(([x]) => isOpen(x) !== false); if (openNow.length >= 5) pool = openNow; }   // closed places only come up when little else fits
+  const r = weightedPick(pool, new Set(lastPick ? [lastPick] : []));
   if (!r) { $('#pickOut').innerHTML = '<div class="empty">No matches — loosen a filter.</div>'; return; }
   lastPick = r.name;
-  $('#pickOut').innerHTML = card(r, true) + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${r.beyond ? '<span>🚗</span>Directions' : '<span>🧭</span>Walk there'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
+  $('#pickOut').innerHTML = card(r, true).replace('hero spin', 'rolled') + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${r.beyond ? '<span>🚗</span>Directions' : '<span>🧭</span>Walk there'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
   $('#sharePick').onclick = () => sharePlace(r);
   $('#calPick').onclick = () => { const d = nextSlot(); downloadIcs('downtown-eats.ics', [{ r, start: d, mins: st.meal.split('|')[0] === 'Happy Hour' ? 90 : 60 }]); };
   $('#again').onclick = () => $('#pickBtn').click();

@@ -806,3 +806,16 @@ h3.sec{font:700 18px Fraunces,serif;margin:0 0 10px}
 .subtabs button{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:13.5px}
 .htile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .htile small{white-space:nowrap}
+/* v43: calmer Pick */
+#v-pick .pickh{font:700 17px Fraunces,serif;margin:16px 0 8px}
+#v-pick .pickh small{font:500 12.5px Inter,system-ui,sans-serif}
+.matchbox{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+.matchbox>summary{list-style:none;cursor:pointer;padding:12px 2px;font:600 14px Inter,system-ui,sans-serif;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.matchbox>summary::-webkit-details-marker{display:none}
+.matchbox>summary:not(:empty)::after{content:"▾";transition:transform .2s}
+.matchbox[open]>summary::after{transform:rotate(180deg)}
+.matchbox .grid{margin-top:6px}
+.wxline{font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+.pickrow{margin-top:16px !important}
+.card.rolled .open-btn{display:block;margin-top:10px;background:none;border:0;padding:0;color:var(--accent);font-weight:600;font-size:13.5px;text-align:left}
+.card.rolled .try{color:var(--muted);font-size:13px;margin:6px 0 0}
