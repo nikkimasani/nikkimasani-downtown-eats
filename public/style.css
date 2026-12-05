@@ -829,3 +829,4 @@ body.sheet-open{overflow:hidden}
 .sheet .panel{overscroll-behavior:contain;max-height:88vh;max-height:88dvh;-webkit-overflow-scrolling:touch}
 .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg);transform:translateZ(0)}
 .ds-act.wide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px;padding:11px 8px}
+.hbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
