@@ -1,4 +1,4 @@
-const APP_V = 'de-v53';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v54';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -371,6 +371,7 @@ const cornerTxt = (r) => { const g = gridSpot(r); if (g) return `${g.av} & ${g.c
 function card(r, hero, map) {
   return `<div class="card tap ${hero ? 'hero spin' : ''}" data-open="${r.id}">
   <button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${favs.has(r.name) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${favs.has(r.name) ? '♥' : '♡'}</button>
+  ${hero ? '' : `<button class="cdir" data-dir="${r.id}" aria-label="${walkMode(r) ? 'Walk to' : 'Directions to'} ${esc(r.name)}">${walkMode(r) ? '🧭' : '🚗'}</button>`}
   <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
   <div class="meta"><span class="price" title="${PRICE_TXT[r.price] || ''} per person">${$$(r.price)}</span> · ${esc(r.type)} · ${esc(r.address.replace(', Houston, TX', ''))}${areaTag(r) ? ` · <span class="zone">${esc(areaTag(r))}</span>` : ''}</div></div></div>
   ${map && miniMap(r) ? `<div class="locrow">${miniMap(r)}<div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}<div class="corner">📍 ${esc(cornerTxt(r))}${r.tunnel ? ' · 🚇 tunnel level' : ''}</div></div></div>` : r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
@@ -877,6 +878,7 @@ $('#sheet').onclick = (e) => {
 // sheet "Back" returns to the same list (with walking times if it came from a corner search)
 function toggleFav(r) { favs.has(r.name) ? favs.delete(r.name) : favs.add(r.name); save(); }
 document.addEventListener('click', (e) => {
+  const dq = e.target.closest('[data-dir]'); if (dq) { e.stopPropagation(); walkTo(DATA[+dq.dataset.dir]); return; }
   const f = e.target.closest('[data-fav]'); if (f) { const r = DATA[+f.dataset.fav]; toggleFav(r); f.textContent = favs.has(r.name) ? '♥' : '♡'; f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); buzz(favs.has(r.name) ? [8, 40, 12] : 6); return; }
   if (e.target.closest('button, a, [data-walk], [data-fav]') && !e.target.closest('.open-btn, .bar-actions [data-open]')) return;
   const o = e.target.closest('.card [data-open], .card.tap[data-open]'); if (o && !o.closest('#nightList, #coffeeList')) openSheet(+o.dataset.open);
@@ -1630,3 +1632,8 @@ $('#alMap').onclick = () => { showAreaView(false); if (alArea && alArea !== mapA
 $('#alAreas').onclick = (e) => { const b = e.target.closest('[data-al]'); if (!b) return; alArea = b.dataset.al; renderAreaView(); $('#alBody').scrollTop = 0; };
 $('#alKind').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; alKind = b.dataset.k; renderAreaView(); };
 $('#alOpen').onclick = () => { alOpenOnly = !alOpenOnly; renderAreaView(); };
+
+// back-to-top button (long Explore lists)
+(() => { const b = document.createElement('button'); b.id = 'toTop'; b.setAttribute('aria-label', 'Back to top'); b.textContent = '↑'; document.body.appendChild(b);
+  let on = false; const upd = () => { const v = window.scrollY > 900 && !document.body.classList.contains('sheet-open'); if (v !== on) { on = v; b.classList.toggle('on', v); } };
+  addEventListener('scroll', upd, { passive: true }); b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' }); })();
