@@ -48,5 +48,25 @@ async function one(p) {
   } catch { /* site down or blocked: skip */ }
 }
 for (let i = 0; i < todo1.length; i += 8) await Promise.all(todo1.slice(i, i + 8).map(one));
+// ---- fill gaps: places with no hours anywhere but a website that publishes them in schema.org markup ----
+const rate = (() => { try { return JSON.parse(fs.readFileSync('public/ratings.json', 'utf8')).spots || {}; } catch { return {}; } })();
+const num = (a) => ((a || '').match(/^\d+/) || [''])[0];
+const compact = (rules) => NAMES.flatMap((n, d) => rules.filter((r) => r.days.includes(d)).map((r) => `${n} ${fmt(r.start)}–${fmt(r.end)}`)).join(', ');
+const gap = places.map((p) => { const k = p.name + '|' + num(p.address), o = over[p.name + '|' + num(p.address)] || over[p.name] || {}; return { name: p.name, k, st: o.status, hours: o.hours || p.official?.hours || rate[k]?.h, url: o.website || p.official?.website || rate[k]?.w }; })
+  .filter((p) => !p.hours && p.st !== 'closed' && p.st !== 'duplicate' && /^https?:/.test(p.url || ''));
+const gu = {}; for (const p of gap) gu[host(p.url)] = (gu[host(p.url)] || 0) + 1;
+const filled = {};
+async function fill(p) {
+  try {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
+    const html = await (await fetch(p.url, { signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (DowntownEats hours check)' } })).text(); clearTimeout(to);
+    const lds = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } }).filter(Boolean);
+    const rules = siteRules(lds); if (rules.length) filled[p.k] = { h: compact(rules), url: p.url };
+  } catch { /* skip */ }
+}
+const gap1 = gap.filter((p) => gu[host(p.url)] === 1);
+for (let i = 0; i < gap1.length; i += 8) await Promise.all(gap1.slice(i, i + 8).map(fill));
+fs.writeFileSync('public/site-hours.json', JSON.stringify({ checked: new Date().toISOString().slice(0, 10), tried: gap1.length, spots: filled }));
+console.log(`hours gaps: ${gap.length} without hours have a website, ${gap1.length} tried, ${Object.keys(filled).length} publish hours`);
 fs.writeFileSync('public/hours-check.json', JSON.stringify({ checked: new Date().toISOString().slice(0, 10), sitesWithHours: checked, flags }, null, 1));
 console.log(`hours check: ${todo.length} sites, ${checked} publish hours, ${Object.keys(flags).length} disagree`);
