@@ -1,6 +1,6 @@
 // Offline support: the app shell and libraries come from the cache instantly; data files try the network first
 // (so hours and happy hours stay fresh) and fall back to the last copy when there's no signal.
-const V = 'de-v56';
+const V = 'de-v57';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'map.js', 'pov.js', 'hours.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'vendor/three.module.min.js'];
 // install never fails on a flaky fetch (a failed install used to leave the old version in charge)
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting())); });

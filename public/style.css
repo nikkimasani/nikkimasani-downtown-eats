@@ -860,3 +860,11 @@ header#top.brandbar h1{font-size:clamp(21px,6.4vw,27px) !important}
 html,body{overflow-x:clip;max-width:100%;touch-action:pan-y}
 .strip-row,.hscroll,.subtabs,.mood,.exrow,.mapchips,.al-areas,#coffeeChips,#nightChips,#v-browse>.row,.hstats{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .wrap{max-width:100%;overflow-x:clip}
+
+/* v56: header — title gets the full row, tagline + buttons share the row below */
+.brand{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo title title" "logo tag btns";column-gap:12px;row-gap:2px;align-items:center}
+.brand-txt{display:contents}
+.brand-logo{grid-area:logo;width:52px;height:52px;align-self:center}
+header#top.brandbar h1{grid-area:title;font-size:clamp(24px,7.2vw,30px) !important;white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.05}
+.brand-tag{grid-area:tag;margin:0;white-space:nowrap}
+.brand-btns{grid-area:btns;justify-self:end}
