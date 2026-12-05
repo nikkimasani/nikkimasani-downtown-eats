@@ -1,4 +1,4 @@
-const APP_V = 'de-v50';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v51';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -774,7 +774,7 @@ function openSheet(id, from = null) {
 
   <div class="ds-actions">
     <button class="ds-act main" id="sNav"><span>🚗</span>Directions</button>
-    ${tel ? `<a class="ds-act" href="tel:${esc(tel)}"><span>📞</span>Call</a>` : r.website ? `<a class="ds-act" href="${esc(r.website)}" target="_blank" rel="noopener"><span>🌐</span>Website</a>` : `<a class="ds-act" href="${N.apple}" target="_blank" rel="noopener"><span>🗺️</span>Maps</a>`}
+    ${tel ? `<a class="ds-act" href="tel:${esc(tel)}"><span>📞</span>Call</a>` : r.website ? `<a class="ds-act" href="${esc(r.website)}" target="_blank" rel="noopener"><span>🌐</span>Website</a>` : `<a class="ds-act" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener"><span>🔎</span>Google</a>`}
     <a class="ds-act" href="${esc(L.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>
     ${canReserve(r) ? `<a class="ds-act wide" href="https://www.google.com/search?q=${encodeURIComponent(r.name + ' Houston reserve a table')}" target="_blank" rel="noopener"><span>🍽️</span>Reserve a table</a>` : ''}
   </div>
