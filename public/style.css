@@ -880,3 +880,17 @@ header#top.brandbar h1{grid-area:title;font-size:clamp(24px,7.2vw,30px) !importa
 .tabs button{position:relative}
 .tabs button.on{font-weight:800;background:var(--soft)}
 .tabs button.on::before{content:"";position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+
+/* v58: compact list, paging, search shortcuts, tags */
+.crow{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--card);position:relative}
+.crow .ctile.sm{width:36px;height:36px;font-size:20px;border-radius:11px;flex:none;display:grid;place-items:center}
+.crow .cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.crow .cmain b{font-size:15px;line-height:1.2}.crow .cmain .meta{font-size:12.5px}
+.crow .cdot{width:10px;height:10px;border-radius:50%;background:#adb5bd;flex:none}.crow .cdot.open{background:var(--green)}.crow .cdot.shut{background:#e03131}
+.crow .fav{position:static;font-size:19px;padding:6px}
+.morebtn{display:block;margin:10px auto 18px;padding:10px 18px}
+.qchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0 0;padding-bottom:2px}.qchips:empty{display:none}
+.qchips .chip{flex:none;white-space:nowrap}.qchips .chip.recent{background:var(--soft)}
+.tag.been{background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green)}
+body:not([data-view=home]) .brand{grid-template-areas:"logo title btns";grid-template-columns:auto 1fr auto}
+body:not([data-view=home]) .brand-logo{width:40px;height:40px}
+body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(20px,6vw,24px) !important}

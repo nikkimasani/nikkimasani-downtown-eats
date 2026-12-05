@@ -91,6 +91,26 @@ for (const p of pins.filter((x) => IDS.ids[x.k] === null && !IDS.loose[x.k]).sli
   if (c) { IDS.ids[p.k] = c.g.id; loose++; }
   await sleep(60);
 }
+// 1c. third try (once, IDS.loose3[k]): name + street address, tight bias. Accepts a place sharing any 4+ letter word with the name,
+//     or the only food/drink place within 60 m.
+IDS.loose3 ||= {};
+let third = 0;
+for (const p of pins.filter((x) => IDS.ids[x.k] === null && !IDS.loose3[x.k]).slice(0, MAX_MATCH)) {
+  IDS.loose3[p.k] = 1;
+  const j = await call('https://places.googleapis.com/v1/places:searchText', {
+    textQuery: `${p.name} ${p.address}`, maxResultCount: 10,
+    locationBias: { circle: { center: { latitude: p.lat, longitude: p.lng }, radius: 250 } },
+  }, 'places.id,places.displayName,places.location,places.types');
+  if (!j) continue;
+  const words = (norm(p.name).match(/[a-z0-9]{4,}/g) || []);
+  const cs = (j.places || []).map((g) => ({ g, d: dist(p, { lat: g.location.latitude, lng: g.location.longitude }), n: norm(g.displayName && g.displayName.text) }))
+    .filter((x) => x.n && (x.g.types || []).some((t) => FOODTY.test(t)));
+  const byName = cs.filter((x) => x.d < 250 && words.some((w) => x.n.includes(w))).sort((a, b) => a.d - b.d)[0];
+  const near = cs.filter((x) => x.d < 60);
+  const c = byName || (near.length === 1 ? near[0] : null);
+  if (c) { IDS.ids[p.k] = c.g.id; third++; }
+  await sleep(60);
+}
 IDS.updated = new Date().toISOString();
 fs.writeFileSync('data/google-place-ids.json', JSON.stringify(IDS));
 // 2a. what kind of place is it? (Pro-level fields only: free within Google's monthly allowance)
@@ -125,4 +145,4 @@ for (const k of Object.keys(OUT.spots)) if (!live.has(k)) delete OUT.spots[k];
 OUT.updated = new Date().toISOString().slice(0, 10);
 OUT.src = 'Google';
 fs.writeFileSync('public/ratings.json', JSON.stringify(OUT));
-console.log(`pins ${pins.length} · looser matches ${loose} · types read ${typed} · newly matched ${matched} · no match ${missed} · ratings refreshed ${got} · rated total ${Object.keys(OUT.spots).length} · Google says closed ${Object.keys(OUT.closed || {}).length}`);
+console.log(`pins ${pins.length} · looser matches ${loose} · third-pass matches ${third} · types read ${typed} · newly matched ${matched} · no match ${missed} · ratings refreshed ${got} · rated total ${Object.keys(OUT.spots).length} · Google says closed ${Object.keys(OUT.closed || {}).length}`);

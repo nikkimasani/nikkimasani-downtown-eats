@@ -46,10 +46,10 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
     <button class="btn big game" id="homeRoll">🎲 <span id="homeRollTxt">Roll</span></button>
     <div id="homeRolled" aria-live="polite"></div>
   </div>
-  <h3 class="sec">Tonight &amp; deals</h3>
-  <div class="tiles" id="homeTiles"></div>
   <h3 class="sec">Open now</h3>
   <div class="strip-row" id="homeStrip"></div>
+  <h3 class="sec">Tonight &amp; deals</h3>
+  <div class="tiles" id="homeTiles"></div>
 </section>
 
 <section class="view" id="v-pick">
@@ -167,10 +167,13 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 <section class="view" id="v-browse">
   <div class="subtabs"><button data-v="browse" class="on">🍽️ Food</button><button data-v="coffee" class="">☕ Coffee</button><button data-v="night" class="">🌙 Bars</button><button data-v="steak" class="">🥩 Steak</button><button data-v="ayce" class="">🍣 AYCE</button></div>
   <h2>All inner loop spots</h2>
-  <input class="search" id="q" placeholder="Search name, cuisine, dish, street, tunnel…">
+  <input class="search" id="q" placeholder="Search name, cuisine, dish, street, tunnel…" enterkeyhint="search">
+  <div class="qchips" id="qChips"></div>
   <div class="row exrow" style="margin-top:10px">
     <select class="chip zonesel" id="bArea" aria-label="Area"></select>
     <button class="chip" id="openOnly">🟢 Open now</button>
+    <button class="chip" id="favTop">♥ Saved</button>
+    <button class="chip" id="compactBtn" aria-pressed="false">☰ Compact</button>
     <button class="chip" id="toggleF">Filters ▾</button>
     <select class="chip" id="sort" aria-label="Sort"><option value="best">Best right now</option><option value="rating">★ Top rated</option><option value="name">A–Z</option><option value="price">Price ↑</option><option value="priced">Price ↓</option></select>
     <button class="chip clearf" id="bClear" disabled>✕ Clear</button>

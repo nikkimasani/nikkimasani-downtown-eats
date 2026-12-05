@@ -1,4 +1,4 @@
-const APP_V = 'de-v58';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v60';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -30,7 +30,7 @@ const MOODS = [
   { k: 'sports', e: '⚾', l: 'Game day' }, { k: 'veg', e: '🌱', l: 'Veg-friendly' }];
 const MEALS = ['Any', 'Breakfast', 'Brunch', 'Lunch', 'Dinner', 'Happy Hour', 'Late Night'];
 const BUDGET = [{ k: 0, l: 'Any' }, { k: 1, l: 'Under $15' }, { k: 2, l: 'Under $30' }, { k: 3, l: 'Under $60' }];
-const EXTRAS = [{ k: 'open', l: '🟢 Open now' }, { k: 'tunnel', l: '🚇 In the tunnels' }, { k: 'street', l: '🏙️ Street level' }, { k: 'Patio', l: '☀️ Patio' }, { k: 'Rooftop', l: '🏙️ Rooftop' }, { k: 'Pet Friendly', l: '🐶 Dog friendly' }, { k: 'Food Hall', l: '🏛️ Food hall' }, { k: 'Full Service', l: '🍽️ Sit-down' }, { k: 'notfav', l: '🆕 Somewhere new' }, { k: 'nohours', l: '🕒 Missing hours' }];
+const EXTRAS = [{ k: 'open', l: '🟢 Open now' }, { k: 'tunnel', l: '🚇 In the tunnels' }, { k: 'street', l: '🏙️ Street level' }, { k: 'Patio', l: '☀️ Patio' }, { k: 'Rooftop', l: '🏙️ Rooftop' }, { k: 'Pet Friendly', l: '🐶 Dog friendly' }, { k: 'Food Hall', l: '🏛️ Food hall' }, { k: 'Full Service', l: '🍽️ Sit-down' }, { k: 'notfav', l: '🆕 Somewhere new' }, { k: 'nohours', l: '🕒 Missing hours' }, { k: 'nogoogle', l: '🔎 No Google match' }];
 // neighbourhoods, as lat/lng boxes [south, west, north, east]; the first box a spot falls in wins
 const AREAS = [
   { k: 'downtown', l: 'Central downtown', e: '🏙️', b: [29.7480, -95.3745, 29.7672, -95.3580] },
@@ -122,6 +122,10 @@ function walkMinsTo(r) {   // along the street grid, ~80 m a minute
   const U = USER || OFFICE; if (!U || !r.lat || r.beyond) return null; const dy = (r.lat - U.lat) * 110850, dx = (r.lng - U.lng) * 96680, m = (Math.abs(dx) + Math.abs(dy)) * 0.95;
   return m > 4000 ? null : Math.max(1, Math.round(m / 80));
 }
+function driveMinsTo(r) {   // rough: straight line x1.35 for the street grid, ~30 km/h average, +3 min to park
+  const U = USER || OFFICE; if (!U || !r.lat) return null; const dy = (r.lat - U.lat) * 110850, dx = (r.lng - U.lng) * 96680, m = Math.hypot(dx, dy) * 1.35;
+  return m > 60000 ? null : Math.max(2, Math.round(m / 500) + 3);
+}
 const isOpen = (r, d) => { const s = openState(r.hours, d); return s.known ? s.open : (r.tunnel ? null : null); };
 const openLabel = (r) => openState(r.hours);
 const links = (r) => ({
@@ -163,6 +167,7 @@ function matches(r, opt = {}) {
     else if (x === 'street') { if (r.tunnel) return false; }
     else if (x === 'open') { if (opt.date === undefined && isOpen(r) === false) return false; }
     else if (x === 'nohours') { if (r.hours) return false; }
+    else if (x === 'nogoogle') { if (rateFor(r)) return false; }
     else if (x === 'notfav') { if (favs.has(r.name) || visits[r.name]) return false; }
     else if (!r.meals.includes(x)) return false;
   }
@@ -347,7 +352,7 @@ function refreshKinds() {
 const rateFit = (r) => { const g = rateFor(r); if (!g || g.n < 25) return 0; return g.r >= 4.6 ? 0.9 : g.r >= 4.3 ? 0.5 : g.r < 3.6 ? -0.8 : 0; };
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
-  return `${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : '<span class="tag">🕒 Hours not posted</span>'}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : '<span class="tag">🕒 Hours not posted</span>'}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visits[r.name] ? `<span class="tag been">✅ Been there${visits[r.name] > 1 ? ' ×' + visits[r.name] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -619,6 +624,15 @@ function didYouMean(q) {
 
 // ---------- Browse ----------
 let barea = store.get('barea', 'any'), bq = '', fav1 = false, tun1 = false, open1 = false, hh1 = false, pat1 = false, dog1 = false, fc = new Set(), sortBy = 'best';
+let bList = [], bShown = 40, compact = !!store.get('compact', false), bIO = null;
+const crow = (r) => { const o = openLabel(r), g = rateFor(r), dm = driveMinsTo(r), w = walkMinsTo(r); return `<div class="crow tap" data-open="${r.id}"><span class="ctile sm" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span><div class="cmain"><b>${esc(r.name)}</b><span class="meta">${$$(r.price)} · ${esc(r.type)}${g ? ` · ★ ${g.r}` : ''}${walkMode(r) && w != null ? ` · 🚶 ${w} min` : dm != null ? ` · 🚗 ${dm} min` : ''}</span></div><span class="cdot ${o.known ? (o.open ? 'open' : 'shut') : ''}" title="${o.known ? (o.open ? 'Open' : 'Closed') : 'Hours not posted'}"></span><button class="fav" data-fav="${r.id}" aria-label="Save ${esc(r.name)}">${favs.has(r.name) ? '♥' : '♡'}</button></div>`; };
+function paintBrowseList() {
+  const box = $('#browse'); if (bIO) { bIO.disconnect(); bIO = null; }
+  const part = bList.slice(0, bShown);
+  box.innerHTML = (part.map((r) => (compact ? crow(r) : card(r, false))).join('') || '<div class="empty">No results.</div>') + (bList.length > bShown ? `<button class="chip morebtn" id="bMore">Show ${Math.min(40, bList.length - bShown)} more · ${bList.length - bShown} left</button>` : '');
+  const more = $('#bMore'); if (more) { more.onclick = loadMoreB; if ('IntersectionObserver' in window) { bIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) loadMoreB(); }, { rootMargin: '600px' }); bIO.observe(more); } }
+}
+function loadMoreB() { const more = $('#bMore'); if (!more) return; const from = bShown; bShown += 40; if (bIO) { bIO.disconnect(); bIO = null; } more.remove(); $('#browse').insertAdjacentHTML('beforeend', bList.slice(from, bShown).map((r) => (compact ? crow(r) : card(r, false))).join('') + (bList.length > bShown ? `<button class="chip morebtn" id="bMore">Show ${Math.min(40, bList.length - bShown)} more · ${bList.length - bShown} left</button>` : '')); const m2 = $('#bMore'); if (m2) { m2.onclick = loadMoreB; if ('IntersectionObserver' in window) { bIO = new IntersectionObserver((es) => { if (es[0].isIntersecting) loadMoreB(); }, { rootMargin: '600px' }); bIO.observe(m2); } } }
 function renderBrowse() {
   const cuis = [...new Set(FOOD.flatMap((r) => r.cuisines))].sort();
   $('#fCuisine').innerHTML = cuis.map((c) => `<button class="chip ${fc.has(c) ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
@@ -631,12 +645,13 @@ function renderBrowse() {
   if (!list.length && t) {
     const sug = didYouMean(t).filter((n) => fold(n) !== fold(t));
     $('#browse').innerHTML = `<div class="empty">No exact matches for “${esc(t)}”.${sug.length ? `<div style="margin-top:10px">Did you mean ${sug.map((n) => `<button class="chip" data-sug="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}${fav1 || tun1 || open1 || hh1 || fc.size || barea !== 'any' ? '<div class="meta" style="margin-top:8px">Some filters are on — try turning them off.</div>' : ''}</div>`;
-  } else $('#browse').innerHTML = list.map((r) => card(r, false)).join('') || '<div class="empty">No results.</div>';
+  } else { bList = list; bShown = 40; paintBrowseList(); }
   const nflag = Object.keys(HCHK).length;
   if (nflag && !t) $('#browse').insertAdjacentHTML('beforeend', `<details class="card review-card"><summary>⚠️ ${nflag} place${nflag > 1 ? 's' : ''} show different hours on their website <span>Review</span></summary><div class="meta">Tap one to compare, then keep ours or switch to theirs.</div><div class="chips sm" style="margin-top:8px">${Object.keys(HCHK).map((n) => { const x = DATA.find((r) => r.name === n); return x ? `<button class="chip" data-review="${x.id}">${esc(n)}</button>` : ''; }).join('')}</div></details>`);
   const stq = t && parseStreetQuery(t);
   if (stq) $('#browse').insertAdjacentHTML('afterbegin', `<div class="card corner-card"${stq.kind === 'parallel' ? '' : ' data-corner="1"'}><h3>📍 ${esc(stq.label)}</h3><div class="meta">${stq.kind === 'parallel' ? 'Pick one street from each direction, like Main & Texas.' : 'Tap to see it on the map with every spot within a block'}</div></div>`);
   if (stq && !list.length) $('#bCount').textContent = 'Street search';
+  $('#favTop').classList.toggle('on', fav1); $('#compactBtn').classList.toggle('on', compact); $('#compactBtn').setAttribute('aria-pressed', compact);
   for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1], ['#patOnly', pat1], ['#dogOnly', dog1]]) $(id).classList.toggle('on', on);
   { const nf = [fav1, tun1, hh1, pat1, dog1].filter(Boolean).length + fc.size; $('#toggleF').textContent = nf ? `Filters · ${nf}` : 'Filters ▾'; $('#toggleF').classList.toggle('on', !!nf); }
   $('#bClear').disabled = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
@@ -649,6 +664,8 @@ $('#browse').addEventListener('click', (e) => {
 $('#bClear').onclick = () => { bq = ''; $('#q').value = ''; fav1 = tun1 = open1 = hh1 = pat1 = dog1 = false; fc.clear(); barea = 'any'; store.set('barea', barea); sortBy = 'best'; $('#sort').value = 'best'; renderBrowse(); };
 $('#toggleF').onclick = () => $('#filters').classList.toggle('on');
 $('#favOnly').onclick = () => { fav1 = !fav1; renderBrowse(); };
+$('#favTop').onclick = () => { fav1 = !fav1; renderBrowse(); };
+$('#compactBtn').onclick = () => { compact = !compact; store.set('compact', compact); renderBrowse(); };
 for (const id of ['#bArea', '#nArea', '#cArea', '#sArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
 $('#bArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderBrowse(); };
 $('#nArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderNight(); };
@@ -1637,3 +1654,11 @@ $('#alOpen').onclick = () => { alOpenOnly = !alOpenOnly; renderAreaView(); };
 (() => { const b = document.createElement('button'); b.id = 'toTop'; b.setAttribute('aria-label', 'Back to top'); b.textContent = '↑'; document.body.appendChild(b);
   let on = false; const upd = () => { const v = window.scrollY > 900 && !document.body.classList.contains('sheet-open'); if (v !== on) { on = v; b.classList.toggle('on', v); } };
   addEventListener('scroll', upd, { passive: true }); b.onclick = () => scrollTo({ top: 0, behavior: 'smooth' }); })();
+
+// search shortcuts: cuisine quick-picks + your recent searches (shown while the box is empty)
+(() => { const box = $('#qChips'); if (!box) return; const QUICK = ['🌮 Tacos', '🍣 Sushi', '🥞 Brunch', '🍕 Pizza', '🍔 Burgers', '🍖 BBQ', '🍜 Noodles', '🥗 Healthy'];
+  const paint = () => { const rec = store.get('recentQ', []); box.innerHTML = $('#q').value.trim() ? '' : rec.map((t) => `<button class="chip recent" data-q="${esc(t)}">🕘 ${esc(t)}</button>`).join('') + QUICK.map((t) => `<button class="chip" data-q="${esc(t.split(' ').slice(1).join(' '))}">${esc(t)}</button>`).join(''); };
+  const remember = () => { const t = $('#q').value.trim(); if (t.length < 3) return; const rec = [t, ...store.get('recentQ', []).filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 4); store.set('recentQ', rec); };
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; $('#q').value = bq = b.dataset.q; remember(); renderBrowse(); paint(); });
+  $('#q').addEventListener('input', paint); $('#q').addEventListener('change', () => { remember(); paint(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { remember(); e.target.blur(); } });
+  paint(); })();
