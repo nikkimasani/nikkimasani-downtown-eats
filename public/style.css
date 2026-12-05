@@ -926,3 +926,11 @@ body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(20px,6vw,24px)
 .fmore{margin-top:6px}.fmore summary{list-style:none;cursor:pointer;font:600 13.5px Inter,system-ui,sans-serif;color:var(--muted);padding:8px 2px}
 .fmore summary::-webkit-details-marker{display:none}.fmore summary::after{content:' ▾'}.fmore[open] summary::after{content:' ▴'}
 .fmore .chips{margin-bottom:6px}
+
+/* v63: details sheet never pans sideways; body locked in place while it is open */
+html{overflow-x:hidden}
+body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.sheet,.panel{overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain}
+.panel *{max-width:100%}
+.rsv{margin:-2px 2px 10px;text-align:center;font-size:12.5px}.rsv a{color:var(--accent)}
+.rsv{grid-column:1/-1}
