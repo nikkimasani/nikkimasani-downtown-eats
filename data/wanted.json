@@ -2485,7 +2485,11 @@
 "n": "The Burger Palace",
 "k": "rest",
 "c": "Burgers",
-"a": "5214 Bellaire Blvd"
+"a": "5214 Bellaire Blvd",
+"ll": [
+29.7059,
+-95.4675
+]
 },
 {
 "n": "Spicy Girl",

@@ -554,6 +554,17 @@
    "note": "Sushi, salads, sweets and chef stations.",
    "src": "DiningOut, Houston's best buffets and all-you-can-eat",
    "url": "https://houston.diningout.com/?p=12850"
+  },
+  {
+   "n": "KPot Korean BBQ & Hot Pot",
+   "m": "KPot Korean BBQ & Hot Pot",
+   "kind": "kbbq",
+   "region": "Midtown",
+   "addr": "8845 W Loop S",
+   "prices": "Check current prices",
+   "note": "All-you-can-eat Korean BBQ and hot pot in one; opened late Nov 2026.",
+   "src": "Texas Comptroller sales-tax filing",
+   "url": "https://www.kpotrestaurants.com/"
   }
  ]
 }

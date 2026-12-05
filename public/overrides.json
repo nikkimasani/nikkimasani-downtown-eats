@@ -9402,7 +9402,8 @@
       "lng": -95.396604,
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "soon": "Coming soon · permit filed Dec 2026"
     },
     "Handies Douzo West U": {
       "street": "3908 Bellaire Blvd",
@@ -9410,7 +9411,8 @@
       "lng": -95.439872,
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
-      "checked": "2026-12-05"
+      "checked": "2026-12-05",
+      "soon": "Opening spring 2027"
     }
   }
 }
