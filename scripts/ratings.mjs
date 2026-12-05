@@ -54,7 +54,7 @@ const pins = [];
 for (const p of P) {
   const o = { ...(p.official || {}), ...(O[p.name + '|' + num(p.address)] || O[p.name] || {}) };
   if (o.status === 'closed' || o.status === 'duplicate' || o.lat == null) continue;
-  pins.push({ k: p.name + '|' + num(p.address), name: p.name, address: p.address || 'Houston, TX', lat: +o.lat, lng: +o.lng });
+  pins.push({ k: p.name + '|' + num(p.address), name: p.name, address: p.address || 'Houston, TX', lat: +o.lat, lng: +o.lng, imported: !p.official });
 }
 // 1. match new pins to Google place IDs (closest same-name result within 250 m)
 let matched = 0, missed = 0;
@@ -72,15 +72,51 @@ for (const p of pins.filter((x) => !(x.k in IDS.ids)).slice(0, MAX_MATCH)) {
   best ? matched++ : missed++;
   await sleep(60);
 }
+// 1b. second, looser try for the ones that found no confident match: name only, wider area, accepts partial names,
+//     or a lone food/drink place at that exact address. Tried once (IDS.loose[k]).
+IDS.loose ||= {};
+const FOODTY = /restaurant|bar|pub|cafe|coffee|bakery|food|night_club|brewery|winery|meal|pizza|diner|steak|sushi|ice_cream|dessert|deli|taco|burger|barbecue|brunch/;
+let loose = 0;
+for (const p of pins.filter((x) => IDS.ids[x.k] === null && !IDS.loose[x.k]).slice(0, MAX_MATCH)) {
+  IDS.loose[p.k] = 1;
+  const j = await call('https://places.googleapis.com/v1/places:searchText', {
+    textQuery: `${p.name} Houston TX`, maxResultCount: 8,
+    locationBias: { circle: { center: { latitude: p.lat, longitude: p.lng }, radius: 700 } },
+  }, 'places.id,places.displayName,places.location,places.types');
+  if (!j) continue;
+  const want = norm(p.name), w0 = (want.match(/[a-z0-9]{4,}/g) || [])[0] || want;
+  const c = (j.places || []).map((g) => ({ g, d: dist(p, { lat: g.location.latitude, lng: g.location.longitude }), n: norm(g.displayName && g.displayName.text) }))
+    .filter((x) => x.d < 450 && x.n && (x.g.types || []).some((t) => FOODTY.test(t)) && (x.n.includes(want) || want.includes(x.n) || x.n.slice(0, 4) === want.slice(0, 4) || (w0.length >= 4 && x.n.includes(w0))))
+    .sort((a, b) => a.d - b.d)[0];
+  if (c) { IDS.ids[p.k] = c.g.id; loose++; }
+  await sleep(60);
+}
 IDS.updated = new Date().toISOString();
 fs.writeFileSync('data/google-place-ids.json', JSON.stringify(IDS));
-// 2. refresh ratings, oldest first
-const todo = pins.filter((p) => IDS.ids[p.k]).sort((a, b) => (((OUT.spots[a.k] || {}).h ? '1' : '0') + ((OUT.spots[a.k] || {}).at || '')).localeCompare(((OUT.spots[b.k] || {}).h ? '1' : '0') + ((OUT.spots[b.k] || {}).at || ''))).slice(0, MAX_DETAILS);
+// 2a. what kind of place is it? (Pro-level fields only: free within Google's monthly allowance)
+const MAX_TYPES = +process.env.MAX_TYPES || 4000;
+let typed = 0;
+for (const p of pins.filter((x) => IDS.ids[x.k] && !(OUT.spots[x.k] || {}).t).slice(0, MAX_TYPES)) {
+  const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'primaryType,types,businessStatus');
+  if (!j) continue;
+  const o = (OUT.spots[p.k] ||= { u: '', at: '' });
+  o.t = j.primaryType || ''; o.ty = (j.types || []).filter((t) => FOODTY.test(t) || /store|market|lodging|movie|gym/.test(t)).slice(0, 8);
+  if (j.businessStatus === 'CLOSED_PERMANENTLY') (OUT.closed ||= {})[p.k] = new Date().toISOString().slice(0, 10);
+  typed++; await sleep(25);
+}
+// 2b. ratings, hours, price, phone, website (Enterprise level: billed past 1,000 a month). Never-fetched first, then
+//     places added from permit lists (no real price yet), then oldest.
+const rank = (p) => { const o = OUT.spots[p.k] || {}; return (o.p == null && o.pz == null && (p.imported || !o.at) ? '0' : !o.at ? '1' : '2') + (o.at || ''); };
+const todo = pins.filter((p) => IDS.ids[p.k]).sort((a, b) => rank(a).localeCompare(rank(b))).slice(0, MAX_DETAILS);
+const PL = { PRICE_LEVEL_FREE: 0, PRICE_LEVEL_INEXPENSIVE: 1, PRICE_LEVEL_MODERATE: 2, PRICE_LEVEL_EXPENSIVE: 3, PRICE_LEVEL_VERY_EXPENSIVE: 4 };
 let got = 0;
 for (const p of todo) {
-  const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'rating,userRatingCount,googleMapsUri,businessStatus,regularOpeningHours.weekdayDescriptions');
+  const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'rating,userRatingCount,googleMapsUri,businessStatus,regularOpeningHours.weekdayDescriptions,priceLevel,websiteUri,nationalPhoneNumber');
   if (!j) continue;
-  if (j.rating || j.regularOpeningHours) { OUT.spots[p.k] = { ...(j.rating ? { r: j.rating, n: j.userRatingCount || 0 } : {}), u: j.googleMapsUri || '', at: new Date().toISOString().slice(0, 10), ...(hoursText(j.regularOpeningHours) ? { h: hoursText(j.regularOpeningHours) } : {}) }; got++; }
+  const prev = OUT.spots[p.k] || {};
+  OUT.spots[p.k] = { ...prev, ...(j.rating ? { r: j.rating, n: j.userRatingCount || 0 } : {}), u: j.googleMapsUri || prev.u || '', at: new Date().toISOString().slice(0, 10),
+    ...(hoursText(j.regularOpeningHours) ? { h: hoursText(j.regularOpeningHours) } : {}), ...(PL[j.priceLevel] != null ? { p: PL[j.priceLevel] } : { pz: 1 }), ...(j.websiteUri ? { w: j.websiteUri } : {}), ...(j.nationalPhoneNumber ? { ph: j.nationalPhoneNumber } : {}) };
+  got++;
   if (j.businessStatus === 'CLOSED_PERMANENTLY') (OUT.closed ||= {})[p.k] = new Date().toISOString().slice(0, 10);
   await sleep(40);
 }
@@ -89,4 +125,4 @@ for (const k of Object.keys(OUT.spots)) if (!live.has(k)) delete OUT.spots[k];
 OUT.updated = new Date().toISOString().slice(0, 10);
 OUT.src = 'Google';
 fs.writeFileSync('public/ratings.json', JSON.stringify(OUT));
-console.log(`pins ${pins.length} · newly matched ${matched} · no match ${missed} · ratings refreshed ${got} · rated total ${Object.keys(OUT.spots).length} · Google says closed ${Object.keys(OUT.closed || {}).length}`);
+console.log(`pins ${pins.length} · looser matches ${loose} · types read ${typed} · newly matched ${matched} · no match ${missed} · ratings refreshed ${got} · rated total ${Object.keys(OUT.spots).length} · Google says closed ${Object.keys(OUT.closed || {}).length}`);
