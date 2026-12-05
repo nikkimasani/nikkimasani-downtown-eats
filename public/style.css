@@ -821,3 +821,11 @@ h3.sec{font:700 18px Fraunces,serif;margin:0 0 10px}
 .card.rolled .try{color:var(--muted);font-size:13px;margin:6px 0 0}
 /* v45: easier-to-find locate button */
 .zoombox .locbtn{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 0 var(--press)}
+
+/* steadier scrolling on phones: no background page scroll under the details sheet, no blur layer on the tab bar */
+html,body{overscroll-behavior-y:contain}
+body.sheet-open{overflow:hidden}
+.sheet{overscroll-behavior:contain;touch-action:pan-y}
+.sheet .panel{overscroll-behavior:contain;max-height:88vh;max-height:88dvh;-webkit-overflow-scrolling:touch}
+.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg);transform:translateZ(0)}
+.ds-act.wide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px;padding:11px 8px}

@@ -1,4 +1,4 @@
-const APP_V = 'de-v48';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v49';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -277,6 +277,7 @@ const G_LABEL = { restaurant: '', bar_and_grill: 'Bar & Grill', steak_house: 'St
 const gLabel = (t) => (t in G_LABEL ? G_LABEL[t] : t.replace(/_restaurant$/, '').split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
 const BARISH_T = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy|brew)/i, GENERIC_T = /^(restaurant|bar|cafe|café|lounge|coffee|pub|)$/i;
 const GENERIC_NOTE = /mixed-beverage|permit\)?\.?$|^from openstreetmap|^on the downtown houston bars|^[\w &'’-]{1,30} restaurant\.$|^(bar|pub|lounge|cocktails|coffee|sports bar|wine bar|nightclub|bar & lounge|cafe|café|restaurant|deli|bakery|food truck|brewery)\.?$/i;
+const canReserve = (r) => (r.kind === 'rest' || r.kind === 'pubfood' || (!r.kind && r.food)) && r.kind !== 'cafe' && (r.price || 2) >= 2 && !/coffee|cafe|café|bakery|deli|food truck|fast|counter|juice|donut|ice cream/i.test(r.type || '');
 const hsh = (s) => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 function blurb(r) {
   const c = GENERIC_T.test((r.type || '').trim()) ? '' : r.type.trim(), lc = (r.type || '').toLowerCase(), n = (a) => a[hsh(r.name) % a.length];
@@ -775,7 +776,8 @@ function openSheet(id, from = null) {
     <button class="ds-act main" id="sNav">${r.beyond ? '<span>🚗</span>Directions' : '<span>🧭</span>Walk there'}</button>
     ${tel ? `<a class="ds-act" href="tel:${esc(tel)}"><span>📞</span>Call</a>` : r.website ? `<a class="ds-act" href="${esc(r.website)}" target="_blank" rel="noopener"><span>🌐</span>Website</a>` : `<a class="ds-act" href="${N.apple}" target="_blank" rel="noopener"><span>🗺️</span>Maps</a>`}
     <a class="ds-act" href="${esc(L.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>
-    <button class="ds-act" id="sPov"><span>🧍</span>Street view</button>
+    <a class="ds-act" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}&travelmode=${r.beyond ? 'driving' : 'walking'}" target="_blank" rel="noopener"><span>🗺️</span>Maps</a>
+    ${canReserve(r) ? `<a class="ds-act wide" href="https://www.google.com/search?q=${encodeURIComponent(r.name + ' Houston reserve a table')}" target="_blank" rel="noopener"><span>🍽️</span>Reserve a table</a>` : ''}
   </div>
 
   <div class="ds-card">
@@ -812,7 +814,7 @@ function openSheet(id, from = null) {
     ${r.url ? ext(r.url, 'Downtown Houston listing', '🏙️') : ''}
   </details>
   <p class="disclaim">${r.extraSource ? (/^https?:\/\//.test(r.extraSource) ? `Not in the Downtown Houston directory — added from <a href="${esc(r.extraSource)}" target="_blank" rel="noopener">${esc(hostOf(r.extraSource))}</a>. ` : `Not in the Downtown Houston directory — added from ${esc(r.extraSource)}. `) : ''}Hours, phone and website come from the Downtown Houston directory (refreshed daily${META.refreshed ? ', last ' + new Date(META.refreshed).toLocaleDateString() : ''}). Descriptions are Claude's.</p>`;
-  $('#sheet').classList.add('on');
+  $('#sheet').classList.add('on'); document.body.classList.add('sheet-open');
   $('#cls').onclick = closeSheet;
   $('#sBack').onclick = () => (from ? listSheet(from.places, from.title, from.walk) : closeSheet());
   $('#sheet').scrollTop = 0; $('#panel').scrollTop = 0;
@@ -822,7 +824,6 @@ function openSheet(id, from = null) {
   $('#sMap').onclick = (e) => { e.preventDefault(); if (r.beyond) { window.open(links(r).maps, '_blank', 'noopener'); return; } closeSheet(); show('map'); if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); city?.setPick(r.id); };
   if (!PARK) loadParking().then(() => { const el = $('#sPark'); if (el && DATA[id] === r) el.innerHTML = parkText(r); });
   $('#sNav').onclick = () => { if (r.beyond) { walkTo(r); return; } closeSheet(); if (povCtl) { const sp = city.spotForPlace(r.id); if (!sp) return; if (!(city.user?.inside && !city.user.virtual)) { const w = povCtl.where(); city.user = { x: w.x, y: w.y, inside: true, acc: 5, heading: null, virtual: true }; } city.startNav({ x: sp.x, y: sp.y, label: r.name, tunnel: !!r.tunnel, id: r.id, lat: r.lat, lng: r.lng }); toast('🧭 Follow the arrows on the sidewalk'); return; } walkTo(r); };
-  $('#sPov').onclick = () => { closeSheet(); if (povCtl) { povCtl.close(); setTimeout(() => openStreetView(r), 50); return; } show('map'); if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); openStreetView(r); };
   if (ASK) { const b = $('#sAsk'); b.style.display = 'block'; b.onclick = () => aboutPlace(r); }
 }
 let listCtx = null;
@@ -831,9 +832,9 @@ function listSheet(places, title, walk) {
   $('#panel').innerHTML = `<div class="sheet-top"><button class="backbtn" id="lBack">‹ Back to map</button><button class="close" id="cls">×</button></div><h2>${esc(title)}</h2><p class="meta">${places.length} spots ${walk ? 'within about a block — closest first' : 'here' + (places[0].tunnel ? ' · underground' : '')}</p>
   ${!walk && places.length >= 3 ? `<div class="hallplan" aria-label="Stalls inside">${places.map((r) => { const o = openLabel(r); return `<button class="stall ${o.known ? (o.open ? 'open' : 'shut') : ''}" data-open="${r.id}" style="--tc:${styleFor(r).color || '#888'}"><span>${styleFor(r).emoji}</span><b>${esc(r.name.replace(/ at .*$| @ .*$/, ''))}</b></button>`; }).join('')}</div><p class="meta" style="margin:6px 0 10px">Stalls inside — green dot means open now. Layout is a guide, not to scale.</p>` : ''}
   ${places.map((r) => { const o = openLabel(r); return `<div class="list-item" data-open="${r.id}"><div><b>${styleFor(r).emoji} ${esc(r.name)}</b><div class="meta">${$$(r.price)} · ${esc(r.type)}${walk ? ` · ${r.tunnel ? '🚇 tunnel · ' : ''}~${walk.get(r.id)} min walk` : ''}</div></div><span class="tag ${o.known ? (o.open ? 'open' : 'closed') : ''}">${esc(o.known ? (o.open ? 'Open' : 'Closed') : '—')}</span></div>`; }).join('')}`;
-  $('#sheet').classList.add('on'); $('#cls').onclick = closeSheet; $('#lBack').onclick = closeSheet; $('#panel').scrollTop = 0;
+  $('#sheet').classList.add('on'); document.body.classList.add('sheet-open'); $('#cls').onclick = closeSheet; $('#lBack').onclick = closeSheet; $('#panel').scrollTop = 0;
 }
-function closeSheet() { $('#sheet').classList.remove('on'); }
+function closeSheet() { $('#sheet').classList.remove('on'); document.body.classList.remove('sheet-open'); }
 // happy-hour reminders: a notification 15 minutes before it starts (while the app is open), plus a toast
 function nextHH(r, from = new Date()) {
   const h = hhFor(r); if (!h) return null; const clean = h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, '');
@@ -1369,7 +1370,7 @@ async function openStreetView(r) {
       onClose: (p) => { if (city.user?.virtual) { city.stopNav(); city.user = null; if (USER) city.setUser(USER); } povCtl = null; document.body.classList.remove('in-pov'); city.zoomTo(p.x, p.y, Math.max(city.v.s, 1.1)); } });
   } catch (e) { console.warn(e); toast('Street view needs WebGL, which this browser has turned off'); povCtl = null; document.body.classList.remove('in-pov'); }
 }
-$('#povBtn').onclick = () => openStreetView(null); window._pov = openStreetView; window._povc = () => povCtl;
+$('#povBtn')?.addEventListener('click', () => openStreetView(null)); window._pov = openStreetView; window._povc = () => povCtl;
 $('#walkView').onclick = () => toggleWalk();
 const milesFromDowntown = () => { if (!USER) return '?'; const dy = (USER.lat - 29.7575) * 110850, dx = (USER.lng + 95.364) * 96680; return (Math.hypot(dx, dy) / 1609).toFixed(1); };
 function walkTo(r) {
