@@ -331,7 +331,9 @@
       "source": "https://joinpearl.co/restaurants/houston/buena-vista-cuban-cafe",
       "checked": "2026-11-23",
       "notInDirectory": true,
-      "hours": "Mon 11am–6pm, Tue–Sat 11am–9pm, Sun 11am–6pm"
+      "hours": "Mon 11am–6pm, Tue–Sat 11am–9pm, Sun 11am–6pm",
+      "lat": 29.759644,
+      "lng": -95.364957
     },
     "Buried Seeds Wine Bar": {
       "lat": 29.76858,
@@ -743,7 +745,9 @@
     "Guadalajara": {
       "hours": "Mon 11am–2pm, Tue–Thu 11am–9pm, Fri 11am–10pm, Sat 4pm–10pm",
       "source": "https://opentable.co.uk/r/guadalajara-del-centro-houston",
-      "checked": "2026-11-23"
+      "checked": "2026-11-23",
+      "status": "duplicate",
+      "dupeNote": "same place as another listing at this address"
     },
     "The District7 Restaurant": {
       "hours": "Mon–Wed 10:30am–9pm, Thu–Sat 10:30am–10pm, Sun 10am–9pm",
@@ -2343,7 +2347,9 @@
       "lng": -95.365543,
       "source": "US Census geocoder",
       "checked": "2026-11-26",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "duplicate",
+      "dupeNote": "same place as another listing at this address"
     },
     "Beez Kneez": {
       "street": "1015 W 19th St",
@@ -8753,7 +8759,9 @@
       "lng": -95.37545,
       "source": "US Census geocoder",
       "checked": "2026-11-28",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "duplicate",
+      "dupeNote": "same place as another listing at this address"
     },
     "Onion Creek": {
       "street": "3106 White Oak Dr",
@@ -8768,8 +8776,10 @@
       "lat": 29.746236,
       "lng": -95.37589,
       "source": "US Census geocoder",
-      "checked": "2026-11-28",
-      "notInDirectory": true
+      "checked": "2026-12-05",
+      "notInDirectory": true,
+      "status": "closed",
+      "closedWhy": "Texas Comptroller: out of business Nov 2025; liquor filings stopped"
     },
     "GEN Korean BBQ House Midtown": {
       "street": "3201 Louisiana St",
@@ -8897,7 +8907,9 @@
       "lng": -95.375038,
       "source": "US Census geocoder",
       "checked": "2026-11-29",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "duplicate",
+      "dupeNote": "renamed Warehouse Live Midtown (Dec 2023), listed separately"
     },
     "Bar 9 Rooftop Lounge": {
       "street": "6633 Travis St",
@@ -8971,9 +8983,7 @@
       "source": "CultureMap (Nov 4, 2026) and the hotel",
       "checked": "2026-11-30",
       "notInDirectory": true,
-      "hours": "Daily 11am–10pm",
-      "soon": "Opens Tue, Dec 1",
-      "soonUntil": "2026-12-01"
+      "hours": "Daily 11am–10pm"
     },
     "Main Kitchen & 806 Lounge": {
       "rename": "The Foundry",
@@ -8995,7 +9005,9 @@
       "lng": -95.424781,
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
-      "checked": "2026-12-03"
+      "checked": "2026-12-05",
+      "status": "closed",
+      "closedWhy": "Texas Comptroller: out of business Oct 2024; liquor filings stopped"
     },
     "Almost Famous": {
       "street": "807 W 19th St",
@@ -9363,6 +9375,10 @@
       "notInDirectory": true,
       "checked": "2026-12-04",
       "soon": "Coming soon · no date yet"
+    },
+    "Pappas BBQ": {
+      "status": "duplicate",
+      "dupeNote": "same place as another listing at this address"
     }
   }
 }

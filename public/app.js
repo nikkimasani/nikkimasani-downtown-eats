@@ -1317,7 +1317,15 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
       const cats = (p.official && p.official.cats) || {};
       return { ...p, ...(o.rename ? { name: o.rename, note: o.note || p.note } : {}), id: i, status: o.status || null, movedTo: o.movedTo || null, bar: !!cats.bar || /\b(bar|pub|lounge|saloon|tavern|brew|nightclub|wine bar)\b/i.test(p.type || ''), hhListed: !!cats.hh, lateListed: !!cats.late, cuisines: p.cuisines || [], meals: p.meals || [], vibes: p.vibes || [], lat: o.lat, lng: o.lng, hours: o.hours, phone: o.phone, website: o.website, instagram: o.instagram, facebook: o.facebook, url: o.url, venue: o.venue && !/^(suite|unit|#|\()/i.test(String(o.venue).trim()) ? String(o.venue).replace(/ Houston$/, '').trim() : null, corrected: o.corrected, aliases: o.aliases || [], extraSource: o.extraSource, popup: o.popup || null, soon: (o.soon && !(o.soonUntil && new Date().toISOString().slice(0, 10) >= o.soonUntil)) ? o.soon : null };
     });
-    DATA = DATA.filter((r) => r.status !== 'closed' && popupOn(r) !== false).map((r, i) => ({ ...r, id: i }));
+    DATA = DATA.filter((r) => r.status !== 'closed' && r.status !== 'duplicate' && popupOn(r) !== false);
+    { // the same place listed twice (same name and street number, from two sources): keep the fuller listing
+      const key = (r) => r.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '') + '|' + ((r.address || '').match(/^\d+/) || [''])[0];
+      const best = new Map(); for (const r of DATA) { const k = key(r), b = best.get(k); if (!b || (r.note || '').length + (r.hours ? 50 : 0) > (b.note || '').length + (b.hours ? 50 : 0)) best.set(k, r); }
+      DATA = DATA.filter((r) => best.get(key(r)) === r);
+    }
+    // filler descriptions from the map data ("From OpenStreetMap.", "Bar.", "Pizza restaurant.") say nothing: hide them
+    for (const r of DATA) if (/^(from openstreetmap\.|[\w &'’-]{1,30} restaurant\.|(bar|pub|lounge|cocktails|coffee|sports bar|wine bar|nightclub|bar & lounge|cafe|café|restaurant|deli|bakery|food truck|brewery)\.)$/i.test((r.note || '').trim())) r.note = '';
+    DATA = DATA.map((r, i) => ({ ...r, id: i }));
     loadSteak().then(() => { if ($('#v-night').classList.contains('on')) renderNight(); });
     for (const r of DATA) if (HFIX[r.name]) { r.hours = HFIX[r.name]; r.corrected = 'your fix'; }   // fixes you chose in the hours review   // closed for good: drop, then renumber
     { const od = await odP; if (od) { const S = (k) => new Set(od[k] || []); const P = S('patio'), R = S('rooftop'), D = S('dog');
