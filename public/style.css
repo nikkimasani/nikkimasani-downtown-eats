@@ -868,3 +868,15 @@ html,body{overflow-x:clip;max-width:100%;touch-action:pan-y}
 header#top.brandbar h1{grid-area:title;font-size:clamp(24px,7.2vw,30px) !important;white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.05}
 .brand-tag{grid-area:tag;margin:0;white-space:nowrap}
 .brand-btns{grid-area:btns;justify-self:end}
+
+/* v57: compact home roll card + clearer active tab */
+.hello h2{font-size:26px;margin:2px 0 2px}.hello .sub{margin:0 0 10px}
+.rollbox{padding:12px;margin-bottom:16px;box-shadow:0 4px 0 var(--line)}
+.rollbox .reel{--sh:54px;gap:8px;padding:6px;margin:0 0 10px;border-radius:16px}
+.rollbox .seg{margin:0 0 10px;padding:3px}
+.rollbox .seg button{padding:5px 2px 4px;font-size:11px}
+.rollbox .seg button span{font-size:16px}
+.rollbox .btn.big{padding:11px 14px;font-size:17px}
+.tabs button{position:relative}
+.tabs button.on{font-weight:800;background:var(--soft)}
+.tabs button.on::before{content:"";position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
