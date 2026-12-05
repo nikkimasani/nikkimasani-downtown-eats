@@ -1,4 +1,4 @@
-const APP_V = 'de-v47';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v48';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -30,7 +30,7 @@ const MOODS = [
   { k: 'sports', e: '⚾', l: 'Game day' }, { k: 'veg', e: '🌱', l: 'Veg-friendly' }];
 const MEALS = ['Any', 'Breakfast', 'Brunch', 'Lunch', 'Dinner', 'Happy Hour', 'Late Night'];
 const BUDGET = [{ k: 0, l: 'Any' }, { k: 1, l: 'Under $15' }, { k: 2, l: 'Under $30' }, { k: 3, l: 'Under $60' }];
-const EXTRAS = [{ k: 'open', l: '🟢 Open now' }, { k: 'tunnel', l: '🚇 In the tunnels' }, { k: 'street', l: '🏙️ Street level' }, { k: 'Patio', l: '☀️ Patio' }, { k: 'Rooftop', l: '🏙️ Rooftop' }, { k: 'Pet Friendly', l: '🐶 Dog friendly' }, { k: 'Food Hall', l: '🏛️ Food hall' }, { k: 'Full Service', l: '🍽️ Sit-down' }, { k: 'notfav', l: '🆕 Somewhere new' }];
+const EXTRAS = [{ k: 'open', l: '🟢 Open now' }, { k: 'tunnel', l: '🚇 In the tunnels' }, { k: 'street', l: '🏙️ Street level' }, { k: 'Patio', l: '☀️ Patio' }, { k: 'Rooftop', l: '🏙️ Rooftop' }, { k: 'Pet Friendly', l: '🐶 Dog friendly' }, { k: 'Food Hall', l: '🏛️ Food hall' }, { k: 'Full Service', l: '🍽️ Sit-down' }, { k: 'notfav', l: '🆕 Somewhere new' }, { k: 'nohours', l: '🕒 Missing hours' }];
 // neighbourhoods, as lat/lng boxes [south, west, north, east]; the first box a spot falls in wins
 const AREAS = [
   { k: 'downtown', l: 'Central downtown', e: '🏙️', b: [29.7480, -95.3745, 29.7672, -95.3580] },
@@ -156,6 +156,7 @@ function matches(r, opt = {}) {
     if (x === 'tunnel') { if (!r.tunnel) return false; }
     else if (x === 'street') { if (r.tunnel) return false; }
     else if (x === 'open') { if (opt.date === undefined && isOpen(r) === false) return false; }
+    else if (x === 'nohours') { if (r.hours) return false; }
     else if (x === 'notfav') { if (favs.has(r.name) || visits[r.name]) return false; }
     else if (!r.meals.includes(x)) return false;
   }
@@ -175,7 +176,8 @@ function timeFit(r, d = new Date()) {
   return has('Late Night') || openLate(r) ? 1 : -0.3;
 }
 let WX = null;   // { temp °F, rain mm, code } for downtown Houston, from Open-Meteo
-const wxBad = () => WX && (WX.rain > 0.1 || WX.code >= 51 || WX.temp >= 93 || WX.temp <= 45);
+const wxWet = () => WX && (WX.rain > 0.1 || WX.code >= 51 || WX.recent >= 0.5 || WX.soon >= 0.5);   // raining, rained in the last 12 h (wet seats), or about to
+const wxBad = () => WX && (wxWet() || WX.temp >= 93 || WX.temp <= 45);
 const wxNice = () => WX && !wxBad() && WX.temp >= 62 && WX.temp <= 86;
 const weatherFit = (r) => !WX ? 0 : wxBad() ? (r.tunnel ? 1 : 0) - (isPatio(r) ? 0.8 : 0) : wxNice() && isPatio(r) ? 0.8 : 0;
 const gameLive = (e, d = new Date()) => { const t = Date.parse(e.start); return d.getTime() >= t && d.getTime() < t + 2.75 * 3600e3; };   // an NBA/MLB game runs about 2.5–3 hours
@@ -188,14 +190,17 @@ function eventLine(d = new Date()) {   // a home game today: warn about crowds a
 function wxLine() {
   if (!WX) return ''; const t = Math.round(WX.temp);
   if (WX.rain > 0.1 || WX.code >= 51) return `☔ ${t}° and wet — tunnel spots first, patios skipped`;
+  if (WX.soon >= 0.5) return `🌦️ ${t}° — rain on the way, patios skipped`;
+  if (WX.recent >= 0.5) return `🌧️ ${t}° — rained earlier, patios are probably wet, so they're skipped`;
   if (WX.temp >= 93) return `🥵 ${t}° — air-conditioned and tunnel spots first`;
   if (WX.temp <= 45) return `🧥 ${t}° — staying indoors, tunnel spots first`;
   if (wxNice()) return `☀️ ${t}° — patio weather, patios get a boost`;
   return `🌤️ ${t}° downtown`;
 }
 async function loadWeather() {
-  try { const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=29.76&longitude=-95.37&current=temperature_2m,precipitation,weather_code&temperature_unit=fahrenheit')).json();
-    WX = { temp: j.current.temperature_2m, rain: j.current.precipitation, code: j.current.weather_code }; renderPick(); if ($('#v-home')?.classList.contains('on')) renderHome(); if (city) { city.preferTunnel = wxBad(); city.weather = WX; } } catch (e) {}
+  try { const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=29.76&longitude=-95.37&current=temperature_2m,precipitation,weather_code&hourly=precipitation&past_hours=12&forecast_hours=3&temperature_unit=fahrenheit')).json();
+    const hp = j.hourly?.precipitation || [], hi = (j.hourly?.time || []).findIndex((x) => x >= j.current.time), cut = hi < 0 ? Math.max(0, hp.length - 3) : hi, sum = (a) => a.reduce((x, y) => x + (y || 0), 0);
+    WX = { temp: j.current.temperature_2m, rain: j.current.precipitation, code: j.current.weather_code, recent: sum(hp.slice(0, cut)), soon: sum(hp.slice(cut)) }; renderPick(); if ($('#v-home')?.classList.contains('on')) renderHome(); if (city) { city.preferTunnel = wxBad(); city.weather = WX; } } catch (e) {}
 }
 // what you've eaten lately: skip repeats, nudge toward what you haven't had in a while
 let LOG = store.get('log', []);   // [{ n: name, t: ms, c: cuisine type, $: spent }]
@@ -258,7 +263,7 @@ function weightedPick(list, avoid = new Set()) {
 
 // ---------- cards ----------
 // Google ratings (scripts/ratings.mjs, refreshed monthly); shown with Google attribution
-let RATE = {};
+let RATE = {}, SITEH = {};
 const rateRaw = (r) => RATE[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]] || null;
 const rateFor = (r) => { const g = rateRaw(r); return g && g.r ? g : null; };
 const fmtN = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n));
@@ -315,6 +320,8 @@ function refreshKinds() {
         const L = gLabel(t); if (L && GENERIC_T.test(r.type0.trim()) && r.kind) r.type = L;
       }
     }
+    { const sh = SITEH[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]]; if (sh?.h && !r.hours) { r.hours = sh.h; r.hoursFrom = 'their website'; } }
+    if (HFIX[r.name]) { r.hours = HFIX[r.name]; r.corrected = 'your fix'; }
     if (r.kind === 'rest' && !r.hasBar) r.hasBar = !!r.bar || /full bar/i.test(r.note0);
     // meals vs. drinks, night map
     const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
@@ -773,7 +780,7 @@ function openSheet(id, from = null) {
 
   <div class="ds-card">
     <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
-    <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected ? ' · from the restaurant' : r.hoursFrom ? ' · from Google' : ''}</div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
+    <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected === 'your fix' ? ' · added by you' : r.corrected ? ' · from the restaurant' : r.hoursFrom ? ' · from ' + r.hoursFrom : ''}</div><div class="hedit"><button class="linkbtn" data-hedit="${r.id}" style="font-size:12.5px;margin-top:3px">✏️ ${r.hours ? 'Edit hours' : 'Add hours'}</button></div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
     <div class="ds-row"><span>⭐</span><div><b>Reviews</b>${rateFor(r) ? `<div class="meta">★ ${rateFor(r).r.toFixed(1)} from ${rateFor(r).n.toLocaleString()} reviews on Google</div>` : ''}<div class="revlinks"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Read reviews on Google ›</a></div></div></div>
     <div class="ds-row"><span>🅿️</span><div><b>Parking</b><div class="meta" id="sPark">${parkText(r) ?? 'Looking for nearby lots…'}</div><a class="meta" href="https://www.google.com/maps/search/${encodeURIComponent('parking near ' + r.address)}" target="_blank" rel="noopener">Find parking nearby ›</a></div></div>
     ${r.phone ? `<div class="ds-row"><span>📞</span><div><a href="tel:${esc(tel)}">${esc(r.phone)}</a></div></div>` : ''}
@@ -852,6 +859,13 @@ function fixHours(r, useSite) {
 $('#sheet').onclick = (e) => {
   const rm = e.target.closest('[data-remind]'); if (rm) { remindHH(DATA[+rm.dataset.remind]); return; }
   const of = e.target.closest('[data-office]'); if (of) { const r = DATA[+of.dataset.office]; OFFICE = { name: r.venue || r.address.replace(', Houston, TX', ''), lat: r.lat, lng: r.lng }; store.set('office', OFFICE); toast('🏢 Walk times now start from ' + OFFICE.name); renderPick(); return; }
+  const he = e.target.closest('[data-hedit]'); if (he) { const r = DATA[+he.dataset.hedit], box = he.parentElement;
+    box.innerHTML = `<input class="hin" id="hin" value="${esc(r.hours || '')}" placeholder="Mon-Fri 11am-10pm, Sat-Sun 10am-11pm" autocomplete="off" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit"><div class="meta" style="margin-top:4px">Days and times, like “Mon-Thu 11am-9pm, Fri-Sat 11am-11pm”. Leave a day out if closed.</div><div class="row" style="margin-top:6px"><button class="btn sm" data-hsave="${r.id}">Save hours</button><button class="btn ghost sm" data-hcancel="${r.id}">Cancel</button></div>`; box.querySelector('input').focus(); return; }
+  const hs = e.target.closest('[data-hsave]'); if (hs) { const r = DATA[+hs.dataset.hsave], v = ($('#hin').value || '').trim();
+    if (!v) { delete HFIX[r.name]; store.set('hoursFix', HFIX); toast('Removed your hours'); openSheet(r.id, sheetFrom); return; }
+    if (!openState(v).known) { toast('Couldn’t read that — try “Mon-Fri 11am-10pm, Sat 10am-11pm”'); return; }
+    HFIX[r.name] = v; r.hours = v; r.corrected = 'your fix'; store.set('hoursFix', HFIX); save(); toast('✅ Hours saved'); _serves.clear?.(); renderPick(); openSheet(r.id, sheetFrom); return; }
+  const hc = e.target.closest('[data-hcancel]'); if (hc) { openSheet(+hc.dataset.hcancel, sheetFrom); return; }
   const hf = e.target.closest('[data-hfix]'), hk = e.target.closest('[data-hkeep]');
   if (hf || hk) { const r = DATA[+(hf || hk).dataset[hf ? 'hfix' : 'hkeep']]; fixHours(r, !!hf); openSheet(r.id, sheetFrom); return; } if (e.target.id === 'sheet') closeSheet(); const li = e.target.closest('.list-item'); if (li) openSheet(+li.dataset.open, listCtx); };
 // sheet "Back" returns to the same list (with walking times if it came from a corner search)
@@ -1475,6 +1489,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
       refreshKinds();
       _serves.clear?.(); renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); if ($('#v-home').classList.contains('on')) renderHome();
     }).catch(() => {});
+    fetch(/pages\.dev$/.test(location.hostname) ? 'https://downtown-eats-nine.vercel.app/site-hours.json' : 'site-hours.json').then((x) => x.json()).then((j) => { SITEH = j.spots || {}; refreshKinds(); _serves.clear?.(); renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
     fetch('events.json').then((r) => r.json()).then((j) => { EVENTS = j.events || []; city?.setEvents(EVENTS); renderGameChip(); renderPick(); }).catch(() => {});
     DATA = pj.places.map((p, i) => {
       const o = { ...(p.official || {}) };
