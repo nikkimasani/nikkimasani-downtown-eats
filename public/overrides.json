@@ -9437,6 +9437,11 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-05"
+    },
+    "1": {
+      "status": "closed",
+      "note": "Unnamed map listing (no real name), hidden.",
+      "checked": "2026-12-05"
     }
   }
 }

@@ -783,3 +783,26 @@ h3.sec{font:700 18px Fraunces,serif;margin:0 0 10px}
 #hdr.hstats{display:none !important}
 .homeacts{flex-wrap:nowrap;gap:8px}.homeacts .btn{flex:1;padding:10px 6px;font-size:13.5px;white-space:nowrap}
 .mini-card .ctile{width:34px;height:34px;font-size:19px;border-radius:10px}
+/* v42: evener home, simpler explore */
+.hello h2{font-size:27px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--chip);margin:0 0 12px}
+.seg button{border:0;background:none;color:var(--muted);font:600 11.5px Inter,system-ui,sans-serif;padding:7px 2px 6px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.seg button span{font-size:18px;line-height:1}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.reel{margin-bottom:12px}
+.card.rolled{animation:none}
+.tiles{gap:10px}
+.htile{flex-direction:row;align-items:center;gap:12px;padding:12px;min-height:72px}
+.htile .hico{flex:none;width:40px;height:40px;font-size:21px}
+.htile b{margin:0;font-size:14.5px;line-height:1.2;display:block}
+.htile small{display:block;font-size:12px;margin-top:2px}
+.htile>span:last-child{min-width:0}
+.exrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.exrow::-webkit-scrollbar{display:none}
+.exrow .chip{flex:none}
+#bClear:disabled{display:none}
+#toggleF.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.review-card{font-size:13px;padding:10px 14px;box-shadow:none;opacity:.85}
+.subtabs button{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:13.5px}
+.htile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htile small{white-space:nowrap}

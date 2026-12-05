@@ -1,4 +1,4 @@
-const APP_V = 'de-v41';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v42';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -390,45 +390,62 @@ function spinReel(el, finals, done) {
   });
 }
 function rollReveal(reel, out, r) {
-  if (!r || !out.querySelector('.card.hero')) { reel.hidden = true; return; }
+  if (!r || !out.querySelector('.card.hero, .card.rolled')) { reel.hidden = true; return; }
   reel.hidden = false; out.classList.remove('pop'); out.classList.add('pending');
   spinReel(reel, reelFinals(r), () => { out.classList.remove('pending'); void out.offsetWidth; out.classList.add('pop'); });
 }
 { const _pick = $('#pickBtn').onclick; $('#pickBtn').onclick = () => { _pick(); rollReveal($('#pickReel'), $('#pickOut'), DATA.find((x) => x.name === lastPick)); }; }
 
 // ---------- home: a calm front door with the roll and a few big doors into the app ----------
-const mealNow = (h = new Date().getHours() + new Date().getMinutes() / 60) => (h < 10.5 ? 'breakfast' : h < 15 ? 'lunch' : h < 16.5 ? 'a snack' : h < 22 ? 'dinner' : 'a late bite');
+const HMEALS = [['Breakfast', '🍳'], ['Lunch', '🥪'], ['Dinner', '🍽️'], ['Drinks', '🍹'], ['Late', '🌙']];
+const mealNow = (h = new Date().getHours() + new Date().getMinutes() / 60) => (h >= 5 && h < 10.5 ? 'Breakfast' : h >= 10.5 && h < 15 ? 'Lunch' : h >= 15 && h < 17.5 ? 'Drinks' : h >= 17.5 && h < 22 ? 'Dinner' : 'Late');
+let homeMeal = null;   // null = follow the clock
+const mealFit = (r, m) => {
+  const ms = r.meals || [];
+  if (m === 'Drinks') return !!(hhFor(r) || r.night || ms.includes('Happy Hour'));
+  if (m === 'Late') return ms.includes('Late Night');
+  if (r.food === false || !r.day) return false;
+  if (ms.length && !ms.includes(m)) return false;
+  if (!ms.length && m === 'Breakfast') return false;
+  if ((m === 'Dinner' || m === 'Lunch') && /donut|doughnut|bakery|patisserie|coffee|caf[eé]$|dessert|ice cream|gelato|juice|smoothie|boba|tea|kolache|sweets/i.test(r.type || '') && !ms.includes(m)) return false;   // a donut shop isn't dinner
+  return servesAt(r, m);
+};
 function homePick() {
-  const avoid = new Set(lastPick ? [lastPick] : []);
-  const L = FOOD.filter((r) => !r.beyond && !r.soon && isOpen(r) !== false).map((r) => [r, Math.max(0.2, 1 + (isOpen(r) ? 1 : 0) + timeFit(r) + weatherFit(r) * 0.5 + rateFit(r) + (favs.has(r.name) ? 0.6 : 0))]);
+  const m = homeMeal || mealNow(), now = m === mealNow(), avoid = new Set(lastPick ? [lastPick] : []);
+  const L = DATA.filter((r) => !r.beyond && !r.soon && mealFit(r, m) && (!now || isOpen(r) !== false))
+    .map((r) => [r, Math.max(0.2, 1 + (now && isOpen(r) ? 1 : 0) + (m === 'Drinks' && hhNow(r) ? 1 : 0) + timeFit(r) * (now ? 1 : 0) + weatherFit(r) * 0.5 + rateFit(r) + (favs.has(r.name) ? 0.6 : 0))]);
   return weightedPick(L, avoid);
+}
+function drawHomeMeal() {
+  const m = homeMeal || mealNow();
+  $('#homeMeal').innerHTML = HMEALS.map(([k, e]) => `<button role="radio" aria-checked="${k === m}" class="${k === m ? 'on' : ''}" data-hm="${k}"><span>${e}</span>${k}</button>`).join('');
+  $('#homeRollTxt').textContent = { Breakfast: 'Roll for breakfast', Lunch: 'Roll for lunch', Dinner: 'Roll for dinner', Drinks: 'Roll for drinks', Late: 'Roll for a late bite' }[m];
 }
 async function renderHome() {
   const h = new Date().getHours();
   $('#helloTxt').textContent = h < 5 ? 'Up late?' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
   $('#helloSub').textContent = (WX ? wxLine().split(' — ')[0].replace(' downtown', '') + ' · ' : '') + `${DATA.filter((r) => !r.beyond && isOpen(r)).length} places open right now`;
-  $('#homeRollTxt').textContent = 'Roll for ' + mealNow();
+  drawHomeMeal();
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
   await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday())).length;
   const T = [
-    ['pick', '🎯', 'Pick with filters', 'Mood, budget, area', '#d9481e'],
-    ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'See today’s times', '#f4a234'],
+    ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#a8432a'],
-    ['map', '🗺️', 'Map', 'Walk the blocks', '#0ca678'],
-    ['ayce', '🍣', 'All you can eat', 'Buffets & KBBQ', '#7048e8'],
-    ['coffee', '☕', 'Coffee', 'Work-friendly cafés', '#8a5a3c'],
+    ['ayce', '🍣', 'All-you-can-eat', 'Buffets, KBBQ', '#7048e8'],
+    ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
   ];
-  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c]) => `<button class="htile" data-go="${v}" style="--tc:${c}"><span class="hico">${e}</span><b>${l}</b><small>${esc(s)}</small></button>`).join('');
+  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c]) => `<button class="htile" data-go="${v}" style="--tc:${c}"><span class="hico">${e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');
   const open = ranked({ meal: 'Any' }).map(([r]) => r).filter((r) => isOpen(r) && !r.beyond).slice(0, 10);
   $('#homeStrip').innerHTML = open.map((r) => `<button class="mini-card" data-open="${r.id}">${tile(r)}<b>${esc(r.name)}</b><small>${$$(r.price)} · ${esc(r.type)}</small></button>`).join('') || '<div class="meta">Nothing open right now — try the Plan tab for later.</div>';
 }
+$('#homeMeal').onclick = (e) => { const b = e.target.closest('[data-hm]'); if (!b) return; homeMeal = b.dataset.hm; buzz(5); drawHomeMeal(); $('#homeRolled').innerHTML = ''; $('#homeReel').hidden = false; };
 $('#homeTiles').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { buzz(6); show(b.dataset.go); } };
 $('#homeStrip').onclick = (e) => { const b = e.target.closest('[data-open]'); if (b) openSheet(+b.dataset.open); };
 $('#homeRoll').onclick = () => {
   buzz([6, 30, 6]); const r = homePick(), out = $('#homeRolled');
-  if (!r) { out.innerHTML = '<div class="empty">Nothing open right now — try Plan for later.</div>'; return; }
+  if (!r) { out.innerHTML = '<div class="empty">Nothing fits that right now. Try another meal.</div>'; return; }
   lastPick = r.name;
-  out.innerHTML = card(r, true) + `<div class="row homeacts"><button class="btn ghost sm" id="hAgain">🎲 Roll again</button><button class="btn ghost sm" id="hWalk">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button><button class="btn ghost sm" id="hShare">📤 Share</button></div>`;
+  out.innerHTML = card(r, false).replace('class="card tap ', 'class="card tap rolled ') + `<div class="row homeacts"><button class="btn ghost sm" id="hAgain">🎲 Roll again</button><button class="btn ghost sm" id="hWalk">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button><button class="btn ghost sm" id="hShare">📤 Share</button></div>`;
   $('#hAgain').onclick = () => $('#homeRoll').click(); $('#hWalk').onclick = () => walkTo(r); $('#hShare').onclick = () => sharePlace(r);
   rollReveal($('#homeReel'), out, r);
 };
@@ -513,25 +530,27 @@ function didYouMean(q) {
 }
 
 // ---------- Browse ----------
-let barea = store.get('barea', 'any'), bq = '', fav1 = false, tun1 = false, open1 = false, hh1 = false, pat1 = false, dog1 = false, fc = new Set(), sortBy = 'name';
+let barea = store.get('barea', 'any'), bq = '', fav1 = false, tun1 = false, open1 = false, hh1 = false, pat1 = false, dog1 = false, fc = new Set(), sortBy = 'best';
 function renderBrowse() {
   const cuis = [...new Set(FOOD.flatMap((r) => r.cuisines))].sort();
   $('#fCuisine').innerHTML = cuis.map((c) => `<button class="chip ${fc.has(c) ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const t = bq.trim();
   const sc = new Map();
   let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || r.cuisines.some((c) => fc.has(c))) && (t ? areaOk(r, barea, true) : areaOk(r, barea)))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
-  list.sort(sortBy === 'rating' ? (a, b) => ((rateFor(b) || {}).r || 0) - ((rateFor(a) || {}).r || 0) || ((rateFor(b) || {}).n || 0) - ((rateFor(a) || {}).n || 0) : sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
+  const bestK = (r) => (isOpen(r) === true ? 3 : isOpen(r) === false ? 0 : 1.5) + rateFit(r) * 2 + (favs.has(r.name) ? 1 : 0) + (hhNow(r) ? 0.5 : 0) + (r.note && !/^[A-Z][a-z]+( [a-z]+)?\.$/.test(r.note) ? 0.6 : 0);
+  list.sort(t && sortBy === 'best' ? (a, b) => sc.get(b) - sc.get(a) || a.name.localeCompare(b.name) : sortBy === 'best' ? (a, b) => bestK(b) - bestK(a) || a.name.localeCompare(b.name) : sortBy === 'rating' ? (a, b) => ((rateFor(b) || {}).r || 0) - ((rateFor(a) || {}).r || 0) || ((rateFor(b) || {}).n || 0) - ((rateFor(a) || {}).n || 0) : sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
   $('#bCount').textContent = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : `${list.length} of ${FOOD.length} spots`;
   if (!list.length && t) {
     const sug = didYouMean(t).filter((n) => fold(n) !== fold(t));
     $('#browse').innerHTML = `<div class="empty">No exact matches for “${esc(t)}”.${sug.length ? `<div style="margin-top:10px">Did you mean ${sug.map((n) => `<button class="chip" data-sug="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}${fav1 || tun1 || open1 || hh1 || fc.size || barea !== 'any' ? '<div class="meta" style="margin-top:8px">Some filters are on — try turning them off.</div>' : ''}</div>`;
-  } else $('#browse').innerHTML = list.map((r) => card(r, false, true)).join('') || '<div class="empty">No results.</div>';
+  } else $('#browse').innerHTML = list.map((r) => card(r, false)).join('') || '<div class="empty">No results.</div>';
   const nflag = Object.keys(HCHK).length;
-  if (nflag && !t) $('#browse').insertAdjacentHTML('afterbegin', `<details class="card review-card"><summary>⚠️ ${nflag} place${nflag > 1 ? 's' : ''} show different hours on their website <span>Review</span></summary><div class="meta">Tap one to compare, then keep ours or switch to theirs.</div><div class="chips sm" style="margin-top:8px">${Object.keys(HCHK).map((n) => { const x = DATA.find((r) => r.name === n); return x ? `<button class="chip" data-review="${x.id}">${esc(n)}</button>` : ''; }).join('')}</div></details>`);
+  if (nflag && !t) $('#browse').insertAdjacentHTML('beforeend', `<details class="card review-card"><summary>⚠️ ${nflag} place${nflag > 1 ? 's' : ''} show different hours on their website <span>Review</span></summary><div class="meta">Tap one to compare, then keep ours or switch to theirs.</div><div class="chips sm" style="margin-top:8px">${Object.keys(HCHK).map((n) => { const x = DATA.find((r) => r.name === n); return x ? `<button class="chip" data-review="${x.id}">${esc(n)}</button>` : ''; }).join('')}</div></details>`);
   const stq = t && parseStreetQuery(t);
   if (stq) $('#browse').insertAdjacentHTML('afterbegin', `<div class="card corner-card"${stq.kind === 'parallel' ? '' : ' data-corner="1"'}><h3>📍 ${esc(stq.label)}</h3><div class="meta">${stq.kind === 'parallel' ? 'Pick one street from each direction, like Main & Texas.' : 'Tap to see it on the map with every spot within a block'}</div></div>`);
   if (stq && !list.length) $('#bCount').textContent = 'Street search';
   for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1], ['#patOnly', pat1], ['#dogOnly', dog1]]) $(id).classList.toggle('on', on);
+  { const nf = [fav1, tun1, hh1, pat1, dog1].filter(Boolean).length + fc.size; $('#toggleF').textContent = nf ? `Filters · ${nf}` : 'Filters ▾'; $('#toggleF').classList.toggle('on', !!nf); }
   $('#bClear').disabled = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
 }
 $('#q').oninput = (e) => { bq = e.target.value; renderBrowse(); };
@@ -539,7 +558,7 @@ $('#browse').addEventListener('click', (e) => {
   const rv = e.target.closest('[data-review]'); if (rv) { openSheet(+rv.dataset.review); return; }
   if (e.target.closest('[data-corner]')) { const q = parseStreetQuery(bq); show('map'); setTimeout(() => runFind({ st: q }), 60); return; }
   const b = e.target.closest('[data-sug]'); if (b) { $('#q').value = bq = b.dataset.sug; renderBrowse(); } });
-$('#bClear').onclick = () => { bq = ''; $('#q').value = ''; fav1 = tun1 = open1 = hh1 = pat1 = dog1 = false; fc.clear(); barea = 'any'; store.set('barea', barea); sortBy = 'name'; $('#sort').value = 'name'; renderBrowse(); };
+$('#bClear').onclick = () => { bq = ''; $('#q').value = ''; fav1 = tun1 = open1 = hh1 = pat1 = dog1 = false; fc.clear(); barea = 'any'; store.set('barea', barea); sortBy = 'best'; $('#sort').value = 'best'; renderBrowse(); };
 $('#toggleF').onclick = () => $('#filters').classList.toggle('on');
 $('#favOnly').onclick = () => { fav1 = !fav1; renderBrowse(); };
 for (const id of ['#bArea', '#nArea', '#cArea', '#sArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
@@ -682,7 +701,7 @@ function openSheet(id, from = null) {
   <div class="ds-card">
     <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
     <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected ? ' · from the restaurant' : ''}</div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
-    <div class="ds-row"><span>⭐</span><div><b>Reviews</b>${rateFor(r) ? `<div class="meta">★ ${rateFor(r).r.toFixed(1)} from ${rateFor(r).n.toLocaleString()} reviews on Google</div>` : ''}<div class="revlinks"><a href="https://www.yelp.com/search?find_desc=${encodeURIComponent(r.name)}&find_loc=${encodeURIComponent(r.address || 'Houston, TX')}" target="_blank" rel="noopener">Yelp ›</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Google reviews ›</a></div></div></div>
+    <div class="ds-row"><span>⭐</span><div><b>Reviews</b>${rateFor(r) ? `<div class="meta">★ ${rateFor(r).r.toFixed(1)} from ${rateFor(r).n.toLocaleString()} reviews on Google</div>` : ''}<div class="revlinks"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Read reviews on Google ›</a></div></div></div>
     <div class="ds-row"><span>🅿️</span><div><b>Parking</b><div class="meta" id="sPark">${parkText(r) ?? 'Looking for nearby lots…'}</div><a class="meta" href="https://www.google.com/maps/search/${encodeURIComponent('parking near ' + r.address)}" target="_blank" rel="noopener">Find parking nearby ›</a></div></div>
     ${r.phone ? `<div class="ds-row"><span>📞</span><div><a href="tel:${esc(tel)}">${esc(r.phone)}</a></div></div>` : ''}
     ${r.website ? `<div class="ds-row"><span>🌐</span><div><a href="${esc(r.website)}" target="_blank" rel="noopener">${esc(r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 38))}</a></div></div>` : ''}

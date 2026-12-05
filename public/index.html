@@ -41,9 +41,11 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <div class="hello"><h2 id="helloTxt">Hungry?</h2><p class="sub" id="helloSub"></p></div>
   <div class="rollbox">
     <div class="reel" id="homeReel" aria-hidden="true"><div class="slot"><div class="strip"><span>🌮</span></div></div><div class="slot"><div class="strip"><span>🏙️</span></div></div><div class="slot"><div class="strip"><span>$$</span></div></div></div>
-    <button class="btn big game" id="homeRoll">🎲 <span id="homeRollTxt">Roll for dinner</span></button>
+    <div class="seg" id="homeMeal" role="radiogroup" aria-label="What are you rolling for?"></div>
+    <button class="btn big game" id="homeRoll">🎲 <span id="homeRollTxt">Roll</span></button>
     <div id="homeRolled" aria-live="polite"></div>
   </div>
+  <h3 class="sec">Tonight &amp; deals</h3>
   <div class="tiles" id="homeTiles"></div>
   <h3 class="sec">Open now</h3>
   <div class="strip-row" id="homeStrip"></div>
@@ -165,19 +167,21 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <div class="subtabs"><button data-v="browse" class="on">🍽️ Food</button><button data-v="coffee" class="">☕ Coffee</button><button data-v="night" class="">🌙 Bars</button><button data-v="steak" class="">🥩 Steak</button><button data-v="ayce" class="">🍣 AYCE</button></div>
   <h2>All inner loop spots</h2>
   <input class="search" id="q" placeholder="Search name, cuisine, dish, street, tunnel…">
-  <div class="row" style="margin-top:10px">
+  <div class="row exrow" style="margin-top:10px">
     <select class="chip zonesel" id="bArea" aria-label="Area"></select>
-    <button class="chip clearf" id="bClear" disabled>✕ Clear filters</button>
-    <button class="chip" id="toggleF">Filters ▾</button>
     <button class="chip" id="openOnly">🟢 Open now</button>
-    <button class="chip" id="hhOnly">🍹 Happy hour</button>
-    <button class="chip" id="favOnly">♥ Favorites</button>
-    <button class="chip" id="tunOnly">🚇 Tunnel</button>
-    <button class="chip" id="patOnly">☀️ Patio</button>
-    <button class="chip" id="dogOnly">🐶 Dogs OK</button>
-    <select class="chip" id="sort"><option value="name">A–Z</option><option value="rating">★ Top rated</option><option value="price">Price ↑</option><option value="priced">Price ↓</option></select>
+    <button class="chip" id="toggleF">Filters ▾</button>
+    <select class="chip" id="sort" aria-label="Sort"><option value="best">Best right now</option><option value="rating">★ Top rated</option><option value="name">A–Z</option><option value="price">Price ↑</option><option value="priced">Price ↓</option></select>
+    <button class="chip clearf" id="bClear" disabled>✕ Clear</button>
   </div>
   <div class="filters" id="filters">
+    <div class="fgroup"><label class="h">Show only</label><div class="chips">
+      <button class="chip" id="hhOnly">🍹 Happy hour</button>
+      <button class="chip" id="favOnly">♥ Favorites</button>
+      <button class="chip" id="tunOnly">🚇 Tunnel</button>
+      <button class="chip" id="patOnly">☀️ Patio</button>
+      <button class="chip" id="dogOnly">🐶 Dogs OK</button>
+    </div></div>
     <div class="fgroup"><label class="h">Cuisine</label><div class="chips" id="fCuisine"></div></div>
   </div>
   <div class="count" id="bCount"></div>
