@@ -894,3 +894,12 @@ header#top.brandbar h1{grid-area:title;font-size:clamp(24px,7.2vw,30px) !importa
 body:not([data-view=home]) .brand{grid-template-areas:"logo title btns";grid-template-columns:auto 1fr auto}
 body:not([data-view=home]) .brand-logo{width:40px;height:40px}
 body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(20px,6vw,24px) !important}
+
+/* v59: area menu wraps compactly; Explore sub-tabs all fit without clipping */
+#areaMenu #areaList{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+#areaMenu .pill{height:auto;min-height:32px;line-height:1.2;padding:6px 11px;font-size:13px;white-space:normal;text-align:left}
+.subtabs{display:flex;gap:2px;-webkit-mask-image:none;mask-image:none;overflow:visible}
+.subtabs button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;font-size:clamp(12px,3.5vw,14px);white-space:nowrap}
+.htile{min-width:0}.htile>span{min-width:0}.htile b,.htile small{overflow-wrap:anywhere}
+@media(max-width:380px){.htile{padding-left:10px;padding-right:10px;gap:8px}}
+.htile b{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.15}

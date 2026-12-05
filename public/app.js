@@ -1,4 +1,4 @@
-const APP_V = 'de-v60';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v63';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1613,7 +1613,7 @@ function renderAreaMenu() {
   $('#areaBtn').innerHTML = mapArea ? `${AREAS.find((a) => a.k === mapArea).e}<span class="lbl"> ${esc(AREAS.find((a) => a.k === mapArea).l)}</span>` : '📍<span class="lbl"> Area</span>';
   $('#areaBtn').classList.toggle('on', !!mapArea);
 }
-$('#areaBtn').onclick = () => { const m = $('#areaMenu'), open = m.hidden; m.hidden = !open; $('#hudMore').hidden = true; $('#areaBtn').setAttribute('aria-expanded', open); renderAreaMenu(); };
+$('#areaBtn').onclick = () => { const m = $('#areaMenu'), open = m.hidden; m.hidden = !open; if (open) m.scrollTop = 0; $('#hudMore').hidden = true; $('#areaBtn').setAttribute('aria-expanded', open); renderAreaMenu(); };
 $('#areaList').onclick = (e) => {
   const b = e.target.closest('[data-ar]'); if (!b || !city) return; mapArea = b.dataset.ar || null; $('#areaMenu').hidden = true; renderAreaMenu();
   if (!mapArea) { chip = 'all'; renderChips(); city.setHighlight(null); city.zoomTo(...(() => { const B = city.bounds; return [(B.x0 + B.x1) / 2, (B.y0 + B.y1) / 2]; })(), 0.26); return; }
