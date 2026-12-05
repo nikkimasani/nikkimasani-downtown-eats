@@ -1,4 +1,4 @@
-const APP_V = 'de-v52';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v53';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
