@@ -25,7 +25,12 @@ async function call(url, body, mask) {
       const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': mask }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
       if (r.status === 429 || r.status >= 500) { await sleep(2000 * (a + 1)); continue; }
       const j = await r.json();
-      if (!r.ok) { console.error('Places API', r.status, (j.error && j.error.status) || ''); return null; }
+      if (!r.ok) {
+        const why = (j.error && (j.error.status + ' ' + (j.error.message || ''))) || '';
+        console.error('Places API', r.status, why.slice(0, 160));
+        if (r.status === 403 || r.status === 400) { console.log('Google refused the key (usually billing not linked or the key not allowed to use Places API (New)). Stopping; nothing changed.'); process.exit(0); }
+        return null;
+      }
       return j;
     } catch { await sleep(1500); }
   }
