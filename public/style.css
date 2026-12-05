@@ -912,3 +912,12 @@ body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(20px,6vw,24px)
 #v-browse>.exrow #sort{flex:1 1 100%;order:3}
 #v-browse>.exrow #bClear{flex:1 1 100%;order:4}
 #v-browse>.exrow #bClear:disabled{display:none}
+
+/* v61: one-line names, even text sizes across Explore / Bars / Steak / AYCE cards */
+.card .chead>div{min-width:0}
+.card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;line-height:1.25}
+.card .meta{font-size:13.5px;line-height:1.4}
+.card .note{font-size:15px;line-height:1.45}
+.card .meta a{font-size:inherit}
+.card.bar .meta[style*="margin-top:6px"]:last-of-type{font-size:12px}
+.card .tags .tag,.card .tag{font-size:12.5px}
