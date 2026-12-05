@@ -27574,5 +27574,86 @@
   "type": "Restaurant",
   "note": "Coming to The Galleria: the Taiwanese chain famous for hand-folded xiao long bao (soup dumplings), noodles and wontons. It would be Din Tai Fung's first Texas location; permits were filed in Oct 2026 and no opening date is set.",
   "tryit": ""
+ },
+ {
+  "id": 1371,
+  "name": "Social Junkie",
+  "address": "2412 Washington Ave, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Sports Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Sports Bar",
+  "note": "High-energy sports bar and kitchen on Washington Ave: big patio and rooftop with jumbotrons, DJs, hookah, seafood and lamb chops, daily happy hour and weekend day-party brunch. Valet about $20.",
+  "tryit": ""
+ },
+ {
+  "id": 1372,
+  "name": "KPot Korean BBQ & Hot Pot",
+  "address": "8845 W Loop S, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Korean BBQ"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "All-you-can-eat Korean barbecue and hot pot chain; opened here in late Nov 2026 per state filings.",
+  "tryit": ""
+ },
+ {
+  "id": 1373,
+  "name": "Khói Barbecue",
+  "address": "201 E 20th St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Barbecue"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "The Vietnamese-Texan barbecue pop-up (brisket, sausages, lemongrass beef) filed for its own spot in the Heights in Dec 2026.",
+  "tryit": ""
+ },
+ {
+  "id": 1374,
+  "name": "Handies Douzo West U",
+  "address": "3908 Bellaire Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Sushi"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Duckstache Hospitality's hand-roll sushi bar, moving into a former fast-food building near Bellaire and Stella Link; slated for spring 2027.",
+  "tryit": ""
  }
 ]

@@ -9379,6 +9379,38 @@
     "Pappas BBQ": {
       "status": "duplicate",
       "dupeNote": "same place as another listing at this address"
+    },
+    "Social Junkie": {
+      "street": "2412 Washington Ave",
+      "lat": 29.768371,
+      "lng": -95.38292,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
+    },
+    "KPot Korean BBQ & Hot Pot": {
+      "street": "8845 W Loop S",
+      "lat": 29.685551,
+      "lng": -95.458425,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
+    },
+    "Khói Barbecue": {
+      "street": "201 E 20th St",
+      "lat": 29.804061,
+      "lng": -95.396604,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
+    },
+    "Handies Douzo West U": {
+      "street": "3908 Bellaire Blvd",
+      "lat": 29.706045,
+      "lng": -95.439872,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
     }
   }
 }
