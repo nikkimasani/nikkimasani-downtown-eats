@@ -722,3 +722,64 @@ header#top.brandbar h1{font-family:Fraunces,serif;font-weight:800;font-size:27px
 .tag.rate{background:#fff4d6;color:#7a4b00}.tag.rate small{font-weight:500;opacity:.75}
 [data-theme=dark] .tag.rate,.dark .tag.rate{background:#3a2c10;color:#ffd27a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.rate{background:#3a2c10;color:#ffd27a}}
+
+/* ===== v41 redesign: calmer screens, chunky game buttons, the roll ===== */
+:root{--gold:#f2b632;--press:color-mix(in srgb,var(--accent) 62%,#3a1206)}
+/* header: full brand + stats only on Home; a slim bar everywhere else */
+
+body:not([data-view=home]) .brand-logo{width:36px;height:36px;border-radius:11px}
+body:not([data-view=home]) header#top.brandbar h1{font-size:21px !important}
+body:not([data-view=home]) .brand-tag{display:none}
+body:not([data-view=home]) header#top.brandbar{padding-bottom:6px;margin-bottom:6px}
+/* game buttons: a solid edge underneath, squish down when pressed */
+.btn{box-shadow:0 4px 0 var(--press);transition:transform .08s ease,box-shadow .08s ease;margin-bottom:4px}
+.btn.ghost{box-shadow:0 3px 0 var(--line)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--press)}
+.btn.ghost:active:not(:disabled){box-shadow:0 0 0 var(--line)}
+.chip{transition:transform .1s ease}.chip:active{transform:scale(.94)}
+.tabs button.on span{animation:hop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{40%{transform:translateY(-5px) scale(1.12)}}
+/* calmer cards: notes cut to two lines outside the pick card */
+.card:not(.hero) .note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* home */
+#v-home{padding-top:4px}
+.hello h2{font:800 30px/1.05 Fraunces,serif;letter-spacing:-.02em;margin:6px 0 4px}
+.hello .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.rollbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--line);margin-bottom:22px}
+.btn.game{font-family:Fraunces,serif;font-size:19px;letter-spacing:-.01em}
+#homeRolled:not(:empty){margin-top:14px}
+.homeacts{margin-top:8px}
+/* the reel */
+.reel{--sh:76px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px;padding:8px;border-radius:18px;background:var(--chip)}
+.reel.small{--sh:58px;margin:14px 0 0}
+.reel[hidden]{display:none}
+.slot{height:var(--sh);overflow:hidden;border-radius:13px;background:var(--card);box-shadow:inset 0 3px 0 rgba(0,0,0,.06),inset 0 -3px 0 rgba(0,0,0,.04);position:relative}
+.slot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--card),transparent 26%,transparent 74%,var(--card));opacity:.7}
+.strip{will-change:transform}
+.strip span{display:block;height:var(--sh);line-height:var(--sh);text-align:center;font-size:calc(var(--sh) * .52)}
+.slot:last-child .strip span{font:800 calc(var(--sh) * .38)/var(--sh) Fraunces,serif;color:var(--green)}
+.reel.rolling .strip span{filter:blur(.6px)}
+.slot.land{animation:land .35s cubic-bezier(.3,1.7,.5,1)}
+@keyframes land{30%{transform:translateY(4px) scale(.97)}}
+.pending{opacity:0;transform:scale(.96);pointer-events:none}
+.pop{animation:popin .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+/* big doors: little isometric-ish blocks */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.htile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px;border-radius:18px;border:2px solid color-mix(in srgb,var(--tc) 26%,var(--line));background:var(--card);color:var(--ink);box-shadow:0 5px 0 color-mix(in srgb,var(--tc) 34%,var(--line));transition:transform .08s ease,box-shadow .08s ease}
+.htile:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--tc) 34%,var(--line))}
+.htile b{font:700 15.5px Inter,system-ui,sans-serif;margin-top:8px}
+.htile small{color:var(--muted);font-size:12.5px}
+.hico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--tc) 22%,var(--card));box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 55%,var(--card));transform:rotate(-4deg)}
+.htile:nth-child(even) .hico{transform:rotate(4deg)}
+h3.sec{font:700 18px Fraunces,serif;margin:0 0 10px}
+.strip-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.mini-card{flex:none;width:148px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.mini-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.mini-card b{font-size:14px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-card small{color:var(--muted);font-size:12px}
+.tag.rate{background:color-mix(in srgb,var(--gold) 22%,transparent);color:color-mix(in srgb,var(--gold) 55%,var(--ink))}
+@media (prefers-reduced-motion:reduce){.pending{opacity:1;transform:none}}
+#hdr.hstats{display:none !important}
+.homeacts{flex-wrap:nowrap;gap:8px}.homeacts .btn{flex:1;padding:10px 6px;font-size:13.5px;white-space:nowrap}
+.mini-card .ctile{width:34px;height:34px;font-size:19px;border-radius:10px}

@@ -1,4 +1,4 @@
-const APP_V = 'de-v40';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v41';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -195,7 +195,7 @@ function wxLine() {
 }
 async function loadWeather() {
   try { const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=29.76&longitude=-95.37&current=temperature_2m,precipitation,weather_code&temperature_unit=fahrenheit')).json();
-    WX = { temp: j.current.temperature_2m, rain: j.current.precipitation, code: j.current.weather_code }; renderPick(); if (city) { city.preferTunnel = wxBad(); city.weather = WX; } } catch (e) {}
+    WX = { temp: j.current.temperature_2m, rain: j.current.precipitation, code: j.current.weather_code }; renderPick(); if ($('#v-home')?.classList.contains('on')) renderHome(); if (city) { city.preferTunnel = wxBad(); city.weather = WX; } } catch (e) {}
 }
 // what you've eaten lately: skip repeats, nudge toward what you haven't had in a while
 let LOG = store.get('log', []);   // [{ n: name, t: ms, c: cuisine type, $: spent }]
@@ -370,6 +370,67 @@ $('#pickBtn').onclick = () => {
   $('#seeMap').onclick = () => walkTo(r);
   $('#going').onclick = () => logVisit(r);
   city?.setPick(r.id);
+};
+
+// ---------- the roll: three slot reels spin and land on the pick (the app's one bit of automatic motion) ----------
+const REEL_POOL = ['🌮', '🍔', '🍣', '🍕', '🍜', '🥩', '🍗', '🥗', '🍤', '🌯', '🍝', '🥟', '🍩', '🍹', '🍺', '☕', '🦞', '🍛'];
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reelFinals = (r) => [styleFor(r).emoji, AREAS.find((a) => a.k === areaOf(r))?.e || '📍', '$'.repeat(r.price || 1)];
+function spinReel(el, finals, done) {
+  const slots = [...el.querySelectorAll('.slot')];
+  if (calm()) { slots.forEach((s, i) => (s.firstElementChild.innerHTML = `<span>${finals[i]}</span>`)); done && done(); return; }
+  el.classList.add('rolling'); let left = slots.length;
+  slots.forEach((s, i) => {
+    const strip = s.firstElementChild, h = s.clientHeight, n = 9 + i * 3;
+    const pool = i === 2 ? ['$', '$$', '$$$', '$$$$'] : i === 1 ? AREAS.map((a) => a.e) : REEL_POOL;
+    strip.innerHTML = Array.from({ length: n }, () => `<span>${pool[Math.floor(Math.random() * pool.length)]}</span>`).join('') + `<span>${finals[i]}</span>`;
+    strip.style.transition = 'none'; strip.style.transform = 'translateY(0)'; void strip.offsetHeight;
+    strip.style.transition = `transform ${0.75 + i * 0.28}s cubic-bezier(.15,.85,.3,1.12)`; strip.style.transform = `translateY(${-n * h}px)`;
+    strip.addEventListener('transitionend', () => { strip.style.transition = 'none'; strip.innerHTML = `<span>${finals[i]}</span>`; strip.style.transform = 'translateY(0)'; s.classList.add('land'); setTimeout(() => s.classList.remove('land'), 350); buzz(8); if (--left === 0) { el.classList.remove('rolling'); done && done(); } }, { once: true });
+  });
+}
+function rollReveal(reel, out, r) {
+  if (!r || !out.querySelector('.card.hero')) { reel.hidden = true; return; }
+  reel.hidden = false; out.classList.remove('pop'); out.classList.add('pending');
+  spinReel(reel, reelFinals(r), () => { out.classList.remove('pending'); void out.offsetWidth; out.classList.add('pop'); });
+}
+{ const _pick = $('#pickBtn').onclick; $('#pickBtn').onclick = () => { _pick(); rollReveal($('#pickReel'), $('#pickOut'), DATA.find((x) => x.name === lastPick)); }; }
+
+// ---------- home: a calm front door with the roll and a few big doors into the app ----------
+const mealNow = (h = new Date().getHours() + new Date().getMinutes() / 60) => (h < 10.5 ? 'breakfast' : h < 15 ? 'lunch' : h < 16.5 ? 'a snack' : h < 22 ? 'dinner' : 'a late bite');
+function homePick() {
+  const avoid = new Set(lastPick ? [lastPick] : []);
+  const L = FOOD.filter((r) => !r.beyond && !r.soon && isOpen(r) !== false).map((r) => [r, Math.max(0.2, 1 + (isOpen(r) ? 1 : 0) + timeFit(r) + weatherFit(r) * 0.5 + rateFit(r) + (favs.has(r.name) ? 0.6 : 0))]);
+  return weightedPick(L, avoid);
+}
+async function renderHome() {
+  const h = new Date().getHours();
+  $('#helloTxt').textContent = h < 5 ? 'Up late?' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  $('#helloSub').textContent = (WX ? wxLine().split(' — ')[0].replace(' downtown', '') + ' · ' : '') + `${DATA.filter((r) => !r.beyond && isOpen(r)).length} places open right now`;
+  $('#homeRollTxt').textContent = 'Roll for ' + mealNow();
+  const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
+  await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday())).length;
+  const T = [
+    ['pick', '🎯', 'Pick with filters', 'Mood, budget, area', '#d9481e'],
+    ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'See today’s times', '#f4a234'],
+    ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#a8432a'],
+    ['map', '🗺️', 'Map', 'Walk the blocks', '#0ca678'],
+    ['ayce', '🍣', 'All you can eat', 'Buffets & KBBQ', '#7048e8'],
+    ['coffee', '☕', 'Coffee', 'Work-friendly cafés', '#8a5a3c'],
+  ];
+  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c]) => `<button class="htile" data-go="${v}" style="--tc:${c}"><span class="hico">${e}</span><b>${l}</b><small>${esc(s)}</small></button>`).join('');
+  const open = ranked({ meal: 'Any' }).map(([r]) => r).filter((r) => isOpen(r) && !r.beyond).slice(0, 10);
+  $('#homeStrip').innerHTML = open.map((r) => `<button class="mini-card" data-open="${r.id}">${tile(r)}<b>${esc(r.name)}</b><small>${$$(r.price)} · ${esc(r.type)}</small></button>`).join('') || '<div class="meta">Nothing open right now — try the Plan tab for later.</div>';
+}
+$('#homeTiles').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { buzz(6); show(b.dataset.go); } };
+$('#homeStrip').onclick = (e) => { const b = e.target.closest('[data-open]'); if (b) openSheet(+b.dataset.open); };
+$('#homeRoll').onclick = () => {
+  buzz([6, 30, 6]); const r = homePick(), out = $('#homeRolled');
+  if (!r) { out.innerHTML = '<div class="empty">Nothing open right now — try Plan for later.</div>'; return; }
+  lastPick = r.name;
+  out.innerHTML = card(r, true) + `<div class="row homeacts"><button class="btn ghost sm" id="hAgain">🎲 Roll again</button><button class="btn ghost sm" id="hWalk">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button><button class="btn ghost sm" id="hShare">📤 Share</button></div>`;
+  $('#hAgain').onclick = () => $('#homeRoll').click(); $('#hWalk').onclick = () => walkTo(r); $('#hShare').onclick = () => sharePlace(r);
+  rollReveal($('#homeReel'), out, r);
 };
 
 // live vote: everyone with the link taps a choice and sees the tally update
@@ -1253,7 +1314,8 @@ function show(v) {
   document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x.dataset.v === v || (grp && x.dataset.group === grp)));
   document.querySelectorAll('.subtabs button').forEach((x) => x.classList.toggle('on', x.dataset.v === v));
   document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + v));
-  $('#top').style.display = v === 'map' ? 'none' : '';
+  $('#top').style.display = v === 'map' ? 'none' : ''; document.body.dataset.view = v;
+  if (v === 'home') renderHome();
   if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce();
   if (v === 'map' && !GEO_READY && !city) { loadGeo().then(() => { if ($('#v-map').classList.contains('on')) show('map'); }); return; }
   if (v === 'map') { initMap(); city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
@@ -1354,7 +1416,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
   try { localStorage.setItem('de_hdr', $('#hdr').innerHTML.replace(/<b>\d+<\/b>/, '<b>·</b>')); } catch (_) {}
   renderPick();
-  const h = location.hash.slice(1); if (['ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce'].includes(h)) show(h);
+  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce'].includes(h)) show(h); else show('home');
   if (h.startsWith('vote=')) openVote(h.slice(5));
   if (h.startsWith('sync=')) { SYNC = h.slice(5); store.set('syncKey', SYNC); syncPull(); toast('🔄 This device is now synced'); show('week'); }
   if (h.startsWith('poll=')) { const opts = decodeURIComponent(h.slice(5)).split('|').map((n) => DATA.find((x) => x.name === n)).filter(Boolean); if (opts.length) { show('pick'); $('#pickOut').innerHTML = `<div class="card poll"><h3>🗳️ Where should we eat?</h3><div class="meta">Tap your vote — it opens your messages so you can send it back.</div>${opts.map((x) => `<button class="pollopt" data-vote="${x.id}">${tile(x)}<span><b>${esc(x.name)}</b><em>${$$(x.price)} · ${esc(x.type)} · ${esc(openLabel(x).label || '')}</em></span></button>`).join('')}</div>`; $('#pickOut').onclick = (e) => { const v = e.target.closest('[data-vote]'); if (v) { const x = DATA[+v.dataset.vote]; shareText('My vote', `I vote ${x.name} 👍`, appUrl() + '#p=' + encodeURIComponent(x.name)); } }; } }
