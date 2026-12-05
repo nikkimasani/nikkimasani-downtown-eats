@@ -819,3 +819,5 @@ h3.sec{font:700 18px Fraunces,serif;margin:0 0 10px}
 .pickrow{margin-top:16px !important}
 .card.rolled .open-btn{display:block;margin-top:10px;background:none;border:0;padding:0;color:var(--accent);font-weight:600;font-size:13.5px;text-align:left}
 .card.rolled .try{color:var(--muted);font-size:13px;margin:6px 0 0}
+/* v45: easier-to-find locate button */
+.zoombox .locbtn{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 0 var(--press)}

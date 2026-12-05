@@ -382,6 +382,7 @@ export async function openPOV(city, opts = {}) {
     const ys = [down(sx * S, sy * S), down(me.x * S, me.y * S)].filter((v) => v != null); if (!ys.length) return;   // the lower of the road and right underfoot: awnings and trees don't lift us
     const want = groundOff - Math.min(...ys); if (Math.abs(want - groundOff) > 0.05) { groundOff += (want - groundOff) * (Math.abs(want - groundOff) > 8 ? 1 : 0.5); setGeo(); }
   };
+  cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); realOn = false; try { if (tiles) { scene.remove(geo); tiles.dispose(); } } catch {} tiles = null; geo = null; try { applyReal(); } catch {} hint('3D ran out of memory on this device, so it went back to the simple street view.', 9000); });
   async function setReal(on) {
     if (on && !tiles) {
       const key = await (opts.mapsKey?.() ?? null);
@@ -395,7 +396,10 @@ export async function openPOV(city, opts = {}) {
         tiles.registerPlugin(new R.GLTFExtensionsPlugin({ dracoLoader: new R.DRACOLoader().setDecoderPath(new URL('./vendor/draco/', import.meta.url).href) }));
         tiles.registerPlugin(new R.TileCompressionPlugin()); tiles.registerPlugin(new R.UnloadTilesPlugin());
         tiles.registerPlugin(new R.ReorientationPlugin({ lat: 29.7575 * Math.PI / 180, lon: -95.364 * Math.PI / 180, height: 0, recenter: true }));
-        tiles.errorTarget = 6; tiles.setCamera(camera); tiles.setResolutionFromRenderer(camera, renderer);
+        const phone = /iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+        tiles.errorTarget = phone ? 14 : 6;   // phones: coarser tiles and a small tile cache, so Safari doesn't run out of memory and reload the page
+        if (phone) { const c = tiles.lruCache; c.minSize = 700; c.maxSize = 1200; c.minBytesSize = 90 * 2 ** 20; c.maxBytesSize = 150 * 2 ** 20; try { tiles.downloadQueue.maxJobsPerOrigin = 8; tiles.maxTilesProcessed = 120; renderer.setPixelRatio(1.25); resize(); } catch {} }
+        tiles.setCamera(camera); tiles.setResolutionFromRenderer(camera, renderer);
         geo = new T.Group(); geo.matrixAutoUpdate = false; geo.add(tiles.group); scene.add(geo);
         tiles.addEventListener('load-root-tileset', () => setTimeout(align, 0));
         let models = 0; const ready = () => { if (tiles && !realReady && baseA && models >= 12) { realReady = true; applyReal(); hint('Realistic 3D city from Google · 🛰️ to switch back', 4000); } };

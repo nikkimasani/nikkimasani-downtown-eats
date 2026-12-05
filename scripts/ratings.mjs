@@ -9,6 +9,20 @@
 import fs from 'node:fs';
 const KEY = process.env.GOOGLE_PLACES_KEY;
 if (!KEY) { console.log('GOOGLE_PLACES_KEY is not set: nothing to do'); process.exit(0); }
+// Google's weeklyDescriptions ("Monday: 11:00 AM – 2:00 PM, 5:00 – 10:00 PM") -> the app's compact "Mon 11am–2pm, Mon 5pm–10pm"
+const hoursText = (h) => {
+  const out = [];
+  for (const line of h?.weeklyDescriptions || []) {
+    const m = line.replace(/[\u202f\u2009\u00a0]/g, ' ').match(/^(\w{3})\w*:\s*(.+)$/); if (!m || /closed/i.test(m[2])) continue;
+    if (/open 24 hours/i.test(m[2])) { out.push(`${m[1]} 12am–11:59pm`); continue; }
+    for (const rng of m[2].split(/,\s*/)) {
+      const [a, b] = rng.split(/\s*[–-]\s*/); if (!b) continue;
+      const mer = (b.match(/AM|PM/i) || [''])[0], f = (t, d) => { const k = t.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i); if (!k) return null; return k[1] + (k[2] && k[2] !== '00' ? ':' + k[2] : '') + (k[3] || d).toLowerCase(); };
+      const x = f(a, mer), y = f(b, ''); if (x && y) out.push(`${m[1]} ${x}–${y}`);
+    }
+  }
+  return out.join(', ');
+};
 const MAX_MATCH = +process.env.MAX_MATCH || 1600, MAX_DETAILS = +process.env.MAX_DETAILS || 950;
 const P = JSON.parse(fs.readFileSync('public/places.json', 'utf8')).places;
 const O = JSON.parse(fs.readFileSync('public/overrides.json', 'utf8')).spots || {};
@@ -61,12 +75,12 @@ for (const p of pins.filter((x) => !(x.k in IDS.ids)).slice(0, MAX_MATCH)) {
 IDS.updated = new Date().toISOString();
 fs.writeFileSync('data/google-place-ids.json', JSON.stringify(IDS));
 // 2. refresh ratings, oldest first
-const todo = pins.filter((p) => IDS.ids[p.k]).sort((a, b) => ((OUT.spots[a.k] || {}).at || '').localeCompare((OUT.spots[b.k] || {}).at || '')).slice(0, MAX_DETAILS);
+const todo = pins.filter((p) => IDS.ids[p.k]).sort((a, b) => (((OUT.spots[a.k] || {}).h ? '1' : '0') + ((OUT.spots[a.k] || {}).at || '')).localeCompare(((OUT.spots[b.k] || {}).h ? '1' : '0') + ((OUT.spots[b.k] || {}).at || ''))).slice(0, MAX_DETAILS);
 let got = 0;
 for (const p of todo) {
-  const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'rating,userRatingCount,googleMapsUri,businessStatus');
+  const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'rating,userRatingCount,googleMapsUri,businessStatus,regularOpeningHours.weeklyDescriptions');
   if (!j) continue;
-  if (j.rating) { OUT.spots[p.k] = { r: j.rating, n: j.userRatingCount || 0, u: j.googleMapsUri || '', at: new Date().toISOString().slice(0, 10) }; got++; }
+  if (j.rating || j.regularOpeningHours) { OUT.spots[p.k] = { ...(j.rating ? { r: j.rating, n: j.userRatingCount || 0 } : {}), u: j.googleMapsUri || '', at: new Date().toISOString().slice(0, 10), ...(hoursText(j.regularOpeningHours) ? { h: hoursText(j.regularOpeningHours) } : {}) }; got++; }
   if (j.businessStatus === 'CLOSED_PERMANENTLY') (OUT.closed ||= {})[p.k] = new Date().toISOString().slice(0, 10);
   await sleep(40);
 }
