@@ -8105,7 +8105,8 @@
   "address": "2626 White Oak Dr, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Bar"
+   "Bar",
+   "Cocktails"
   ],
   "meals": [
    "Happy Hour",
@@ -8114,11 +8115,13 @@
   "price": 2,
   "vibes": [
    "drinks",
-   "nightlife"
+   "nightlife",
+   "date",
+   "trendy"
   ],
-  "type": "Bar",
-  "note": "Bar.",
-  "tryit": ""
+  "type": "Cocktail Bar",
+  "note": "Cocktail bar from Anvil's Bobby Heugel and bartender Jacki Schromm, named for Jacki's late grandmother. It feels like a house party: martinis, music, a dark late-night room, and album-listening nights on select Thursdays.",
+  "tryit": "Jacki's martini; the Reset Button (gin, eucalyptus, lemongrass, aloe, elderflower tonic)"
  },
  {
   "id": 417,

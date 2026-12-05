@@ -3,10 +3,12 @@
  "notes": {
   "Aye Candy": "Valet",
   "Hidden Cellar at Aye Candy": "Valet (shared with Aye Candy)",
-  "The Raven Tower": "Large lot shared with White Oak Music Hall; it fills up fast on weekends and show nights"
+  "The Raven Tower": "Large lot shared with White Oak Music Hall; it fills up fast on weekends and show nights",
+  "Donna's": "Limited parking on site; street parking on White Oak is usually easy, plus a nearby pay lot"
  },
  "sources": {
   "Aye Candy": "OpenTable listing (Parking details: Valet)",
-  "The Raven Tower": "Visit Houston listing"
+  "The Raven Tower": "Visit Houston listing",
+  "Donna's": "CultureMap, Dec 2025"
  }
 }

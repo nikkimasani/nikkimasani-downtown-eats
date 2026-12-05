@@ -1486,7 +1486,9 @@
       "lng": -95.38643,
       "source": "US Census geocoder",
       "checked": "2026-11-25",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "hours": "Daily 2pm–2am",
+      "website": "https://www.donnashouston.com"
     },
     "Bar Angie": {
       "street": "1002 W 11th St",
