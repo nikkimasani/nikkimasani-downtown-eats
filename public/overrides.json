@@ -9421,6 +9421,22 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-05"
+    },
+    "James Coney Island Meyerland": {
+      "street": "530 Meyerland Plaza Mall",
+      "lat": 29.6885,
+      "lng": -95.46,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
+    },
+    "Trellis": {
+      "street": "8111 Kirby Dr",
+      "lat": 29.690555,
+      "lng": -95.412485,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
     }
   }
 }

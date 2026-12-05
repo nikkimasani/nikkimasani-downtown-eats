@@ -27675,5 +27675,45 @@
   "type": "Restaurant",
   "note": "Burgers restaurant.",
   "tryit": ""
+ },
+ {
+  "id": 1376,
+  "name": "James Coney Island Meyerland",
+  "address": "530 Meyerland Plaza Mall, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hot dogs"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Hot dogs restaurant.",
+  "tryit": ""
+ },
+ {
+  "id": 1377,
+  "name": "Trellis",
+  "address": "8111 Kirby Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Restaurant"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Restaurant restaurant.",
+  "tryit": ""
  }
 ]
