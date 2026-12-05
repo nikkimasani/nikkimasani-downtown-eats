@@ -1457,7 +1457,12 @@
 {
 "n": "James Coney Island Meyerland",
 "k": "rest",
-"c": "Hot dogs"
+"c": "Hot dogs",
+"a": "530 Meyerland Plaza Mall",
+"ll": [
+29.6885,
+-95.46
+]
 },
 {
 "n": "Lankford's Bellaire",
@@ -1742,7 +1747,8 @@
 {
 "n": "Trellis",
 "k": "rest",
-"c": "Restaurant"
+"c": "Restaurant",
+"a": "8111 Kirby Dr"
 },
 {
 "n": "The Savoy",
@@ -3080,12 +3086,6 @@
 "k": "rest",
 "c": "Soul food",
 "a": "1619 Fannin St"
-},
-{
-"n": "Yama Kitchen",
-"k": "rest",
-"c": "Japanese",
-"a": "2020 Travis St"
 },
 {
 "n": "Parlor Doughnuts",

@@ -483,6 +483,12 @@
    "deals": "Happy hour drink and bite specials",
    "source": "https://www.instagram.com/pourbehaviortx/",
    "confidence": "@pourbehaviortx on Instagram (Sep 2026)"
+  },
+  "Pinstripes Houston": {
+   "when": "Tue–Fri 3–6:30 PM",
+   "deals": "Happy hour drinks and bites",
+   "source": "https://pinstripes.com/houston/",
+   "confidence": "Pinstripes Houston website"
   }
  }
 }
