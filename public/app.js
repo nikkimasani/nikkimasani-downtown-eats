@@ -1,4 +1,4 @@
-const APP_V = 'de-v49';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v50';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -109,7 +109,7 @@ const closedAllDay = (r, d) => { const p = parseHours(r.hours); if (!p || p.alwa
 const hhNow = (r, d = new Date()) => { const h = hhFor(r); if (!h) return null; const s = openState(h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, ''), d); if (!(s.known && s.open)) return null;
   if (closedAllDay(r, d)) return null; const o = openState(r.hours, d); let end = s.closesAt; if (o.known && o.open && o.closesAt != null && o.closesAt < end) end = o.closesAt;
   return { ...s, end, closesAt: end != null ? fmt(end) : null }; };
-const navLinks = (r) => { const dest = r.lat ? `${r.lat},${r.lng}` : encodeURIComponent(r.address); return { apple: `https://maps.apple.com/?daddr=${dest}&dirflg=w`, google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking` }; };
+const navLinks = (r) => { const dest = r.lat ? `${r.lat},${r.lng}` : encodeURIComponent(r.address); return { apple: `https://maps.apple.com/?daddr=${dest}&dirflg=d`, google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving` }; };
 let USER = null;   // { lat, lng, acc, heading }
 let OFFICE = store.get('office', null);   // { name, lat, lng } — walk times start here when your location is off
 function walkMinsTo(r) {   // along the street grid, ~80 m a minute
@@ -444,7 +444,7 @@ $('#pickBtn').onclick = () => {
   const r = weightedPick(pool, new Set(lastPick ? [lastPick] : []));
   if (!r) { $('#pickOut').innerHTML = '<div class="empty">No matches — loosen a filter.</div>'; return; }
   lastPick = r.name;
-  $('#pickOut').innerHTML = card(r, true).replace('hero spin', 'rolled') + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${r.beyond ? '<span>🚗</span>Directions' : '<span>🧭</span>Walk there'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
+  $('#pickOut').innerHTML = card(r, true).replace('hero spin', 'rolled') + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap"><span>🚗</span>Directions</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
   $('#sharePick').onclick = () => sharePlace(r);
   $('#calPick').onclick = () => { const d = nextSlot(); downloadIcs('downtown-eats.ics', [{ r, start: d, mins: st.meal.split('|')[0] === 'Happy Hour' ? 90 : 60 }]); };
   $('#again').onclick = () => $('#pickBtn').click();
@@ -526,7 +526,7 @@ $('#homeRoll').onclick = () => {
   buzz([6, 30, 6]); const r = homePick(), out = $('#homeRolled');
   if (!r) { out.innerHTML = '<div class="empty">Nothing fits that right now. Try another meal.</div>'; return; }
   lastPick = r.name;
-  out.innerHTML = card(r, false).replace('class="card tap ', 'class="card tap rolled ') + `<div class="row homeacts"><button class="btn ghost sm" id="hAgain">🎲 Roll again</button><button class="btn ghost sm" id="hWalk">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button><button class="btn ghost sm" id="hShare">📤 Share</button></div>`;
+  out.innerHTML = card(r, false).replace('class="card tap ', 'class="card tap rolled ') + `<div class="row homeacts"><button class="btn ghost sm" id="hAgain">🎲 Roll again</button><button class="btn ghost sm" id="hWalk">🚗 Directions</button><button class="btn ghost sm" id="hShare">📤 Share</button></div>`;
   $('#hAgain').onclick = () => $('#homeRoll').click(); $('#hWalk').onclick = () => walkTo(r); $('#hShare').onclick = () => sharePlace(r);
   rollReveal($('#homeReel'), out, r);
 };
@@ -773,10 +773,9 @@ function openSheet(id, from = null) {
   <div class="tags">${statusTags(r)}</div>
 
   <div class="ds-actions">
-    <button class="ds-act main" id="sNav">${r.beyond ? '<span>🚗</span>Directions' : '<span>🧭</span>Walk there'}</button>
+    <button class="ds-act main" id="sNav"><span>🚗</span>Directions</button>
     ${tel ? `<a class="ds-act" href="tel:${esc(tel)}"><span>📞</span>Call</a>` : r.website ? `<a class="ds-act" href="${esc(r.website)}" target="_blank" rel="noopener"><span>🌐</span>Website</a>` : `<a class="ds-act" href="${N.apple}" target="_blank" rel="noopener"><span>🗺️</span>Maps</a>`}
     <a class="ds-act" href="${esc(L.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>
-    <a class="ds-act" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}&travelmode=${r.beyond ? 'driving' : 'walking'}" target="_blank" rel="noopener"><span>🗺️</span>Maps</a>
     ${canReserve(r) ? `<a class="ds-act wide" href="https://www.google.com/search?q=${encodeURIComponent(r.name + ' Houston reserve a table')}" target="_blank" rel="noopener"><span>🍽️</span>Reserve a table</a>` : ''}
   </div>
 
@@ -823,7 +822,7 @@ function openSheet(id, from = null) {
   $('#sDay').onclick = () => { const d = DAYS[new Date().getDay() - 1] || 'Mon'; week.days[d] = { name: r.name, address: r.address, lock: true }; save(); renderWeek(); toast('Added to ' + d); };
   $('#sMap').onclick = (e) => { e.preventDefault(); if (r.beyond) { window.open(links(r).maps, '_blank', 'noopener'); return; } closeSheet(); show('map'); if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); city?.setPick(r.id); };
   if (!PARK) loadParking().then(() => { const el = $('#sPark'); if (el && DATA[id] === r) el.innerHTML = parkText(r); });
-  $('#sNav').onclick = () => { if (r.beyond) { walkTo(r); return; } closeSheet(); if (povCtl) { const sp = city.spotForPlace(r.id); if (!sp) return; if (!(city.user?.inside && !city.user.virtual)) { const w = povCtl.where(); city.user = { x: w.x, y: w.y, inside: true, acc: 5, heading: null, virtual: true }; } city.startNav({ x: sp.x, y: sp.y, label: r.name, tunnel: !!r.tunnel, id: r.id, lat: r.lat, lng: r.lng }); toast('🧭 Follow the arrows on the sidewalk'); return; } walkTo(r); };
+  $('#sNav').onclick = () => walkTo(r);
   if (ASK) { const b = $('#sAsk'); b.style.display = 'block'; b.onclick = () => aboutPlace(r); }
 }
 let listCtx = null;
@@ -1160,7 +1159,7 @@ function barCard(r) {
   <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
   ${h ? `<div class="hhbox ${hn ? 'on' : ''}"><b>🍹 ${hn ? 'Happy hour now' + (hn.closesAt ? ' · till ' + esc(hn.closesAt) : '') : esc(h.when)}</b><span>${esc(h.deals)}</span>${h.confidence === 'verify' ? '<em>Double-check before you go</em>' : ''}</div>`
       : r.hhListed ? `<div class="hhbox"><b>🍹 Listed for happy hour</b><span>Times and prices aren't published yet — check with the bar.</span></div>` : ''}
-  <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button></div></div>`;
+  <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">🚗 Directions</button></div></div>`;
 }
 $('#nClear').onclick = () => { nightF.clear(); barea = 'any'; store.set('barea', barea); renderNight(); };
 $('#nightChips').onclick = (e) => { const b = e.target.closest('[data-nf]'); if (!b) return; const k = b.dataset.nf; nightF.has(k) ? nightF.delete(k) : nightF.add(k); renderNight(); };
@@ -1196,7 +1195,7 @@ function renderCoffee() {
     <div class="meta">${esc(r.type)} · ${esc((r.address || '').replace(', Houston, TX', ''))}${r.venue ? ' · ' + esc(r.venue) : ''}</div></div></div>
     <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${r.tunnel ? '<span class="tag">🚇 Tunnel</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
     ${r.note ? `<div class="meta" style="margin-top:6px">${esc(r.note)}</div>` : ''}
-    <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button></div></div>`; }).join('') || '<div class="empty">No coffee spots match all of those. Try removing a filter.</div>';
+    <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">🚗 Directions</button></div></div>`; }).join('') || '<div class="empty">No coffee spots match all of those. Try removing a filter.</div>';
   $('#coffeeCount').textContent = `${list.length} spot${list.length === 1 ? '' : 's'}`;
 }
 $('#cClear').onclick = () => { coffeeF.clear(); barea = 'any'; store.set('barea', barea); renderCoffee(); };
@@ -1234,7 +1233,7 @@ async function renderSteak() {
     <div class="meta" style="margin-top:6px">${esc(x.deal)}</div>
     <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length > 1 ? `<span class="tag">${x.days.join(' · ')}</span>` : ''}${x.hiatus ? '<span class="tag closed">On hiatus</span>' : x.verify ? '<span class="tag closed">Call ahead</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ' · older or undated'}</div>
-    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button></div>` : `<div class="row bar-actions"><span class="meta">Not on our map (outside the 610 area)</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '').replace(/\s*\(.*\)/, '') + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
+    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">🚗 Directions</button></div>` : `<div class="row bar-actions"><span class="meta">Not on our map (outside the 610 area)</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '').replace(/\s*\(.*\)/, '') + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
   let n = 0;
   $('#steakList').innerHTML = days.map((d) => { const list = rows.filter((x) => x.days.includes(d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
     return `${days.length > 1 || steakDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(cardOf).join('') || `<div class="empty">No steak nights on ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
@@ -1262,7 +1261,7 @@ async function renderAyce() {
     <div class="meta" style="margin-top:6px"><b>${esc(x.prices)}</b></div>${x.note ? `<div class="meta" style="margin-top:4px">${esc(x.note)}</div>` : ''}
     <div class="tags">${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.out ? '<span class="tag">Outside the Loop</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></div>
-    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${r.beyond ? '🚗 Directions' : '🧭 Walk there'}</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || x.region) + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
+    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">🚗 Directions</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || x.region) + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
   $('#ayceList').innerHTML = `<div class="grid">${rows.map(card).join('') || '<div class="empty">Nothing here yet.</div>'}</div>`;
   const inLoop = AYCE.spots.filter((x) => !x.out).length;
   $('#ayceSub').textContent = `${AYCE.spots.length} all-you-can-eat spots (sushi, Korean BBQ, hot pot, Brazilian and buffets) — ${inLoop} in Houston proper`;
@@ -1374,7 +1373,7 @@ $('#povBtn')?.addEventListener('click', () => openStreetView(null)); window._pov
 $('#walkView').onclick = () => toggleWalk();
 const milesFromDowntown = () => { if (!USER) return '?'; const dy = (USER.lat - 29.7575) * 110850, dx = (USER.lng + 95.364) * 96680; return (Math.hypot(dx, dy) / 1609).toFixed(1); };
 function walkTo(r) {
-  if (r.beyond) { window.open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(r.name + ' ' + r.address), '_blank', 'noopener'); return; }
+  window.open('https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX')), '_blank', 'noopener'); return;   // Houston is a driving town: directions open in your maps app
   show('map'); closeSheet(); if (city && !city.sceneOk(r)) setScene(r.night && !r.day ? 'night' : 'day', true);
   const go = () => {
     if (!city) return;
