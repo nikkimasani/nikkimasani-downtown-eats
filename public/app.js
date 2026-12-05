@@ -1,4 +1,4 @@
-const APP_V = 'de-v39';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v40';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1315,7 +1315,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     metroStatic = ms;
     META = { refreshed: pj.refreshed }; HH = hj;
     fetch('hours-check.json').then((r) => r.json()).then((j) => { HCHK = j.flags || {}; for (const n of Object.keys(HFIX)) delete HCHK[n]; if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
-    fetch('ratings.json').then((x) => x.json()).then((j) => { RATE = j.spots || {}; renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
+    fetch(/pages\.dev$/.test(location.hostname) ? 'https://downtown-eats-nine.vercel.app/ratings.json' : 'ratings.json').then((x) => x.json())   // the Cloudflare copy reads the monthly ratings from the Vercel site.then((j) => { RATE = j.spots || {}; renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
     fetch('events.json').then((r) => r.json()).then((j) => { EVENTS = j.events || []; city?.setEvents(EVENTS); renderGameChip(); renderPick(); }).catch(() => {});
     DATA = pj.places.map((p, i) => {
       const o = { ...(p.official || {}) };
