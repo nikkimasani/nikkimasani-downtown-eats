@@ -1,4 +1,4 @@
-const APP_V = 'de-v35';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v36';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -624,7 +624,7 @@ function openSheet(id, from = null) {
   ${hh ? `<div class="ds-card hh"><div class="ds-cap">🍹 Happy hour</div><b>${esc(hh.when)}</b><div style="margin-top:4px">${esc(hh.deals)}</div>${!hhNow(r) && nextHH(r) ? `<button class="btn ghost sm" data-remind="${r.id}" style="margin-top:8px">🔔 Remind me before it starts (${esc(fmt(nextHH(r).m))})</button>` : ''}<div class="meta" style="margin-top:6px"><a href="${esc(hh.source)}" target="_blank" rel="noopener">${esc(new URL(hh.source).hostname.replace('www.', ''))}</a> · ${hh.confidence === 'verify' ? 'double-check before you go' : esc(hh.confidence)} · checked ${esc(HH.checked)}</div></div>`
     : r.meals.includes('Happy Hour') ? `<div class="ds-card hh"><div class="ds-cap">🍹 Happy hour</div>Listed as offering happy hour — times and prices aren't verified yet. <a href="${L.specials}" target="_blank" rel="noopener">Look up today's deals</a></div>` : ''}
 
-  ${r.note || r.tryit ? `<div class="ds-card"><div class="ds-cap">About</div>${r.note ? `<div>${esc(r.note)}</div>` : ''}${r.tryit ? `<div class="meta" style="margin-top:6px"><b>Try:</b> ${esc(r.tryit)}</div>` : ''}
+  ${r.note || r.tryit || (popupOn(r) && r.popup.note) ? `<div class="ds-card"><div class="ds-cap">About</div>${popupOn(r) && r.popup.note ? `<div class="popnote">🎄 <b>${esc(r.popup.label || 'Pop-up')}</b> · thru ${esc(popupEnd(r))}<br>${esc(r.popup.note)}${r.popup.url ? ` <a href="${esc(r.popup.url)}" target="_blank" rel="noopener">More ›</a>` : ''}</div>` : ''}${r.note ? `<div>${esc(r.note)}</div>` : ''}${r.tryit ? `<div class="meta" style="margin-top:6px"><b>Try:</b> ${esc(r.tryit)}</div>` : ''}
     <div class="tags" style="margin-top:8px">${[...r.cuisines, ...r.meals].map((c) => `<span class="tag">${esc(c)}</span>`).join('')}</div></div>` : ''}
 
   <div class="ds-quick">

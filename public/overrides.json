@@ -5064,7 +5064,14 @@
       "lng": -95.420698,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
       "checked": "2026-11-26",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "popup": {
+        "from": "11-20",
+        "to": "12-27",
+        "label": "Jingle Bell Bar",
+        "url": "https://jinglebellbarhtx.com",
+        "note": "Holiday pop-up takeover: a '70s ski-lodge, Griswold-style Christmas with decorated ceilings, cocktails in holiday mugs (Mistletoe Martini, Nutcracker Nog, Yule Mule, Mrs. Claus Cocoa) and a patio with a giant screen playing holiday classics. Good for a holiday date night or girls' night."
+      }
     },
     "Ruth's Chris Steak House": {
       "street": "5433 Westheimer Rd",
