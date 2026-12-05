@@ -9413,6 +9413,14 @@
       "notInDirectory": true,
       "checked": "2026-12-05",
       "soon": "Opening spring 2027"
+    },
+    "The Burger Palace": {
+      "street": "5214 Bellaire Blvd",
+      "lat": 29.7059,
+      "lng": -95.4675,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-05"
     }
   }
 }

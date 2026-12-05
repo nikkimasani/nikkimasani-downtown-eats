@@ -27655,5 +27655,25 @@
   "type": "Restaurant",
   "note": "Duckstache Hospitality's hand-roll sushi bar, moving into a former fast-food building near Bellaire and Stella Link; slated for spring 2027.",
   "tryit": ""
+ },
+ {
+  "id": 1375,
+  "name": "The Burger Palace",
+  "address": "5214 Bellaire Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Burgers"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Burgers restaurant.",
+  "tryit": ""
  }
 ]
