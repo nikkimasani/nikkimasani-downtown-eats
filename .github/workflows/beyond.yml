@@ -1,0 +1,29 @@
+name: Discover Memorial City and Energy Corridor spots
+# Manual: finds restaurants, bars and cafes in Memorial City / CityCentre and the Energy Corridor that are missing, adds them,
+# then fills in Google ratings, hours and prices for the new ones. Needs the repository secret GOOGLE_PLACES_KEY.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: beyond, cancel-in-progress: false }
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/beyond-discover.mjs
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+      - run: node scripts/ratings.mjs
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+          MAX_DETAILS: '400'
+      - name: Commit
+        run: |
+          git config user.name "downtown-eats-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/places.json public/curated.json public/overrides.json public/ratings.json data/google-place-ids.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Add Memorial City / Energy Corridor spots" && (git push || (git pull --rebase -X theirs && git push)))
