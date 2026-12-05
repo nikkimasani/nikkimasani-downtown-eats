@@ -1,4 +1,4 @@
-const APP_V = 'de-v46';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v47';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -221,7 +221,7 @@ function logVisit(r, spent) {
   buzz(12); toast('Logged — enjoy ' + r.name + '!'); askSpend(r);
 }
 const NICE = ['date', 'upscale', 'client', 'girls'];
-const barFirst = (r) => r.night || /beer garden|bier ?garten|brewery|brewing|taproom|ice ?house|sports bar|wine bar|cocktail bar|lounge|\bpub\b|dive bar|arcade bar|night ?club/i.test(r.type || '');   // dressed-up moods: sit-down food first, not counters or bars
+const barFirst = (r) => r.kind === 'bar' || r.kind === 'pubfood' || (r.kind !== 'rest' && r.kind !== 'cafe' && r.night) || /beer garden|bier ?garten|brewery|brewing|taproom|ice ?house|sports bar|wine bar|cocktail bar|lounge|\bpub\b|dive bar|arcade bar|night ?club/i.test(r.type || '');   // dressed-up moods: sit-down food first, not counters or bars
 const mealPick = () => { const ms = st.meal === 'Any' ? [] : st.meal.split('|'); return { food: ms.filter((m) => MEAL_AT[m] != null), drink: ms.filter((m) => MEAL_AT[m] == null) }; };
 function drinkFit(r) {   // with a meal picked, Happy Hour / Late Night pull matching spots up instead of letting bars in
   const { food, drink } = mealPick(); if (!food.length) return 0;
@@ -231,11 +231,14 @@ function drinkFit(r) {   // with a meal picked, Happy Hour / Late Night pull mat
   return s;
 }
 function score(r) {
+  const eatDrink = st.moods.has('drinks') && mealPick().food.length > 0;   // a meal AND drinks: a restaurant with a good bar, not a bar that happens to serve fries
+  if (eatDrink && r.kind === 'bar') return 0.1;
   if (barFirst(r) && !st.moods.has('drinks') && NICE.some((m) => st.moods.has(m)) && mealPick().food.length) return 0.1;   // dinner + date/girls/treat/client: no beer gardens or breweries
   let s = 0; for (const m of st.moods) if (r.vibes.includes(m)) s += 3;
   if (st.moods.has('girls') && (['date', 'upscale', 'group', 'client'].some((v) => r.vibes.includes(v)) || r.price >= 3) && !barFirst(r)) s += 3;
   if (NICE.some((m) => st.moods.has(m))) { if (r.price <= 1) s -= 3; if (r.vibes.includes('quick')) s -= 2; if (barFirst(r) && !st.moods.has('drinks')) s -= 2; if (r.price >= 2) s += 0.5; }
   s += drinkFit(r);
+  if (eatDrink) s += r.kind === 'rest' ? (r.hasBar ? 3 : 0.5) : r.kind === 'pubfood' ? -1.5 : 0;
   if (st.moods.has('upscale') && r.price >= 3) s += 1; if (st.moods.has('quick') && r.price <= 1) s += 1;
   if (favs.has(r.name)) s += 1; if (isOpen(r)) s += 0.5; return Math.max(0.1, s + timeFit(r) * 0.6 + weatherFit(r) * 0.6 + historyFit(r) * 0.6);
 }
@@ -259,11 +262,78 @@ let RATE = {};
 const rateRaw = (r) => RATE[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]] || null;
 const rateFor = (r) => { const g = rateRaw(r); return g && g.r ? g : null; };
 const fmtN = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n));
-const rateTag = (r) => { const g = rateFor(r); return g ? `<span class="tag rate" title="Google rating">★ ${g.r.toFixed(1)} <small>(${fmtN(g.n)}) Google</small></span>` : ''; };
+const rateTag = (r) => { const g = rateFor(r); return g ? `<span class="tag rate" title="Google rating">★ ${g.r.toFixed(1)} <small>(${fmtN(g.n)}) Google</small></span>` : '<span class="tag">☆ No Google rating yet</span>'; };
+
+// ---------- what kind of place is it? Google's place types + one consistent description for every card ----------
+const G_BAR = /^(bar|night_club|pub|wine_bar|cocktail_bar|sports_bar|irish_pub|brewery|brewpub|beer_garden|karaoke|hookah_bar|lounge_bar|live_music_venue|comedy_club|dance_hall|bar_stool)$/;
+const G_REST = (t) => t === 'restaurant' || /_restaurant$/.test(t) || /^(diner|steak_house|bar_and_grill|gastropub|food_court|buffet|fine_dining)$/.test(t);
+const G_CAFE = /^(cafe|coffee_shop|bakery|dessert_shop|ice_cream_shop|donut_shop|tea_house|juice_shop|sandwich_shop|coffee_roastery|chocolate_shop|confectionery|bagel_shop)$/;
+const G_LABEL = { restaurant: '', bar_and_grill: 'Bar & Grill', steak_house: 'Steakhouse', fast_food_restaurant: 'Fast Food', meal_takeaway: 'Takeout', night_club: 'Nightclub', coffee_shop: 'Coffee Shop', wine_bar: 'Wine Bar', cocktail_bar: 'Cocktail Bar', sports_bar: 'Sports Bar', irish_pub: 'Irish Pub', lounge_bar: 'Lounge', hamburger_restaurant: 'Burgers', barbecue_restaurant: 'BBQ', brunch_restaurant: 'Brunch', breakfast_restaurant: 'Breakfast', sandwich_shop: 'Sandwiches', ice_cream_shop: 'Ice Cream', donut_shop: 'Donuts', live_music_venue: 'Live Music', american_restaurant: 'American', fine_dining: 'Fine Dining', gastropub: 'Gastropub' };
+const gLabel = (t) => (t in G_LABEL ? G_LABEL[t] : t.replace(/_restaurant$/, '').split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+const BARISH_T = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy|brew)/i, GENERIC_T = /^(restaurant|bar|cafe|café|lounge|coffee|pub|)$/i;
+const GENERIC_NOTE = /mixed-beverage|permit\)?\.?$|^from openstreetmap|^on the downtown houston bars|^[\w &'’-]{1,30} restaurant\.$|^(bar|pub|lounge|cocktails|coffee|sports bar|wine bar|nightclub|bar & lounge|cafe|café|restaurant|deli|bakery|food truck|brewery)\.?$/i;
+const hsh = (s) => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+function blurb(r) {
+  const c = GENERIC_T.test((r.type || '').trim()) ? '' : r.type.trim(), lc = (r.type || '').toLowerCase(), n = (a) => a[hsh(r.name) % a.length];
+  let t;
+  if (r.kind === 'cafe' || /coffee|cafe|café|bakery|tea|donut|dessert|ice cream/.test(lc) && !r.night) t = /bakery|donut|dessert|ice cream/.test(lc) ? n(['Fresh-baked treats and something sweet to go with your coffee.', 'A sweet stop for pastries, coffee and a little treat.']) : n(['Coffee and something sweet in a relaxed spot to catch up.', 'A cozy stop for a good cup and a pastry.', 'Your pick for a coffee break and a quiet corner.']);
+  else if (r.kind === 'bar' || r.kind === 'pubfood' || (!r.kind && r.night && !r.food)) {
+    if (/nightclub|club/.test(lc)) t = 'Late-night music, dancing and a lively crowd.';
+    else if (/sports/.test(lc)) t = n(['Big screens, cold beer and game-day energy.', 'The place to catch the game with a cold one.']);
+    else if (/wine/.test(lc)) t = n(['Wine by the glass and a calm spot to talk.', 'A relaxed wine bar for a slow evening.']);
+    else if (/brew|taproom|beer/.test(lc)) t = n(['Craft beer and a laid-back taproom feel.', 'Cold pints and an easygoing crowd.']);
+    else if (/cocktail/.test(lc)) t = n(['Crafted cocktails in a stylish room.', 'Cocktails made with care and a room worth lingering in.']);
+    else if (/rooftop/.test(lc)) t = 'Drinks with a view and a bit of breeze.';
+    else if (/pub/.test(lc)) t = n(['A friendly pub for pints and good conversation.', 'Pints, pub-style comfort and an easy-going crowd.']);
+    else t = n(['A laid-back spot for drinks after work.', 'Cocktails, cold beer and good company.', 'An easy stop for drinks and a good night out.']);
+    if (r.kind === 'pubfood') t += ' Bites available too.';
+  } else {
+    const bar = r.hasBar, p = r.price || 2;
+    if (p >= 3) t = n([`${c ? c + ' dining' : 'Polished dining'} for a special night out${bar ? ', with a full bar to match' : ''}.`, `${c ? c + ' dinner' : 'Dinner'} done right${bar ? ', with a proper bar to start or finish the evening' : ''}.`]);
+    else if (p <= 1) t = n([`Casual, easy-on-the-wallet ${c || 'eats'} without the fuss.`, `${c ? c + ' favorites' : 'Quick, friendly eats'}, easy on the budget.`]);
+    else t = n([`${c ? c + ' favorites' : 'Good food'} in an easygoing setting${bar ? ', with a full bar for a cocktail or a cold beer' : ''}.`, `${c ? c + ' comfort' : 'Relaxed dining'}${bar ? ' and a bar for cocktails' : ''} — an easy one for dinner.`, `A dependable ${c ? c + ' ' : ''}spot for a relaxed meal${bar ? ' and a drink' : ''}.`]);
+  }
+  const m = r.meals || [];
+  if (r.kind !== 'bar' && isPatio(r)) t += ' Patio seating.'; else if ((r.vibes || []).includes('date') && r.food !== false && !/ pubs?\b/.test(t)) t += ' Date-night friendly.'; else if (m.includes('Late Night')) t += ' Open late.';
+  return t;
+}
+function refreshKinds() {
+  if (!DATA.length) return;
+  for (const r of DATA) {
+    if (r.type0 == null) { r.type0 = r.type || ''; r.note0 = (r.note || '').trim(); }
+    const g = typeof RATE === 'object' && RATE ? rateRaw(r) : null;
+    if (g) {
+      if (g.h && !r.hours) { r.hours = g.h; r.hoursFrom = 'Google'; }   // no listed hours: borrow Google's
+      if (g.w && !r.website) r.website = g.w; if (g.ph && !r.phone) r.phone = g.ph;
+      if (g.p != null && !r.official) r.price = Math.max(1, Math.min(4, g.p));   // permit-list places had a placeholder price
+      const t = g.t || '', ty = g.ty || [];
+      if (t) {
+        const restT = G_REST(t) || ty.includes('restaurant'), barT = ty.some((x) => G_BAR.test(x) || x === 'bar_and_grill');
+        if (G_BAR.test(t)) r.kind = restT || !BARISH_T.test(r.type0) ? 'pubfood' : 'bar';
+        else if (G_REST(t)) { r.kind = 'rest'; r.hasBar = barT || t === 'bar_and_grill'; }
+        else if (G_CAFE.test(t)) r.kind = 'cafe';
+        const L = gLabel(t); if (L && GENERIC_T.test(r.type0.trim()) && r.kind) r.type = L;
+      }
+    }
+    if (r.kind === 'rest' && !r.hasBar) r.hasBar = !!r.bar || /full bar/i.test(r.note0);
+    // meals vs. drinks, night map
+    const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
+    const food = (r.meals || []).some((x) => /breakfast|brunch|lunch|dinner|full service|fast casual/i.test(x)) || !(barish || /bars?\b|nightlife|brew/i.test(r.type || ''));   // a steakhouse or diner with no meal tags still serves food
+    const barName = /\bbar\b|lounge|tavern|\bpub\b|saloon|moonshin|bottle|cellar|hearsay|speakeasy|club/i.test(r.name);
+    const drinksOnly = (r.cuisines || []).length > 0 && r.cuisines.every((c) => /^(bars?|nightlife|bars & nightlife|cocktails|beer|wine|lounge|nightclub|drinks)$/i.test(c)) && /^(drinks|cocktails|beer|wine)?$/i.test((r.tryit || '').trim());
+    r.food = food && !drinksOnly;   // serves meals (not just drinks), even when a listing tags a bar 'Lunch'
+    r.night = r.bar && (barish || barName || !food);            // night map: bars, lounges, clubs
+    if (r.kind === 'bar') { r.food = false; r.night = true; }   // Google says it is a bar, not a restaurant: no breakfast/lunch/dinner picks
+    else if (r.kind === 'pubfood') { r.food = true; r.night = true; }
+    else if (r.kind === 'rest' || r.kind === 'cafe') { r.food = true; if (!barName) r.night = false; }
+    r.day = true;   // the day map shows every spot (bars too — many open in the afternoon); the night map highlights the bars
+    r.note = !r.note0 || GENERIC_NOTE.test(r.note0) ? blurb(r) : r.note0;   // one clear, inviting line on every card
+  }
+}
 const rateFit = (r) => { const g = rateFor(r); if (!g || g.n < 25) return 0; return g.r >= 4.6 ? 0.9 : g.r >= 4.3 ? 0.5 : g.r < 3.6 ? -0.8 : 0; };
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
-  return `${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : '<span class="tag">🕒 Hours not posted</span>'}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -1402,7 +1472,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     // the Cloudflare copy reads the monthly ratings from the Vercel site
     fetch(/pages\.dev$/.test(location.hostname) ? 'https://downtown-eats-nine.vercel.app/ratings.json' : 'ratings.json').then((x) => x.json()).then((j) => {
       RATE = j.spots || {};
-      for (const r of DATA) { const g = rateRaw(r); if (g?.h && !r.hours) { r.hours = g.h; r.hoursFrom = 'Google'; } }   // places with no listed hours borrow Google's
+      refreshKinds();
       _serves.clear?.(); renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); if ($('#v-home').classList.contains('on')) renderHome();
     }).catch(() => {});
     fetch('events.json').then((r) => r.json()).then((j) => { EVENTS = j.events || []; city?.setEvents(EVENTS); renderGameChip(); renderPick(); }).catch(() => {});
@@ -1428,15 +1498,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     { const od = await odP; if (od) { const S = (k) => new Set(od[k] || []); const P = S('patio'), R = S('rooftop'), D = S('dog');
       for (const r of DATA) { r.meals = r.meals || []; const add = (m) => { if (!r.meals.includes(m)) r.meals.push(m); };
         if (R.has(r.name)) { r.rooftop = true; add('Rooftop'); add('Patio'); } if (P.has(r.name)) add('Patio'); if (D.has(r.name)) add('Pet Friendly'); } OUTDOOR_SRC = od.src || {}; } }
-    DATA.forEach((r) => {
-      const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
-      const food = (r.meals || []).some((x) => /breakfast|brunch|lunch|dinner|full service|fast casual/i.test(x)) || !(barish || /bars?\b|nightlife|brew/i.test(r.type || ''));   // a steakhouse or diner with no meal tags still serves food
-      const barName = /\bbar\b|lounge|tavern|\bpub\b|saloon|moonshin|bottle|cellar|hearsay|speakeasy|club/i.test(r.name);
-      const drinksOnly = (r.cuisines || []).length > 0 && r.cuisines.every((c) => /^(bars?|nightlife|bars & nightlife|cocktails|beer|wine|lounge|nightclub|drinks)$/i.test(c)) && /^(drinks|cocktails|beer|wine)?$/i.test((r.tryit || '').trim());
-      r.food = food && !drinksOnly;   // serves meals (not just drinks), even when a listing tags a bar 'Lunch'
-      r.night = r.bar && (barish || barName || !food);            // night map: bars, lounges, clubs
-      r.day = true;   // the day map shows every spot (bars too — many open in the afternoon); the night map highlights the bars
-    });
+    refreshKinds();
     { const seen = new Set(); DATA = DATA.filter((r) => { const k = r.name.toLowerCase() + '|' + (r.address || '').match(/^\d*/)[0]; if (seen.has(k)) return false; seen.add(k); return true; }); DATA.forEach((r, i) => (r.id = i)); FOOD = DATA.filter((r) => r.day); window._DATA = DATA; window._walkTo = (r) => walkTo(r); window._openSheet = (id) => openSheet(id); window._B = () => BUILDINGS; }
   } catch (e) { $('#hdr').textContent = 'Could not load restaurant data.'; return; }
   const openNow = DATA.filter((r) => !r.beyond && isOpen(r)).length;

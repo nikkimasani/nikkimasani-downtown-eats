@@ -103,7 +103,7 @@ if (!DRY && add.length) {
   const today = new Date().toISOString().slice(0, 10);
   for (const a of add) {
     const rec = { id: ++id, name: a.name, address: `${a.street}, Houston, TX`, tunnel: null, cuisines: [a.bar ? 'Bar' : 'Restaurant'], meals: a.bar ? ['Happy Hour', 'Late Night'] : ['Lunch', 'Dinner'], price: 2,
-      vibes: a.bar ? ['drinks', 'nightlife'] : ['casual'], type: a.bar ? 'Bar' : 'Restaurant', note: a.bar ? 'Bar with a Texas mixed-beverage permit.' : 'Restaurant with a full bar (Texas mixed-beverage permit).', tryit: '' };
+      vibes: a.bar ? ['drinks', 'nightlife'] : ['casual'], type: a.bar ? 'Bar' : 'Restaurant', note: '', tryit: '' };
     C.push(rec); P.places.push({ ...rec, official: null });
     O[`${a.name}|${(a.street.match(/^\d+/) || [''])[0]}`] = { street: a.street, lat: a.lat, lng: a.lng, source: 'Texas Comptroller mixed-beverage permits + US Census geocoder', checked: today, notInDirectory: true };
   }
