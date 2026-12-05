@@ -1,4 +1,4 @@
-const APP_V = 'de-v38';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v39';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -242,7 +242,7 @@ function score(r) {
 function ranked(opt) {
   const ms0 = (opt?.meal ?? st.meal).split('|'); const list = ((ms0.includes('Happy Hour') && !ms0.some((m) => MEAL_AT[m] != null)) ? DATA : FOOD).filter((r) => matches(r, opt));   // happy hour: bars count too
   if (!st.moods.size) {   // no mood picked: open now first, then happy hour, favourites, closest
-    const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (favs.has(r.name) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r) + drinkFit(r);
+    const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (favs.has(r.name) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r) + drinkFit(r) + rateFit(r);
     return list.map((r) => [r, 1 + (isOpen(r) ? 0.5 : 0), k(r)]).sort((x, y) => y[2] - x[2] || x[0].name.localeCompare(y[0].name)).map(([r, s]) => [r, s]);
   }
   return list.map((r) => [r, score(r)]).filter((x) => x[1] >= 1).sort((a, b) => b[1] - a[1]);
@@ -254,9 +254,15 @@ function weightedPick(list, avoid = new Set()) {
 }
 
 // ---------- cards ----------
+// Google ratings (scripts/ratings.mjs, refreshed monthly); shown with Google attribution
+let RATE = {};
+const rateFor = (r) => RATE[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]] || null;
+const fmtN = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n));
+const rateTag = (r) => { const g = rateFor(r); return g ? `<span class="tag rate" title="Google rating">★ ${g.r.toFixed(1)} <small>(${fmtN(g.n)}) Google</small></span>` : ''; };
+const rateFit = (r) => { const g = rateFor(r); if (!g || g.n < 25) return 0; return g.r >= 4.6 ? 0.9 : g.r >= 4.3 ? 0.5 : g.r < 3.6 ? -0.8 : 0; };
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
-  return `${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -453,7 +459,7 @@ function renderBrowse() {
   const t = bq.trim();
   const sc = new Map();
   let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || r.cuisines.some((c) => fc.has(c))) && (t ? areaOk(r, barea, true) : areaOk(r, barea)))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
-  list.sort(sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
+  list.sort(sortBy === 'rating' ? (a, b) => ((rateFor(b) || {}).r || 0) - ((rateFor(a) || {}).r || 0) || ((rateFor(b) || {}).n || 0) - ((rateFor(a) || {}).n || 0) : sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
   $('#bCount').textContent = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : `${list.length} of ${FOOD.length} spots`;
   if (!list.length && t) {
     const sug = didYouMean(t).filter((n) => fold(n) !== fold(t));
@@ -615,7 +621,7 @@ function openSheet(id, from = null) {
   <div class="ds-card">
     <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
     <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected ? ' · from the restaurant' : ''}</div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
-    <div class="ds-row"><span>⭐</span><div><b>Reviews</b><div class="revlinks"><a href="https://www.yelp.com/search?find_desc=${encodeURIComponent(r.name)}&find_loc=${encodeURIComponent(r.address || 'Houston, TX')}" target="_blank" rel="noopener">Yelp ›</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Google reviews ›</a></div></div></div>
+    <div class="ds-row"><span>⭐</span><div><b>Reviews</b>${rateFor(r) ? `<div class="meta">★ ${rateFor(r).r.toFixed(1)} from ${rateFor(r).n.toLocaleString()} reviews on Google</div>` : ''}<div class="revlinks"><a href="https://www.yelp.com/search?find_desc=${encodeURIComponent(r.name)}&find_loc=${encodeURIComponent(r.address || 'Houston, TX')}" target="_blank" rel="noopener">Yelp ›</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Google reviews ›</a></div></div></div>
     <div class="ds-row"><span>🅿️</span><div><b>Parking</b><div class="meta" id="sPark">${parkText(r) ?? 'Looking for nearby lots…'}</div><a class="meta" href="https://www.google.com/maps/search/${encodeURIComponent('parking near ' + r.address)}" target="_blank" rel="noopener">Find parking nearby ›</a></div></div>
     ${r.phone ? `<div class="ds-row"><span>📞</span><div><a href="tel:${esc(tel)}">${esc(r.phone)}</a></div></div>` : ''}
     ${r.website ? `<div class="ds-row"><span>🌐</span><div><a href="${esc(r.website)}" target="_blank" rel="noopener">${esc(r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 38))}</a></div></div>` : ''}
@@ -1309,6 +1315,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     metroStatic = ms;
     META = { refreshed: pj.refreshed }; HH = hj;
     fetch('hours-check.json').then((r) => r.json()).then((j) => { HCHK = j.flags || {}; for (const n of Object.keys(HFIX)) delete HCHK[n]; if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
+    fetch('ratings.json').then((x) => x.json()).then((j) => { RATE = j.spots || {}; renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
     fetch('events.json').then((r) => r.json()).then((j) => { EVENTS = j.events || []; city?.setEvents(EVENTS); renderGameChip(); renderPick(); }).catch(() => {});
     DATA = pj.places.map((p, i) => {
       const o = { ...(p.official || {}) };

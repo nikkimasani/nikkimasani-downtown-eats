@@ -1,0 +1,73 @@
+// Google ratings for every pin, kept inside Google Maps Platform's free monthly usage.
+//   1. Match: each place gets a Google place ID once (Places API (New) Text Search, Pro fields: id, name, address,
+//      location). IDs are saved in data/google-place-ids.json and reused forever, so this runs only for new pins.
+//   2. Refresh: Place Details for rating + review count (Enterprise fields), oldest ratings first, at most
+//      MAX_DETAILS per run (default 950, under the 1,000 free Enterprise calls a month). With ~1,600 places every
+//      rating is refreshed about every 7 weeks at no cost. Raise MAX_DETAILS to refresh faster (billed past the cap).
+// Writes public/ratings.json ({ spots: { "Name|123": { r, n, u, at } } }). Needs GOOGLE_PLACES_KEY (a GitHub
+// Actions secret). The key is read from the environment and never printed or written anywhere.
+import fs from 'node:fs';
+const KEY = process.env.GOOGLE_PLACES_KEY;
+if (!KEY) { console.log('GOOGLE_PLACES_KEY is not set: nothing to do'); process.exit(0); }
+const MAX_MATCH = +process.env.MAX_MATCH || 1600, MAX_DETAILS = +process.env.MAX_DETAILS || 950;
+const P = JSON.parse(fs.readFileSync('public/places.json', 'utf8')).places;
+const O = JSON.parse(fs.readFileSync('public/overrides.json', 'utf8')).spots || {};
+const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
+const IDS = read('data/google-place-ids.json', { ids: {} });
+const OUT = read('public/ratings.json', { spots: {} });
+const num = (a) => ((a || '').match(/^\d+/) || [''])[0];
+const norm = (s) => (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/\b(the|houston|htx|restaurant|bar|kitchen|cafe|grill|and|downtown)\b/g, '').replace(/[^a-z0-9]/g, '');
+const dist = (a, b) => Math.hypot((b.lng - a.lng) * Math.cos(a.lat * Math.PI / 180) * 111320, (b.lat - a.lat) * 110540);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function call(url, body, mask) {
+  for (let a = 0; a < 3; a++) {
+    try {
+      const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': mask }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
+      if (r.status === 429 || r.status >= 500) { await sleep(2000 * (a + 1)); continue; }
+      const j = await r.json();
+      if (!r.ok) { console.error('Places API', r.status, (j.error && j.error.status) || ''); return null; }
+      return j;
+    } catch { await sleep(1500); }
+  }
+  return null;
+}
+const pins = [];
+for (const p of P) {
+  const o = { ...(p.official || {}), ...(O[p.name + '|' + num(p.address)] || O[p.name] || {}) };
+  if (o.status === 'closed' || o.status === 'duplicate' || o.lat == null) continue;
+  pins.push({ k: p.name + '|' + num(p.address), name: p.name, address: p.address || 'Houston, TX', lat: +o.lat, lng: +o.lng });
+}
+// 1. match new pins to Google place IDs (closest same-name result within 250 m)
+let matched = 0, missed = 0;
+for (const p of pins.filter((x) => !(x.k in IDS.ids)).slice(0, MAX_MATCH)) {
+  const j = await call('https://places.googleapis.com/v1/places:searchText', {
+    textQuery: `${p.name}, ${p.address}`, maxResultCount: 5,
+    locationBias: { circle: { center: { latitude: p.lat, longitude: p.lng }, radius: 400 } },
+  }, 'places.id,places.displayName,places.location');
+  if (!j) { missed++; continue; }
+  const want = norm(p.name);
+  const best = (j.places || []).map((g) => ({ g, d: dist(p, { lat: g.location.latitude, lng: g.location.longitude }), n: norm(g.displayName && g.displayName.text) }))
+    .filter((x) => x.d < 250 && x.n && (x.n.includes(want) || want.includes(x.n) || x.n.slice(0, 6) === want.slice(0, 6)))
+    .sort((a, b) => a.d - b.d)[0];
+  IDS.ids[p.k] = best ? best.g.id : null;   // null = looked, no confident match (not retried)
+  best ? matched++ : missed++;
+  await sleep(60);
+}
+IDS.updated = new Date().toISOString();
+fs.writeFileSync('data/google-place-ids.json', JSON.stringify(IDS));
+// 2. refresh ratings, oldest first
+const todo = pins.filter((p) => IDS.ids[p.k]).sort((a, b) => ((OUT.spots[a.k] || {}).at || '').localeCompare((OUT.spots[b.k] || {}).at || '')).slice(0, MAX_DETAILS);
+let got = 0;
+for (const p of todo) {
+  const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'rating,userRatingCount,googleMapsUri,businessStatus');
+  if (!j) continue;
+  if (j.rating) { OUT.spots[p.k] = { r: j.rating, n: j.userRatingCount || 0, u: j.googleMapsUri || '', at: new Date().toISOString().slice(0, 10) }; got++; }
+  if (j.businessStatus === 'CLOSED_PERMANENTLY') (OUT.closed ||= {})[p.k] = new Date().toISOString().slice(0, 10);
+  await sleep(40);
+}
+const live = new Set(pins.map((p) => p.k));
+for (const k of Object.keys(OUT.spots)) if (!live.has(k)) delete OUT.spots[k];
+OUT.updated = new Date().toISOString().slice(0, 10);
+OUT.src = 'Google';
+fs.writeFileSync('public/ratings.json', JSON.stringify(OUT));
+console.log(`pins ${pins.length} · newly matched ${matched} · no match ${missed} · ratings refreshed ${got} · rated total ${Object.keys(OUT.spots).length} · Google says closed ${Object.keys(OUT.closed || {}).length}`);

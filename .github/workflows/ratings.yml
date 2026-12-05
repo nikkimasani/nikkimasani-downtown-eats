@@ -1,0 +1,32 @@
+name: Google ratings
+# Monthly: match new pins to Google places and refresh ratings within the free monthly usage (see scripts/ratings.mjs).
+# Needs the repository secret GOOGLE_PLACES_KEY. Without it the job does nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      max_details:
+        description: 'Ratings to refresh this run (950 stays inside the free monthly usage)'
+        default: '950'
+  schedule:
+    - cron: '17 9 2 * *'   # the 2nd of every month
+permissions:
+  contents: write
+concurrency: { group: ratings, cancel-in-progress: false }
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/ratings.mjs
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+          MAX_DETAILS: ${{ github.event.inputs.max_details || '950' }}
+      - name: Commit ratings
+        run: |
+          git config user.name "downtown-eats-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/ratings.json data/google-place-ids.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Google ratings refresh" && (git push || (git pull --rebase -X theirs && git push)))
