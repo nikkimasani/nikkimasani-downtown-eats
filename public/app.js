@@ -1,4 +1,4 @@
-const APP_V = 'de-v74';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v75';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1552,12 +1552,13 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
         if (R.has(r.name)) { r.rooftop = true; add('Rooftop'); add('Patio'); } if (P.has(r.name)) add('Patio'); if (D.has(r.name)) add('Pet Friendly'); } OUTDOOR_SRC = od.src || {}; } }
     refreshKinds();
     { const seen = new Set(); DATA = DATA.filter((r) => { const k = r.name.toLowerCase() + '|' + (r.address || '').match(/^\d*/)[0]; if (seen.has(k)) return false; seen.add(k); return true; }); DATA.forEach((r, i) => (r.id = i)); FOOD = DATA.filter((r) => r.day); window._DATA = DATA; window._walkTo = (r) => walkTo(r); window._openSheet = (id) => openSheet(id); window._B = () => BUILDINGS; }
-  } catch (e) { $('#hdr').textContent = 'Could not load restaurant data.'; return; }
+  } catch (e) { $('#hdr').textContent = 'Could not load restaurant data.'; document.getElementById('splash')?.classList.add('gone'); return; }
   const openNow = DATA.filter((r) => !r.beyond && isOpen(r)).length;
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
   try { localStorage.setItem('de_hdr', $('#hdr').innerHTML.replace(/<b>\d+<\/b>/, '<b>·</b>')); } catch (_) {}
   renderPick();
   const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce'].includes(h)) show(h); else show('home');
+  document.getElementById('splash')?.classList.add('gone'); setTimeout(() => document.getElementById('splash')?.remove(), 600);
   if (h.startsWith('vote=')) openVote(h.slice(5));
   if (h.startsWith('sync=')) { SYNC = h.slice(5); store.set('syncKey', SYNC); syncPull(); toast('🔄 This device is now synced'); show('week'); }
   if (h.startsWith('poll=')) { const opts = decodeURIComponent(h.slice(5)).split('|').map((n) => DATA.find((x) => x.name === n)).filter(Boolean); if (opts.length) { show('pick'); $('#pickOut').innerHTML = `<div class="card poll"><h3>🗳️ Where should we eat?</h3><div class="meta">Tap your vote — it opens your messages so you can send it back.</div>${opts.map((x) => `<button class="pollopt" data-vote="${x.id}">${tile(x)}<span><b>${esc(x.name)}</b><em>${$$(x.price)} · ${esc(x.type)} · ${esc(openLabel(x).label || '')}</em></span></button>`).join('')}</div>`; $('#pickOut').onclick = (e) => { const v = e.target.closest('[data-vote]'); if (v) { const x = DATA[+v.dataset.vote]; shareText('My vote', `I vote ${x.name} 👍`, appUrl() + '#p=' + encodeURIComponent(x.name)); } }; } }
