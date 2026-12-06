@@ -1,4 +1,4 @@
-const APP_V = 'de-v71';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v72';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -646,7 +646,7 @@ function renderBrowse() {
   let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || [...groupsOf(r)].some((g) => fc.has(g))) && (t ? areaOk(r, barea, true) : areaOk(r, barea)))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
   const bestK = (r) => (isOpen(r) === true ? 3 : isOpen(r) === false ? 0 : 1.5) + rateFit(r) * 2 + (favs.has(r.name) ? 1 : 0) + (hhNow(r) ? 0.5 : 0) + (r.note && !/^[A-Z][a-z]+( [a-z]+)?\.$/.test(r.note) ? 0.6 : 0);
   list.sort(t && sortBy === 'best' ? (a, b) => sc.get(b) - sc.get(a) || a.name.localeCompare(b.name) : sortBy === 'best' ? (a, b) => bestK(b) - bestK(a) || a.name.localeCompare(b.name) : sortBy === 'rating' ? (a, b) => ((rateFor(b) || {}).r || 0) - ((rateFor(a) || {}).r || 0) || ((rateFor(b) || {}).n || 0) - ((rateFor(a) || {}).n || 0) : sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
-  $('#bCount').textContent = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : `${list.length} of ${FOOD.length} spots`;
+  $('#bCount').innerHTML = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : (() => { const hid = barea === 'any' ? FOOD.filter((r) => r.beyond && (!fc.size || [...groupsOf(r)].some((g) => fc.has(g)))).length : 0; const inner = barea === 'any' ? FOOD.filter((r) => !r.beyond).length : FOOD.length; return `${list.length} of ${inner} ${barea === 'any' ? 'inner-loop ' : ''}spots` + (hid ? ` · <button class="linkbtn" id="bBeyond">+${hid} beyond the loop</button>` : ''); })();
   if (!list.length && t) {
     const sug = didYouMean(t).filter((n) => fold(n) !== fold(t));
     $('#browse').innerHTML = `<div class="empty">No exact matches for “${esc(t)}”.${sug.length ? `<div style="margin-top:10px">Did you mean ${sug.map((n) => `<button class="chip" data-sug="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}${fav1 || tun1 || open1 || hh1 || fc.size || barea !== 'any' ? '<div class="meta" style="margin-top:8px">Some filters are on — try turning them off.</div>' : ''}</div>`;
@@ -1676,3 +1676,5 @@ $('#alOpen').onclick = () => { alOpenOnly = !alOpenOnly; renderAreaView(); };
     const base = parseFloat(getComputedStyle(h).fontSize); let s = base; while (s > 13 && h.scrollWidth > h.clientWidth + 1) { s -= 0.5; h.style.fontSize = s + 'px'; }
     if (h.scrollWidth > h.clientWidth + 1) { h.style.fontSize = ''; h.classList.add('fit2'); } }); };
   new MutationObserver(() => { if (!t) t = setTimeout(fit, 60); }).observe(document.body, { childList: true, subtree: true }); addEventListener('load', fit); setTimeout(fit, 800); })();
+
+$('#bCount').addEventListener('click', (e) => { if (e.target.closest('#bBeyond')) { barea = 'beyond'; store.set('barea', barea); renderBrowse(); } });

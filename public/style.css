@@ -941,3 +941,5 @@ body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .card h3.fit2{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:anywhere}
 .htile b,.sc-acts button,.hhcard b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .crow .cmain b{overflow-wrap:anywhere}
+
+.linkbtn{border:0;background:none;color:#e8590c;font:inherit;font-weight:700;text-decoration:underline;padding:0;cursor:pointer}
