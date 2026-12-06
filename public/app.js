@@ -1,4 +1,4 @@
-const APP_V = 'de-v79';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v81';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -356,7 +356,7 @@ const HALLS = [[/^411 smith st/i, 'Lyric Market'], [/^409 travis st/i, 'Bravery 
 const hallOf = (r) => { if (r._hall !== undefined) return r._hall; const a = (r.address || '').trim(); const h = HALLS.find(([re]) => re.test(a)); return (r._hall = h ? h[1] : ''); };
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
-  return `${hallOf(r) ? `<span class="tag hall">🍴 ${esc(hallOf(r))}</span>` : ''}${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : '<span class="tag">🕒 Hours not posted</span>'}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visits[r.name] ? `<span class="tag been">✅ Been there${visits[r.name] > 1 ? ' ×' + visits[r.name] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${/speakeasy/i.test(r.type||'') ? '<span class="tag hall">🤫 Speakeasy</span>' : ''}${hallOf(r) ? `<span class="tag hall">🍴 ${esc(hallOf(r))}</span>` : ''}${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : '<span class="tag">🕒 Hours not posted</span>'}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visits[r.name] ? `<span class="tag been">✅ Been there${visits[r.name] > 1 ? ' ×' + visits[r.name] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -612,9 +612,10 @@ function lev(a, b) {
 function searchScore(r, q) {
   const phrase = fold(q).replace(/\s+/g, ' ').trim(), words = phrase.split(' ').filter(Boolean); if (!words.length) return 1;
   const name = fold([r.name, ...(r.aliases || [])].join(' ')).replace(/\s+/g, ' ').trim(), nameWords = name.split(' '), flat = name.replace(/ /g, '');
-  if (name.includes(phrase) || flat.includes(phrase.replace(/ /g, ''))) return 4;
+  const pf = phrase.replace(/ /g, ''); let off = 0, starts = nameWords.map((t) => { const s = off; off += t.length; return s; });
+  if (name.includes(phrase) || starts.some((s) => flat.startsWith(pf, s))) return 4;
   if (words.every((w) => nameWords.some((t) => t.startsWith(w)))) return 3;
-  const close = (w, t) => { const k = w.length >= 5 ? 2 : w.length >= 3 ? 1 : 0; return k > 0 && (lev(w, t.slice(0, w.length)) <= k || lev(w, t) <= k); };
+  const close = (w, t) => { const k = w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0; return k > 0 && (lev(w, t.slice(0, w.length)) <= k || lev(w, t) <= k); };
   if (words.every((w) => w.length >= 3 && (nameWords.some((t) => close(w, t)) || close(w, flat)))) return 2;
   const hay = ' ' + fold([hallOf(r), r.type, r.address, r.note, r.tryit, r.tunnel, ...r.cuisines, ...r.meals].join(' ')).replace(/\s+/g, ' ') + ' ';
   if (words.every((w) => hay.includes(' ' + w) || (w.endsWith('s') && w.length > 3 && hay.includes(' ' + w.slice(0, -1))))) return 1;
@@ -647,6 +648,7 @@ function renderBrowse() {
   const t = bq.trim();
   const sc = new Map();
   let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || [...groupsOf(r)].some((g) => fc.has(g))) && areaOk(r, barea, true))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
+  if (t && list.some((r) => sc.get(r) >= 3)) list = list.filter((r) => sc.get(r) !== 2);
   const bestK = (r) => (isOpen(r) === true ? 3 : isOpen(r) === false ? 0 : 1.5) + rateFit(r) * 2 + (favs.has(r.name) ? 1 : 0) + (hhNow(r) ? 0.5 : 0) + (r.note && !/^[A-Z][a-z]+( [a-z]+)?\.$/.test(r.note) ? 0.6 : 0);
   list.sort(t && sortBy === 'best' ? (a, b) => sc.get(b) - sc.get(a) || a.name.localeCompare(b.name) : sortBy === 'best' ? (a, b) => bestK(b) - bestK(a) || a.name.localeCompare(b.name) : sortBy === 'rating' ? (a, b) => ((rateFor(b) || {}).r || 0) - ((rateFor(a) || {}).r || 0) || ((rateFor(b) || {}).n || 0) - ((rateFor(a) || {}).n || 0) : sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
   $('#bCount').textContent = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : `${list.length} of ${FOOD.length} spots`;
@@ -1167,8 +1169,9 @@ document.querySelectorAll('#sceneSeg button').forEach((b) => (b.onclick = () => 
 
 // ---------- Night: downtown bars, happy hours, late night ----------
 const NIGHT_F = [
+  { k: 'speak', l: '🤫 Speakeasy', re: /speakeasy|hidden|secret|behind (a|the|closed)|prohibition|password|angel share|bad news/i },
   { k: 'hh', l: '🍹 Happy hour now', f: (r) => !!hhNow(r) }, { k: 'open', l: '🟢 Open now', f: (r) => isOpen(r) === true }, { k: 'late', l: '🌃 Open late', f: (r) => openLate(r) },
-  { k: 'speak', l: '🤫 Speakeasy', re: /speakeasy|hidden|secret|behind (a|the|closed)|prohibition|password|angel share|bad news/i }, { k: 'cocktail', l: '🍸 Cocktails', re: /cocktail|speakeasy|lounge|spirit|bandista|angel share|bad news|foxheart|henke|behind closed/i }, { k: 'beer', l: '🍺 Beer', re: /pub|brew|tap|saloon|beer|ale|saucer|dive|icehouse/i },
+  { k: 'cocktail', l: '🍸 Cocktails', re: /cocktail|speakeasy|lounge|spirit|bandista|angel share|bad news|foxheart|henke|behind closed/i }, { k: 'beer', l: '🍺 Beer', re: /pub|brew|tap|saloon|beer|ale|saucer|dive|icehouse/i },
   { k: 'wine', l: '🍷 Wine', re: /wine|vino|cellar/i }, { k: 'whiskey', l: '🥃 Whiskey', re: /bourbon|whiske?y|bottle|moonshin/i }, { k: 'sports', l: '📺 Sports', re: /sports|biggio|pub|saloon|tavern/i },
   { k: 'music', l: '🎶 Music & DJs', re: /blues|music|dj|jazz|piano|concert|club|cherry|distrito|bauhaus|dipper/i }, { k: 'club', l: '💃 Dance', re: /nightclub|club|dance|cherry|distrito/i },
   { k: 'patio', l: '☀️ Patio', re: /patio|rooftop|roof|terrace|garden|lawn/i }, { k: 'roof', l: '🏙️ Rooftop', f: (r) => (r.meals || []).includes('Rooftop') }, { k: 'dog', l: '🐶 Dogs OK', f: (r) => (r.meals || []).includes('Pet Friendly') },
