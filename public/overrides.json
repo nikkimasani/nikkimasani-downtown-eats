@@ -12395,6 +12395,15 @@
       "notInDirectory": true,
       "beyond": "energy",
       "checked": "2026-12-05"
+    },
+    "Tacos Frontera": {
+      "street": "7620 Katy Fwy",
+      "lat": 29.784784,
+      "lng": -95.463385,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-06"
     }
   }
 }

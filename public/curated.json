@@ -35307,5 +35307,26 @@
   "note": "",
   "tryit": "",
   "beyond": "energy"
+ },
+ {
+  "id": 1735,
+  "name": "Tacos Frontera",
+  "address": "7620 Katy Fwy, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mexican"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Taqueria on the Katy Freeway with outdoor seating and vegetarian options; most plates run $10–20. Pickup and delivery available.",
+  "tryit": "",
+  "beyond": "memorialcity"
  }
 ]
