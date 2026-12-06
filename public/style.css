@@ -937,3 +937,7 @@ body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 /* v64: names fit instead of being cut: shrink a little, then wrap to two lines as a last resort */
 .card h3.fit2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.2}
+/* v65: never cut a name — wrap fully */
+.card h3.fit2{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.htile b,.sc-acts button,.hhcard b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.crow .cmain b{overflow-wrap:anywhere}
