@@ -1,4 +1,4 @@
-const APP_V = 'de-v75';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v76';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -448,7 +448,7 @@ function renderPick() {
       $('#matches').querySelectorAll('[data-relax]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const t = tries[+b.dataset.relax].label; if (t === 'Any budget') st.budget = 0; else if (t === 'Any time') st.meal = 'Any'; else if (t === 'No extras') st.extras.clear(); else if (t === 'Any area') st.area = 'any'; else st.moods.clear(); save(); renderPick(); }));
     }
   }
-  if (city) city.setHighlight(mapMatch ? new Set(list.map(([r]) => r.id)) : null);
+  if (city) city.setHighlight(mapFocus || (mapMatch ? new Set(list.map(([r]) => r.id)) : null));
 }
 $('#pickClear').onclick = (e) => { e.preventDefault(); e.stopPropagation(); st.moods.clear(); st.meal = 'Any'; st.budget = 0; st.extras.clear(); st.area = 'any'; DIET.clear(); store.set('diet', []); save(); renderPick(); };
 $('#diet').onclick = (e) => { const b = e.target.closest('[data-diet]'); if (!b) return; const k = b.dataset.diet; DIET.has(k) ? DIET.delete(k) : DIET.add(k); store.set('diet', [...DIET]); renderPick(); };
@@ -663,7 +663,7 @@ function renderBrowse() {
   $('#favTop').classList.toggle('on', fav1); $('#compactBtn').classList.toggle('on', compact); $('#compactBtn').setAttribute('aria-pressed', compact);
   for (const [id, on] of [['#favOnly', fav1], ['#tunOnly', tun1], ['#openOnly', open1], ['#hhOnly', hh1], ['#patOnly', pat1], ['#dogOnly', dog1]]) $(id).classList.toggle('on', on);
   { const nf = [fav1, tun1, hh1, pat1, dog1].filter(Boolean).length + fc.size; $('#toggleF').textContent = nf ? `Filters · ${nf}` : 'Filters ▾'; $('#toggleF').classList.toggle('on', !!nf); }
-  $('#bClear').disabled = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'name'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
+  $('#bClear').disabled = !(t || fav1 || tun1 || pat1 || dog1 || open1 || hh1 || fc.size || barea !== 'any' || sortBy !== 'best'); $('#bArea').value = barea; $('#bArea').classList.toggle('on', barea !== 'any');
 }
 $('#q').oninput = (e) => { bq = e.target.value; renderBrowse(); };
 $('#browse').addEventListener('click', (e) => {
@@ -1095,7 +1095,8 @@ const CHIPS = [
   { k: 'park', l: '🅿️ Parking' },
   ...MAP_AREAS.map((a) => ({ k: 'area:' + a.k, l: `${a.e} ${a.l}`, f: (r) => areaOf(r) === a.k, area: a })),
 ];
-let chip = 'all';
+let chip = 'all', mapFocus = null;   // mapFocus: a coffee / steak set pinned on the map (other refreshes must not wipe it)
+function focusSpots(ids) { if (!city) return; const cl = city.clusters(false); if (!cl.length) return; const big = [...cl].sort((p, q) => q.n - p.n)[0]; city.zoomTo(big.x, big.y, 0.3, big.z || 0); }   // lead with the busiest cluster of the chosen spots; tapping any cluster zooms further
 const chipText = (r) => [r.name, r.type, ...(r.cuisines || [])].join(' ');
 function renderChips() { $('#mapChips').innerHTML = (chip !== 'all' ? '<button class="mchip clr" data-c="all">✕ Clear</button>' : '') + CHIPS.map((c) => `<button class="mchip ${chip === c.k ? 'on' : ''}" data-c="${c.k}">${c.l}</button>`).join(''); }
 function applyChip(quiet) {
@@ -1108,7 +1109,7 @@ function applyChip(quiet) {
   if (!quiet) toast(ids.length ? `${c.l}: ${ids.length} spot${ids.length === 1 ? '' : 's'}` : `No ${c.l.replace(/^\S+ /, '').toLowerCase()} spots on this map`);
   mapOpen = false; $('#mapOpen')?.classList.remove('on');
 }
-$('#mapChips').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; chip = chip === b.dataset.c || b.dataset.c === 'all' ? 'all' : b.dataset.c; mapArea = chip.startsWith('area:') ? chip.slice(5) : null; renderChips(); applyChip(); if (typeof renderAreaMenu === 'function') renderAreaMenu(); };
+$('#mapChips').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; mapFocus = null; $('#mapFound')?.classList.remove('on'); chip = chip === b.dataset.c || b.dataset.c === 'all' ? 'all' : b.dataset.c; mapArea = chip.startsWith('area:') ? chip.slice(5) : null; renderChips(); applyChip(); if (typeof renderAreaMenu === 'function') renderAreaMenu(); };
 renderChips();
 $('#findMe').onclick = () => findMe();
 function renderFind() {
@@ -1139,7 +1140,7 @@ $('#zrot').onclick = () => city?.spin(city.v.r + Math.PI / 2);
 $('#zin').onclick = () => city.zoom(1.4); $('#zout').onclick = () => city.zoom(1 / 1.4); $('#zfit').onclick = () => { city.anim = null; city.fitAll = !city.fitAll; city.fit(); };
 $('#mapMatch').onclick = (e) => { mapMatch = !mapMatch; e.currentTarget.classList.toggle('on', mapMatch); renderPick(); toast(mapMatch ? 'Highlighting spots that match your Pick filters' : 'Showing everything'); };
 $('#mapOpen').onclick = (e) => {
-  mapOpen = !mapOpen; e.currentTarget.classList.toggle('on', mapOpen);
+  mapOpen = !mapOpen; e.currentTarget.classList.toggle('on', mapOpen); mapFocus = null; $('#mapFound')?.classList.remove('on');
   city.setHighlight(mapOpen ? new Set(DATA.filter((r) => isOpen(r)).map((r) => r.id)) : (mapMatch ? new Set(ranked().map(([r]) => r.id)) : null));
 };
 
@@ -1238,9 +1239,9 @@ $('#cClear').onclick = () => { coffeeF.clear(); barea = 'any'; store.set('barea'
 $('#coffeeChips').onclick = (e) => { const b = e.target.closest('[data-cf]'); if (!b) return; const k = b.dataset.cf; coffeeF.has(k) ? coffeeF.delete(k) : coffeeF.add(k); renderCoffee(); };
 $('#coffeeSort').onchange = (e) => { coffeeSort = e.target.value; if (coffeeSort === 'near' && !USER) startLocate(() => renderCoffee()); renderCoffee(); };
 $('#coffeeMap').onclick = () => {
-  show('map'); setScene('day', true); const ids = DATA.filter(isCoffee); city?.setHighlight(new Set(ids.map((r) => r.id)));
+  show('map'); setScene('day', true); const ids = DATA.filter((r) => isCoffee(r) && !r.beyond); mapFocus = new Set(ids.map((r) => r.id)); chip = 'all'; renderChips(); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120);
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>☕ Coffee shops</b><div class="meta">${ids.filter((r) => !r.tunnel).length} on the street · ${ids.filter((r) => r.tunnel).length} in the tunnels (switch to Tunnels in ☰ More)</div></div><button class="btn ghost" id="fX">Show all</button>`;
-  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); city.setHighlight(mapOpen ? new Set(DATA.filter((r) => isOpen(r)).map((r) => r.id)) : null); };
+  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; city.setHighlight(mapOpen ? new Set(DATA.filter((r) => isOpen(r)).map((r) => r.id)) : null); };
 };
 document.addEventListener('click', (e) => { const o = e.target.closest('#coffeeList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
 
@@ -1310,9 +1311,9 @@ document.addEventListener('click', (e) => { const o = e.target.closest('#steakLi
 $('#steakMap').onclick = async () => {
   await loadSteak(); const d = steakDay === 'today' ? steakToday() : steakDay;
   const ids = STEAK.nights.filter((x) => steakDay === 'all' || x.days.includes(d)).map((x) => steakSpot(x.m || x.n)).filter(Boolean);
-  show('map'); city?.setHighlight(new Set(ids.map((r) => r.id)));
+  show('map'); mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120);
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>🥩 Steak nights${steakDay === 'all' ? '' : ' · ' + SDAY_L[d]}</b><div class="meta">${ids.length} spots lit up</div></div><button class="btn ghost" id="fX">Show all</button>`;
-  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); city.setHighlight(null); };
+  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; city.setHighlight(null); };
 };
 
 // ---------- you are here + walking navigation ----------
@@ -1627,7 +1628,7 @@ function renderAreaMenu() {
 }
 $('#areaBtn').onclick = () => { const m = $('#areaMenu'), open = m.hidden; m.hidden = !open; if (open) m.scrollTop = 0; $('#hudMore').hidden = true; $('#areaBtn').setAttribute('aria-expanded', open); renderAreaMenu(); };
 $('#areaList').onclick = (e) => {
-  const b = e.target.closest('[data-ar]'); if (!b || !city) return; mapArea = b.dataset.ar || null; $('#areaMenu').hidden = true; renderAreaMenu();
+  const b = e.target.closest('[data-ar]'); if (!b || !city) return; mapFocus = null; $('#mapFound')?.classList.remove('on'); mapArea = b.dataset.ar || null; $('#areaMenu').hidden = true; renderAreaMenu();
   if (!mapArea) { chip = 'all'; renderChips(); city.setHighlight(null); city.zoomTo(...(() => { const B = city.bounds; return [(B.x0 + B.x1) / 2, (B.y0 + B.y1) / 2]; })(), 0.26); return; }
   chip = 'area:' + mapArea; renderChips(); applyChip();
 };

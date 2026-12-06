@@ -3,6 +3,8 @@ name: Discover Memorial City and Energy Corridor spots
 # then fills in Google ratings, hours and prices for the new ones. Needs the repository secret GOOGLE_PLACES_KEY.
 on:
   workflow_dispatch:
+    inputs:
+      which: { description: 'outer (Memorial City, Energy Corridor), inner (Meyerland, Bellaire, Med Center, MacGregor, Gulfgate) or all', default: 'outer' }
 permissions:
   contents: write
 concurrency: { group: beyond, cancel-in-progress: false }
@@ -16,6 +18,7 @@ jobs:
         with: { node-version: 20 }
       - run: node scripts/beyond-discover.mjs
         env:
+          WHICH: ${{ inputs.which }}
           GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
       - run: node scripts/ratings.mjs
         env:
@@ -26,4 +29,4 @@ jobs:
           git config user.name "downtown-eats-bot"
           git config user.email "actions@users.noreply.github.com"
           git add public/places.json public/curated.json public/overrides.json public/ratings.json data/google-place-ids.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Add Memorial City / Energy Corridor spots" && (git push || (git pull --rebase -X theirs && git push)))
+          git diff --cached --quiet || (git commit -m "Add discovered spots" && (git push || (git pull --rebase -X theirs && git push)))

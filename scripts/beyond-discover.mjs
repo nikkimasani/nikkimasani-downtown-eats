@@ -13,10 +13,19 @@ const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-
 const dist = (a, b) => Math.hypot((b.lng - a.lng) * Math.cos(a.lat * Math.PI / 180) * 111320, (b.lat - a.lat) * 110540);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // areas: Memorial City + CityCentre (east of Dairy Ashford) and the Energy Corridor (Dairy Ashford out to Hwy 6)
-const AREAS = [
+const OUTER = [
   { k: 'memorialcity', low: { latitude: 29.750, longitude: -95.598 }, high: { latitude: 29.798, longitude: -95.500 } },
   { k: 'energy', low: { latitude: 29.760, longitude: -95.665 }, high: { latitude: 29.800, longitude: -95.598 } },
 ];
+// inner-loop-side neighborhoods that the downtown directory covered thinly (same boxes the app uses for its area menu); these are NOT flagged beyond
+const INNER = [
+  { k: 'meyerland', inner: true, low: { latitude: 29.645, longitude: -95.495 }, high: { latitude: 29.690, longitude: -95.430 } },
+  { k: 'bellaire', inner: true, low: { latitude: 29.690, longitude: -95.495 }, high: { latitude: 29.720, longitude: -95.430 } },
+  { k: 'medcenter', inner: true, low: { latitude: 29.675, longitude: -95.430 }, high: { latitude: 29.708, longitude: -95.380 } },
+  { k: 'macgregor', inner: true, low: { latitude: 29.680, longitude: -95.380 }, high: { latitude: 29.705, longitude: -95.335 } },
+  { k: 'gulfgate', inner: true, low: { latitude: 29.690, longitude: -95.335 }, high: { latitude: 29.737, longitude: -95.308 } },
+];
+const AREAS = process.env.WHICH === 'inner' ? INNER : process.env.WHICH === 'all' ? [...OUTER, ...INNER] : OUTER;
 const QUERIES = ['restaurants', 'bars', 'coffee shops', 'cafes and bakeries', 'pizza', 'sushi and japanese', 'mexican and tex-mex', 'barbecue', 'burgers', 'steakhouse', 'seafood', 'italian', 'chinese', 'thai and vietnamese', 'indian', 'mediterranean and middle eastern', 'korean', 'brunch and breakfast', 'sandwiches and delis', 'chicken wings', 'pubs and sports bars', 'cocktail lounges', 'breweries and beer gardens', 'wine bars', 'desserts and ice cream', 'fast food', 'cajun and southern', 'ramen and noodles', 'tacos', 'food hall'];
 const TY = {
   american_restaurant: ['Restaurant', 'American'], mexican_restaurant: ['Restaurant', 'Mexican'], pizza_restaurant: ['Pizza', 'Pizza'], sushi_restaurant: ['Sushi', 'Sushi'],
@@ -51,14 +60,14 @@ for (const area of AREAS) for (const q of QUERIES) {
   let token = null;
   for (let page = 0; page < 3; page++) {
     const j = await search(q, area, token); if (!j) break;
-    for (const g of j.places || []) if (!found.has(g.id)) found.set(g.id, { g, area: area.k });
+    for (const g of j.places || []) if (!found.has(g.id)) found.set(g.id, { g, area: area.k, inner: !!area.inner });
     token = j.nextPageToken; if (!token) break; await sleep(300);
   }
   await sleep(100);
 }
 console.log('google results', found.size);
 let added = 0, skipped = 0;
-for (const { g, area } of found.values()) {
+for (const { g, area, inner } of found.values()) {
   const name = (g.displayName && g.displayName.text || '').trim(), pt = g.primaryType || '', ty = g.types || [];
   const ll = { lat: g.location.latitude, lng: g.location.longitude };
   const okType = ty.some((t) => /restaurant|bar$|^bar|pub|cafe|coffee|bakery|brewery|food|meal_|dessert|ice_cream|sandwich|deli|tea_house|night_club/.test(t));
@@ -69,9 +78,10 @@ for (const { g, area } of found.values()) {
   const parts = (g.formattedAddress || '').split(',').map((s) => s.trim()), street = parts[0] || '';
   if (!street || !/^\d/.test(street)) { skipped++; continue; }
   const rec = { id: ++id, name, address: `${street}, Houston, TX`, tunnel: null, cuisines: [m[1]], meals: kind === 'bar' ? ['Happy Hour', 'Late Night'] : kind === 'coffee' ? ['Breakfast', 'Lunch'] : ['Lunch', 'Dinner'], price: 2,
-    vibes: kind === 'bar' ? ['drinks', 'nightlife'] : kind === 'coffee' ? ['coffee', 'work'] : ['casual'], type: m[0], note: '', tryit: '', beyond: area };
+    vibes: kind === 'bar' ? ['drinks', 'nightlife'] : kind === 'coffee' ? ['coffee', 'work'] : ['casual'], type: m[0], note: '', tryit: '' };
+  if (!inner) rec.beyond = area;
   C.push(rec); P.places.push({ ...rec, official: null });
-  O[name] = { ...(O[name] || {}), street, lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), geocodedBy: 'Google Places', notInDirectory: true, beyond: area, checked: new Date().toISOString().slice(0, 10) };
+  O[name] = { ...(O[name] || {}), street, lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), geocodedBy: 'Google Places', notInDirectory: true, ...(inner ? {} : { beyond: area }), checked: new Date().toISOString().slice(0, 10) };
   IDS.ids[`${name}|${(street.match(/^\d+/) || [''])[0]}`] = g.id; knownIds.add(g.id); have.push({ n, ll });
   added++; console.log('added', area, name);
 }
