@@ -12299,10 +12299,10 @@
  {
   "id": 619,
   "name": "Rossa Room",
-  "address": "4566 Bissonnet St, Bellaire, TX",
+  "address": "4564 Bissonnet St, Bellaire, TX",
   "tunnel": null,
   "cuisines": [
-   "Cocktail bar & patio"
+   "Speakeasy & cocktail bar"
   ],
   "meals": [
    "Happy Hour",
@@ -12313,9 +12313,9 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Cocktail Bar",
-  "note": "Cocktail bar & patio.",
-  "tryit": ""
+  "type": "Speakeasy",
+  "note": "Hidden Italian-inspired speakeasy behind Gelato Rossa: craft cocktails, wood-fired pizza and small bites, with a Tuscany-style garden patio.",
+  "tryit": "Enter through Gelato Rossa; ask for the speakeasy."
  },
  {
   "id": 620,

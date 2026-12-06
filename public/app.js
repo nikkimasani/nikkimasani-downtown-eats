@@ -1,4 +1,4 @@
-const APP_V = 'de-v78';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v79';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1168,7 +1168,7 @@ document.querySelectorAll('#sceneSeg button').forEach((b) => (b.onclick = () => 
 // ---------- Night: downtown bars, happy hours, late night ----------
 const NIGHT_F = [
   { k: 'hh', l: '🍹 Happy hour now', f: (r) => !!hhNow(r) }, { k: 'open', l: '🟢 Open now', f: (r) => isOpen(r) === true }, { k: 'late', l: '🌃 Open late', f: (r) => openLate(r) },
-  { k: 'cocktail', l: '🍸 Cocktails', re: /cocktail|speakeasy|lounge|spirit|bandista|angel share|bad news|foxheart|henke|behind closed/i }, { k: 'beer', l: '🍺 Beer', re: /pub|brew|tap|saloon|beer|ale|saucer|dive|icehouse/i },
+  { k: 'speak', l: '🤫 Speakeasy', re: /speakeasy|hidden|secret|behind (a|the|closed)|prohibition|password|angel share|bad news/i }, { k: 'cocktail', l: '🍸 Cocktails', re: /cocktail|speakeasy|lounge|spirit|bandista|angel share|bad news|foxheart|henke|behind closed/i }, { k: 'beer', l: '🍺 Beer', re: /pub|brew|tap|saloon|beer|ale|saucer|dive|icehouse/i },
   { k: 'wine', l: '🍷 Wine', re: /wine|vino|cellar/i }, { k: 'whiskey', l: '🥃 Whiskey', re: /bourbon|whiske?y|bottle|moonshin/i }, { k: 'sports', l: '📺 Sports', re: /sports|biggio|pub|saloon|tavern/i },
   { k: 'music', l: '🎶 Music & DJs', re: /blues|music|dj|jazz|piano|concert|club|cherry|distrito|bauhaus|dipper/i }, { k: 'club', l: '💃 Dance', re: /nightclub|club|dance|cherry|distrito/i },
   { k: 'patio', l: '☀️ Patio', re: /patio|rooftop|roof|terrace|garden|lawn/i }, { k: 'roof', l: '🏙️ Rooftop', f: (r) => (r.meals || []).includes('Rooftop') }, { k: 'dog', l: '🐶 Dogs OK', f: (r) => (r.meals || []).includes('Pet Friendly') },
