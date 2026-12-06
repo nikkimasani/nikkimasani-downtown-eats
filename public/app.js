@@ -1,4 +1,4 @@
-const APP_V = 'de-v72';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v73';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -643,10 +643,10 @@ function renderBrowse() {
   $('#fCuisine').innerHTML = cuis.map((c) => `<button class="chip ${fc.has(c) ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const t = bq.trim();
   const sc = new Map();
-  let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || [...groupsOf(r)].some((g) => fc.has(g))) && (t ? areaOk(r, barea, true) : areaOk(r, barea)))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
+  let list = (t ? DATA : FOOD).filter((r) => { if (!((!fav1 || favs.has(r.name)) && (!tun1 || r.tunnel) && (!pat1 || (r.meals || []).includes('Patio')) && (!dog1 || (r.meals || []).includes('Pet Friendly')) && (!open1 || isOpen(r)) && (!hh1 || hhFor(r)) && (!fc.size || [...groupsOf(r)].some((g) => fc.has(g))) && areaOk(r, barea, true))) return false; if (!t) return true; const v = searchScore(r, t); sc.set(r, v); return v > 0; });
   const bestK = (r) => (isOpen(r) === true ? 3 : isOpen(r) === false ? 0 : 1.5) + rateFit(r) * 2 + (favs.has(r.name) ? 1 : 0) + (hhNow(r) ? 0.5 : 0) + (r.note && !/^[A-Z][a-z]+( [a-z]+)?\.$/.test(r.note) ? 0.6 : 0);
   list.sort(t && sortBy === 'best' ? (a, b) => sc.get(b) - sc.get(a) || a.name.localeCompare(b.name) : sortBy === 'best' ? (a, b) => bestK(b) - bestK(a) || a.name.localeCompare(b.name) : sortBy === 'rating' ? (a, b) => ((rateFor(b) || {}).r || 0) - ((rateFor(a) || {}).r || 0) || ((rateFor(b) || {}).n || 0) - ((rateFor(a) || {}).n || 0) : sortBy === 'name' ? (a, b) => (t ? sc.get(b) - sc.get(a) : 0) || a.name.localeCompare(b.name) : sortBy === 'price' ? (a, b) => a.price - b.price : (a, b) => b.price - a.price);
-  $('#bCount').innerHTML = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : (() => { const hid = barea === 'any' ? FOOD.filter((r) => r.beyond && (!fc.size || [...groupsOf(r)].some((g) => fc.has(g)))).length : 0; const inner = barea === 'any' ? FOOD.filter((r) => !r.beyond).length : FOOD.length; return `${list.length} of ${inner} ${barea === 'any' ? 'inner-loop ' : ''}spots` + (hid ? ` · <button class="linkbtn" id="bBeyond">+${hid} beyond the loop</button>` : ''); })();
+  $('#bCount').textContent = t ? `${list.length} match${list.length === 1 ? '' : 'es'} across all of downtown — food, coffee and bars` : `${list.length} of ${FOOD.length} spots`;
   if (!list.length && t) {
     const sug = didYouMean(t).filter((n) => fold(n) !== fold(t));
     $('#browse').innerHTML = `<div class="empty">No exact matches for “${esc(t)}”.${sug.length ? `<div style="margin-top:10px">Did you mean ${sug.map((n) => `<button class="chip" data-sug="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}${fav1 || tun1 || open1 || hh1 || fc.size || barea !== 'any' ? '<div class="meta" style="margin-top:8px">Some filters are on — try turning them off.</div>' : ''}</div>`;
@@ -1174,7 +1174,7 @@ function renderNight() {
   $('#nClear').disabled = !nightF.size && barea === 'any';
   $('#nightChips').innerHTML = NIGHT_F.map((f) => `<button class="chip ${nightF.has(f.k) ? 'on' : ''}" data-nf="${f.k}">${f.l}</button>`).join('');
   $('#nArea').value = barea; $('#nArea').classList.toggle('on', barea !== 'any');
-  let list = bars.filter((r) => areaOk(r, barea) && [...nightF].every((k) => { const f = NIGHT_F.find((x) => x.k === k); return f.f ? f.f(r) : f.re.test(nightText(r)); }));
+  let list = bars.filter((r) => areaOk(r, barea, true) && [...nightF].every((k) => { const f = NIGHT_F.find((x) => x.k === k); return f.f ? f.f(r) : f.re.test(nightText(r)); }));
   const by = { now: (a, b) => nightScore(b) - nightScore(a) || a.name.localeCompare(b.name), near: (a, b) => (walkMinsTo(a) ?? 999) - (walkMinsTo(b) ?? 999), az: (a, b) => a.name.localeCompare(b.name) };
   list.sort(by[nightSort] || by.now);
   const onNow = bars.filter((r) => hhNow(r)), openNow = bars.filter((r) => isOpen(r) === true).length;
@@ -1217,7 +1217,7 @@ function renderCoffee() {
   $('#cClear').disabled = !coffeeF.size && barea === 'any';
   $('#coffeeChips').innerHTML = COFFEE_F.map((f) => `<button class="chip ${coffeeF.has(f.k) ? 'on' : ''}" data-cf="${f.k}">${f.l}</button>`).join('');
   $('#cArea').value = barea; $('#cArea').classList.toggle('on', barea !== 'any');
-  const list = all.filter((r) => areaOk(r, barea) && [...coffeeF].every((k) => COFFEE_F.find((x) => x.k === k).f(r)));
+  const list = all.filter((r) => areaOk(r, barea, true) && [...coffeeF].every((k) => COFFEE_F.find((x) => x.k === k).f(r)));
   const by = { now: (a, b) => (isOpen(b) === true) - (isOpen(a) === true) || (walkMinsTo(a) ?? 99) - (walkMinsTo(b) ?? 99) || a.name.localeCompare(b.name), near: (a, b) => (walkMinsTo(a) ?? 999) - (walkMinsTo(b) ?? 999), az: (a, b) => a.name.localeCompare(b.name) };
   list.sort(by[coffeeSort] || by.now);
   const open = all.filter((r) => isOpen(r) === true).length;
