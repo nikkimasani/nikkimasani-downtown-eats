@@ -2305,7 +2305,7 @@ export class CityMap {
   }
   setPick(id) { this.pick = id; if (id != null) this.focus(id); }
 
-  lod() { const s = this.v.s; return s < 0.5 ? 'cluster' : s < 1.0 ? 'pin' : 'label'; }
+  lod() { const s = this.v.s; if (this.focusPins && s >= 0.16) return s < 1.0 ? 'pin' : 'label'; return s < 0.5 ? 'cluster' : s < 1.0 ? 'pin' : 'label'; }   // a focused set (like all coffee shops) shows each place as its own pin, never as a number
   tunnelZ() { return this.mode === 'tunnel' ? 0 : -3; }
   // Day map = food spots; Night map = bars, lounges and clubs only
   sceneOk(p) { return this.scene === 'night' ? !!p.night : p.day !== false; }
@@ -3085,7 +3085,8 @@ export class CityMap {
     for (const s of list) {
       const [x, y] = at(s), open = s.places.some((p) => this.openC(p)), r = lod === 'label' ? 12 : 10;
       if (this.highlight && s.places.some((p) => this.highlight.has(p.id))) { const pulse = 0.55 + 0.45 * Math.sin(performance.now() / 320 + s.x), g = ctx.createRadialGradient(x, y - lift, r * 0.6, x, y - lift, r * 2.4); g.addColorStop(0, hexA(s.style.color, 0.55 * pulse)); g.addColorStop(1, hexA(s.style.color, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - lift, r * 2.4, 0, 7); ctx.fill(); }
-      const spr = pinSprite(open ? s.style.color : '#adb5bd', s.style.emoji, r, under ? '#c3fae8' : '#fff'); ctx.drawImage(spr, x - spr.css / 2, y - lift - spr.css / 2, spr.css, spr.css);
+      const hp = this.focusPins && this.highlight ? s.places.find((p) => this.highlight.has(p.id)) : null, pst = hp ? styleFor(hp) : s.style;   // in a focused view the pin shows the chosen kind of place (the ☕), not whatever else shares the building
+      const spr = pinSprite(open ? pst.color : '#adb5bd', pst.emoji, r, under ? '#c3fae8' : '#fff'); ctx.drawImage(spr, x - spr.css / 2, y - lift - spr.css / 2, spr.css, spr.css);
       if (s.places.length > 1) { circle(ctx, x + r * 0.85, y - lift - r * 0.8, 7, '#212529'); ctx.fillStyle = '#fff'; ctx.font = '700 9px system-ui, sans-serif'; ctx.fillText(String(s.places.length), x + r * 0.85, y - lift - r * 0.8 + 0.5); }
       if (((lod === 'label' && !this.hide.pinNames) || this.hover?.spot === s || (this.pick != null && s.places.some((p) => p.id === this.pick))) && (!TAKEN || lbl.has(s))) { const off = lbl.get(s) || [0, 0]; pill(ctx, x + off[0], y - lift - r - 12 + off[1], lab(s).length > 24 ? lab(s).slice(0, 23) + '…' : lab(s), 11, under ? 'rgba(18,184,134,.92)' : 'rgba(255,255,255,.94)', under ? '#fff' : '#212529'); }
     }

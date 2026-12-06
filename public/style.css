@@ -946,3 +946,7 @@ body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 .tag.hall{background:color-mix(in srgb,#7048e8 16%,transparent);color:#7048e8;font-weight:700}
 [data-theme=dark] .tag.hall,.dark .tag.hall{color:#b197fc}
+
+#bgBusy{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 28px);padding:10px 16px;border-radius:999px;white-space:nowrap;background:var(--card,#fff);color:var(--ink,#2b2118);border:1px solid var(--line,#ddd);box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 13.5px Inter,system-ui,sans-serif;transition:opacity .35s}
+#bgBusy.gone{opacity:0;pointer-events:none}
+#bgBusy i{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid rgba(232,89,12,.25);border-top-color:#e8590c;animation:spl .9s linear infinite}
