@@ -35328,5 +35328,248 @@
   "note": "Taqueria on the Katy Freeway with outdoor seating and vegetarian options; most plates run $10–20. Pickup and delivery available.",
   "tryit": "",
   "beyond": "memorialcity"
+ },
+ {
+  "id": 1736,
+  "name": "Conservatory Galleria",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Food Hall"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Bar",
+  "note": "Three-story Galleria-area food hall in the former Roxy: a dozen food vendors, two bars and a mezzanine lounge. Free parking.",
+  "tryit": ""
+ },
+ {
+  "id": 1737,
+  "name": "Bird Haus",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Hot Chicken"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Hot chicken tenders and sandwiches at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1738,
+  "name": "Blk Mkt Birria",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mexican"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Beef birria tacos, plus chicken, shrimp and cauliflower versions, at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1739,
+  "name": "Cvche Kitchen",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Peruvian"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Peruvian ceviche and lomo saltado at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1740,
+  "name": "Clutch City Grill",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steak & Burgers"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Steaks and burgers from the Clutch City Tacos team, at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1741,
+  "name": "La Taquiza Street Tacos",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mexican"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 1,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Mexico City-style tacos, tortas and quesadillas at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1742,
+  "name": "Luv 'Em Leches Galleria",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Dessert"
+  ],
+  "meals": [
+   "Breakfast",
+   "Lunch"
+  ],
+  "price": 1,
+  "vibes": [
+   "coffee",
+   "work"
+  ],
+  "type": "Coffee Shop",
+  "note": "Tres leches desserts in many flavors at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1743,
+  "name": "The Pita-Ria",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Mediterranean"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 1,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Flatbread pizzas, hummus, salads and soups at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1744,
+  "name": "Rollin Phatties",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Pakistani"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 1,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Pakistani street food, mainly paratha rolls, at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1745,
+  "name": "SeoulSide Wings & Rice",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Korean Fried Chicken"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Korean fried chicken wings, rice bowls and sides at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1746,
+  "name": "Thrive Juices Galleria",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Juice Bar"
+  ],
+  "meals": [
+   "Breakfast",
+   "Lunch"
+  ],
+  "price": 1,
+  "vibes": [
+   "coffee",
+   "work"
+  ],
+  "type": "Coffee Shop",
+  "note": "Smoothies, juices and açaí bowls at Conservatory Galleria.",
+  "tryit": ""
+ },
+ {
+  "id": 1747,
+  "name": "Wokker Galleria",
+  "address": "5353 W Alabama St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Asian Fusion"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Asian fusion wok dishes at Conservatory Galleria.",
+  "tryit": ""
  }
 ]
