@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "sitesWithHours": 23,
  "flags": {
-  "Bayou & Bottle": {
-   "site": "Sun 11am–12am · Mon 7am–12am · Tue 7am–12am · Wed 7am–12am · Thu 7am–12am · Fri 7am–12am · Sat 11am–12am",
-   "url": "http://bayouandbottle.com",
-   "slots": 40
-  },
   "Artistry": {
    "site": "Sun closed · Mon closed · Tue 11am–11:59pm · Wed 12am–2:45am, 11am–11:59pm · Thu 12am–2:45am, 11am–11:59pm · Fri 12am–2:45am, 11am–11:59pm · Sat 12am–2:45am",
    "url": "http://artistryhouston.com",
    "slots": 134
+  },
+  "Bayou & Bottle": {
+   "site": "Sun 11am–12am · Mon 7am–12am · Tue 7am–12am · Wed 7am–12am · Thu 7am–12am · Fri 7am–12am · Sat 11am–12am",
+   "url": "http://bayouandbottle.com",
+   "slots": 40
   },
   "Bubble Boba": {
    "site": "Sun closed · Mon 8am–7pm · Tue 8am–7pm · Wed 8am–7pm · Thu 8am–7pm · Fri 8am–7pm · Sat 8am–7pm",
