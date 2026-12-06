@@ -1,4 +1,4 @@
-const APP_V = 'de-v69';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v70';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1670,3 +1670,9 @@ $('#alOpen').onclick = () => { alOpenOnly = !alOpenOnly; renderAreaView(); };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (!b) return; $('#q').value = bq = b.dataset.q; remember(); renderBrowse(); paint(); });
   $('#q').addEventListener('input', paint); $('#q').addEventListener('change', () => { remember(); paint(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { remember(); e.target.blur(); } });
   paint(); })();
+
+// card names: keep them on one line by easing the font size down; only wrap (2 lines) if they still don't fit
+(() => { let t = 0; const fit = () => { t = 0; document.querySelectorAll('.card h3').forEach((h) => { if (h._fit === h.textContent) return; h._fit = h.textContent; h.classList.remove('fit2'); h.style.fontSize = ''; if (h.scrollWidth <= h.clientWidth + 1) return;
+    const base = parseFloat(getComputedStyle(h).fontSize); let s = base; while (s > 13 && h.scrollWidth > h.clientWidth + 1) { s -= 0.5; h.style.fontSize = s + 'px'; }
+    if (h.scrollWidth > h.clientWidth + 1) { h.style.fontSize = ''; h.classList.add('fit2'); } }); };
+  new MutationObserver(() => { if (!t) t = setTimeout(fit, 60); }).observe(document.body, { childList: true, subtree: true }); addEventListener('load', fit); setTimeout(fit, 800); })();
