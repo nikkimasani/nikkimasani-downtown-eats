@@ -1,3830 +1,3839 @@
 {
-"note": "Spots to make sure are on the map. scripts/wanted-spots.mjs finds each one (address via the Census geocoder, otherwise by name on OpenStreetMap's Nominatim) and adds any that are missing. k: bar | rest | coffee.",
-"spots": [
-{
-"n": "Little Woodrow's Midtown",
-"k": "bar",
-"c": "Sports Bar",
-"a": "2306 Brazos St"
-},
-{
-"n": "Little Woodrow's Heights",
-"k": "bar",
-"c": "Sports Bar",
-"a": "2631 White Oak Dr"
-},
-{
-"n": "Little Woodrow's Shepherd",
-"k": "bar",
-"c": "Sports Bar",
-"a": "720 Shepherd Dr"
-},
-{
-"n": "Sneaks Coffee + Lounge",
-"k": "coffee",
-"c": "Coffee & Cocktails",
-"a": "3030 Travis St"
-},
-{
-"n": "STYX + STONE",
-"k": "bar",
-"c": "Cocktails",
-"a": "2400 Brazos St"
-},
-{
-"n": "Pearl Bar",
-"k": "bar",
-"c": "Bar",
-"a": "4216 Washington Ave"
-},
-{
-"n": "Street To Kitchen",
-"k": "rest",
-"c": "Thai",
-"a": "3401 Harrisburg Blvd"
-},
-{
-"n": "Truth BBQ",
-"k": "rest",
-"c": "BBQ",
-"a": "110 S Heights Blvd"
-},
-{
-"n": "MAX's Wine Dive",
-"k": "bar",
-"c": "Wine Bar",
-"a": "4720 Washington Ave"
-},
-{
-"n": "Clutch Bar",
-"k": "bar",
-"c": "Bar",
-"a": "5334 Washington Ave"
-},
-{
-"n": "Refuge",
-"k": "bar",
-"c": "Cocktails"
-},
-{
-"n": "Jethro's Cocktail Lounge",
-"k": "bar",
-"c": "Cocktails",
-"a": "95 Tuam St"
-},
-{
-"n": "Warehouse Live Midtown",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "2600 Travis St"
-},
-{
-"n": "Louchi Lounge & Bistro",
-"k": "bar",
-"c": "Lounge",
-"a": "2621 Milam St"
-},
-{
-"n": "Pour Behavior",
-"k": "bar",
-"c": "Bar",
-"a": "2211 Travis St"
-},
-{
-"n": "Two Headed Dog",
-"k": "bar",
-"c": "Pub",
-"a": "3100 Fannin St"
-},
-{
-"n": "Shoeshine Charley's Big Top Lounge",
-"k": "bar",
-"c": "Dive Bar",
-"a": "3714 Main St"
-},
-{
-"n": "Unicorn Disco",
-"k": "bar",
-"c": "Bar",
-"a": "2416 Brazos St"
-},
-{
-"n": "Fairfax",
-"k": "bar",
-"c": "Cocktails",
-"a": "81 Drew St"
-},
-{
-"n": "Bar No. 3",
-"k": "bar",
-"c": "Cocktails",
-"a": "3410 Montrose Blvd"
-},
-{
-"n": "On the Kirb",
-"k": "bar",
-"c": "Sports Bar"
-},
-{
-"n": "The Alley Kat Bar & Lounge",
-"k": "bar",
-"c": "Bar",
-"a": "3718 Main St"
-},
-{
-"n": "Xolo",
-"k": "bar",
-"c": "Mexican",
-"a": "223 Westheimer Rd"
-},
-{
-"n": "93' Til",
-"k": "bar",
-"c": "Bar",
-"a": "1601 W Main St"
-},
-{
-"n": "Southern Yankee Crafthouse",
-"k": "rest",
-"c": "American"
-},
-{
-"n": "The Toasted Coconut",
-"k": "bar",
-"c": "Caribbean"
-},
-{
-"n": "Okto",
-"k": "rest",
-"c": "Asian"
-},
-{
-"n": "The Lymbar",
-"k": "bar",
-"c": "Bar",
-"a": "4201 Main St"
-},
-{
-"n": "Wonder Bar",
-"k": "bar",
-"c": "Bar",
-"a": "2416 Brazos St"
-},
-{
-"n": "77 Degrees",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "2416 Brazos St"
-},
-{
-"n": "40 Love",
-"k": "bar",
-"c": "Sports Bar",
-"a": "3030 Travis St"
-},
-{
-"n": "Ducky's Pizza & Tavern",
-"k": "rest",
-"c": "Pizza",
-"a": "1927 Fairview St"
-},
-{
-"n": "R24 Rooftop Lounge",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "1600 Lamar St"
-},
-{
-"n": "Gloria's Latin Cuisine",
-"k": "rest",
-"c": "Latin",
-"a": "2616 Louisiana St"
-},
-{
-"n": "Josephine's Gulf Coast Tradition",
-"k": "rest",
-"c": "Gulf Coast",
-"a": "1209 Caroline St"
-},
-{
-"n": "Xiaolong Dumpling",
-"k": "rest",
-"c": "Chinese",
-"a": "1901 Taft St"
-},
-{
-"n": "Dough Zone Dumpling House Midtown",
-"k": "rest",
-"c": "Chinese",
-"a": "2450 Louisiana St"
-},
-{
-"n": "Malai Thai Street Eats",
-"k": "rest",
-"c": "Thai",
-"a": "2900 Travis St"
-},
-{
-"n": "Oporto Fooding House & Wine",
-"k": "rest",
-"c": "Portuguese",
-"a": "125 W Gray St"
-},
-{
-"n": "Mai's Restaurant",
-"k": "rest",
-"c": "Vietnamese",
-"a": "3403 Milam St"
-},
-{
-"n": "El Big Bad",
-"k": "bar",
-"c": "Mexican"
-},
-{
-"n": "Bonchon Midtown",
-"k": "rest",
-"c": "Korean",
-"a": "2100 Travis St"
-},
-{
-"n": "PDA",
-"k": "bar",
-"c": "Lounge",
-"a": "3030 Travis St"
-},
-{
-"n": "Koe Wetzel's Riot Room",
-"k": "bar",
-"c": "Bar",
-"a": "2416 Brazos St"
-},
-{
-"n": "Cecil's Pub",
-"k": "bar",
-"c": "Pub"
-},
-{
-"n": "Private Client",
-"k": "bar",
-"c": "Cocktails",
-"a": "2118 Lamar St"
-},
-{
-"n": "Frosty's Christmas Bar",
-"k": "bar",
-"c": "Bar",
-"a": "2106 Dallas St"
-},
-{
-"n": "The Litterbox",
-"k": "bar",
-"c": "Bar",
-"a": "4455 University Dr"
-},
-{
-"n": "Room 808",
-"k": "bar",
-"c": "Bar",
-"a": "201 Roberts St"
-},
-{
-"n": "The Tipsy Sloth",
-"k": "bar",
-"c": "Bar",
-"a": "3517 Navigation Blvd"
-},
-{
-"n": "Lustre Pearl",
-"k": "bar",
-"c": "Bar",
-"a": "2016 Dallas St"
-},
-{
-"n": "Gotti's",
-"k": "rest",
-"c": "Italian",
-"a": "811 St Emanuel St"
-},
-{
-"n": "Cobos",
-"k": "rest",
-"c": "Mexican",
-"a": "2012 Rusk St"
-},
-{
-"n": "Guard and Grace",
-"k": "rest",
-"c": "Steakhouse"
-},
-{
-"n": "OKRA Charity Saloon",
-"k": "bar",
-"c": "Bar",
-"a": "924 Congress St"
-},
-{
-"n": "Iykyk Nightclub",
-"k": "bar",
-"c": "Nightclub",
-"a": "1008 Prairie St"
-},
-{
-"n": "Flight Club Houston",
-"k": "bar",
-"c": "Bar",
-"a": "3515 W Dallas St"
-},
-{
-"n": "Say Less",
-"k": "bar",
-"c": "Cocktails",
-"a": "509 Main St"
-},
-{
-"n": "Hull and Oak",
-"k": "bar",
-"c": "Bar",
-"a": "1070 Dallas St"
-},
-{
-"n": "The Pastry War",
-"k": "bar",
-"c": "Mezcal"
-},
-{
-"n": "The Rabbit Hole",
-"k": "bar",
-"c": "Cocktails"
-},
-{
-"n": "The James",
-"k": "bar",
-"c": "Cocktails"
-},
-{
-"n": "Donna's",
-"k": "bar",
-"c": "Bar",
-"a": "2626 White Oak Dr"
-},
-{
-"n": "Beez Kneez",
-"k": "bar",
-"c": "Bar",
-"a": "1015 W 19th St"
-},
-{
-"n": "Bar Angie",
-"k": "bar",
-"c": "Cocktails",
-"a": "1002 W 11th St"
-},
-{
-"n": "Heights Hideaway",
-"k": "bar",
-"c": "Bar",
-"a": "1040 W Cavalcade St"
-},
-{
-"n": "Best Regards",
-"k": "bar",
-"c": "Cocktails",
-"a": "222 W 11th St"
-},
-{
-"n": "Bar Daphne",
-"k": "bar",
-"c": "Cocktails",
-"a": "347 W 20th St"
-},
-{
-"n": "Botanic Beer Garden",
-"k": "bar",
-"c": "Beer Garden",
-"a": "1920 Houston Ave"
-},
-{
-"n": "Moon Rabbit",
-"k": "rest",
-"c": "Vietnamese",
-"a": "605 W 19th St"
-},
-{
-"n": "The Ginger Mule",
-"k": "rest",
-"c": "Asian"
-},
-{
-"n": "Jane & The Lion Bakehouse",
-"k": "coffee",
-"c": "Bakery",
-"a": "4721 N Main St"
-},
-{
-"n": "Elliot's Table",
-"k": "rest",
-"c": "American",
-"a": "465 T C Jester Blvd"
-},
-{
-"n": "Star Rover",
-"k": "rest",
-"c": "American",
-"a": "1801 N Shepherd Dr"
-},
-{
-"n": "Rainbow Lodge",
-"k": "rest",
-"c": "American",
-"a": "2011 Ella Blvd"
-},
-{
-"n": "Field & Tides",
-"k": "rest",
-"c": "Southern",
-"a": "705 E 11th St"
-},
-{
-"n": "Pinkerton's Barbecue",
-"k": "rest",
-"c": "BBQ"
-},
-{
-"n": "Mellow Mushroom",
-"k": "rest",
-"c": "Pizza"
-},
-{
-"n": "Bar 5306",
-"k": "bar",
-"c": "Bar",
-"a": "5306 Washington Ave"
-},
-{
-"n": "Ivy House",
-"k": "bar",
-"c": "Bar"
-},
-{
-"n": "Underdogs Pub",
-"k": "bar",
-"c": "Pub"
-},
-{
-"n": "Dona Leti's",
-"k": "bar",
-"c": "Bar"
-},
-{
-"n": "Sugar Room",
-"k": "bar",
-"c": "Bar",
-"a": "5120 Washington Ave"
-},
-{
-"n": "Lincoln Bar & Kitchen",
-"k": "bar",
-"c": "Bar",
-"a": "5110 Washington Ave"
-},
-{
-"n": "NettBar",
-"k": "bar",
-"c": "Bar",
-"a": "4504 Nett St"
-},
-{
-"n": "Down the Street",
-"k": "bar",
-"c": "Bar"
-},
-{
-"n": "Muldoon's the Patio",
-"k": "bar",
-"c": "Bar",
-"a": "2611 Augusta Dr"
-},
-{
-"n": "Mary'z Mediterranean Cuisine",
-"k": "rest",
-"c": "Mediterranean"
-},
-{
-"n": "Urban Social",
-"k": "bar",
-"c": "Bar",
-"a": "3917 Richmond Ave"
-},
-{
-"n": "The Riot Cafe & Bar",
-"k": "bar",
-"c": "Bar",
-"a": "1925 Washington Ave"
-},
-{
-"n": "East End Brew",
-"k": "bar",
-"c": "Bar",
-"a": "7011 Capitol St"
-},
-{
-"n": "La'Verg Bar & Patio",
-"k": "bar",
-"c": "Bar",
-"a": "4817 Canal St"
-},
-{
-"n": "El Segundo Swim Club",
-"k": "bar",
-"c": "Bar",
-"a": "5180 Avenue L"
-},
-{
-"n": "The Kickback Bar",
-"k": "bar",
-"c": "Bar",
-"a": "4401 Harrisburg Blvd"
-},
-{
-"n": "Stephanie's Icehouse",
-"k": "bar",
-"c": "Icehouse",
-"a": "5434 Lawndale St"
-},
-{
-"n": "The Mill On Milby",
-"k": "bar",
-"c": "Bar",
-"a": "310 Milby St"
-},
-{
-"n": "Tacos La Sultana",
-"k": "rest",
-"c": "Tacos",
-"a": "7011 Capitol St"
-},
-{
-"n": "Cochinita & Co",
-"k": "rest",
-"c": "Mexican"
-},
-{
-"n": "Xela Coffee Roasters",
-"k": "coffee",
-"c": "Coffee",
-"a": "4409 Canal St"
-},
-{
-"n": "Second Slice Sandwich Shop",
-"k": "rest",
-"c": "Sandwiches",
-"a": "711 Milby St"
-},
-{
-"n": "Front Porch Pub",
-"k": "bar",
-"c": "Pub",
-"a": "217 Gray St"
-},
-{
-"n": "Christian's Tailgate Midtown",
-"k": "bar",
-"c": "Sports Bar",
-"a": "2000 Bagby St"
-},
-{
-"n": "Starduster Lounge",
-"k": "bar",
-"c": "Cocktails",
-"a": "3921 N Main St"
-},
-{
-"n": "Daley Sports Club",
-"k": "bar",
-"c": "Sports Bar",
-"a": "922 Holman St"
-},
-{
-"n": "Lankford's Grocery & Market",
-"k": "rest",
-"c": "American",
-"a": "88 Dennis St"
-},
-{
-"n": "Taste Kitchen + Bar",
-"k": "bar",
-"c": "Southern",
-"a": "420 Main St"
-},
-{
-"n": "Traveler's Table",
-"k": "rest",
-"c": "Global",
-"a": "520 Westheimer Rd"
-},
-{
-"n": "House of Louie",
-"k": "rest",
-"c": "Italian",
-"a": "1931 Fairview St"
-},
-{
-"n": "Bar Madonna",
-"k": "bar",
-"c": "Cocktails",
-"a": "109 Stratford St"
-},
-{
-"n": "NUA Thai",
-"k": "rest",
-"c": "Thai",
-"a": "2020 Louisiana St"
-},
-{
-"n": "Umiya",
-"k": "rest",
-"c": "Japanese",
-"a": "510 Gray St"
-},
-{
-"n": "Pub Fiction",
-"k": "bar",
-"c": "Sports Bar",
-"a": "2303 Smith St"
-},
-{
-"n": "Community Bar",
-"k": "bar",
-"c": "Bar",
-"a": "2703 Smith St"
-},
-{
-"n": "Weights + Measures",
-"k": "rest",
-"c": "American",
-"a": "2808 Caroline St"
-},
-{
-"n": "Mapo Mama",
-"k": "rest",
-"c": "Chinese",
-"a": "920 Studemont St"
-},
-{
-"n": "Cafe Ginger",
-"k": "rest",
-"c": "Chinese"
-},
-{
-"n": "The Gypsy Poet",
-"k": "rest",
-"c": "Pizza"
-},
-{
-"n": "Les Givral's",
-"k": "rest",
-"c": "Vietnamese",
-"a": "2704 Milam St"
-},
-{
-"n": "Pho Saigon Midtown",
-"k": "rest",
-"c": "Vietnamese",
-"a": "2808 Milam St"
-},
-{
-"n": "Doc's Houston",
-"k": "bar",
-"c": "Jazz Supper Club",
-"a": "1201 Westheimer Rd"
-},
-{
-"n": "1111",
-"k": "bar",
-"c": "Cocktails",
-"a": "1111 Westheimer Rd"
-},
-{
-"n": "Fiora's Bottle Shop",
-"k": "bar",
-"c": "Wine Bar",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Sophie Cocktail & Terrace Bar",
-"k": "bar",
-"c": "Cocktails",
-"a": "910 Westheimer Rd"
-},
-{
-"n": "Marmo",
-"k": "rest",
-"c": "Italian Steakhouse",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Oheya",
-"k": "rest",
-"c": "Omakase",
-"a": "904 Westheimer Rd"
-},
-{
-"n": "Graffiti",
-"k": "rest",
-"c": "American",
-"a": "1001 California St"
-},
-{
-"n": "Októ",
-"k": "rest",
-"c": "Mediterranean",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Van Leeuwen Ice Cream Montrose",
-"k": "coffee",
-"c": "Ice Cream",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "The Chelsea",
-"k": "rest",
-"c": "New American",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Picnik",
-"k": "rest",
-"c": "Healthy",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Mi Luna",
-"k": "rest",
-"c": "Spanish Tapas",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Graffiti Raw",
-"k": "rest",
-"c": "Raw Bar",
-"a": "888 Westheimer Rd"
-},
-{
-"n": "Bludorn",
-"k": "rest",
-"c": "New American",
-"a": "807 Taft St"
-},
-{
-"n": "March",
-"k": "rest",
-"c": "Mediterranean",
-"a": "1624 Westheimer Rd"
-},
-{
-"n": "Rosie Cannonball",
-"k": "rest",
-"c": "Italian",
-"a": "1620 Westheimer Rd"
-},
-{
-"n": "Candente",
-"k": "rest",
-"c": "Tex-Mex",
-"a": "4306 Yoakum Blvd"
-},
-{
-"n": "BCN Taste & Tradition",
-"k": "rest",
-"c": "Spanish",
-"a": "4210 Roseland St"
-},
-{
-"n": "Cuchara",
-"k": "rest",
-"c": "Mexican",
-"a": "214 Fairview St"
-},
-{
-"n": "Clark's Oyster Bar",
-"k": "rest",
-"c": "Seafood",
-"a": "3807 Montrose Blvd"
-},
-{
-"n": "Nando's Montrose",
-"k": "rest",
-"c": "Chicken",
-"a": "1201 Westheimer Rd"
-},
-{
-"n": "Little's Oyster Bar",
-"k": "rest",
-"c": "Seafood",
-"a": "3001 S Shepherd Dr"
-},
-{
-"n": "chrôma",
-"k": "coffee",
-"c": "Coffee",
-"a": "1512 Sul Ross St"
-},
-{
-"n": "Bori",
-"k": "rest",
-"c": "Korean BBQ",
-"a": "501 Lovett Blvd"
-},
-{
-"n": "Alora",
-"k": "bar",
-"c": "Wine Bar",
-"a": "2502 Dunlavy St"
-},
-{
-"n": "Doris Metropolitan",
-"k": "rest",
-"c": "Steakhouse",
-"a": "2815 S Shepherd Dr"
-},
-{
-"n": "Avant Garden",
-"k": "bar",
-"c": "Bar",
-"a": "411 Westheimer Rd"
-},
-{
-"n": "West Alabama Ice House",
-"k": "bar",
-"c": "Icehouse",
-"a": "1919 W Alabama St"
-},
-{
-"n": "Etro Lounge",
-"k": "bar",
-"c": "Lounge",
-"a": "1424 Westheimer Rd"
-},
-{
-"n": "Rudyard's",
-"k": "bar",
-"c": "Pub",
-"a": "2010 Waugh Dr"
-},
-{
-"n": "Eunice",
-"k": "rest",
-"c": "Cajun-Creole",
-"a": "3737 Buffalo Speedway"
-},
-{
-"n": "Kiran's",
-"k": "rest",
-"c": "Indian",
-"a": "2925 Richmond Ave"
-},
-{
-"n": "State of Grace",
-"k": "rest",
-"c": "Southern",
-"a": "3258 Westheimer Rd"
-},
-{
-"n": "Tony's",
-"k": "rest",
-"c": "Italian",
-"a": "3755 Richmond Ave"
-},
-{
-"n": "Hearsay at Levy Park",
-"k": "rest",
-"c": "American",
-"a": "3728 Wakeforest St"
-},
-{
-"n": "a'Bouzy",
-"k": "rest",
-"c": "French",
-"a": "2300 Westheimer Rd"
-},
-{
-"n": "Ruggles Black",
-"k": "rest",
-"c": "American",
-"a": "3963 Kirby Dr"
-},
-{
-"n": "Goode Co. Seafood",
-"k": "rest",
-"c": "Seafood",
-"a": "2621 Westpark Dr"
-},
-{
-"n": "Goode Co. Texas BBQ",
-"k": "rest",
-"c": "BBQ",
-"a": "5109 Kirby Dr"
-},
-{
-"n": "Cocody",
-"k": "rest",
-"c": "French-American",
-"a": "1971 W Gray St"
-},
-{
-"n": "Hudson House River Oaks",
-"k": "rest",
-"c": "American",
-"a": "1966 W Gray St"
-},
-{
-"n": "Zanti Cucina Italiana",
-"k": "rest",
-"c": "Italian",
-"a": "1958 W Gray St"
-},
-{
-"n": "MaKiin",
-"k": "rest",
-"c": "Thai",
-"a": "2651 Kipling St"
-},
-{
-"n": "Leo's River Oaks",
-"k": "rest",
-"c": "American",
-"a": "2009 W Gray St"
-},
-{
-"n": "Kenny & Ziggy's",
-"k": "rest",
-"c": "Deli",
-"a": "2327 Post Oak Blvd"
-},
-{
-"n": "North Italia BLVD",
-"k": "rest",
-"c": "Italian",
-"a": "1700 Post Oak Blvd"
-},
-{
-"n": "Nobu Houston",
-"k": "rest",
-"c": "Japanese",
-"a": "5115 Westheimer Rd"
-},
-{
-"n": "Musaafer",
-"k": "rest",
-"c": "Indian",
-"a": "5115 Westheimer Rd"
-},
-{
-"n": "Oceanaire Seafood Room",
-"k": "rest",
-"c": "Seafood",
-"a": "5061 Westheimer Rd"
-},
-{
-"n": "The Annie Cafe & Bar",
-"k": "rest",
-"c": "American",
-"a": "1728 Post Oak Blvd"
-},
-{
-"n": "Bouchee Patisserie",
-"k": "coffee",
-"c": "Bakery"
-},
-{
-"n": "MF Sushi",
-"k": "rest",
-"c": "Sushi",
-"a": "1401 Binz St"
-},
-{
-"n": "Lucille's",
-"k": "rest",
-"c": "Southern",
-"a": "5512 La Branch St"
-},
-{
-"n": "Aperitivo",
-"k": "rest",
-"c": "Italian Bistro",
-"a": "2940 Riverby Rd"
-},
-{
-"n": "Turkey Leg Hut",
-"k": "rest",
-"c": "Soul Food",
-"a": "4830 Almeda Rd"
-},
-{
-"n": "This Is It Soul Food",
-"k": "rest",
-"c": "Soul Food",
-"a": "2712 Blodgett St"
-},
-{
-"n": "Fancy's HTX",
-"k": "bar",
-"c": "Upscale cocktail lounge",
-"a": "1947 W Gray St"
-},
-{
-"n": "Cyclone Anaya's Rice Village",
-"k": "rest",
-"c": "Tex-Mex",
-"a": "5214 Morningside Dr"
-},
-{
-"n": "Cafe Rabelais",
-"k": "rest",
-"c": "French",
-"a": "2442 Times Blvd"
-},
-{
-"n": "Navy Blue",
-"k": "rest",
-"c": "Seafood",
-"a": "2445 Times Blvd"
-},
-{
-"n": "Kasra Persian Grill",
-"k": "rest",
-"c": "Persian",
-"a": "2514 Times Blvd"
-},
-{
-"n": "Duck N Bao Rice Village",
-"k": "rest",
-"c": "Chinese",
-"a": "5215 Kelvin Dr"
-},
-{
-"n": "Roma",
-"k": "rest",
-"c": "Italian",
-"a": "2347 University Blvd"
-},
-{
-"n": "Hungry's Rice Village",
-"k": "rest",
-"c": "American cafe",
-"a": "2356 Rice Blvd"
-},
-{
-"n": "Upstairs at Hungry's",
-"k": "bar",
-"c": "Rooftop terrace",
-"a": "2356 Rice Blvd"
-},
-{
-"n": "Coppa Osteria",
-"k": "rest",
-"c": "Italian",
-"a": "5210 Morningside Dr"
-},
-{
-"n": "Hamsa",
-"k": "rest",
-"c": "Israeli",
-"a": "5555 Morningside Dr"
-},
-{
-"n": "Hudson House Rice Village",
-"k": "rest",
-"c": "Seafood & burgers",
-"a": "2414 University Blvd"
-},
-{
-"n": "Milton's",
-"k": "rest",
-"c": "Italian",
-"a": "5117 Kelvin Dr"
-},
-{
-"n": "Istanbul Grill & Deli",
-"k": "rest",
-"c": "Turkish",
-"a": "5613 Morningside Dr"
-},
-{
-"n": "Goode Company BBQ Kirby",
-"k": "rest",
-"c": "BBQ",
-"a": "5109 Kirby Dr"
-},
-{
-"n": "Under the Volcano",
-"k": "bar",
-"c": "Tiki & cocktail bar",
-"a": "2349 Bissonnet St"
-},
-{
-"n": "Rice Box Rice Village",
-"k": "rest",
-"c": "Chinese",
-"a": "5504 Morningside Dr"
-},
-{
-"n": "Local Foods Rice Village",
-"k": "rest",
-"c": "Sandwiches & salads",
-"a": "2424 Dunstan Rd"
-},
-{
-"n": "Lee's Den",
-"k": "bar",
-"c": "Wine & cocktail bar",
-"a": "2424 Dunstan Rd"
-},
-{
-"n": "Island Grill",
-"k": "rest",
-"c": "Caribbean",
-"a": "2365 Rice Blvd"
-},
-{
-"n": "Sixty Vines Rice Village",
-"k": "rest",
-"c": "Wine bar & American",
-"a": "2540 University Blvd"
-},
-{
-"n": "Sushi by Hidden",
-"k": "rest",
-"c": "Sushi omakase",
-"a": "5216 Morningside Dr"
-},
-{
-"n": "Salento Bistrot",
-"k": "rest",
-"c": "Italian bistro",
-"a": "2407 Rice Blvd"
-},
-{
-"n": "Mana Thai Kitchen",
-"k": "rest",
-"c": "Thai",
-"a": "2512 Rice Blvd"
-},
-{
-"n": "The Ginger Man",
-"k": "bar",
-"c": "Craft beer pub",
-"a": "5607 Morningside Dr"
-},
-{
-"n": "Little Woodrow's Rice Village",
-"k": "bar",
-"c": "Sports bar & patio",
-"a": "5611 Morningside Dr"
-},
-{
-"n": "Brian O'Neill's",
-"k": "bar",
-"c": "Irish pub",
-"a": "5555 Morningside Dr"
-},
-{
-"n": "Kelvin Arms",
-"k": "bar",
-"c": "Scottish pub",
-"a": "2424 Dunstan Rd"
-},
-{
-"n": "Benjy's Rice Village",
-"k": "rest",
-"c": "New American",
-"a": "2424 Dunstan Rd"
-},
-{
-"n": "Valhalla",
-"k": "bar",
-"c": "Campus pub",
-"a": "6100 Main St"
-},
-{
-"n": "FRNDS Restaurant & Lounge",
-"k": "bar",
-"c": "Lounge & restaurant",
-"a": "2441 University Blvd"
-},
-{
-"n": "D'Amico's Italian Market Cafe",
-"k": "rest",
-"c": "Italian",
-"a": "5510 Morningside Dr"
-},
-{
-"n": "Sweet Paris Creperie Rice Village",
-"k": "coffee",
-"c": "Crepes & café",
-"a": "2420 Rice Blvd"
-},
-{
-"n": "Helen Greek Food & Wine",
-"k": "rest",
-"c": "Greek",
-"a": "2429 Rice Blvd"
-},
-{
-"n": "El Meson",
-"k": "rest",
-"c": "Cuban & Tex-Mex",
-"a": "2425 University Blvd"
-},
-{
-"n": "Kubo's Sushi",
-"k": "rest",
-"c": "Sushi",
-"a": "2414 University Blvd"
-},
-{
-"n": "Coco Crepes Rice Village",
-"k": "coffee",
-"c": "Crepes & café",
-"a": "2339 University Blvd"
-},
-{
-"n": "Black Walnut Cafe Rice Village",
-"k": "rest",
-"c": "American cafe"
-},
-{
-"n": "Winfield's Chocolate Bar Rice Village",
-"k": "coffee",
-"c": "Dessert café",
-"a": "2531 University Blvd"
-},
-{
-"n": "Shake Shack Rice Village",
-"k": "rest",
-"c": "Burgers",
-"a": "6205 Kirby Dr"
-},
-{
-"n": "Haii Keii",
-"k": "rest",
-"c": "Japanese",
-"a": "3300 Kirby Dr"
-},
-{
-"n": "Se7en",
-"k": "bar",
-"c": "Cocktail lounge",
-"a": "3300 Kirby Dr"
-},
-{
-"n": "Verandah",
-"k": "rest",
-"c": "Indian",
-"a": "3300 Kirby Dr"
-},
-{
-"n": "French Country Wines",
-"k": "bar",
-"c": "Wine bar",
-"a": "3300 Kirby Dr"
-},
-{
-"n": "Becks Prime Kirby",
-"k": "rest",
-"c": "Burgers",
-"a": "2902 Kirby Dr"
-},
-{
-"n": "Loro Asian Smokehouse Kirby",
-"k": "rest",
-"c": "Asian BBQ",
-"a": "5333 Kirby Dr"
-},
-{
-"n": "Norigami",
-"k": "rest",
-"c": "Sushi handrolls",
-"a": "2715 Bissonnet St"
-},
-{
-"n": "Silk Road Asian Tapas Bar",
-"k": "rest",
-"c": "Asian tapas",
-"a": "2929 Westpark Dr"
-},
-{
-"n": "Feges BBQ Greenway",
-"k": "rest",
-"c": "BBQ",
-"a": "3 Greenway Plaza"
-},
-{
-"n": "Kata Robata",
-"k": "rest",
-"c": "Sushi",
-"a": "3600 Kirby Dr"
-},
-{
-"n": "Local Foods Upper Kirby",
-"k": "rest",
-"c": "Sandwiches & salads",
-"a": "2555 Kirby Dr"
-},
-{
-"n": "Upper Kirby Bistro",
-"k": "rest",
-"c": "Bistro",
-"a": "2736 Virginia St"
-},
-{
-"n": "Christian's Tailgate Kirby",
-"k": "bar",
-"c": "Sports bar & burgers",
-"a": "5114 Kirby Dr"
-},
-{
-"n": "First Watch Kirby",
-"k": "rest",
-"c": "Breakfast & brunch",
-"a": "3029 Kirby Dr"
-},
-{
-"n": "Little Taco Shop Kirby",
-"k": "rest",
-"c": "Tacos",
-"a": "3027 Kirby Dr"
-},
-{
-"n": "PostScript",
-"k": "bar",
-"c": "Cocktail bar",
-"a": "2800 Kirby Dr"
-},
-{
-"n": "George's Bistro & Bar",
-"k": "rest",
-"c": "Bistro",
-"a": "2715 Bissonnet St"
-},
-{
-"n": "Pinstripes Houston",
-"k": "rest",
-"c": "Italian, bowling & bocce",
-"a": "3300 Kirby Dr"
-},
-{
-"n": "Loch Bar",
-"k": "bar",
-"c": "Seafood & whiskey bar",
-"a": "4444 Westheimer Rd"
-},
-{
-"n": "Ouzo Bay",
-"k": "rest",
-"c": "Greek seafood",
-"a": "4444 Westheimer Rd"
-},
-{
-"n": "Steak 48",
-"k": "rest",
-"c": "Steakhouse",
-"a": "4444 Westheimer Rd"
-},
-{
-"n": "Toulouse",
-"k": "rest",
-"c": "French",
-"a": "4444 Westheimer Rd"
-},
-{
-"n": "Uchiko Houston",
-"k": "rest",
-"c": "Japanese",
-"a": "1801 Post Oak Blvd"
-},
-{
-"n": "Grotto",
-"k": "rest",
-"c": "Italian",
-"a": "4715 Westheimer Rd"
-},
-{
-"n": "Exodus Bar & Grill",
-"k": "rest",
-"c": "Steakhouse & grill",
-"a": "80 Braeswood Square"
-},
-{
-"n": "Aya Sushi",
-"k": "rest",
-"c": "Sushi omakase",
-"a": "5407 Bellaire Blvd, Bellaire"
-},
-{
-"n": "Betsy's at Evelyn's Park",
-"k": "rest",
-"c": "American",
-"a": "4400 Bellaire Blvd, Bellaire",
-"d": "Breakfast tacos & American"
-},
-{
-"n": "Blood Bros BBQ",
-"k": "rest",
-"c": "BBQ",
-"a": "5425 Bellaire Blvd, Bellaire"
-},
-{
-"n": "Cafe Piquet",
-"k": "rest",
-"c": "Cuban",
-"a": "5757 Bissonnet St"
-},
-{
-"n": "Dandelion Cafe Bellaire",
-"k": "coffee",
-"c": "Café, breakfast & lunch",
-"a": "5405 Bellaire Blvd"
-},
-{
-"n": "KP's Kitchen",
-"k": "rest",
-"c": "American bistro",
-"a": "5427 Bissonnet St"
-},
-{
-"n": "James Coney Island Meyerland",
-"k": "rest",
-"c": "Hot dogs",
-"a": "530 Meyerland Plaza Mall",
-"ll": [
-29.6885,
--95.46
-]
-},
-{
-"n": "Lankford's Bellaire",
-"k": "rest",
-"c": "Burgers",
-"a": "5208 Bissonnet St, Bellaire"
-},
-{
-"n": "Molina's Cantina Bellaire",
-"k": "rest",
-"c": "Tex-Mex",
-"a": "3801 Bellaire Blvd"
-},
-{
-"n": "ZOA Moroccan Kitchen Bellaire",
-"k": "rest",
-"c": "Moroccan",
-"a": "6700 S Rice Ave, Bellaire"
-},
-{
-"n": "Tapester's Grill",
-"k": "rest",
-"c": "American comfort food",
-"a": "4520 Beechnut St"
-},
-{
-"n": "Watershed",
-"k": "bar",
-"c": "Bar & grill",
-"a": "4820 W Bellfort Ave"
-},
-{
-"n": "Enoteca Rossa",
-"k": "rest",
-"c": "Italian",
-"a": "4566 Bissonnet St, Bellaire"
-},
-{
-"n": "Rossa Room",
-"k": "bar",
-"c": "Cocktail bar & patio",
-"a": "4566 Bissonnet St, Bellaire"
-},
-{
-"n": "Three Brothers Bakery",
-"k": "coffee",
-"c": "Bakery",
-"a": "4036 S Braeswood Blvd"
-},
-{
-"n": "Coltivare",
-"k": "rest",
-"c": "Italian & pizza",
-"a": "3320 White Oak Dr"
-},
-{
-"n": "Understory",
-"k": "rest",
-"c": "Food hall",
-"a": "800 Capitol St"
-},
-{
-"n": "Kanomwan",
-"k": "rest",
-"c": "Thai",
-"a": "736 Telephone Rd"
-},
-{
-"n": "Costa Brava Bistro",
-"k": "rest",
-"c": "Spanish",
-"a": "5115 Bellaire Blvd, Bellaire"
-},
-{
-"n": "Anvil Bar & Refuge",
-"k": "bar",
-"c": "Cocktail bar",
-"a": "1424 Westheimer Rd"
-},
-{
-"n": "51fifteen",
-"k": "rest",
-"c": "Contemporary American",
-"a": "5175 Westheimer Rd"
-},
-{
-"n": "JOEY Uptown",
-"k": "rest",
-"c": "American",
-"a": "5045 Westheimer Rd"
-},
-{
-"n": "Mariposa at Neiman Marcus",
-"k": "rest",
-"c": "Contemporary American",
-"a": "2600 Post Oak Blvd"
-},
-{
-"n": "Peli Peli Galleria",
-"k": "rest",
-"c": "South African",
-"a": "5085 Westheimer Rd"
-},
-{
-"n": "Ten Sushi + Cocktail Bar",
-"k": "rest",
-"c": "Sushi & pan-Asian",
-"a": "4200 Westheimer Rd"
-},
-{
-"n": "The Burger Joint Heights",
-"k": "rest",
-"c": "Burgers",
-"a": "2002 N Shepherd Dr"
-},
-{
-"n": "The Burger Joint West U",
-"k": "rest",
-"c": "Burgers",
-"a": "5403 Kirby Dr"
-},
-{
-"n": "Capone's Oven & Bar",
-"k": "bar",
-"c": "Pizza Bar",
-"a": "2303 Richmond Ave",
-"d": "Pizza, cocktails & live jazz"
-},
-{
-"n": "Stone's Throw",
-"k": "bar",
-"c": "Cocktail bar",
-"a": "1417 Westheimer Rd"
-},
-{
-"n": "Fedora Lounge",
-"k": "bar",
-"c": "Lounge",
-"a": "2726 Bissonnet St"
-},
-{
-"n": "Burger-chan Heights",
-"k": "rest",
-"c": "Burgers",
-"a": "506 Yale St"
-},
-{
-"n": "Greenway Coffee",
-"k": "coffee",
-"c": "Coffee",
-"a": "3 Greenway Plaza"
-},
-{
-"n": "Burger Bodega",
-"k": "rest",
-"c": "Burgers & chopped cheese",
-"a": "4520 Washington Ave"
-},
-{
-"n": "Jodas",
-"k": "rest",
-"c": "Burgers",
-"a": "1000 Main St"
-},
-{
-"n": "Killer Burger Sawyer Heights",
-"k": "rest",
-"c": "Burgers",
-"a": "1909 Taylor St"
-},
-{
-"n": "Simone on Sunset",
-"k": "rest",
-"c": "Global",
-"a": "2418 Sunset Blvd"
-},
-{
-"n": "Johnny's Gold Brick",
-"k": "bar",
-"c": "Cocktail bar",
-"a": "2518 Yale St"
-},
-{
-"n": "Slowpokes Upper Kirby",
-"k": "coffee",
-"c": "Coffee & café",
-"a": "2925 Richmond Ave"
-},
-{
-"n": "Slowpokes West U",
-"k": "coffee",
-"c": "Coffee & café",
-"a": "6725 Stella Link Rd"
-},
-{
-"n": "Dish Society Heights",
-"k": "rest",
-"c": "Farm-to-table American"
-},
-{
-"n": "Eagle Houston",
-"k": "bar",
-"c": "Gay bar & nightclub",
-"a": "611 Hyde Park Blvd"
-},
-{
-"n": "Bar 5015",
-"k": "bar",
-"c": "Bar & patio",
-"a": "5015 Almeda Rd"
-},
-{
-"n": "Axelrad",
-"k": "bar",
-"c": "Beer garden & hammocks",
-"a": "1517 Alabama St"
-},
-{
-"n": "Blacksmith",
-"k": "coffee",
-"c": "Coffee & breakfast",
-"a": "1018 Westheimer Rd"
-},
-{
-"n": "Prospect Park Midtown",
-"k": "bar",
-"c": "Sports bar"
-},
-{
-"n": "Del Frisco's Double Eagle Steakhouse",
-"k": "rest",
-"c": "Steakhouse",
-"a": "5061 Westheimer Rd"
-},
-{
-"n": "Morton's The Steakhouse Galleria",
-"k": "rest",
-"c": "Steakhouse",
-"a": "5000 Westheimer Rd"
-},
-{
-"n": "Confessions",
-"k": "rest",
-"c": "Southern & lounge",
-"a": "3200 Kirby Dr"
-},
-{
-"n": "Trill Burgers Rice University",
-"k": "rest",
-"c": "Smash burgers",
-"a": "6100 Main St"
-},
-{
-"n": "Hidden Bar HTX",
-"k": "bar",
-"c": "Speakeasy inside Norigami",
-"a": "2715 Bissonnet St"
-},
-{
-"n": "Dutch Bros Coffee Rice Village",
-"k": "coffee",
-"c": "Drive-thru coffee",
-"a": "2301 University Blvd"
-},
-{
-"n": "Oishii",
-"k": "rest",
-"c": "Japanese & sushi",
-"a": "3764 Richmond Ave"
-},
-{
-"n": "Jollibee",
-"k": "rest",
-"c": "Filipino fried chicken",
-"a": "8001 S Main St"
-},
-{
-"n": "Olive Garden Kirby",
-"k": "rest",
-"c": "Italian"
-},
-{
-"n": "Trellis",
-"k": "rest",
-"c": "Restaurant",
-"a": "8111 Kirby Dr"
-},
-{
-"n": "The Savoy",
-"k": "bar",
-"c": "Cocktail Bar",
-"a": "4402 Emancipation Ave",
-"d": "Bar & grill with heated patio"
-},
-{
-"n": "DBar Houston",
-"k": "bar",
-"c": "Lounge",
-"a": "4409 Emancipation Ave"
-},
-{
-"n": "Esther's Cajun Cafe & Soul Food",
-"k": "rest",
-"c": "Cajun & soul food",
-"a": "3010 Emancipation Ave"
-},
-{
-"n": "Leighton's House of Lamb + Ramen",
-"k": "rest",
-"c": "Lamb & ramen",
-"a": "4405 Emancipation Ave"
-},
-{
-"n": "Lula Mae's Garden",
-"k": "rest",
-"c": "Southern",
-"a": "2020 Emancipation Ave"
-},
-{
-"n": "Caribbean Jerk Palace",
-"k": "rest",
-"c": "Caribbean jerk",
-"a": "3803 Emancipation Ave"
-},
-{
-"n": "The Doshi House",
-"k": "coffee",
-"c": "Coffee Shop",
-"a": "3419 Emancipation Ave",
-"d": "Coffeehouse & vegetarian kitchen"
-},
-{
-"n": "The Bar at 4212",
-"k": "bar",
-"c": "Cocktail lounge, 30+",
-"a": "4212 Emancipation Ave"
-},
-{
-"n": "The Spot 3rd Ward",
-"k": "bar",
-"c": "Neighborhood dive bar",
-"a": "4709 Emancipation Ave"
-},
-{
-"n": "The Spot EaDo",
-"k": "bar",
-"c": "Bar & lounge",
-"a": "2003 Emancipation Ave"
-},
-{
-"n": "The Weekend Bar & Lounge",
-"k": "bar",
-"c": "Cocktail bar",
-"a": "2222 Emancipation Ave"
-},
-{
-"n": "Quad HTX Sports Lounge",
-"k": "bar",
-"c": "Sports Bar",
-"a": "4608 Almeda Rd",
-"d": "Southern food & sports lounge"
-},
-{
-"n": "Day and Night Almeda",
-"k": "rest",
-"c": "Vietnamese",
-"a": "5101 Almeda Rd",
-"d": "24-hour breakfast & brunch, full bar"
-},
-{
-"n": "The Tipsy Lounge",
-"k": "bar",
-"c": "Lounge with DJs",
-"a": "4806 Almeda Rd"
-},
-{
-"n": "BLVD Park",
-"k": "bar",
-"c": "Beer Garden",
-"a": "1119 W 20th St",
-"d": "Heights bar & game-day hangout"
-},
-{
-"n": "Baso",
-"k": "rest",
-"c": "Basque live-fire",
-"a": "633 W 19th St"
-},
-{
-"n": "Camaraderie",
-"k": "rest",
-"c": "Refined American",
-"a": "608 W 11th St"
-},
-{
-"n": "Koyo Hand Roll Bar Heights",
-"k": "rest",
-"c": "Hand roll sushi",
-"a": "1835 N Shepherd Dr"
-},
-{
-"n": "Love Croissants Heights",
-"k": "coffee",
-"c": "Bakery Cafe",
-"a": "801 W 16th St",
-"d": "Croissant bakery & drive-thru"
-},
-{
-"n": "Love Croissants Midtown",
-"k": "coffee",
-"c": "Croissant bakery",
-"a": "2808 Caroline St"
-},
-{
-"n": "Mack Allen's",
-"k": "rest",
-"c": "Steaks, sushi & seafood",
-"a": "4400 Post Oak Pkwy"
-},
-{
-"n": "Johnny Ritas Cocina y Cantina",
-"k": "rest",
-"c": "Mesquite-fired Mexican",
-"a": "5602 Fulton St"
-},
-{
-"n": "Hypsi",
-"k": "rest",
-"c": "Italian at Hotel Daphne",
-"a": "347 W 20th St"
-},
-{
-"n": "Oru",
-"k": "rest",
-"c": "Japanese a la carte sushi",
-"a": "746 W 24th St"
-},
-{
-"n": "Lo-Lo's Chicken & Waffles",
-"k": "rest",
-"c": "Chicken & waffles",
-"a": "3611 Gulf Fwy"
-},
-{
-"n": "The Address",
-"k": "bar",
-"c": "Cocktail Lounge",
-"a": "3333 Raleigh St",
-"d": "Restaurant, sports bar & pool"
-},
-{
-"n": "Ray's Real Pit BBQ Shack",
-"k": "rest",
-"c": "BBQ & soul food",
-"a": "3929 Old Spanish Trl"
-},
-{
-"n": "Kenneally's Irish Pub",
-"k": "bar",
-"c": "Irish Pub",
-"a": "2111 S Shepherd Dr",
-"d": "Irish pub & thin-crust pizza"
-},
-{
-"n": "Rumi's Kitchen",
-"k": "rest",
-"c": "Persian",
-"a": "1801 Post Oak Blvd"
-},
-{
-"n": "Holler Brewing",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "2206 Edwards St"
-},
-{
-"n": "Mala Sichuan Montrose",
-"k": "rest",
-"c": "Sichuan",
-"a": "1201 Westheimer Rd"
-},
-{
-"n": "Mala Sichuan Heights",
-"k": "rest",
-"c": "Sichuan",
-"a": "600 N Shepherd Dr"
-},
-{
-"n": "Marfreless",
-"k": "bar",
-"c": "Cocktail Bar",
-"a": "2006 Peden St",
-"d": "Hidden lounge behind the blue door"
-},
-{
-"n": "Fluff Bake Bar",
-"k": "coffee",
-"c": "Bakery & dessert bar",
-"a": "1701 W 15th St"
-},
-{
-"n": "Hughie's Tavern & Viet Grill",
-"k": "rest",
-"c": "Vietnamese",
-"a": "1802 W 18th St",
-"d": "Vietnamese-American tavern"
-},
-{
-"n": "Hughie's Heights",
-"k": "rest",
-"c": "Vietnamese",
-"a": "4721 N Main St",
-"d": "Vietnamese-American tavern"
-},
-{
-"n": "Monkey's Tail",
-"k": "bar",
-"c": "Mexican-American bar",
-"a": "5802 Fulton St"
-},
-{
-"n": "Clarkwood",
-"k": "bar",
-"c": "Wine & cocktail bar",
-"a": "3201 Allen Pkwy"
-},
-{
-"n": "Mr. Peeples Seafood + Steak",
-"k": "rest",
-"c": "Seafood & steaks",
-"a": "1911 Bagby St"
-},
-{
-"n": "MAM's House of Ice",
-"k": "coffee",
-"c": "New Orleans snoballs",
-"a": "1040 W Cavalcade St"
-},
-{
-"n": "Dolce Neve",
-"k": "coffee",
-"c": "Gelato",
-"a": "4721 N Main St"
-},
-{
-"n": "Harold's Chicken & Sports Bar",
-"k": "bar",
-"c": "Sports Bar",
-"a": "5334 Washington Ave",
-"d": "Chicago-style fried chicken & sports bar"
-},
-{
-"n": "Eureka Heights Brew Co",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "941 W 18th St"
-},
-{
-"n": "Platypus Brewing",
-"k": "bar",
-"c": "Brewery & kitchen",
-"a": "1902 Washington Ave"
-},
-{
-"n": "Elder Son Brewing",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "946 N Shepherd Dr"
-},
-{
-"n": "Lucky's Pub Heights",
-"k": "bar",
-"c": "Sports pub",
-"a": "2520 Houston Ave"
-},
-{
-"n": "Down House",
-"k": "rest",
-"c": "Heights brunch & bar",
-"a": "1801 Yale St"
-},
-{
-"n": "Postino Heights",
-"k": "bar",
-"c": "Wine cafe",
-"a": "642 Yale St"
-},
-{
-"n": "Baileson Brewing",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "2322 Bissonnet St"
-},
-{
-"n": "Bad Astronaut Brewing",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "1519 Fulton St"
-},
-{
-"n": "Black Page Brewing",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "210 Glen Park St"
-},
-{
-"n": "New Magnolia Brewing",
-"k": "bar",
-"c": "Brewery taproom",
-"a": "1616 Bevis St"
-},
-{
-"n": "Leemoo Health Bar",
-"k": "coffee",
-"c": "Juice & Smoothies",
-"a": "908 Westheimer Rd",
-"d": "Smoothies, acai & healthy bites"
-},
-{
-"n": "La La Land Kind Cafe MKT",
-"k": "coffee",
-"c": "Coffee & feel-good cafe",
-"a": "600 N Shepherd Dr"
-},
-{
-"n": "Dimassi's Mediterranean Buffet Medical Center",
-"k": "rest",
-"c": "Mediterranean buffet",
-"a": "8236 Kirby Dr"
-},
-{
-"n": "Dimassi's Mediterranean Buffet Downtown",
-"k": "rest",
-"c": "Mediterranean buffet",
-"a": "919 Milam St"
-},
-{
-"n": "Salata Heights",
-"k": "rest",
-"c": "Build-your-own salads",
-"a": "185 Heights Blvd"
-},
-{
-"n": "Salata Greenway",
-"k": "rest",
-"c": "Build-your-own salads",
-"a": "3651 Weslayan St"
-},
-{
-"n": "Salata River Oaks",
-"k": "rest",
-"c": "Build-your-own salads",
-"a": "1440 W Gray St"
-},
-{
-"n": "Salata Medical Center",
-"k": "rest",
-"c": "Build-your-own salads",
-"a": "6620 Fannin St"
-},
-{
-"n": "Cafe Lili",
-"k": "rest",
-"c": "Lebanese",
-"a": "5757 Westheimer Rd"
-},
-{
-"n": "Pasha",
-"k": "rest",
-"c": "Turkish & Mediterranean",
-"a": "2325 University Blvd"
-},
-{
-"n": "Abdallah's Lebanese Cafe",
-"k": "rest",
-"c": "Lebanese cafe & bakery",
-"a": "2795 Katy Fwy"
-},
-{
-"n": "Herand's Kitchen",
-"k": "rest",
-"c": "Persian & Greek",
-"a": "2601 Baylor St"
-},
-{
-"n": "Fadi's Eatery",
-"k": "rest",
-"c": "Lebanese & Mediterranean",
-"a": "1801 Binz St"
-},
-{
-"n": "AL Quick Stop",
-"k": "rest",
-"c": "Mediterranean & Mexican",
-"a": "2002 Waugh Dr"
-},
-{
-"n": "Moxies",
-"k": "rest",
-"c": "American",
-"a": "5000 Westheimer Rd",
-"d": "American, brunch & happy hour"
-},
-{
-"n": "The Audrey",
-"k": "rest",
-"c": "Hollywood-glam American",
-"a": "1616 Post Oak Blvd"
-},
-{
-"n": "il Bracco",
-"k": "rest",
-"c": "Upscale everyday Italian",
-"a": "1705 Post Oak Blvd"
-},
-{
-"n": "Bloom & Bee",
-"k": "rest",
-"c": "American",
-"a": "1600 West Loop S",
-"d": "Brunch & American at The Post Oak Hotel"
-},
-{
-"n": "Lombardi Cucina Italiana",
-"k": "rest",
-"c": "Italian",
-"a": "1101 Uptown Park Blvd"
-},
-{
-"n": "Cactus Club Cafe",
-"k": "rest",
-"c": "Canadian",
-"a": "1700 Post Oak Blvd",
-"d": "Canadian \"elevated casual\" — sushi to burgers"
-},
-{
-"n": "Casa Nomad",
-"k": "rest",
-"c": "Mexican",
-"a": "600 N Shepherd Dr",
-"d": "Mexican cocktails & dinner"
-},
-{
-"n": "Buttermilk Baby",
-"k": "coffee",
-"c": "Bakery Cafe",
-"a": "600 N Shepherd Dr",
-"d": "Soft-serve, pie & fried chicken sandwiches"
-},
-{
-"n": "Mendocino Farms MKT",
-"k": "rest",
-"c": "Sandwiches & salads",
-"a": "600 N Shepherd Dr"
-},
-{
-"n": "sweetgreen MKT",
-"k": "rest",
-"c": "Salads & bowls",
-"a": "600 N Shepherd Dr"
-},
-{
-"n": "STK Steakhouse",
-"k": "rest",
-"c": "Steakhouse",
-"a": "5251 Westheimer Rd",
-"d": "Steakhouse with a DJ, lounge vibe"
-},
-{
-"n": "Montrose Cheese & Wine",
-"k": "bar",
-"c": "Wine Bar",
-"a": "1618 Westheimer Rd",
-"d": "Wine & cheese shop and bar"
-},
-{
-"n": "Eataly Houston",
-"k": "rest",
-"c": "Italian",
-"a": "5000 Westheimer Rd",
-"d": "Italian marketplace, restaurants & bar"
-},
-{
-"n": "Terry Black's Barbecue",
-"k": "rest",
-"c": "Central Texas barbecue",
-"a": "1329 N Shepherd Dr"
-},
-{
-"n": "Mensho",
-"k": "rest",
-"c": "Tokyo ramen",
-"a": "1515 W Gray St"
-},
-{
-"n": "Sandoitchi",
-"k": "rest",
-"c": "Japanese sandos & matcha",
-"a": "1603 N Durham Dr"
-},
-{
-"n": "Kokee Kitchen",
-"k": "rest",
-"c": "Korean fried chicken",
-"a": "1801 Binz St"
-},
-{
-"n": "No Tsu Oh",
-"k": "bar",
-"c": "Dive Bar",
-"a": "316 Main St",
-"d": "Downtown bar, back on Main"
-},
-{
-"n": "Zalat Pizza Montrose",
-"k": "rest",
-"c": "Pizza",
-"a": "510 Gray St"
-},
-{
-"n": "Zalat Pizza Washington",
-"k": "rest",
-"c": "Pizza",
-"a": "4802 Washington Ave"
-},
-{
-"n": "Hot Sammies",
-"k": "rest",
-"c": "Hot sandwiches",
-"a": "518 W 11th St"
-},
-{
-"n": "Diabla",
-"k": "bar",
-"c": "Midtown bar",
-"a": "3030 Travis St"
-},
-{
-"n": "Eclipse Restaurant & Bar",
-"k": "rest",
-"c": "Restaurant & bar",
-"a": "6005 Bissonnet St"
-},
-{
-"n": "Las Tres Gorditas",
-"k": "rest",
-"c": "Mexican",
-"a": "6102 Bissonnet St"
-},
-{
-"n": "Kori",
-"k": "rest",
-"c": "Restaurant",
-"a": "1431 N Shepherd Dr"
-},
-{
-"n": "Lincoln Bar Midtown",
-"k": "bar",
-"c": "Bar",
-"a": "217 Gray St"
-},
-{
-"n": "Meowcha",
-"k": "coffee",
-"c": "Matcha & cat café",
-"a": "3122 Leeland St"
-},
-{
-"n": "Narin's Bombay Brasserie",
-"k": "rest",
-"c": "Indian",
-"a": "3005 West Loop S"
-},
-{
-"n": "Playground",
-"k": "bar",
-"c": "Midtown bar",
-"a": "2415 Main St"
-},
-{
-"n": "Wittness Cafe",
-"k": "coffee",
-"c": "Café",
-"a": "1018 Preston St"
-},
-{
-"n": "The Vue",
-"k": "rest",
-"c": "American",
-"a": "413 Travis St",
-"d": "Downtown restaurant & lounge"
-},
-{
-"n": "Ductwork",
-"k": "bar",
-"c": "EaDo bar",
-"a": "813 St Emanuel St"
-},
-{
-"n": "New York Subs",
-"k": "rest",
-"c": "Subs",
-"a": "4015 Washington Ave"
-},
-{
-"n": "Mash Dogs",
-"k": "rest",
-"c": "Hot dogs",
-"a": "1420 Sawyer St"
-},
-{
-"n": "Cocinita de Jalisco",
-"k": "rest",
-"c": "Mexican bar & grill",
-"a": "702 E 11th St"
-},
-{
-"n": "Palmetto Superfoods",
-"k": "coffee",
-"c": "Açaí & smoothie bowls",
-"a": "718 W 18th St"
-},
-{
-"n": "Heights Golf Club",
-"k": "bar",
-"c": "Indoor golf & bar",
-"a": "3933 N Main St"
-},
-{
-"n": "Luce Coffee Roasters",
-"k": "coffee",
-"c": "Coffee",
-"a": "3995 Richmond Ave"
-},
-{
-"n": "55 Seventy",
-"k": "bar",
-"c": "Lounge",
-"a": "3015 Richmond Ave"
-},
-{
-"n": "Bussia Cucina Italiana",
-"k": "rest",
-"c": "Italian",
-"a": "2800 Kirby Dr"
-},
-{
-"n": "The Double Deuce on Canal",
-"k": "bar",
-"c": "East End bar",
-"a": "3907 Canal St"
-},
-{
-"n": "Unforgettable Kitchen & Cocktails",
-"k": "rest",
-"c": "Kitchen & cocktails",
-"a": "5922 Washington Ave"
-},
-{
-"n": "Chef Marcela's Kitchen",
-"k": "rest",
-"c": "Restaurant",
-"a": "5220 Buffalo Speedway"
-},
-{
-"n": "The Burger Daddy",
-"k": "rest",
-"c": "Burgers",
-"a": "411 Smith St"
-},
-{
-"n": "Los Tacos Kirby",
-"k": "rest",
-"c": "Tacos",
-"a": "5613 Morningside Dr"
-},
-{
-"n": "Zio Al's Pizza & Pasta Montrose",
-"k": "rest",
-"c": "Pizza & pasta",
-"a": "106 Westheimer Rd"
-},
-{
-"n": "Zio Al's Pizza & Pasta Heights",
-"k": "rest",
-"c": "Pizza & pasta",
-"a": "250 W 19th St"
-},
-{
-"n": "Dan Electro's",
-"k": "bar",
-"c": "Heights music bar",
-"a": "1031 E 24th St"
-},
-{
-"n": "Seddy's Country Kitchen",
-"k": "rest",
-"c": "Country cooking",
-"a": "311 W Gray St"
-},
-{
-"n": "Novice Social",
-"k": "bar",
-"c": "Fifth Ward bar",
-"a": "2103 Lyons Ave"
-},
-{
-"n": "Polk Bar",
-"k": "bar",
-"c": "EaDo bar",
-"a": "4009 Polk St"
-},
-{
-"n": "Apres HTX",
-"k": "rest",
-"c": "Restaurant & bar",
-"a": "4411 San Felipe St"
-},
-{
-"n": "Casa Lucca Cucina",
-"k": "rest",
-"c": "Italian",
-"a": "1834 Westheimer Rd"
-},
-{
-"n": "The Burger Palace",
-"k": "rest",
-"c": "Burgers",
-"a": "5214 Bellaire Blvd",
-"ll": [
-29.7059,
--95.4675
-]
-},
-{
-"n": "Spicy Girl",
-"k": "rest",
-"c": "Sichuan",
-"a": "917 Winbern St"
-},
-{
-"n": "Omakasyeh",
-"k": "rest",
-"c": "Omakase",
-"a": "4306 Elsbury St"
-},
-{
-"n": "The Park",
-"k": "bar",
-"c": "EaDo bar",
-"a": "1311 Leeland St"
-},
-{
-"n": "The Block on Main",
-"k": "bar",
-"c": "Downtown bar",
-"a": "110 Main St"
-},
-{
-"n": "Armor & Co",
-"k": "bar",
-"c": "Downtown bar",
-"a": "401 Louisiana St"
-},
-{
-"n": "Paris Brest Creperie",
-"k": "rest",
-"c": "French crêpes",
-"a": "5812 Kirby Dr"
-},
-{
-"n": "Domo",
-"k": "rest",
-"c": "Restaurant",
-"a": "1420 N Durham Dr"
-},
-{
-"n": "3Bros Pizza",
-"k": "rest",
-"c": "Pizza",
-"a": "3602 Old Spanish Trl"
-},
-{
-"n": "Handies Douzo EaDo",
-"k": "rest",
-"c": "Hand rolls",
-"a": "1105 Hutchins St"
-},
-{
-"n": "Handies Douzo Uptown",
-"k": "rest",
-"c": "Hand rolls",
-"a": "2000 Post Oak Blvd"
-},
-{
-"n": "Workaround Cafe",
-"k": "coffee",
-"c": "Café",
-"a": "2821 W 11th St"
-},
-{
-"n": "Bread Boat",
-"k": "rest",
-"c": "Bakery café",
-"a": "3835 Richmond Ave"
-},
-{
-"n": "Sam's Cafe",
-"k": "rest",
-"c": "Café",
-"a": "920 Studemont St"
-},
-{
-"n": "Casa Lenca",
-"k": "rest",
-"c": "Honduran",
-"a": "2795 Katy Fwy"
-},
-{
-"n": "Dixie Maid",
-"k": "rest",
-"c": "Fifth Ward diner",
-"a": "6800 Lyons Ave"
-},
-{
-"n": "Thai Thumbz Urban Kitchen",
-"k": "rest",
-"c": "Thai",
-"a": "3151 W Holcombe Blvd"
-},
-{
-"n": "The Mexican Post Oak",
-"k": "rest",
-"c": "Mexican",
-"a": "1390 Post Oak Blvd"
-},
-{
-"n": "Clutch EaDo",
-"k": "bar",
-"c": "EaDo bar",
-"a": "1201 St Emanuel St"
-},
-{
-"n": "Basic Pizza EaDo",
-"k": "rest",
-"c": "Pizza",
-"a": "1201 St Emanuel St"
-},
-{
-"n": "Fibonacci Room",
-"k": "bar",
-"c": "Montrose bar",
-"a": "1417 Westheimer Rd"
-},
-{
-"n": "Slowpokes",
-"k": "coffee",
-"c": "Coffee",
-"a": "3001 W 11th St"
-},
-{
-"n": "Petal & Pint",
-"k": "rest",
-"c": "Restaurant & bar",
-"a": "140 S Heights Blvd"
-},
-{
-"n": "Curb Appeal Cafe & Bar",
-"k": "rest",
-"c": "Café & bar",
-"a": "100 W Cavalcade St"
-},
-{
-"n": "H&H Bagels River Oaks",
-"k": "coffee",
-"c": "NYC bagels",
-"a": "2880 Westheimer Rd"
-},
-{
-"n": "Pythagoras",
-"k": "rest",
-"c": "Vegan",
-"a": "1710 W 18th St"
-},
-{
-"n": "Sip Saigon",
-"k": "coffee",
-"c": "Vietnamese coffee",
-"a": "2609 Dennis St"
-},
-{
-"n": "Cry Baby Cocktails",
-"k": "bar",
-"c": "Cocktails",
-"a": "1120 Naylor St"
-},
-{
-"n": "The Philter",
-"k": "rest",
-"c": "Restaurant",
-"a": "1102 Sampson St"
-},
-{
-"n": "Evvlyn's",
-"k": "bar",
-"c": "Bar",
-"a": "2403 Wentworth St"
-},
-{
-"n": "Seven Sushi & Robata",
-"k": "rest",
-"c": "Sushi & robata",
-"a": "3304 Milam St"
-},
-{
-"n": "Sixten Burgers",
-"k": "rest",
-"c": "Burgers",
-"a": "6362 Martin Luther King Blvd"
-},
-{
-"n": "Mazar Kitchen",
-"k": "rest",
-"c": "Afghan",
-"a": "5922 Richmond Ave"
-},
-{
-"n": "Pour Decisions",
-"k": "bar",
-"c": "Heights bar",
-"a": "555 W 19th St"
-},
-{
-"n": "Meltwich Food Co",
-"k": "rest",
-"c": "Melts",
-"a": "2518 Rice Blvd"
-},
-{
-"n": "Little Bird",
-"k": "rest",
-"c": "Restaurant",
-"a": "1815 N Durham Dr"
-},
-{
-"n": "El Conejo Malo",
-"k": "rest",
-"c": "Mexican",
-"a": "901 Commerce St"
-},
-{
-"n": "Signature Kafe",
-"k": "rest",
-"c": "Café",
-"a": "3722 Main St"
-},
-{
-"n": "The Cloud Coffee & Cocktails",
-"k": "bar",
-"c": "Coffee & cocktails",
-"a": "2120 Emancipation Ave"
-},
-{
-"n": "Park HiFi",
-"k": "rest",
-"c": "Thai",
-"a": "2901 Emancipation Ave",
-"d": "Restaurant & listening bar"
-},
-{
-"n": "Creole in the City",
-"k": "rest",
-"c": "Creole",
-"a": "5417 Harrisburg Blvd"
-},
-{
-"n": "Bad Habits HTX",
-"k": "bar",
-"c": "Bar",
-"a": "6134 Richmond Ave"
-},
-{
-"n": "The Phoenix",
-"k": "bar",
-"c": "Soccer pub (new home)",
-"a": "1643 Richmond Ave"
-},
-{
-"n": "Jabchai Thai Cafe",
-"k": "rest",
-"c": "Thai",
-"a": "2523 Quenby St"
-},
-{
-"n": "Wise Street Eats",
-"k": "rest",
-"c": "Street food",
-"a": "209 Heights Blvd"
-},
-{
-"n": "La Rosa",
-"k": "rest",
-"c": "Mexican",
-"a": "724 Telephone Rd"
-},
-{
-"n": "Ceviche Ria",
-"k": "rest",
-"c": "Ceviche",
-"a": "314 Gray St"
-},
-{
-"n": "Play",
-"k": "bar",
-"c": "Midtown bar",
-"a": "2409 Grant St"
-},
-{
-"n": "Cafe New Orleans",
-"k": "rest",
-"c": "Cajun & Creole",
-"a": "411 Smith St"
-},
-{
-"n": "Monroe",
-"k": "rest",
-"c": "Restaurant",
-"a": "2600 Travis St"
-},
-{
-"n": "Koya",
-"k": "rest",
-"c": "Japanese",
-"a": "2600 Travis St"
-},
-{
-"n": "Pick Your Poison",
-"k": "bar",
-"c": "Bar",
-"a": "612 Hadley St"
-},
-{
-"n": "Biscuit Belly",
-"k": "rest",
-"c": "Biscuits & brunch",
-"a": "3601 White Oak Dr"
-},
-{
-"n": "The Dog Bar",
-"k": "bar",
-"c": "Dog-friendly bar",
-"a": "2404 Montrose Blvd"
-},
-{
-"n": "Lila's",
-"k": "rest",
-"c": "Restaurant",
-"a": "1201 Fannin St"
-},
-{
-"n": "Un Caffe",
-"k": "coffee",
-"c": "Coffee bar",
-"a": "1113 Vine St"
-},
-{
-"n": "Lazy Daze",
-"k": "coffee",
-"c": "Café",
-"a": "2103 Lyons Ave"
-},
-{
-"n": "Wingbay",
-"k": "rest",
-"c": "Wings",
-"a": "3520 S Shepherd Dr"
-},
-{
-"n": "Papa Geno's",
-"k": "rest",
-"c": "Restaurant",
-"a": "1801 Ella Blvd"
-},
-{
-"n": "Hardy Yards",
-"k": "bar",
-"c": "Beer garden",
-"a": "5757 Navigation Blvd"
-},
-{
-"n": "Micheaux's in Midtown",
-"k": "rest",
-"c": "Restaurant",
-"a": "1701 Webster St"
-},
-{
-"n": "1-Up Beercade",
-"k": "bar",
-"c": "Arcade bar",
-"a": "5902 Fulton St"
-},
-{
-"n": "Aria Suya Kitchen Montrose",
-"k": "rest",
-"c": "Nigerian suya",
-"a": "106 Westheimer Rd"
-},
-{
-"n": "Bar Dos Mas",
-"k": "bar",
-"c": "Bar",
-"a": "318 Sampson St"
-},
-{
-"n": "Local Cuban",
-"k": "rest",
-"c": "Cuban",
-"a": "1111 Louisiana St"
-},
-{
-"n": "Jokers of Houston",
-"k": "bar",
-"c": "Bar",
-"a": "4801 Almeda Rd"
-},
-{
-"n": "Churchpoint Beverage Co",
-"k": "bar",
-"c": "Bar",
-"a": "3520 Old Spanish Trl"
-},
-{
-"n": "19th Street Cafe",
-"k": "coffee",
-"c": "Café",
-"a": "242 W 19th St"
-},
-{
-"n": "Bash",
-"k": "bar",
-"c": "Bar",
-"a": "6203 Edloe St"
-},
-{
-"n": "E11",
-"k": "rest",
-"c": "Restaurant",
-"a": "1102 Delano St"
-},
-{
-"n": "New Rumor",
-"k": "bar",
-"c": "Third Ward bar",
-"a": "4709 Emancipation Ave"
-},
-{
-"n": "P. King Authentic Chinese",
-"k": "rest",
-"c": "Chinese",
-"a": "515 Westheimer Rd"
-},
-{
-"n": "Fargo Fairgrounds",
-"k": "bar",
-"c": "Bar",
-"a": "215 Fargo St"
-},
-{
-"n": "Silo Houston",
-"k": "bar",
-"c": "Bar",
-"a": "3301 Sherman St"
-},
-{
-"n": "4Play Sports Bar",
-"k": "bar",
-"c": "Sports bar",
-"a": "5110 Washington Ave"
-},
-{
-"n": "Honest Mary's",
-"k": "rest",
-"c": "Bowls & salads",
-"a": "2047 W Gray St"
-},
-{
-"n": "Huynh Upper Kirby",
-"k": "rest",
-"c": "Vietnamese",
-"a": "2720 Richmond Ave"
-},
-{
-"n": "Mikki's Cafe Midtown",
-"k": "rest",
-"c": "Soul food",
-"a": "2712 Blodgett St"
-},
-{
-"n": "787 Coffee Washington",
-"k": "coffee",
-"c": "Puerto Rican coffee",
-"a": "1811 Washington Ave"
-},
-{
-"n": "787 Coffee Fairview",
-"k": "coffee",
-"c": "Puerto Rican coffee",
-"a": "302 Fairview St"
-},
-{
-"n": "Tela",
-"k": "bar",
-"c": "Galleria lounge",
-"a": "5333 Westheimer Rd"
-},
-{
-"n": "Priscila Bar",
-"k": "bar",
-"c": "East End bar",
-"a": "1801 Macario Garcia Dr"
-},
-{
-"n": "Eastwood Station",
-"k": "rest",
-"c": "Restaurant",
-"a": "4109 McKinney St"
-},
-{
-"n": "Moonlight Miso",
-"k": "rest",
-"c": "Japanese",
-"a": "1701 Webster St"
-},
-{
-"n": "Atlantis Coffee Bar",
-"k": "coffee",
-"c": "Coffee",
-"a": "1101 Holman St"
-},
-{
-"n": "Ador Kitchen & Cocktail Almeda",
-"k": "rest",
-"c": "Kitchen & cocktails",
-"a": "4830 Almeda Rd"
-},
-{
-"n": "Ador Kitchen & Cocktail Montrose",
-"k": "rest",
-"c": "Kitchen & cocktails",
-"a": "403 W Gray St"
-},
-{
-"n": "The Zen Lounge",
-"k": "bar",
-"c": "Lounge",
-"a": "5316 Washington Ave"
-},
-{
-"n": "Cattlemen's Country Club",
-"k": "bar",
-"c": "Country bar",
-"a": "1207 W 20th St"
-},
-{
-"n": "Fuego's Hot Chicken",
-"k": "rest",
-"c": "Hot chicken",
-"a": "5600 Richmond Ave"
-},
-{
-"n": "Bad Chx",
-"k": "rest",
-"c": "Hot chicken",
-"a": "223 Main St"
-},
-{
-"n": "Las Perras Cafe",
-"k": "coffee",
-"c": "Café",
-"a": "3401 Harrisburg Blvd"
-},
-{
-"n": "La Crawfish",
-"k": "rest",
-"c": "Cajun seafood",
-"a": "3957 Richmond Ave"
-},
-{
-"n": "Tacos A Go Go Heights",
-"k": "rest",
-"c": "Tacos",
-"a": "2912 White Oak Dr"
-},
-{
-"n": "Shredder's Pizza",
-"k": "rest",
-"c": "Pizza",
-"a": "1777 Airline Dr"
-},
-{
-"n": "Captain K Seafood",
-"k": "rest",
-"c": "Seafood",
-"a": "3331 Telephone Rd"
-},
-{
-"n": "Privilege",
-"k": "bar",
-"c": "Lounge",
-"a": "808 Anita St"
-},
-{
-"n": "Rivas Coffee Cocktails & Kitchen",
-"k": "rest",
-"c": "Cafe",
-"a": "903 Studewood St",
-"d": "Coffee, cocktails & kitchen"
-},
-{
-"n": "Goodies Soul Kitchen",
-"k": "rest",
-"c": "Soul food",
-"a": "1619 Fannin St"
-},
-{
-"n": "Parlor Doughnuts",
-"k": "coffee",
-"c": "Doughnuts & coffee",
-"a": "5712 Buffalo Speedway"
-},
-{
-"n": "Magic HTX",
-"k": "bar",
-"c": "Montrose bar",
-"a": "1318 Westheimer Rd"
-},
-{
-"n": "Sando Satori & Poke",
-"k": "rest",
-"c": "Sandos & poke",
-"a": "506 Yale St"
-},
-{
-"n": "Aloha Ono Hawaiian Grill",
-"k": "rest",
-"c": "Hawaiian",
-"a": "1215 N Durham Dr"
-},
-{
-"n": "Bongo's House Bar & Grill",
-"k": "bar",
-"c": "Bar & grill",
-"a": "6253 Bissonnet St"
-},
-{
-"n": "Her Name Was Irene Coffee",
-"k": "coffee",
-"c": "Coffee",
-"a": "2104 Pease St"
-},
-{
-"n": "Sucre",
-"k": "coffee",
-"c": "Desserts",
-"a": "5404 Kirby Dr"
-},
-{
-"n": "Little Taco Shop Heights",
-"k": "rest",
-"c": "Tacos",
-"a": "2323 N Shepherd Dr"
-},
-{
-"n": "Crust Pizza Co Heights",
-"k": "rest",
-"c": "Pizza",
-"a": "1215 N Durham Dr"
-},
-{
-"n": "Wolfsmiths",
-"k": "bar",
-"c": "Bar",
-"a": "201 Woodard St"
-},
-{
-"n": "Kulture Koffee",
-"k": "coffee",
-"c": "Coffee",
-"a": "1942 W Gray St"
-},
-{
-"n": "Carino Coffee",
-"k": "coffee",
-"c": "Coffee",
-"a": "708 Hogan St"
-},
-{
-"n": "Next Door Bar & Lounge",
-"k": "bar",
-"c": "Third Ward bar",
-"a": "4711 Emancipation Ave"
-},
-{
-"n": "Jus Mac + Wings",
-"k": "rest",
-"c": "Mac & cheese, wings",
-"a": "2617 Yale St"
-},
-{
-"n": "Arnold St. Pizza",
-"k": "rest",
-"c": "Pizza",
-"a": "4033 Arnold St"
-},
-{
-"n": "The Greedy Lion",
-"k": "bar",
-"c": "Bar",
-"a": "920 Studemont St"
-},
-{
-"n": "PJ's Sports Bar",
-"k": "bar",
-"c": "Sports Bar",
-"a": "614 W Gray St",
-"d": "Sports bar with Wednesday steak night"
-},
-{
-"n": "Trash Panda Drinking Club",
-"k": "bar",
-"c": "Cocktail Bar",
-"a": "4203 Edison St",
-"d": "Near Northside cocktail bar — Thursday steak night"
-},
-{
-"n": "Cedar Creek",
-"k": "bar",
-"c": "Bar & Grill",
-"a": "1034 W 20th St",
-"d": "Heights bar & grill — Mon & Thu steak nights"
-},
-{
-"n": "Heights Drive Inn",
-"k": "bar",
-"c": "Bar & Grill",
-"a": "6714 N Main St",
-"d": "Neighborhood bar — Thursday steak night"
-},
-{
-"n": "Better Luck Tomorrow",
-"k": "bar",
-"c": "Cocktail Bar",
-"a": "544 Yale St",
-"d": "Heights bar from Justin Yu & Bobby Heugel — Wednesday steak"
-},
-{
-"n": "Henderson & Kane",
-"k": "rest",
-"c": "Barbecue",
-"a": "1901 Hogan St",
-"d": "Sixth Ward grocery & barbecue — Monday steak night"
-},
-{
-"n": "Axelrad Beer Garden",
-"k": "bar",
-"c": "Midtown beer garden",
-"a": "1517 Alabama St"
-},
-{
-"n": "Onion Creek",
-"k": "bar",
-"c": "Bar & Grill",
-"a": "3106 White Oak Dr",
-"d": "Heights coffee house & bar — Mon & Wed steak nights"
-},
-{
-"n": "Glitter Karaoke",
-"k": "bar",
-"c": "Karaoke Bar",
-"a": "2621 Milam St",
-"d": "Midtown karaoke bar with steak-night pop-ups"
-},
-{
-"n": "GEN Korean BBQ House Midtown",
-"k": "rest",
-"c": "AYCE Korean BBQ",
-"a": "3201 Louisiana St"
-},
-{
-"n": "Handam BBQ Heights",
-"k": "rest",
-"c": "AYCE Korean BBQ",
-"a": "2805 White Oak Dr"
-},
-{
-"n": "Patterson Park",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "2205 Patterson St",
-"d": "Multi-level Heights patio bar with a rooftop deck; dog-friendly"
-},
-{
-"n": "Padre's Wine",
-"k": "bar",
-"c": "Wine Bar",
-"a": "3522 White Oak Dr",
-"d": "Wine bar with a dog-friendly back patio"
-},
-{
-"n": "Badolina",
-"k": "rest",
-"c": "Bakery Cafe",
-"a": "5555 Morningside Dr",
-"d": "Bakery and cafe with a dog-friendly patio"
-},
-{
-"n": "The Pit Room",
-"k": "rest",
-"c": "Barbecue",
-"a": "1201 Richmond Ave",
-"d": "Texas barbecue with a big dog-friendly patio"
-},
-{
-"n": "Empire Cafe",
-"k": "rest",
-"c": "Cafe",
-"a": "1732 Westheimer Rd",
-"d": "Montrose cafe with a shaded, dog-friendly courtyard patio"
-},
-{
-"n": "Backstreet Cafe",
-"k": "rest",
-"c": "New American",
-"a": "1103 S Shepherd Dr",
-"d": "New American in a 1930s house with a dog-friendly garden patio"
-},
-{
-"n": "Jimmie's Ice House",
-"k": "bar",
-"c": "Icehouse",
-"a": "2803 White Oak Dr",
-"d": "Heights ice house with a dog-friendly patio"
-},
-{
-"n": "Star Pizza",
-"k": "rest",
-"c": "Pizza",
-"a": "2111 Norfolk St",
-"d": "Classic Houston pizza with a dog-friendly patio"
-},
-{
-"n": "Mia's Table",
-"k": "rest",
-"c": "Comfort Food",
-"a": "3131 Argonne St",
-"d": "Comfort food with a covered, dog-friendly patio"
-},
-{
-"n": "Strato 550",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "1415 Louisiana St",
-"d": "Rooftop lounge on the 43rd floor of the Wedge tower"
-},
-{
-"n": "Highline Park",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "600 N Shepherd Dr",
-"d": "Rooftop bar above Shepherd Dr"
-},
-{
-"n": "Skylawn at POST Houston",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "401 Franklin St",
-"d": "Huge rooftop park and bar at POST Houston"
-},
-{
-"n": "Altitude Rooftop",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "1777 Walker St",
-"d": "Marriott Marquis rooftop with the Texas-shaped lazy river"
-},
-{
-"n": "RISE Rooftop",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "2600 Travis St",
-"d": "Midtown rooftop bar and club"
-},
-{
-"n": "Bar 9 Rooftop Lounge",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "6633 Travis St",
-"d": "Medical Center rooftop lounge"
-},
-{
-"n": "Terrace 54",
-"k": "bar",
-"c": "Rooftop Bar",
-"a": "1709 Dryden Rd",
-"d": "Rooftop bar and restaurant in the Medical Center"
-},
-{
-"n": "Uptown Sporting Club",
-"k": "bar",
-"c": "Sports Bar",
-"a": "1131 Uptown Park Blvd",
-"d": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games"
-},
-{
-"n": "EZ's Liquor Lounge",
-"k": "bar",
-"c": "Dive Bar",
-"a": "3302 White Oak Dr",
-"d": "Heights dive bar from Agricole Hospitality with a steak night"
-},
-{
-"n": "Ladybird's",
-"k": "bar",
-"c": "Neighborhood Bar",
-"a": "5519 Allen St",
-"d": "Family-owned neighborhood bar with a big patio"
-},
-{
-"n": "Canyon Creek",
-"k": "bar",
-"c": "Bar & Grill",
-"a": "6603 Westcott St",
-"d": "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night"
-},
-{
-"n": "Georgia James",
-"k": "rest",
-"c": "Steakhouse",
-"a": "3503 W Dallas St",
-"d": "Modern American steakhouse on West Dallas"
-},
-{
-"n": "Turner's",
-"k": "rest",
-"c": "Supper Club",
-"a": "1800 Post Oak Blvd",
-"d": "Berg Hospitality supper club with live piano"
-},
-{
-"n": "The Perch",
-"k": "rest",
-"c": "Latin Rooftop",
-"a": "812 Main St",
-"d": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner."
-},
-{
-"n": "Som Boon Thai Kitchen",
-"k": "rest",
-"c": "Thai",
-"a": "1801 Durham Dr",
-"d": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping."
-},
-{
-"n": "Memorial Trail Ice House",
-"k": "bar",
-"c": "Icehouse",
-"a": "6202 Washington Ave",
-"d": "Patio bar in a renovated 1932 building by Memorial Park, with 18 beers on tap and cocktails."
-},
-{
-"n": "Almost Famous",
-"k": "bar",
-"c": "Neighborhood Bar",
-"a": "807 W 19th St",
-"d": "Heights bar on 19th St; Friday steak nights with Amexicun."
-},
-{
-"n": "Teotihuacan Mexican Cafe Irvington #2",
-"k": "rest",
-"c": "Mexican",
-"a": "3707 Irvington Blvd",
-"d": "Second Irvington location of the Northside Tex-Mex institution."
-},
-{
-"n": "Loro Heights",
-"k": "rest",
-"c": "Asian Smokehouse",
-"a": "1001 W 11th St",
-"d": "Uchi x Franklin Barbecue Asian smokehouse in a converted 1940s church, with a dog-friendly patio."
-},
-{
-"n": "Loro Kirby",
-"k": "rest",
-"c": "Asian Smokehouse",
-"a": "5333 Kirby Dr",
-"d": "Second Houston Loro near Rice Village: smoked meats with Southeast Asian flavors and boozy slushies."
-},
-{
-"n": "Grand Prize Bar",
-"k": "bar",
-"c": "Cocktail Bar",
-"a": "1010 Banks St",
-"d": "Two-story Museum District bar with a long daily happy hour."
-},
-{
-"n": "Brennan's of Houston",
-"k": "rest",
-"c": "Creole",
-"a": "3300 Smith St",
-"d": "Classic Texas Creole fine dining in a historic Midtown courtyard building."
-},
-{
-"n": "Hotel Saint Augustine",
-"k": "bar",
-"c": "Hotel Bar",
-"a": "4 Kensington Pl",
-"d": "Boutique Montrose hotel next to the Menil with a lounge and French-style apéro hour."
-},
-{
-"n": "Ramen Tatsu-ya",
-"k": "rest",
-"c": "Ramen",
-"a": "1722 California St",
-"d": "Austin ramen favorite in Montrose; happy hour twice a day."
-},
-{
-"n": "Bar Buena",
-"k": "bar",
-"c": "Cocktail Bar",
-"a": "2002 W Gray St",
-"d": "Mexican-inspired bar near River Oaks with micheladas, tacos and $2 oyster Wednesdays."
-},
-{
-"n": "Mayahuel",
-"k": "rest",
-"c": "Mexican",
-"a": "811 Buffalo Park Dr",
-"d": "Upscale Mexican at Autry Park with a bar and patio happy hour.",
-"ll": [
-29.7617,
--95.3987
-]
-},
-{
-"n": "The Marigold Club",
-"k": "rest",
-"c": "British Supper Club",
-"a": "2531 Kuester St",
-"d": "Glamorous British-French supper club; half-off martinis at Golden Hour."
-},
-{
-"n": "Brasa's Brazilian Steakhouse",
-"k": "rest",
-"c": "Brazilian Steakhouse",
-"a": "705 Main St",
-"d": "Downtown churrascaria: all-you-can-eat meats carved tableside, salad and cheese bar."
-},
-{
-"n": "Casa do Brasil",
-"k": "rest",
-"c": "Brazilian Steakhouse",
-"a": "2800 Sage Rd",
-"d": "Brazilian steakhouse from College Station near the Galleria: buffet plus rodizio."
-},
-{
-"n": "Happy Lamb Hot Pot",
-"k": "rest",
-"c": "Hot Pot",
-"a": "5901 Westheimer Rd",
-"d": "All-you-can-eat Mongolian-style hot pot."
-},
-{
-"n": "Picos",
-"k": "rest",
-"c": "Tex-Mex",
-"a": "3601 Kirby Dr",
-"d": "Upper Kirby Mexican institution known for margaritas and its Sunday brunch buffet."
-},
-{
-"n": "Kirkwood",
-"k": "rest",
-"c": "Supper Club",
-"a": "11720 Katy Fwy",
-"d": "Mac Haik Restaurant Group supper club in Energy Tower II: Astrodome-replica entry, wraparound glass bar and Houston sports memorabilia.",
-"b": "energy",
-"p": 3
-},
-{
-"n": "Christian's Tailgate Energy Corridor",
-"k": "bar",
-"c": "Sports Bar",
-"a": "1010 Highway 6 N",
-"d": "Christian's only location outside the Loop: burgers, 35 local taps and plenty of TVs.",
-"b": "energy",
-"p": 2
-},
-{
-"n": "Resilience Viet Kitchen & Bar",
-"k": "rest",
-"c": "Vietnamese",
-"a": "1140 Eldridge Pkwy",
-"d": "Stylish Vietnamese kitchen and bar: pho, banh mi, vermicelli and craft cocktails, with a popular happy hour.",
-"b": "energy",
-"p": 2
-},
-{
-"n": "Lomonte's Italian Restaurant & Bar",
-"k": "rest",
-"c": "Italian",
-"a": "14510 Grisby Rd",
-"d": "Family-run Sicilian restaurant since 1986 with a heated covered patio. Closed Sundays.",
-"b": "energy",
-"p": 2
-},
-{
-"n": "Lynn's Steakhouse",
-"k": "rest",
-"c": "Steakhouse",
-"a": "955 Dairy Ashford Rd",
-"d": "Long-running west side steakhouse with an award-winning wine list.",
-"b": "energy",
-"p": 4
-},
-{
-"n": "Kirby Ice House Memorial",
-"k": "bar",
-"c": "Icehouse",
-"a": "1015 Gessner Rd",
-"d": "The original Kirby Ice House backyard: huge patio, long bar, food trucks and plenty of screens.",
-"b": "memorialcity",
-"p": 2
-},
-{
-"n": "Credence",
-"k": "rest",
-"c": "Southern",
-"a": "9757 Katy Fwy",
-"d": "Southern-inspired restaurant in Memorial City; its hidden cocktail bar Sidebar is reservation-only.",
-"b": "memorialcity",
-"p": 3
-},
-{
-"n": "Sidebar at Credence",
-"k": "bar",
-"c": "Speakeasy",
-"a": "9757 Katy Fwy",
-"d": "Hidden cocktail bar inside Credence. Reservations required.",
-"b": "memorialcity",
-"p": 3
-},
-{
-"n": "Perry's Steakhouse & Grille Memorial City",
-"k": "rest",
-"c": "Steakhouse",
-"a": "9827 Katy Fwy",
-"d": "Perry's flagship-style steakhouse in Memorial City, famous for its pork chop; Bar 79 opens to the patio.",
-"b": "memorialcity",
-"p": 4
-},
-{
-"n": "Brenner's Steakhouse Katy Freeway",
-"k": "rest",
-"c": "Steakhouse",
-"a": "10911 Katy Fwy",
-"d": "Classic Landry's steakhouse with a cocktail bar.",
-"b": "memorialcity",
-"p": 4
-},
-{
-"n": "Eddie V's City Centre",
-"k": "rest",
-"c": "Seafood & Steak",
-"a": "12848 Queensbury Ln",
-"d": "Upscale seafood and steaks with live jazz in the V Lounge.",
-"b": "memorialcity",
-"p": 4
-},
-{
-"n": "The Capital Grille CityCentre",
-"k": "rest",
-"c": "Steakhouse",
-"a": "840 W Sam Houston Pkwy N",
-"d": "Dry-aged steaks and a big wine list at CityCentre.",
-"b": "memorialcity",
-"p": 4
-},
-{
-"n": "Fleming's Town & Country",
-"k": "rest",
-"c": "Steakhouse",
-"a": "788 W Sam Houston Pkwy N",
-"d": "Prime steakhouse by Town & Country with a wine bar.",
-"b": "memorialcity",
-"p": 4
-},
-{
-"n": "Texas de Brazil",
-"k": "rest",
-"c": "Brazilian Steakhouse",
-"a": "822 Town & Country Blvd",
-"d": "Churrascaria with endless tableside carvings and a big salad area.",
-"b": "memorialcity",
-"p": 3
-},
-{
-"n": "Tipping Point at Hotel ZaZa",
-"k": "rest",
-"c": "New American",
-"a": "9787 Gaylord Dr",
-"d": "Hotel ZaZa Memorial City restaurant and terrace overlooking the beach club.",
-"b": "memorialcity",
-"p": 3,
-"ll": [
-29.7818,
--95.5437
-]
-},
-{
-"n": "Latuli",
-"k": "rest",
-"c": "Mexican",
-"a": "8900 Gaylord Dr",
-"d": "Memorial-area restaurant with an adults-only bar and patio happy hour.",
-"b": "memorialcity",
-"p": 3
-},
-{
-"n": "Jonathan's The Rub Campbell Place",
-"k": "rest",
-"c": "American",
-"a": "9061 Gaylord Dr",
-"d": "Jonathan's The Rub's Campbell Place location; Thursday steak night.",
-"b": "memorialcity",
-"p": 3
-},
-{
-"n": "The Hideaway on Dunvale",
-"k": "bar",
-"c": "Neighborhood Bar",
-"a": "3122 Dunvale Rd",
-"d": "Westchase neighborhood bar with a steak night.",
-"b": "westchase",
-"p": 2
-},
-{
-"n": "Fogo de Chão",
-"k": "rest",
-"c": "Brazilian Steakhouse",
-"a": "8250 Westheimer Rd",
-"d": "Rodizio churrascaria with a Market Table; all-day happy hour Mon–Thu.",
-"b": "westchase",
-"p": 4
-},
-{
-"n": "Mikiya Wagyu Shabu House",
-"k": "rest",
-"c": "Hot Pot",
-"a": "9896 Bellaire Blvd",
-"d": "All-you-can-eat wagyu shabu-shabu in four tiers, 90-minute seatings.",
-"b": "chinatown",
-"p": 3
-},
-{
-"n": "Shabu Zone",
-"k": "rest",
-"c": "Hot Pot",
-"a": "11201 Bellaire Blvd",
-"d": "All-you-can-eat shabu-shabu with individual induction pots.",
-"b": "chinatown",
-"p": 2
-},
-{
-"n": "Hongdae 33",
-"k": "rest",
-"c": "Korean BBQ",
-"a": "9889 Bellaire Blvd",
-"d": "All-you-can-eat Korean BBQ from the Duck N Bao team in Dun Huang Plaza.",
-"b": "chinatown",
-"p": 2
-},
-{
-"n": "Seven Sushi & Robata Chinatown",
-"k": "rest",
-"c": "Sushi",
-"a": "9889 Bellaire Blvd",
-"d": "The original Seven Sushi: all-you-can-eat sushi and robata in Dun Huang Plaza.",
-"b": "chinatown",
-"p": 2
-},
-{
-"n": "Steak Spot Tunnel",
-"k": "rest",
-"c": "Halal Steak",
-"a": "1001 McKinney St",
-"p": 1,
-"d": "Weekday lunch counter in the downtown tunnel serving Zabiha halal steaks, burgers, sandwiches and salad bowls. Steak plates run about $10–20."
-},
-{
-"n": "Aye Candy",
-"k": "bar",
-"c": "Speakeasy",
-"a": "1849 Bingle Rd",
-"b": "springbranch",
-"p": 2,
-"d": "Speakeasy hidden behind a vintage candy shop: walk through a door disguised as a candy shelf into a dim 1920s-style cocktail lounge. 25+, dress code (no hats, flip-flops or athletic shorts)."
-},
-{
-"n": "Hidden Cellar at Aye Candy",
-"k": "bar",
-"c": "Wine & Whiskey",
-"a": "1849 Bingle Rd",
-"b": "springbranch",
-"p": 3,
-"d": "A speakeasy inside a speakeasy: wine and whiskey bar behind a painting inside Aye Candy, with private lockers for regulars. Opened Nov 7, 2026."
-},
-{
-"n": "The Raven Tower",
-"k": "bar",
-"c": "Icehouse",
-"a": "310 North St",
-"p": 2,
-"d": "Icehouse beside White Oak Music Hall and Little White Oak Bayou: big picnic-table patio with cornhole and TVs, a covered pavilion for local acts, and the six-story tower with a deck up top."
-},
-{
-"n": "Din Tai Fung",
-"k": "rest",
-"c": "Taiwanese",
-"a": "5085 Westheimer Rd",
-"p": 3,
-"d": "Coming to The Galleria: the Taiwanese chain famous for hand-folded xiao long bao (soup dumplings), noodles and wontons. It would be Din Tai Fung's first Texas location; permits were filed in Oct 2026 and no opening date is set."
-},
-{
-"n": "Social Junkie",
-"k": "bar",
-"c": "Sports Bar",
-"a": "2412 Washington Ave",
-"p": 2,
-"d": "High-energy sports bar and kitchen on Washington Ave: big patio and rooftop with jumbotrons, DJs, hookah, seafood and lamb chops, daily happy hour and weekend day-party brunch. Valet about $20."
-},
-{
-"n": "KPot Korean BBQ & Hot Pot",
-"k": "rest",
-"c": "Korean BBQ",
-"a": "8845 W Loop S",
-"p": 2,
-"d": "All-you-can-eat Korean barbecue and hot pot chain; opened here in late Nov 2026 per state filings."
-},
-{
-"n": "Khói Barbecue",
-"k": "rest",
-"c": "Barbecue",
-"a": "201 E 20th St",
-"p": 2,
-"d": "The Vietnamese-Texan barbecue pop-up (brisket, sausages, lemongrass beef) filed for its own spot in the Heights in Dec 2026."
-},
-{
-"n": "Handies Douzo West U",
-"k": "rest",
-"c": "Sushi",
-"a": "3908 Bellaire Blvd",
-"p": 2,
-"d": "Duckstache Hospitality's hand-roll sushi bar, moving into a former fast-food building near Bellaire and Stella Link; slated for spring 2027."
-}
-]
+  "note": "Spots to make sure are on the map. scripts/wanted-spots.mjs finds each one (address via the Census geocoder, otherwise by name on OpenStreetMap's Nominatim) and adds any that are missing. k: bar | rest | coffee.",
+  "spots": [
+    {
+      "n": "Little Woodrow's Midtown",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "2306 Brazos St"
+    },
+    {
+      "n": "Little Woodrow's Heights",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "2631 White Oak Dr"
+    },
+    {
+      "n": "Little Woodrow's Shepherd",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "720 Shepherd Dr"
+    },
+    {
+      "n": "Sneaks Coffee + Lounge",
+      "k": "coffee",
+      "c": "Coffee & Cocktails",
+      "a": "3030 Travis St"
+    },
+    {
+      "n": "STYX + STONE",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "2400 Brazos St"
+    },
+    {
+      "n": "Pearl Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4216 Washington Ave"
+    },
+    {
+      "n": "Street To Kitchen",
+      "k": "rest",
+      "c": "Thai",
+      "a": "3401 Harrisburg Blvd"
+    },
+    {
+      "n": "Truth BBQ",
+      "k": "rest",
+      "c": "BBQ",
+      "a": "110 S Heights Blvd"
+    },
+    {
+      "n": "MAX's Wine Dive",
+      "k": "bar",
+      "c": "Wine Bar",
+      "a": "4720 Washington Ave"
+    },
+    {
+      "n": "Clutch Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "5334 Washington Ave"
+    },
+    {
+      "n": "Refuge",
+      "k": "bar",
+      "c": "Cocktails"
+    },
+    {
+      "n": "Jethro's Cocktail Lounge",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "95 Tuam St"
+    },
+    {
+      "n": "Warehouse Live Midtown",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "2600 Travis St"
+    },
+    {
+      "n": "Louchi Lounge & Bistro",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "2621 Milam St"
+    },
+    {
+      "n": "Pour Behavior",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2211 Travis St"
+    },
+    {
+      "n": "Two Headed Dog",
+      "k": "bar",
+      "c": "Pub",
+      "a": "3100 Fannin St"
+    },
+    {
+      "n": "Shoeshine Charley's Big Top Lounge",
+      "k": "bar",
+      "c": "Dive Bar",
+      "a": "3714 Main St"
+    },
+    {
+      "n": "Unicorn Disco",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2416 Brazos St"
+    },
+    {
+      "n": "Fairfax",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "81 Drew St"
+    },
+    {
+      "n": "Bar No. 3",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "3410 Montrose Blvd"
+    },
+    {
+      "n": "On the Kirb",
+      "k": "bar",
+      "c": "Sports Bar"
+    },
+    {
+      "n": "The Alley Kat Bar & Lounge",
+      "k": "bar",
+      "c": "Bar",
+      "a": "3718 Main St"
+    },
+    {
+      "n": "Xolo",
+      "k": "bar",
+      "c": "Mexican",
+      "a": "223 Westheimer Rd"
+    },
+    {
+      "n": "93' Til",
+      "k": "bar",
+      "c": "Bar",
+      "a": "1601 W Main St"
+    },
+    {
+      "n": "Southern Yankee Crafthouse",
+      "k": "rest",
+      "c": "American"
+    },
+    {
+      "n": "The Toasted Coconut",
+      "k": "bar",
+      "c": "Caribbean"
+    },
+    {
+      "n": "Okto",
+      "k": "rest",
+      "c": "Asian"
+    },
+    {
+      "n": "The Lymbar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4201 Main St"
+    },
+    {
+      "n": "Wonder Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2416 Brazos St"
+    },
+    {
+      "n": "77 Degrees",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "2416 Brazos St"
+    },
+    {
+      "n": "40 Love",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "3030 Travis St"
+    },
+    {
+      "n": "Ducky's Pizza & Tavern",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "1927 Fairview St"
+    },
+    {
+      "n": "R24 Rooftop Lounge",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "1600 Lamar St"
+    },
+    {
+      "n": "Gloria's Latin Cuisine",
+      "k": "rest",
+      "c": "Latin",
+      "a": "2616 Louisiana St"
+    },
+    {
+      "n": "Josephine's Gulf Coast Tradition",
+      "k": "rest",
+      "c": "Gulf Coast",
+      "a": "1209 Caroline St"
+    },
+    {
+      "n": "Xiaolong Dumpling",
+      "k": "rest",
+      "c": "Chinese",
+      "a": "1901 Taft St"
+    },
+    {
+      "n": "Dough Zone Dumpling House Midtown",
+      "k": "rest",
+      "c": "Chinese",
+      "a": "2450 Louisiana St"
+    },
+    {
+      "n": "Malai Thai Street Eats",
+      "k": "rest",
+      "c": "Thai",
+      "a": "2900 Travis St"
+    },
+    {
+      "n": "Oporto Fooding House & Wine",
+      "k": "rest",
+      "c": "Portuguese",
+      "a": "125 W Gray St"
+    },
+    {
+      "n": "Mai's Restaurant",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "3403 Milam St"
+    },
+    {
+      "n": "El Big Bad",
+      "k": "bar",
+      "c": "Mexican"
+    },
+    {
+      "n": "Bonchon Midtown",
+      "k": "rest",
+      "c": "Korean",
+      "a": "2100 Travis St"
+    },
+    {
+      "n": "PDA",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "3030 Travis St"
+    },
+    {
+      "n": "Koe Wetzel's Riot Room",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2416 Brazos St"
+    },
+    {
+      "n": "Cecil's Pub",
+      "k": "bar",
+      "c": "Pub"
+    },
+    {
+      "n": "Private Client",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "2118 Lamar St"
+    },
+    {
+      "n": "Frosty's Christmas Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2106 Dallas St"
+    },
+    {
+      "n": "The Litterbox",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4455 University Dr"
+    },
+    {
+      "n": "Room 808",
+      "k": "bar",
+      "c": "Bar",
+      "a": "201 Roberts St"
+    },
+    {
+      "n": "The Tipsy Sloth",
+      "k": "bar",
+      "c": "Bar",
+      "a": "3517 Navigation Blvd"
+    },
+    {
+      "n": "Lustre Pearl",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2016 Dallas St"
+    },
+    {
+      "n": "Gotti's",
+      "k": "rest",
+      "c": "Italian",
+      "a": "811 St Emanuel St"
+    },
+    {
+      "n": "Cobos",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "2012 Rusk St"
+    },
+    {
+      "n": "Guard and Grace",
+      "k": "rest",
+      "c": "Steakhouse"
+    },
+    {
+      "n": "OKRA Charity Saloon",
+      "k": "bar",
+      "c": "Bar",
+      "a": "924 Congress St"
+    },
+    {
+      "n": "Iykyk Nightclub",
+      "k": "bar",
+      "c": "Nightclub",
+      "a": "1008 Prairie St"
+    },
+    {
+      "n": "Flight Club Houston",
+      "k": "bar",
+      "c": "Bar",
+      "a": "3515 W Dallas St"
+    },
+    {
+      "n": "Say Less",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "509 Main St"
+    },
+    {
+      "n": "Hull and Oak",
+      "k": "bar",
+      "c": "Bar",
+      "a": "1070 Dallas St"
+    },
+    {
+      "n": "The Pastry War",
+      "k": "bar",
+      "c": "Mezcal"
+    },
+    {
+      "n": "The Rabbit Hole",
+      "k": "bar",
+      "c": "Cocktails"
+    },
+    {
+      "n": "The James",
+      "k": "bar",
+      "c": "Cocktails"
+    },
+    {
+      "n": "Donna's",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2626 White Oak Dr"
+    },
+    {
+      "n": "Beez Kneez",
+      "k": "bar",
+      "c": "Bar",
+      "a": "1015 W 19th St"
+    },
+    {
+      "n": "Bar Angie",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "1002 W 11th St"
+    },
+    {
+      "n": "Heights Hideaway",
+      "k": "bar",
+      "c": "Bar",
+      "a": "1040 W Cavalcade St"
+    },
+    {
+      "n": "Best Regards",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "222 W 11th St"
+    },
+    {
+      "n": "Bar Daphne",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "347 W 20th St"
+    },
+    {
+      "n": "Botanic Beer Garden",
+      "k": "bar",
+      "c": "Beer Garden",
+      "a": "1920 Houston Ave"
+    },
+    {
+      "n": "Moon Rabbit",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "605 W 19th St"
+    },
+    {
+      "n": "The Ginger Mule",
+      "k": "rest",
+      "c": "Asian"
+    },
+    {
+      "n": "Jane & The Lion Bakehouse",
+      "k": "coffee",
+      "c": "Bakery",
+      "a": "4721 N Main St"
+    },
+    {
+      "n": "Elliot's Table",
+      "k": "rest",
+      "c": "American",
+      "a": "465 T C Jester Blvd"
+    },
+    {
+      "n": "Star Rover",
+      "k": "rest",
+      "c": "American",
+      "a": "1801 N Shepherd Dr"
+    },
+    {
+      "n": "Rainbow Lodge",
+      "k": "rest",
+      "c": "American",
+      "a": "2011 Ella Blvd"
+    },
+    {
+      "n": "Field & Tides",
+      "k": "rest",
+      "c": "Southern",
+      "a": "705 E 11th St"
+    },
+    {
+      "n": "Pinkerton's Barbecue",
+      "k": "rest",
+      "c": "BBQ"
+    },
+    {
+      "n": "Mellow Mushroom",
+      "k": "rest",
+      "c": "Pizza"
+    },
+    {
+      "n": "Bar 5306",
+      "k": "bar",
+      "c": "Bar",
+      "a": "5306 Washington Ave"
+    },
+    {
+      "n": "Ivy House",
+      "k": "bar",
+      "c": "Bar"
+    },
+    {
+      "n": "Underdogs Pub",
+      "k": "bar",
+      "c": "Pub"
+    },
+    {
+      "n": "Dona Leti's",
+      "k": "bar",
+      "c": "Bar"
+    },
+    {
+      "n": "Sugar Room",
+      "k": "bar",
+      "c": "Bar",
+      "a": "5120 Washington Ave"
+    },
+    {
+      "n": "Lincoln Bar & Kitchen",
+      "k": "bar",
+      "c": "Bar",
+      "a": "5110 Washington Ave"
+    },
+    {
+      "n": "NettBar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4504 Nett St"
+    },
+    {
+      "n": "Down the Street",
+      "k": "bar",
+      "c": "Bar"
+    },
+    {
+      "n": "Muldoon's the Patio",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2611 Augusta Dr"
+    },
+    {
+      "n": "Mary'z Mediterranean Cuisine",
+      "k": "rest",
+      "c": "Mediterranean"
+    },
+    {
+      "n": "Urban Social",
+      "k": "bar",
+      "c": "Bar",
+      "a": "3917 Richmond Ave"
+    },
+    {
+      "n": "The Riot Cafe & Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "1925 Washington Ave"
+    },
+    {
+      "n": "East End Brew",
+      "k": "bar",
+      "c": "Bar",
+      "a": "7011 Capitol St"
+    },
+    {
+      "n": "La'Verg Bar & Patio",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4817 Canal St"
+    },
+    {
+      "n": "El Segundo Swim Club",
+      "k": "bar",
+      "c": "Bar",
+      "a": "5180 Avenue L"
+    },
+    {
+      "n": "The Kickback Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4401 Harrisburg Blvd"
+    },
+    {
+      "n": "Stephanie's Icehouse",
+      "k": "bar",
+      "c": "Icehouse",
+      "a": "5434 Lawndale St"
+    },
+    {
+      "n": "The Mill On Milby",
+      "k": "bar",
+      "c": "Bar",
+      "a": "310 Milby St"
+    },
+    {
+      "n": "Tacos La Sultana",
+      "k": "rest",
+      "c": "Tacos",
+      "a": "7011 Capitol St"
+    },
+    {
+      "n": "Cochinita & Co",
+      "k": "rest",
+      "c": "Mexican"
+    },
+    {
+      "n": "Xela Coffee Roasters",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "4409 Canal St"
+    },
+    {
+      "n": "Second Slice Sandwich Shop",
+      "k": "rest",
+      "c": "Sandwiches",
+      "a": "711 Milby St"
+    },
+    {
+      "n": "Front Porch Pub",
+      "k": "bar",
+      "c": "Pub",
+      "a": "217 Gray St"
+    },
+    {
+      "n": "Christian's Tailgate Midtown",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "2000 Bagby St"
+    },
+    {
+      "n": "Starduster Lounge",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "3921 N Main St"
+    },
+    {
+      "n": "Daley Sports Club",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "922 Holman St"
+    },
+    {
+      "n": "Lankford's Grocery & Market",
+      "k": "rest",
+      "c": "American",
+      "a": "88 Dennis St"
+    },
+    {
+      "n": "Taste Kitchen + Bar",
+      "k": "bar",
+      "c": "Southern",
+      "a": "420 Main St"
+    },
+    {
+      "n": "Traveler's Table",
+      "k": "rest",
+      "c": "Global",
+      "a": "520 Westheimer Rd"
+    },
+    {
+      "n": "House of Louie",
+      "k": "rest",
+      "c": "Italian",
+      "a": "1931 Fairview St"
+    },
+    {
+      "n": "Bar Madonna",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "109 Stratford St"
+    },
+    {
+      "n": "NUA Thai",
+      "k": "rest",
+      "c": "Thai",
+      "a": "2020 Louisiana St"
+    },
+    {
+      "n": "Umiya",
+      "k": "rest",
+      "c": "Japanese",
+      "a": "510 Gray St"
+    },
+    {
+      "n": "Pub Fiction",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "2303 Smith St"
+    },
+    {
+      "n": "Community Bar",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2703 Smith St"
+    },
+    {
+      "n": "Weights + Measures",
+      "k": "rest",
+      "c": "American",
+      "a": "2808 Caroline St"
+    },
+    {
+      "n": "Mapo Mama",
+      "k": "rest",
+      "c": "Chinese",
+      "a": "920 Studemont St"
+    },
+    {
+      "n": "Cafe Ginger",
+      "k": "rest",
+      "c": "Chinese"
+    },
+    {
+      "n": "The Gypsy Poet",
+      "k": "rest",
+      "c": "Pizza"
+    },
+    {
+      "n": "Les Givral's",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "2704 Milam St"
+    },
+    {
+      "n": "Pho Saigon Midtown",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "2808 Milam St"
+    },
+    {
+      "n": "Doc's Houston",
+      "k": "bar",
+      "c": "Jazz Supper Club",
+      "a": "1201 Westheimer Rd"
+    },
+    {
+      "n": "1111",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "1111 Westheimer Rd"
+    },
+    {
+      "n": "Fiora's Bottle Shop",
+      "k": "bar",
+      "c": "Wine Bar",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Sophie Cocktail & Terrace Bar",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "910 Westheimer Rd"
+    },
+    {
+      "n": "Marmo",
+      "k": "rest",
+      "c": "Italian Steakhouse",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Oheya",
+      "k": "rest",
+      "c": "Omakase",
+      "a": "904 Westheimer Rd"
+    },
+    {
+      "n": "Graffiti",
+      "k": "rest",
+      "c": "American",
+      "a": "1001 California St"
+    },
+    {
+      "n": "Októ",
+      "k": "rest",
+      "c": "Mediterranean",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Van Leeuwen Ice Cream Montrose",
+      "k": "coffee",
+      "c": "Ice Cream",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "The Chelsea",
+      "k": "rest",
+      "c": "New American",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Picnik",
+      "k": "rest",
+      "c": "Healthy",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Mi Luna",
+      "k": "rest",
+      "c": "Spanish Tapas",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Graffiti Raw",
+      "k": "rest",
+      "c": "Raw Bar",
+      "a": "888 Westheimer Rd"
+    },
+    {
+      "n": "Bludorn",
+      "k": "rest",
+      "c": "New American",
+      "a": "807 Taft St"
+    },
+    {
+      "n": "March",
+      "k": "rest",
+      "c": "Mediterranean",
+      "a": "1624 Westheimer Rd"
+    },
+    {
+      "n": "Rosie Cannonball",
+      "k": "rest",
+      "c": "Italian",
+      "a": "1620 Westheimer Rd"
+    },
+    {
+      "n": "Candente",
+      "k": "rest",
+      "c": "Tex-Mex",
+      "a": "4306 Yoakum Blvd"
+    },
+    {
+      "n": "BCN Taste & Tradition",
+      "k": "rest",
+      "c": "Spanish",
+      "a": "4210 Roseland St"
+    },
+    {
+      "n": "Cuchara",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "214 Fairview St"
+    },
+    {
+      "n": "Clark's Oyster Bar",
+      "k": "rest",
+      "c": "Seafood",
+      "a": "3807 Montrose Blvd"
+    },
+    {
+      "n": "Nando's Montrose",
+      "k": "rest",
+      "c": "Chicken",
+      "a": "1201 Westheimer Rd"
+    },
+    {
+      "n": "Little's Oyster Bar",
+      "k": "rest",
+      "c": "Seafood",
+      "a": "3001 S Shepherd Dr"
+    },
+    {
+      "n": "chrôma",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "1512 Sul Ross St"
+    },
+    {
+      "n": "Bori",
+      "k": "rest",
+      "c": "Korean BBQ",
+      "a": "501 Lovett Blvd"
+    },
+    {
+      "n": "Alora",
+      "k": "bar",
+      "c": "Wine Bar",
+      "a": "2502 Dunlavy St"
+    },
+    {
+      "n": "Doris Metropolitan",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "2815 S Shepherd Dr"
+    },
+    {
+      "n": "Avant Garden",
+      "k": "bar",
+      "c": "Bar",
+      "a": "411 Westheimer Rd"
+    },
+    {
+      "n": "West Alabama Ice House",
+      "k": "bar",
+      "c": "Icehouse",
+      "a": "1919 W Alabama St"
+    },
+    {
+      "n": "Etro Lounge",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "1424 Westheimer Rd"
+    },
+    {
+      "n": "Rudyard's",
+      "k": "bar",
+      "c": "Pub",
+      "a": "2010 Waugh Dr"
+    },
+    {
+      "n": "Eunice",
+      "k": "rest",
+      "c": "Cajun-Creole",
+      "a": "3737 Buffalo Speedway"
+    },
+    {
+      "n": "Kiran's",
+      "k": "rest",
+      "c": "Indian",
+      "a": "2925 Richmond Ave"
+    },
+    {
+      "n": "State of Grace",
+      "k": "rest",
+      "c": "Southern",
+      "a": "3258 Westheimer Rd"
+    },
+    {
+      "n": "Tony's",
+      "k": "rest",
+      "c": "Italian",
+      "a": "3755 Richmond Ave"
+    },
+    {
+      "n": "Hearsay at Levy Park",
+      "k": "rest",
+      "c": "American",
+      "a": "3728 Wakeforest St"
+    },
+    {
+      "n": "a'Bouzy",
+      "k": "rest",
+      "c": "French",
+      "a": "2300 Westheimer Rd"
+    },
+    {
+      "n": "Ruggles Black",
+      "k": "rest",
+      "c": "American",
+      "a": "3963 Kirby Dr"
+    },
+    {
+      "n": "Goode Co. Seafood",
+      "k": "rest",
+      "c": "Seafood",
+      "a": "2621 Westpark Dr"
+    },
+    {
+      "n": "Goode Co. Texas BBQ",
+      "k": "rest",
+      "c": "BBQ",
+      "a": "5109 Kirby Dr"
+    },
+    {
+      "n": "Cocody",
+      "k": "rest",
+      "c": "French-American",
+      "a": "1971 W Gray St"
+    },
+    {
+      "n": "Hudson House River Oaks",
+      "k": "rest",
+      "c": "American",
+      "a": "1966 W Gray St"
+    },
+    {
+      "n": "Zanti Cucina Italiana",
+      "k": "rest",
+      "c": "Italian",
+      "a": "1958 W Gray St"
+    },
+    {
+      "n": "MaKiin",
+      "k": "rest",
+      "c": "Thai",
+      "a": "2651 Kipling St"
+    },
+    {
+      "n": "Leo's River Oaks",
+      "k": "rest",
+      "c": "American",
+      "a": "2009 W Gray St"
+    },
+    {
+      "n": "Kenny & Ziggy's",
+      "k": "rest",
+      "c": "Deli",
+      "a": "2327 Post Oak Blvd"
+    },
+    {
+      "n": "North Italia BLVD",
+      "k": "rest",
+      "c": "Italian",
+      "a": "1700 Post Oak Blvd"
+    },
+    {
+      "n": "Nobu Houston",
+      "k": "rest",
+      "c": "Japanese",
+      "a": "5115 Westheimer Rd"
+    },
+    {
+      "n": "Musaafer",
+      "k": "rest",
+      "c": "Indian",
+      "a": "5115 Westheimer Rd"
+    },
+    {
+      "n": "Oceanaire Seafood Room",
+      "k": "rest",
+      "c": "Seafood",
+      "a": "5061 Westheimer Rd"
+    },
+    {
+      "n": "The Annie Cafe & Bar",
+      "k": "rest",
+      "c": "American",
+      "a": "1728 Post Oak Blvd"
+    },
+    {
+      "n": "Bouchee Patisserie",
+      "k": "coffee",
+      "c": "Bakery"
+    },
+    {
+      "n": "MF Sushi",
+      "k": "rest",
+      "c": "Sushi",
+      "a": "1401 Binz St"
+    },
+    {
+      "n": "Lucille's",
+      "k": "rest",
+      "c": "Southern",
+      "a": "5512 La Branch St"
+    },
+    {
+      "n": "Aperitivo",
+      "k": "rest",
+      "c": "Italian Bistro",
+      "a": "2940 Riverby Rd"
+    },
+    {
+      "n": "Turkey Leg Hut",
+      "k": "rest",
+      "c": "Soul Food",
+      "a": "4830 Almeda Rd"
+    },
+    {
+      "n": "This Is It Soul Food",
+      "k": "rest",
+      "c": "Soul Food",
+      "a": "2712 Blodgett St"
+    },
+    {
+      "n": "Fancy's HTX",
+      "k": "bar",
+      "c": "Upscale cocktail lounge",
+      "a": "1947 W Gray St"
+    },
+    {
+      "n": "Cyclone Anaya's Rice Village",
+      "k": "rest",
+      "c": "Tex-Mex",
+      "a": "5214 Morningside Dr"
+    },
+    {
+      "n": "Cafe Rabelais",
+      "k": "rest",
+      "c": "French",
+      "a": "2442 Times Blvd"
+    },
+    {
+      "n": "Navy Blue",
+      "k": "rest",
+      "c": "Seafood",
+      "a": "2445 Times Blvd"
+    },
+    {
+      "n": "Kasra Persian Grill",
+      "k": "rest",
+      "c": "Persian",
+      "a": "2514 Times Blvd"
+    },
+    {
+      "n": "Duck N Bao Rice Village",
+      "k": "rest",
+      "c": "Chinese",
+      "a": "5215 Kelvin Dr"
+    },
+    {
+      "n": "Roma",
+      "k": "rest",
+      "c": "Italian",
+      "a": "2347 University Blvd"
+    },
+    {
+      "n": "Hungry's Rice Village",
+      "k": "rest",
+      "c": "American cafe",
+      "a": "2356 Rice Blvd"
+    },
+    {
+      "n": "Upstairs at Hungry's",
+      "k": "bar",
+      "c": "Rooftop terrace",
+      "a": "2356 Rice Blvd"
+    },
+    {
+      "n": "Coppa Osteria",
+      "k": "rest",
+      "c": "Italian",
+      "a": "5210 Morningside Dr"
+    },
+    {
+      "n": "Hamsa",
+      "k": "rest",
+      "c": "Israeli",
+      "a": "5555 Morningside Dr"
+    },
+    {
+      "n": "Hudson House Rice Village",
+      "k": "rest",
+      "c": "Seafood & burgers",
+      "a": "2414 University Blvd"
+    },
+    {
+      "n": "Milton's",
+      "k": "rest",
+      "c": "Italian",
+      "a": "5117 Kelvin Dr"
+    },
+    {
+      "n": "Istanbul Grill & Deli",
+      "k": "rest",
+      "c": "Turkish",
+      "a": "5613 Morningside Dr"
+    },
+    {
+      "n": "Goode Company BBQ Kirby",
+      "k": "rest",
+      "c": "BBQ",
+      "a": "5109 Kirby Dr"
+    },
+    {
+      "n": "Under the Volcano",
+      "k": "bar",
+      "c": "Tiki & cocktail bar",
+      "a": "2349 Bissonnet St"
+    },
+    {
+      "n": "Rice Box Rice Village",
+      "k": "rest",
+      "c": "Chinese",
+      "a": "5504 Morningside Dr"
+    },
+    {
+      "n": "Local Foods Rice Village",
+      "k": "rest",
+      "c": "Sandwiches & salads",
+      "a": "2424 Dunstan Rd"
+    },
+    {
+      "n": "Lee's Den",
+      "k": "bar",
+      "c": "Wine & cocktail bar",
+      "a": "2424 Dunstan Rd"
+    },
+    {
+      "n": "Island Grill",
+      "k": "rest",
+      "c": "Caribbean",
+      "a": "2365 Rice Blvd"
+    },
+    {
+      "n": "Sixty Vines Rice Village",
+      "k": "rest",
+      "c": "Wine bar & American",
+      "a": "2540 University Blvd"
+    },
+    {
+      "n": "Sushi by Hidden",
+      "k": "rest",
+      "c": "Sushi omakase",
+      "a": "5216 Morningside Dr"
+    },
+    {
+      "n": "Salento Bistrot",
+      "k": "rest",
+      "c": "Italian bistro",
+      "a": "2407 Rice Blvd"
+    },
+    {
+      "n": "Mana Thai Kitchen",
+      "k": "rest",
+      "c": "Thai",
+      "a": "2512 Rice Blvd"
+    },
+    {
+      "n": "The Ginger Man",
+      "k": "bar",
+      "c": "Craft beer pub",
+      "a": "5607 Morningside Dr"
+    },
+    {
+      "n": "Little Woodrow's Rice Village",
+      "k": "bar",
+      "c": "Sports bar & patio",
+      "a": "5611 Morningside Dr"
+    },
+    {
+      "n": "Brian O'Neill's",
+      "k": "bar",
+      "c": "Irish pub",
+      "a": "5555 Morningside Dr"
+    },
+    {
+      "n": "Kelvin Arms",
+      "k": "bar",
+      "c": "Scottish pub",
+      "a": "2424 Dunstan Rd"
+    },
+    {
+      "n": "Benjy's Rice Village",
+      "k": "rest",
+      "c": "New American",
+      "a": "2424 Dunstan Rd"
+    },
+    {
+      "n": "Valhalla",
+      "k": "bar",
+      "c": "Campus pub",
+      "a": "6100 Main St"
+    },
+    {
+      "n": "FRNDS Restaurant & Lounge",
+      "k": "bar",
+      "c": "Lounge & restaurant",
+      "a": "2441 University Blvd"
+    },
+    {
+      "n": "D'Amico's Italian Market Cafe",
+      "k": "rest",
+      "c": "Italian",
+      "a": "5510 Morningside Dr"
+    },
+    {
+      "n": "Sweet Paris Creperie Rice Village",
+      "k": "coffee",
+      "c": "Crepes & café",
+      "a": "2420 Rice Blvd"
+    },
+    {
+      "n": "Helen Greek Food & Wine",
+      "k": "rest",
+      "c": "Greek",
+      "a": "2429 Rice Blvd"
+    },
+    {
+      "n": "El Meson",
+      "k": "rest",
+      "c": "Cuban & Tex-Mex",
+      "a": "2425 University Blvd"
+    },
+    {
+      "n": "Kubo's Sushi",
+      "k": "rest",
+      "c": "Sushi",
+      "a": "2414 University Blvd"
+    },
+    {
+      "n": "Coco Crepes Rice Village",
+      "k": "coffee",
+      "c": "Crepes & café",
+      "a": "2339 University Blvd"
+    },
+    {
+      "n": "Black Walnut Cafe Rice Village",
+      "k": "rest",
+      "c": "American cafe"
+    },
+    {
+      "n": "Winfield's Chocolate Bar Rice Village",
+      "k": "coffee",
+      "c": "Dessert café",
+      "a": "2531 University Blvd"
+    },
+    {
+      "n": "Shake Shack Rice Village",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "6205 Kirby Dr"
+    },
+    {
+      "n": "Haii Keii",
+      "k": "rest",
+      "c": "Japanese",
+      "a": "3300 Kirby Dr"
+    },
+    {
+      "n": "Se7en",
+      "k": "bar",
+      "c": "Cocktail lounge",
+      "a": "3300 Kirby Dr"
+    },
+    {
+      "n": "Verandah",
+      "k": "rest",
+      "c": "Indian",
+      "a": "3300 Kirby Dr"
+    },
+    {
+      "n": "French Country Wines",
+      "k": "bar",
+      "c": "Wine bar",
+      "a": "3300 Kirby Dr"
+    },
+    {
+      "n": "Becks Prime Kirby",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "2902 Kirby Dr"
+    },
+    {
+      "n": "Loro Asian Smokehouse Kirby",
+      "k": "rest",
+      "c": "Asian BBQ",
+      "a": "5333 Kirby Dr"
+    },
+    {
+      "n": "Norigami",
+      "k": "rest",
+      "c": "Sushi handrolls",
+      "a": "2715 Bissonnet St"
+    },
+    {
+      "n": "Silk Road Asian Tapas Bar",
+      "k": "rest",
+      "c": "Asian tapas",
+      "a": "2929 Westpark Dr"
+    },
+    {
+      "n": "Feges BBQ Greenway",
+      "k": "rest",
+      "c": "BBQ",
+      "a": "3 Greenway Plaza"
+    },
+    {
+      "n": "Kata Robata",
+      "k": "rest",
+      "c": "Sushi",
+      "a": "3600 Kirby Dr"
+    },
+    {
+      "n": "Local Foods Upper Kirby",
+      "k": "rest",
+      "c": "Sandwiches & salads",
+      "a": "2555 Kirby Dr"
+    },
+    {
+      "n": "Upper Kirby Bistro",
+      "k": "rest",
+      "c": "Bistro",
+      "a": "2736 Virginia St"
+    },
+    {
+      "n": "Christian's Tailgate Kirby",
+      "k": "bar",
+      "c": "Sports bar & burgers",
+      "a": "5114 Kirby Dr"
+    },
+    {
+      "n": "First Watch Kirby",
+      "k": "rest",
+      "c": "Breakfast & brunch",
+      "a": "3029 Kirby Dr"
+    },
+    {
+      "n": "Little Taco Shop Kirby",
+      "k": "rest",
+      "c": "Tacos",
+      "a": "3027 Kirby Dr"
+    },
+    {
+      "n": "PostScript",
+      "k": "bar",
+      "c": "Cocktail bar",
+      "a": "2800 Kirby Dr"
+    },
+    {
+      "n": "George's Bistro & Bar",
+      "k": "rest",
+      "c": "Bistro",
+      "a": "2715 Bissonnet St"
+    },
+    {
+      "n": "Pinstripes Houston",
+      "k": "rest",
+      "c": "Italian, bowling & bocce",
+      "a": "3300 Kirby Dr"
+    },
+    {
+      "n": "Loch Bar",
+      "k": "bar",
+      "c": "Seafood & whiskey bar",
+      "a": "4444 Westheimer Rd"
+    },
+    {
+      "n": "Ouzo Bay",
+      "k": "rest",
+      "c": "Greek seafood",
+      "a": "4444 Westheimer Rd"
+    },
+    {
+      "n": "Steak 48",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "4444 Westheimer Rd"
+    },
+    {
+      "n": "Toulouse",
+      "k": "rest",
+      "c": "French",
+      "a": "4444 Westheimer Rd"
+    },
+    {
+      "n": "Uchiko Houston",
+      "k": "rest",
+      "c": "Japanese",
+      "a": "1801 Post Oak Blvd"
+    },
+    {
+      "n": "Grotto",
+      "k": "rest",
+      "c": "Italian",
+      "a": "4715 Westheimer Rd"
+    },
+    {
+      "n": "Exodus Bar & Grill",
+      "k": "rest",
+      "c": "Steakhouse & grill",
+      "a": "80 Braeswood Square"
+    },
+    {
+      "n": "Aya Sushi",
+      "k": "rest",
+      "c": "Sushi omakase",
+      "a": "5407 Bellaire Blvd, Bellaire"
+    },
+    {
+      "n": "Betsy's at Evelyn's Park",
+      "k": "rest",
+      "c": "American",
+      "a": "4400 Bellaire Blvd, Bellaire",
+      "d": "Breakfast tacos & American"
+    },
+    {
+      "n": "Blood Bros BBQ",
+      "k": "rest",
+      "c": "BBQ",
+      "a": "5425 Bellaire Blvd, Bellaire"
+    },
+    {
+      "n": "Cafe Piquet",
+      "k": "rest",
+      "c": "Cuban",
+      "a": "5757 Bissonnet St"
+    },
+    {
+      "n": "Dandelion Cafe Bellaire",
+      "k": "coffee",
+      "c": "Café, breakfast & lunch",
+      "a": "5405 Bellaire Blvd"
+    },
+    {
+      "n": "KP's Kitchen",
+      "k": "rest",
+      "c": "American bistro",
+      "a": "5427 Bissonnet St"
+    },
+    {
+      "n": "James Coney Island Meyerland",
+      "k": "rest",
+      "c": "Hot dogs",
+      "a": "530 Meyerland Plaza Mall",
+      "ll": [
+        29.6885,
+        -95.46
+      ]
+    },
+    {
+      "n": "Lankford's Bellaire",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "5208 Bissonnet St, Bellaire"
+    },
+    {
+      "n": "Molina's Cantina Bellaire",
+      "k": "rest",
+      "c": "Tex-Mex",
+      "a": "3801 Bellaire Blvd"
+    },
+    {
+      "n": "ZOA Moroccan Kitchen Bellaire",
+      "k": "rest",
+      "c": "Moroccan",
+      "a": "6700 S Rice Ave, Bellaire"
+    },
+    {
+      "n": "Tapester's Grill",
+      "k": "rest",
+      "c": "American comfort food",
+      "a": "4520 Beechnut St"
+    },
+    {
+      "n": "Watershed",
+      "k": "bar",
+      "c": "Bar & grill",
+      "a": "4820 W Bellfort Ave"
+    },
+    {
+      "n": "Enoteca Rossa",
+      "k": "rest",
+      "c": "Italian",
+      "a": "4566 Bissonnet St, Bellaire"
+    },
+    {
+      "n": "Rossa Room",
+      "k": "bar",
+      "c": "Cocktail bar & patio",
+      "a": "4566 Bissonnet St, Bellaire"
+    },
+    {
+      "n": "Three Brothers Bakery",
+      "k": "coffee",
+      "c": "Bakery",
+      "a": "4036 S Braeswood Blvd"
+    },
+    {
+      "n": "Coltivare",
+      "k": "rest",
+      "c": "Italian & pizza",
+      "a": "3320 White Oak Dr"
+    },
+    {
+      "n": "Understory",
+      "k": "rest",
+      "c": "Food hall",
+      "a": "800 Capitol St"
+    },
+    {
+      "n": "Kanomwan",
+      "k": "rest",
+      "c": "Thai",
+      "a": "736 Telephone Rd"
+    },
+    {
+      "n": "Costa Brava Bistro",
+      "k": "rest",
+      "c": "Spanish",
+      "a": "5115 Bellaire Blvd, Bellaire"
+    },
+    {
+      "n": "Anvil Bar & Refuge",
+      "k": "bar",
+      "c": "Cocktail bar",
+      "a": "1424 Westheimer Rd"
+    },
+    {
+      "n": "51fifteen",
+      "k": "rest",
+      "c": "Contemporary American",
+      "a": "5175 Westheimer Rd"
+    },
+    {
+      "n": "JOEY Uptown",
+      "k": "rest",
+      "c": "American",
+      "a": "5045 Westheimer Rd"
+    },
+    {
+      "n": "Mariposa at Neiman Marcus",
+      "k": "rest",
+      "c": "Contemporary American",
+      "a": "2600 Post Oak Blvd"
+    },
+    {
+      "n": "Peli Peli Galleria",
+      "k": "rest",
+      "c": "South African",
+      "a": "5085 Westheimer Rd"
+    },
+    {
+      "n": "Ten Sushi + Cocktail Bar",
+      "k": "rest",
+      "c": "Sushi & pan-Asian",
+      "a": "4200 Westheimer Rd"
+    },
+    {
+      "n": "The Burger Joint Heights",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "2002 N Shepherd Dr"
+    },
+    {
+      "n": "The Burger Joint West U",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "5403 Kirby Dr"
+    },
+    {
+      "n": "Capone's Oven & Bar",
+      "k": "bar",
+      "c": "Pizza Bar",
+      "a": "2303 Richmond Ave",
+      "d": "Pizza, cocktails & live jazz"
+    },
+    {
+      "n": "Stone's Throw",
+      "k": "bar",
+      "c": "Cocktail bar",
+      "a": "1417 Westheimer Rd"
+    },
+    {
+      "n": "Fedora Lounge",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "2726 Bissonnet St"
+    },
+    {
+      "n": "Burger-chan Heights",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "506 Yale St"
+    },
+    {
+      "n": "Greenway Coffee",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "3 Greenway Plaza"
+    },
+    {
+      "n": "Burger Bodega",
+      "k": "rest",
+      "c": "Burgers & chopped cheese",
+      "a": "4520 Washington Ave"
+    },
+    {
+      "n": "Jodas",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "1000 Main St"
+    },
+    {
+      "n": "Killer Burger Sawyer Heights",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "1909 Taylor St"
+    },
+    {
+      "n": "Simone on Sunset",
+      "k": "rest",
+      "c": "Global",
+      "a": "2418 Sunset Blvd"
+    },
+    {
+      "n": "Johnny's Gold Brick",
+      "k": "bar",
+      "c": "Cocktail bar",
+      "a": "2518 Yale St"
+    },
+    {
+      "n": "Slowpokes Upper Kirby",
+      "k": "coffee",
+      "c": "Coffee & café",
+      "a": "2925 Richmond Ave"
+    },
+    {
+      "n": "Slowpokes West U",
+      "k": "coffee",
+      "c": "Coffee & café",
+      "a": "6725 Stella Link Rd"
+    },
+    {
+      "n": "Dish Society Heights",
+      "k": "rest",
+      "c": "Farm-to-table American"
+    },
+    {
+      "n": "Eagle Houston",
+      "k": "bar",
+      "c": "Gay bar & nightclub",
+      "a": "611 Hyde Park Blvd"
+    },
+    {
+      "n": "Bar 5015",
+      "k": "bar",
+      "c": "Bar & patio",
+      "a": "5015 Almeda Rd"
+    },
+    {
+      "n": "Axelrad",
+      "k": "bar",
+      "c": "Beer garden & hammocks",
+      "a": "1517 Alabama St"
+    },
+    {
+      "n": "Blacksmith",
+      "k": "coffee",
+      "c": "Coffee & breakfast",
+      "a": "1018 Westheimer Rd"
+    },
+    {
+      "n": "Prospect Park Midtown",
+      "k": "bar",
+      "c": "Sports bar"
+    },
+    {
+      "n": "Del Frisco's Double Eagle Steakhouse",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "5061 Westheimer Rd"
+    },
+    {
+      "n": "Morton's The Steakhouse Galleria",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "5000 Westheimer Rd"
+    },
+    {
+      "n": "Confessions",
+      "k": "rest",
+      "c": "Southern & lounge",
+      "a": "3200 Kirby Dr"
+    },
+    {
+      "n": "Trill Burgers Rice University",
+      "k": "rest",
+      "c": "Smash burgers",
+      "a": "6100 Main St"
+    },
+    {
+      "n": "Hidden Bar HTX",
+      "k": "bar",
+      "c": "Speakeasy inside Norigami",
+      "a": "2715 Bissonnet St"
+    },
+    {
+      "n": "Dutch Bros Coffee Rice Village",
+      "k": "coffee",
+      "c": "Drive-thru coffee",
+      "a": "2301 University Blvd"
+    },
+    {
+      "n": "Oishii",
+      "k": "rest",
+      "c": "Japanese & sushi",
+      "a": "3764 Richmond Ave"
+    },
+    {
+      "n": "Jollibee",
+      "k": "rest",
+      "c": "Filipino fried chicken",
+      "a": "8001 S Main St"
+    },
+    {
+      "n": "Olive Garden Kirby",
+      "k": "rest",
+      "c": "Italian"
+    },
+    {
+      "n": "Trellis",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "8111 Kirby Dr"
+    },
+    {
+      "n": "The Savoy",
+      "k": "bar",
+      "c": "Cocktail Bar",
+      "a": "4402 Emancipation Ave",
+      "d": "Bar & grill with heated patio"
+    },
+    {
+      "n": "DBar Houston",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "4409 Emancipation Ave"
+    },
+    {
+      "n": "Esther's Cajun Cafe & Soul Food",
+      "k": "rest",
+      "c": "Cajun & soul food",
+      "a": "3010 Emancipation Ave"
+    },
+    {
+      "n": "Leighton's House of Lamb + Ramen",
+      "k": "rest",
+      "c": "Lamb & ramen",
+      "a": "4405 Emancipation Ave"
+    },
+    {
+      "n": "Lula Mae's Garden",
+      "k": "rest",
+      "c": "Southern",
+      "a": "2020 Emancipation Ave"
+    },
+    {
+      "n": "Caribbean Jerk Palace",
+      "k": "rest",
+      "c": "Caribbean jerk",
+      "a": "3803 Emancipation Ave"
+    },
+    {
+      "n": "The Doshi House",
+      "k": "coffee",
+      "c": "Coffee Shop",
+      "a": "3419 Emancipation Ave",
+      "d": "Coffeehouse & vegetarian kitchen"
+    },
+    {
+      "n": "The Bar at 4212",
+      "k": "bar",
+      "c": "Cocktail lounge, 30+",
+      "a": "4212 Emancipation Ave"
+    },
+    {
+      "n": "The Spot 3rd Ward",
+      "k": "bar",
+      "c": "Neighborhood dive bar",
+      "a": "4709 Emancipation Ave"
+    },
+    {
+      "n": "The Spot EaDo",
+      "k": "bar",
+      "c": "Bar & lounge",
+      "a": "2003 Emancipation Ave"
+    },
+    {
+      "n": "The Weekend Bar & Lounge",
+      "k": "bar",
+      "c": "Cocktail bar",
+      "a": "2222 Emancipation Ave"
+    },
+    {
+      "n": "Quad HTX Sports Lounge",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "4608 Almeda Rd",
+      "d": "Southern food & sports lounge"
+    },
+    {
+      "n": "Day and Night Almeda",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "5101 Almeda Rd",
+      "d": "24-hour breakfast & brunch, full bar"
+    },
+    {
+      "n": "The Tipsy Lounge",
+      "k": "bar",
+      "c": "Lounge with DJs",
+      "a": "4806 Almeda Rd"
+    },
+    {
+      "n": "BLVD Park",
+      "k": "bar",
+      "c": "Beer Garden",
+      "a": "1119 W 20th St",
+      "d": "Heights bar & game-day hangout"
+    },
+    {
+      "n": "Baso",
+      "k": "rest",
+      "c": "Basque live-fire",
+      "a": "633 W 19th St"
+    },
+    {
+      "n": "Camaraderie",
+      "k": "rest",
+      "c": "Refined American",
+      "a": "608 W 11th St"
+    },
+    {
+      "n": "Koyo Hand Roll Bar Heights",
+      "k": "rest",
+      "c": "Hand roll sushi",
+      "a": "1835 N Shepherd Dr"
+    },
+    {
+      "n": "Love Croissants Heights",
+      "k": "coffee",
+      "c": "Bakery Cafe",
+      "a": "801 W 16th St",
+      "d": "Croissant bakery & drive-thru"
+    },
+    {
+      "n": "Love Croissants Midtown",
+      "k": "coffee",
+      "c": "Croissant bakery",
+      "a": "2808 Caroline St"
+    },
+    {
+      "n": "Mack Allen's",
+      "k": "rest",
+      "c": "Steaks, sushi & seafood",
+      "a": "4400 Post Oak Pkwy"
+    },
+    {
+      "n": "Johnny Ritas Cocina y Cantina",
+      "k": "rest",
+      "c": "Mesquite-fired Mexican",
+      "a": "5602 Fulton St"
+    },
+    {
+      "n": "Hypsi",
+      "k": "rest",
+      "c": "Italian at Hotel Daphne",
+      "a": "347 W 20th St"
+    },
+    {
+      "n": "Oru",
+      "k": "rest",
+      "c": "Japanese a la carte sushi",
+      "a": "746 W 24th St"
+    },
+    {
+      "n": "Lo-Lo's Chicken & Waffles",
+      "k": "rest",
+      "c": "Chicken & waffles",
+      "a": "3611 Gulf Fwy"
+    },
+    {
+      "n": "The Address",
+      "k": "bar",
+      "c": "Cocktail Lounge",
+      "a": "3333 Raleigh St",
+      "d": "Restaurant, sports bar & pool"
+    },
+    {
+      "n": "Ray's Real Pit BBQ Shack",
+      "k": "rest",
+      "c": "BBQ & soul food",
+      "a": "3929 Old Spanish Trl"
+    },
+    {
+      "n": "Kenneally's Irish Pub",
+      "k": "bar",
+      "c": "Irish Pub",
+      "a": "2111 S Shepherd Dr",
+      "d": "Irish pub & thin-crust pizza"
+    },
+    {
+      "n": "Rumi's Kitchen",
+      "k": "rest",
+      "c": "Persian",
+      "a": "1801 Post Oak Blvd"
+    },
+    {
+      "n": "Holler Brewing",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "2206 Edwards St"
+    },
+    {
+      "n": "Mala Sichuan Montrose",
+      "k": "rest",
+      "c": "Sichuan",
+      "a": "1201 Westheimer Rd"
+    },
+    {
+      "n": "Mala Sichuan Heights",
+      "k": "rest",
+      "c": "Sichuan",
+      "a": "600 N Shepherd Dr"
+    },
+    {
+      "n": "Marfreless",
+      "k": "bar",
+      "c": "Cocktail Bar",
+      "a": "2006 Peden St",
+      "d": "Hidden lounge behind the blue door"
+    },
+    {
+      "n": "Fluff Bake Bar",
+      "k": "coffee",
+      "c": "Bakery & dessert bar",
+      "a": "1701 W 15th St"
+    },
+    {
+      "n": "Hughie's Tavern & Viet Grill",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "1802 W 18th St",
+      "d": "Vietnamese-American tavern"
+    },
+    {
+      "n": "Hughie's Heights",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "4721 N Main St",
+      "d": "Vietnamese-American tavern"
+    },
+    {
+      "n": "Monkey's Tail",
+      "k": "bar",
+      "c": "Mexican-American bar",
+      "a": "5802 Fulton St"
+    },
+    {
+      "n": "Clarkwood",
+      "k": "bar",
+      "c": "Wine & cocktail bar",
+      "a": "3201 Allen Pkwy"
+    },
+    {
+      "n": "Mr. Peeples Seafood + Steak",
+      "k": "rest",
+      "c": "Seafood & steaks",
+      "a": "1911 Bagby St"
+    },
+    {
+      "n": "MAM's House of Ice",
+      "k": "coffee",
+      "c": "New Orleans snoballs",
+      "a": "1040 W Cavalcade St"
+    },
+    {
+      "n": "Dolce Neve",
+      "k": "coffee",
+      "c": "Gelato",
+      "a": "4721 N Main St"
+    },
+    {
+      "n": "Harold's Chicken & Sports Bar",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "5334 Washington Ave",
+      "d": "Chicago-style fried chicken & sports bar"
+    },
+    {
+      "n": "Eureka Heights Brew Co",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "941 W 18th St"
+    },
+    {
+      "n": "Platypus Brewing",
+      "k": "bar",
+      "c": "Brewery & kitchen",
+      "a": "1902 Washington Ave"
+    },
+    {
+      "n": "Elder Son Brewing",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "946 N Shepherd Dr"
+    },
+    {
+      "n": "Lucky's Pub Heights",
+      "k": "bar",
+      "c": "Sports pub",
+      "a": "2520 Houston Ave"
+    },
+    {
+      "n": "Down House",
+      "k": "rest",
+      "c": "Heights brunch & bar",
+      "a": "1801 Yale St"
+    },
+    {
+      "n": "Postino Heights",
+      "k": "bar",
+      "c": "Wine cafe",
+      "a": "642 Yale St"
+    },
+    {
+      "n": "Baileson Brewing",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "2322 Bissonnet St"
+    },
+    {
+      "n": "Bad Astronaut Brewing",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "1519 Fulton St"
+    },
+    {
+      "n": "Black Page Brewing",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "210 Glen Park St"
+    },
+    {
+      "n": "New Magnolia Brewing",
+      "k": "bar",
+      "c": "Brewery taproom",
+      "a": "1616 Bevis St"
+    },
+    {
+      "n": "Leemoo Health Bar",
+      "k": "coffee",
+      "c": "Juice & Smoothies",
+      "a": "908 Westheimer Rd",
+      "d": "Smoothies, acai & healthy bites"
+    },
+    {
+      "n": "La La Land Kind Cafe MKT",
+      "k": "coffee",
+      "c": "Coffee & feel-good cafe",
+      "a": "600 N Shepherd Dr"
+    },
+    {
+      "n": "Dimassi's Mediterranean Buffet Medical Center",
+      "k": "rest",
+      "c": "Mediterranean buffet",
+      "a": "8236 Kirby Dr"
+    },
+    {
+      "n": "Dimassi's Mediterranean Buffet Downtown",
+      "k": "rest",
+      "c": "Mediterranean buffet",
+      "a": "919 Milam St"
+    },
+    {
+      "n": "Salata Heights",
+      "k": "rest",
+      "c": "Build-your-own salads",
+      "a": "185 Heights Blvd"
+    },
+    {
+      "n": "Salata Greenway",
+      "k": "rest",
+      "c": "Build-your-own salads",
+      "a": "3651 Weslayan St"
+    },
+    {
+      "n": "Salata River Oaks",
+      "k": "rest",
+      "c": "Build-your-own salads",
+      "a": "1440 W Gray St"
+    },
+    {
+      "n": "Salata Medical Center",
+      "k": "rest",
+      "c": "Build-your-own salads",
+      "a": "6620 Fannin St"
+    },
+    {
+      "n": "Cafe Lili",
+      "k": "rest",
+      "c": "Lebanese",
+      "a": "5757 Westheimer Rd"
+    },
+    {
+      "n": "Pasha",
+      "k": "rest",
+      "c": "Turkish & Mediterranean",
+      "a": "2325 University Blvd"
+    },
+    {
+      "n": "Abdallah's Lebanese Cafe",
+      "k": "rest",
+      "c": "Lebanese cafe & bakery",
+      "a": "2795 Katy Fwy"
+    },
+    {
+      "n": "Herand's Kitchen",
+      "k": "rest",
+      "c": "Persian & Greek",
+      "a": "2601 Baylor St"
+    },
+    {
+      "n": "Fadi's Eatery",
+      "k": "rest",
+      "c": "Lebanese & Mediterranean",
+      "a": "1801 Binz St"
+    },
+    {
+      "n": "AL Quick Stop",
+      "k": "rest",
+      "c": "Mediterranean & Mexican",
+      "a": "2002 Waugh Dr"
+    },
+    {
+      "n": "Moxies",
+      "k": "rest",
+      "c": "American",
+      "a": "5000 Westheimer Rd",
+      "d": "American, brunch & happy hour"
+    },
+    {
+      "n": "The Audrey",
+      "k": "rest",
+      "c": "Hollywood-glam American",
+      "a": "1616 Post Oak Blvd"
+    },
+    {
+      "n": "il Bracco",
+      "k": "rest",
+      "c": "Upscale everyday Italian",
+      "a": "1705 Post Oak Blvd"
+    },
+    {
+      "n": "Bloom & Bee",
+      "k": "rest",
+      "c": "American",
+      "a": "1600 West Loop S",
+      "d": "Brunch & American at The Post Oak Hotel"
+    },
+    {
+      "n": "Lombardi Cucina Italiana",
+      "k": "rest",
+      "c": "Italian",
+      "a": "1101 Uptown Park Blvd"
+    },
+    {
+      "n": "Cactus Club Cafe",
+      "k": "rest",
+      "c": "Canadian",
+      "a": "1700 Post Oak Blvd",
+      "d": "Canadian \"elevated casual\" — sushi to burgers"
+    },
+    {
+      "n": "Casa Nomad",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "600 N Shepherd Dr",
+      "d": "Mexican cocktails & dinner"
+    },
+    {
+      "n": "Buttermilk Baby",
+      "k": "coffee",
+      "c": "Bakery Cafe",
+      "a": "600 N Shepherd Dr",
+      "d": "Soft-serve, pie & fried chicken sandwiches"
+    },
+    {
+      "n": "Mendocino Farms MKT",
+      "k": "rest",
+      "c": "Sandwiches & salads",
+      "a": "600 N Shepherd Dr"
+    },
+    {
+      "n": "sweetgreen MKT",
+      "k": "rest",
+      "c": "Salads & bowls",
+      "a": "600 N Shepherd Dr"
+    },
+    {
+      "n": "STK Steakhouse",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "5251 Westheimer Rd",
+      "d": "Steakhouse with a DJ, lounge vibe"
+    },
+    {
+      "n": "Montrose Cheese & Wine",
+      "k": "bar",
+      "c": "Wine Bar",
+      "a": "1618 Westheimer Rd",
+      "d": "Wine & cheese shop and bar"
+    },
+    {
+      "n": "Eataly Houston",
+      "k": "rest",
+      "c": "Italian",
+      "a": "5000 Westheimer Rd",
+      "d": "Italian marketplace, restaurants & bar"
+    },
+    {
+      "n": "Terry Black's Barbecue",
+      "k": "rest",
+      "c": "Central Texas barbecue",
+      "a": "1329 N Shepherd Dr"
+    },
+    {
+      "n": "Mensho",
+      "k": "rest",
+      "c": "Tokyo ramen",
+      "a": "1515 W Gray St"
+    },
+    {
+      "n": "Sandoitchi",
+      "k": "rest",
+      "c": "Japanese sandos & matcha",
+      "a": "1603 N Durham Dr"
+    },
+    {
+      "n": "Kokee Kitchen",
+      "k": "rest",
+      "c": "Korean fried chicken",
+      "a": "1801 Binz St"
+    },
+    {
+      "n": "No Tsu Oh",
+      "k": "bar",
+      "c": "Dive Bar",
+      "a": "316 Main St",
+      "d": "Downtown bar, back on Main"
+    },
+    {
+      "n": "Zalat Pizza Montrose",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "510 Gray St"
+    },
+    {
+      "n": "Zalat Pizza Washington",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "4802 Washington Ave"
+    },
+    {
+      "n": "Hot Sammies",
+      "k": "rest",
+      "c": "Hot sandwiches",
+      "a": "518 W 11th St"
+    },
+    {
+      "n": "Diabla",
+      "k": "bar",
+      "c": "Midtown bar",
+      "a": "3030 Travis St"
+    },
+    {
+      "n": "Eclipse Restaurant & Bar",
+      "k": "rest",
+      "c": "Restaurant & bar",
+      "a": "6005 Bissonnet St"
+    },
+    {
+      "n": "Las Tres Gorditas",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "6102 Bissonnet St"
+    },
+    {
+      "n": "Kori",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1431 N Shepherd Dr"
+    },
+    {
+      "n": "Lincoln Bar Midtown",
+      "k": "bar",
+      "c": "Bar",
+      "a": "217 Gray St"
+    },
+    {
+      "n": "Meowcha",
+      "k": "coffee",
+      "c": "Matcha & cat café",
+      "a": "3122 Leeland St"
+    },
+    {
+      "n": "Narin's Bombay Brasserie",
+      "k": "rest",
+      "c": "Indian",
+      "a": "3005 West Loop S"
+    },
+    {
+      "n": "Playground",
+      "k": "bar",
+      "c": "Midtown bar",
+      "a": "2415 Main St"
+    },
+    {
+      "n": "Wittness Cafe",
+      "k": "coffee",
+      "c": "Café",
+      "a": "1018 Preston St"
+    },
+    {
+      "n": "The Vue",
+      "k": "rest",
+      "c": "American",
+      "a": "413 Travis St",
+      "d": "Downtown restaurant & lounge"
+    },
+    {
+      "n": "Ductwork",
+      "k": "bar",
+      "c": "EaDo bar",
+      "a": "813 St Emanuel St"
+    },
+    {
+      "n": "New York Subs",
+      "k": "rest",
+      "c": "Subs",
+      "a": "4015 Washington Ave"
+    },
+    {
+      "n": "Mash Dogs",
+      "k": "rest",
+      "c": "Hot dogs",
+      "a": "1420 Sawyer St"
+    },
+    {
+      "n": "Cocinita de Jalisco",
+      "k": "rest",
+      "c": "Mexican bar & grill",
+      "a": "702 E 11th St"
+    },
+    {
+      "n": "Palmetto Superfoods",
+      "k": "coffee",
+      "c": "Açaí & smoothie bowls",
+      "a": "718 W 18th St"
+    },
+    {
+      "n": "Heights Golf Club",
+      "k": "bar",
+      "c": "Indoor golf & bar",
+      "a": "3933 N Main St"
+    },
+    {
+      "n": "Luce Coffee Roasters",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "3995 Richmond Ave"
+    },
+    {
+      "n": "55 Seventy",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "3015 Richmond Ave"
+    },
+    {
+      "n": "Bussia Cucina Italiana",
+      "k": "rest",
+      "c": "Italian",
+      "a": "2800 Kirby Dr"
+    },
+    {
+      "n": "The Double Deuce on Canal",
+      "k": "bar",
+      "c": "East End bar",
+      "a": "3907 Canal St"
+    },
+    {
+      "n": "Unforgettable Kitchen & Cocktails",
+      "k": "rest",
+      "c": "Kitchen & cocktails",
+      "a": "5922 Washington Ave"
+    },
+    {
+      "n": "Chef Marcela's Kitchen",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "5220 Buffalo Speedway"
+    },
+    {
+      "n": "The Burger Daddy",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "411 Smith St"
+    },
+    {
+      "n": "Los Tacos Kirby",
+      "k": "rest",
+      "c": "Tacos",
+      "a": "5613 Morningside Dr"
+    },
+    {
+      "n": "Zio Al's Pizza & Pasta Montrose",
+      "k": "rest",
+      "c": "Pizza & pasta",
+      "a": "106 Westheimer Rd"
+    },
+    {
+      "n": "Zio Al's Pizza & Pasta Heights",
+      "k": "rest",
+      "c": "Pizza & pasta",
+      "a": "250 W 19th St"
+    },
+    {
+      "n": "Dan Electro's",
+      "k": "bar",
+      "c": "Heights music bar",
+      "a": "1031 E 24th St"
+    },
+    {
+      "n": "Seddy's Country Kitchen",
+      "k": "rest",
+      "c": "Country cooking",
+      "a": "311 W Gray St"
+    },
+    {
+      "n": "Novice Social",
+      "k": "bar",
+      "c": "Fifth Ward bar",
+      "a": "2103 Lyons Ave"
+    },
+    {
+      "n": "Polk Bar",
+      "k": "bar",
+      "c": "EaDo bar",
+      "a": "4009 Polk St"
+    },
+    {
+      "n": "Apres HTX",
+      "k": "rest",
+      "c": "Restaurant & bar",
+      "a": "4411 San Felipe St"
+    },
+    {
+      "n": "Casa Lucca Cucina",
+      "k": "rest",
+      "c": "Italian",
+      "a": "1834 Westheimer Rd"
+    },
+    {
+      "n": "The Burger Palace",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "5214 Bellaire Blvd",
+      "ll": [
+        29.7059,
+        -95.4675
+      ]
+    },
+    {
+      "n": "Spicy Girl",
+      "k": "rest",
+      "c": "Sichuan",
+      "a": "917 Winbern St"
+    },
+    {
+      "n": "Omakasyeh",
+      "k": "rest",
+      "c": "Omakase",
+      "a": "4306 Elsbury St"
+    },
+    {
+      "n": "The Park",
+      "k": "bar",
+      "c": "EaDo bar",
+      "a": "1311 Leeland St"
+    },
+    {
+      "n": "The Block on Main",
+      "k": "bar",
+      "c": "Downtown bar",
+      "a": "110 Main St"
+    },
+    {
+      "n": "Armor & Co",
+      "k": "bar",
+      "c": "Downtown bar",
+      "a": "401 Louisiana St"
+    },
+    {
+      "n": "Paris Brest Creperie",
+      "k": "rest",
+      "c": "French crêpes",
+      "a": "5812 Kirby Dr"
+    },
+    {
+      "n": "Domo",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1420 N Durham Dr"
+    },
+    {
+      "n": "3Bros Pizza",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "3602 Old Spanish Trl"
+    },
+    {
+      "n": "Handies Douzo EaDo",
+      "k": "rest",
+      "c": "Hand rolls",
+      "a": "1105 Hutchins St"
+    },
+    {
+      "n": "Handies Douzo Uptown",
+      "k": "rest",
+      "c": "Hand rolls",
+      "a": "2000 Post Oak Blvd"
+    },
+    {
+      "n": "Workaround Cafe",
+      "k": "coffee",
+      "c": "Café",
+      "a": "2821 W 11th St"
+    },
+    {
+      "n": "Bread Boat",
+      "k": "rest",
+      "c": "Bakery café",
+      "a": "3835 Richmond Ave"
+    },
+    {
+      "n": "Sam's Cafe",
+      "k": "rest",
+      "c": "Café",
+      "a": "920 Studemont St"
+    },
+    {
+      "n": "Casa Lenca",
+      "k": "rest",
+      "c": "Honduran",
+      "a": "2795 Katy Fwy"
+    },
+    {
+      "n": "Dixie Maid",
+      "k": "rest",
+      "c": "Fifth Ward diner",
+      "a": "6800 Lyons Ave"
+    },
+    {
+      "n": "Thai Thumbz Urban Kitchen",
+      "k": "rest",
+      "c": "Thai",
+      "a": "3151 W Holcombe Blvd"
+    },
+    {
+      "n": "The Mexican Post Oak",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "1390 Post Oak Blvd"
+    },
+    {
+      "n": "Clutch EaDo",
+      "k": "bar",
+      "c": "EaDo bar",
+      "a": "1201 St Emanuel St"
+    },
+    {
+      "n": "Basic Pizza EaDo",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "1201 St Emanuel St"
+    },
+    {
+      "n": "Fibonacci Room",
+      "k": "bar",
+      "c": "Montrose bar",
+      "a": "1417 Westheimer Rd"
+    },
+    {
+      "n": "Slowpokes",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "3001 W 11th St"
+    },
+    {
+      "n": "Petal & Pint",
+      "k": "rest",
+      "c": "Restaurant & bar",
+      "a": "140 S Heights Blvd"
+    },
+    {
+      "n": "Curb Appeal Cafe & Bar",
+      "k": "rest",
+      "c": "Café & bar",
+      "a": "100 W Cavalcade St"
+    },
+    {
+      "n": "H&H Bagels River Oaks",
+      "k": "coffee",
+      "c": "NYC bagels",
+      "a": "2880 Westheimer Rd"
+    },
+    {
+      "n": "Pythagoras",
+      "k": "rest",
+      "c": "Vegan",
+      "a": "1710 W 18th St"
+    },
+    {
+      "n": "Sip Saigon",
+      "k": "coffee",
+      "c": "Vietnamese coffee",
+      "a": "2609 Dennis St"
+    },
+    {
+      "n": "Cry Baby Cocktails",
+      "k": "bar",
+      "c": "Cocktails",
+      "a": "1120 Naylor St"
+    },
+    {
+      "n": "The Philter",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1102 Sampson St"
+    },
+    {
+      "n": "Evvlyn's",
+      "k": "bar",
+      "c": "Bar",
+      "a": "2403 Wentworth St"
+    },
+    {
+      "n": "Seven Sushi & Robata",
+      "k": "rest",
+      "c": "Sushi & robata",
+      "a": "3304 Milam St"
+    },
+    {
+      "n": "Sixten Burgers",
+      "k": "rest",
+      "c": "Burgers",
+      "a": "6362 Martin Luther King Blvd"
+    },
+    {
+      "n": "Mazar Kitchen",
+      "k": "rest",
+      "c": "Afghan",
+      "a": "5922 Richmond Ave"
+    },
+    {
+      "n": "Pour Decisions",
+      "k": "bar",
+      "c": "Heights bar",
+      "a": "555 W 19th St"
+    },
+    {
+      "n": "Meltwich Food Co",
+      "k": "rest",
+      "c": "Melts",
+      "a": "2518 Rice Blvd"
+    },
+    {
+      "n": "Little Bird",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1815 N Durham Dr"
+    },
+    {
+      "n": "El Conejo Malo",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "901 Commerce St"
+    },
+    {
+      "n": "Signature Kafe",
+      "k": "rest",
+      "c": "Café",
+      "a": "3722 Main St"
+    },
+    {
+      "n": "The Cloud Coffee & Cocktails",
+      "k": "bar",
+      "c": "Coffee & cocktails",
+      "a": "2120 Emancipation Ave"
+    },
+    {
+      "n": "Park HiFi",
+      "k": "rest",
+      "c": "Thai",
+      "a": "2901 Emancipation Ave",
+      "d": "Restaurant & listening bar"
+    },
+    {
+      "n": "Creole in the City",
+      "k": "rest",
+      "c": "Creole",
+      "a": "5417 Harrisburg Blvd"
+    },
+    {
+      "n": "Bad Habits HTX",
+      "k": "bar",
+      "c": "Bar",
+      "a": "6134 Richmond Ave"
+    },
+    {
+      "n": "The Phoenix",
+      "k": "bar",
+      "c": "Soccer pub (new home)",
+      "a": "1643 Richmond Ave"
+    },
+    {
+      "n": "Jabchai Thai Cafe",
+      "k": "rest",
+      "c": "Thai",
+      "a": "2523 Quenby St"
+    },
+    {
+      "n": "Wise Street Eats",
+      "k": "rest",
+      "c": "Street food",
+      "a": "209 Heights Blvd"
+    },
+    {
+      "n": "La Rosa",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "724 Telephone Rd"
+    },
+    {
+      "n": "Ceviche Ria",
+      "k": "rest",
+      "c": "Ceviche",
+      "a": "314 Gray St"
+    },
+    {
+      "n": "Play",
+      "k": "bar",
+      "c": "Midtown bar",
+      "a": "2409 Grant St"
+    },
+    {
+      "n": "Cafe New Orleans",
+      "k": "rest",
+      "c": "Cajun & Creole",
+      "a": "411 Smith St"
+    },
+    {
+      "n": "Monroe",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "2600 Travis St"
+    },
+    {
+      "n": "Koya",
+      "k": "rest",
+      "c": "Japanese",
+      "a": "2600 Travis St"
+    },
+    {
+      "n": "Pick Your Poison",
+      "k": "bar",
+      "c": "Bar",
+      "a": "612 Hadley St"
+    },
+    {
+      "n": "Biscuit Belly",
+      "k": "rest",
+      "c": "Biscuits & brunch",
+      "a": "3601 White Oak Dr"
+    },
+    {
+      "n": "The Dog Bar",
+      "k": "bar",
+      "c": "Dog-friendly bar",
+      "a": "2404 Montrose Blvd"
+    },
+    {
+      "n": "Lila's",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1201 Fannin St"
+    },
+    {
+      "n": "Un Caffe",
+      "k": "coffee",
+      "c": "Coffee bar",
+      "a": "1113 Vine St"
+    },
+    {
+      "n": "Lazy Daze",
+      "k": "coffee",
+      "c": "Café",
+      "a": "2103 Lyons Ave"
+    },
+    {
+      "n": "Wingbay",
+      "k": "rest",
+      "c": "Wings",
+      "a": "3520 S Shepherd Dr"
+    },
+    {
+      "n": "Papa Geno's",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1801 Ella Blvd"
+    },
+    {
+      "n": "Hardy Yards",
+      "k": "bar",
+      "c": "Beer garden",
+      "a": "5757 Navigation Blvd"
+    },
+    {
+      "n": "Micheaux's in Midtown",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1701 Webster St"
+    },
+    {
+      "n": "1-Up Beercade",
+      "k": "bar",
+      "c": "Arcade bar",
+      "a": "5902 Fulton St"
+    },
+    {
+      "n": "Aria Suya Kitchen Montrose",
+      "k": "rest",
+      "c": "Nigerian suya",
+      "a": "106 Westheimer Rd"
+    },
+    {
+      "n": "Bar Dos Mas",
+      "k": "bar",
+      "c": "Bar",
+      "a": "318 Sampson St"
+    },
+    {
+      "n": "Local Cuban",
+      "k": "rest",
+      "c": "Cuban",
+      "a": "1111 Louisiana St"
+    },
+    {
+      "n": "Jokers of Houston",
+      "k": "bar",
+      "c": "Bar",
+      "a": "4801 Almeda Rd"
+    },
+    {
+      "n": "Churchpoint Beverage Co",
+      "k": "bar",
+      "c": "Bar",
+      "a": "3520 Old Spanish Trl"
+    },
+    {
+      "n": "19th Street Cafe",
+      "k": "coffee",
+      "c": "Café",
+      "a": "242 W 19th St"
+    },
+    {
+      "n": "Bash",
+      "k": "bar",
+      "c": "Bar",
+      "a": "6203 Edloe St"
+    },
+    {
+      "n": "E11",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "1102 Delano St"
+    },
+    {
+      "n": "New Rumor",
+      "k": "bar",
+      "c": "Third Ward bar",
+      "a": "4709 Emancipation Ave"
+    },
+    {
+      "n": "P. King Authentic Chinese",
+      "k": "rest",
+      "c": "Chinese",
+      "a": "515 Westheimer Rd"
+    },
+    {
+      "n": "Fargo Fairgrounds",
+      "k": "bar",
+      "c": "Bar",
+      "a": "215 Fargo St"
+    },
+    {
+      "n": "Silo Houston",
+      "k": "bar",
+      "c": "Bar",
+      "a": "3301 Sherman St"
+    },
+    {
+      "n": "4Play Sports Bar",
+      "k": "bar",
+      "c": "Sports bar",
+      "a": "5110 Washington Ave"
+    },
+    {
+      "n": "Honest Mary's",
+      "k": "rest",
+      "c": "Bowls & salads",
+      "a": "2047 W Gray St"
+    },
+    {
+      "n": "Huynh Upper Kirby",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "2720 Richmond Ave"
+    },
+    {
+      "n": "Mikki's Cafe Midtown",
+      "k": "rest",
+      "c": "Soul food",
+      "a": "2712 Blodgett St"
+    },
+    {
+      "n": "787 Coffee Washington",
+      "k": "coffee",
+      "c": "Puerto Rican coffee",
+      "a": "1811 Washington Ave"
+    },
+    {
+      "n": "787 Coffee Fairview",
+      "k": "coffee",
+      "c": "Puerto Rican coffee",
+      "a": "302 Fairview St"
+    },
+    {
+      "n": "Tela",
+      "k": "bar",
+      "c": "Galleria lounge",
+      "a": "5333 Westheimer Rd"
+    },
+    {
+      "n": "Priscila Bar",
+      "k": "bar",
+      "c": "East End bar",
+      "a": "1801 Macario Garcia Dr"
+    },
+    {
+      "n": "Eastwood Station",
+      "k": "rest",
+      "c": "Restaurant",
+      "a": "4109 McKinney St"
+    },
+    {
+      "n": "Moonlight Miso",
+      "k": "rest",
+      "c": "Japanese",
+      "a": "1701 Webster St"
+    },
+    {
+      "n": "Atlantis Coffee Bar",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "1101 Holman St"
+    },
+    {
+      "n": "Ador Kitchen & Cocktail Almeda",
+      "k": "rest",
+      "c": "Kitchen & cocktails",
+      "a": "4830 Almeda Rd"
+    },
+    {
+      "n": "Ador Kitchen & Cocktail Montrose",
+      "k": "rest",
+      "c": "Kitchen & cocktails",
+      "a": "403 W Gray St"
+    },
+    {
+      "n": "The Zen Lounge",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "5316 Washington Ave"
+    },
+    {
+      "n": "Cattlemen's Country Club",
+      "k": "bar",
+      "c": "Country bar",
+      "a": "1207 W 20th St"
+    },
+    {
+      "n": "Fuego's Hot Chicken",
+      "k": "rest",
+      "c": "Hot chicken",
+      "a": "5600 Richmond Ave"
+    },
+    {
+      "n": "Bad Chx",
+      "k": "rest",
+      "c": "Hot chicken",
+      "a": "223 Main St"
+    },
+    {
+      "n": "Las Perras Cafe",
+      "k": "coffee",
+      "c": "Café",
+      "a": "3401 Harrisburg Blvd"
+    },
+    {
+      "n": "La Crawfish",
+      "k": "rest",
+      "c": "Cajun seafood",
+      "a": "3957 Richmond Ave"
+    },
+    {
+      "n": "Tacos A Go Go Heights",
+      "k": "rest",
+      "c": "Tacos",
+      "a": "2912 White Oak Dr"
+    },
+    {
+      "n": "Shredder's Pizza",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "1777 Airline Dr"
+    },
+    {
+      "n": "Captain K Seafood",
+      "k": "rest",
+      "c": "Seafood",
+      "a": "3331 Telephone Rd"
+    },
+    {
+      "n": "Privilege",
+      "k": "bar",
+      "c": "Lounge",
+      "a": "808 Anita St"
+    },
+    {
+      "n": "Rivas Coffee Cocktails & Kitchen",
+      "k": "rest",
+      "c": "Cafe",
+      "a": "903 Studewood St",
+      "d": "Coffee, cocktails & kitchen"
+    },
+    {
+      "n": "Goodies Soul Kitchen",
+      "k": "rest",
+      "c": "Soul food",
+      "a": "1619 Fannin St"
+    },
+    {
+      "n": "Parlor Doughnuts",
+      "k": "coffee",
+      "c": "Doughnuts & coffee",
+      "a": "5712 Buffalo Speedway"
+    },
+    {
+      "n": "Magic HTX",
+      "k": "bar",
+      "c": "Montrose bar",
+      "a": "1318 Westheimer Rd"
+    },
+    {
+      "n": "Sando Satori & Poke",
+      "k": "rest",
+      "c": "Sandos & poke",
+      "a": "506 Yale St"
+    },
+    {
+      "n": "Aloha Ono Hawaiian Grill",
+      "k": "rest",
+      "c": "Hawaiian",
+      "a": "1215 N Durham Dr"
+    },
+    {
+      "n": "Bongo's House Bar & Grill",
+      "k": "bar",
+      "c": "Bar & grill",
+      "a": "6253 Bissonnet St"
+    },
+    {
+      "n": "Her Name Was Irene Coffee",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "2104 Pease St"
+    },
+    {
+      "n": "Sucre",
+      "k": "coffee",
+      "c": "Desserts",
+      "a": "5404 Kirby Dr"
+    },
+    {
+      "n": "Little Taco Shop Heights",
+      "k": "rest",
+      "c": "Tacos",
+      "a": "2323 N Shepherd Dr"
+    },
+    {
+      "n": "Crust Pizza Co Heights",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "1215 N Durham Dr"
+    },
+    {
+      "n": "Wolfsmiths",
+      "k": "bar",
+      "c": "Bar",
+      "a": "201 Woodard St"
+    },
+    {
+      "n": "Kulture Koffee",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "1942 W Gray St"
+    },
+    {
+      "n": "Carino Coffee",
+      "k": "coffee",
+      "c": "Coffee",
+      "a": "708 Hogan St"
+    },
+    {
+      "n": "Next Door Bar & Lounge",
+      "k": "bar",
+      "c": "Third Ward bar",
+      "a": "4711 Emancipation Ave"
+    },
+    {
+      "n": "Jus Mac + Wings",
+      "k": "rest",
+      "c": "Mac & cheese, wings",
+      "a": "2617 Yale St"
+    },
+    {
+      "n": "Arnold St. Pizza",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "4033 Arnold St"
+    },
+    {
+      "n": "The Greedy Lion",
+      "k": "bar",
+      "c": "Bar",
+      "a": "920 Studemont St"
+    },
+    {
+      "n": "PJ's Sports Bar",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "614 W Gray St",
+      "d": "Sports bar with Wednesday steak night"
+    },
+    {
+      "n": "Trash Panda Drinking Club",
+      "k": "bar",
+      "c": "Cocktail Bar",
+      "a": "4203 Edison St",
+      "d": "Near Northside cocktail bar — Thursday steak night"
+    },
+    {
+      "n": "Cedar Creek",
+      "k": "bar",
+      "c": "Bar & Grill",
+      "a": "1034 W 20th St",
+      "d": "Heights bar & grill — Mon & Thu steak nights"
+    },
+    {
+      "n": "Heights Drive Inn",
+      "k": "bar",
+      "c": "Bar & Grill",
+      "a": "6714 N Main St",
+      "d": "Neighborhood bar — Thursday steak night"
+    },
+    {
+      "n": "Better Luck Tomorrow",
+      "k": "bar",
+      "c": "Cocktail Bar",
+      "a": "544 Yale St",
+      "d": "Heights bar from Justin Yu & Bobby Heugel — Wednesday steak"
+    },
+    {
+      "n": "Henderson & Kane",
+      "k": "rest",
+      "c": "Barbecue",
+      "a": "1901 Hogan St",
+      "d": "Sixth Ward grocery & barbecue — Monday steak night"
+    },
+    {
+      "n": "Axelrad Beer Garden",
+      "k": "bar",
+      "c": "Midtown beer garden",
+      "a": "1517 Alabama St"
+    },
+    {
+      "n": "Onion Creek",
+      "k": "bar",
+      "c": "Bar & Grill",
+      "a": "3106 White Oak Dr",
+      "d": "Heights coffee house & bar — Mon & Wed steak nights"
+    },
+    {
+      "n": "Glitter Karaoke",
+      "k": "bar",
+      "c": "Karaoke Bar",
+      "a": "2621 Milam St",
+      "d": "Midtown karaoke bar with steak-night pop-ups"
+    },
+    {
+      "n": "GEN Korean BBQ House Midtown",
+      "k": "rest",
+      "c": "AYCE Korean BBQ",
+      "a": "3201 Louisiana St"
+    },
+    {
+      "n": "Handam BBQ Heights",
+      "k": "rest",
+      "c": "AYCE Korean BBQ",
+      "a": "2805 White Oak Dr"
+    },
+    {
+      "n": "Patterson Park",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "2205 Patterson St",
+      "d": "Multi-level Heights patio bar with a rooftop deck; dog-friendly"
+    },
+    {
+      "n": "Padre's Wine",
+      "k": "bar",
+      "c": "Wine Bar",
+      "a": "3522 White Oak Dr",
+      "d": "Wine bar with a dog-friendly back patio"
+    },
+    {
+      "n": "Badolina",
+      "k": "rest",
+      "c": "Bakery Cafe",
+      "a": "5555 Morningside Dr",
+      "d": "Bakery and cafe with a dog-friendly patio"
+    },
+    {
+      "n": "The Pit Room",
+      "k": "rest",
+      "c": "Barbecue",
+      "a": "1201 Richmond Ave",
+      "d": "Texas barbecue with a big dog-friendly patio"
+    },
+    {
+      "n": "Empire Cafe",
+      "k": "rest",
+      "c": "Cafe",
+      "a": "1732 Westheimer Rd",
+      "d": "Montrose cafe with a shaded, dog-friendly courtyard patio"
+    },
+    {
+      "n": "Backstreet Cafe",
+      "k": "rest",
+      "c": "New American",
+      "a": "1103 S Shepherd Dr",
+      "d": "New American in a 1930s house with a dog-friendly garden patio"
+    },
+    {
+      "n": "Jimmie's Ice House",
+      "k": "bar",
+      "c": "Icehouse",
+      "a": "2803 White Oak Dr",
+      "d": "Heights ice house with a dog-friendly patio"
+    },
+    {
+      "n": "Star Pizza",
+      "k": "rest",
+      "c": "Pizza",
+      "a": "2111 Norfolk St",
+      "d": "Classic Houston pizza with a dog-friendly patio"
+    },
+    {
+      "n": "Mia's Table",
+      "k": "rest",
+      "c": "Comfort Food",
+      "a": "3131 Argonne St",
+      "d": "Comfort food with a covered, dog-friendly patio"
+    },
+    {
+      "n": "Strato 550",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "1415 Louisiana St",
+      "d": "Rooftop lounge on the 43rd floor of the Wedge tower"
+    },
+    {
+      "n": "Highline Park",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "600 N Shepherd Dr",
+      "d": "Rooftop bar above Shepherd Dr"
+    },
+    {
+      "n": "Skylawn at POST Houston",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "401 Franklin St",
+      "d": "Huge rooftop park and bar at POST Houston"
+    },
+    {
+      "n": "Altitude Rooftop",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "1777 Walker St",
+      "d": "Marriott Marquis rooftop with the Texas-shaped lazy river"
+    },
+    {
+      "n": "RISE Rooftop",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "2600 Travis St",
+      "d": "Midtown rooftop bar and club"
+    },
+    {
+      "n": "Bar 9 Rooftop Lounge",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "6633 Travis St",
+      "d": "Medical Center rooftop lounge"
+    },
+    {
+      "n": "Terrace 54",
+      "k": "bar",
+      "c": "Rooftop Bar",
+      "a": "1709 Dryden Rd",
+      "d": "Rooftop bar and restaurant in the Medical Center"
+    },
+    {
+      "n": "Uptown Sporting Club",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "1131 Uptown Park Blvd",
+      "d": "Upscale sports bar and cocktail lounge with a patio; turns into a club with DJs after big games"
+    },
+    {
+      "n": "EZ's Liquor Lounge",
+      "k": "bar",
+      "c": "Dive Bar",
+      "a": "3302 White Oak Dr",
+      "d": "Heights dive bar from Agricole Hospitality with a steak night"
+    },
+    {
+      "n": "Ladybird's",
+      "k": "bar",
+      "c": "Neighborhood Bar",
+      "a": "5519 Allen St",
+      "d": "Family-owned neighborhood bar with a big patio"
+    },
+    {
+      "n": "Canyon Creek",
+      "k": "bar",
+      "c": "Bar & Grill",
+      "a": "6603 Westcott St",
+      "d": "Hill Country-style bar and grill by Memorial Park; dog-friendly patio and steak night"
+    },
+    {
+      "n": "Georgia James",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "3503 W Dallas St",
+      "d": "Modern American steakhouse on West Dallas"
+    },
+    {
+      "n": "Turner's",
+      "k": "rest",
+      "c": "Supper Club",
+      "a": "1800 Post Oak Blvd",
+      "d": "Berg Hospitality supper club with live piano"
+    },
+    {
+      "n": "The Perch",
+      "k": "rest",
+      "c": "Latin Rooftop",
+      "a": "812 Main St",
+      "d": "Indoor-outdoor rooftop restaurant and lounge atop the JW Marriott Houston Downtown, next to the rooftop pool. Latin, coastal and international menu (tacos, aguachile, campechana) with cocktails; open to the public for lunch, happy hour and dinner."
+    },
+    {
+      "n": "Som Boon Thai Kitchen",
+      "k": "rest",
+      "c": "Thai",
+      "a": "1801 Durham Dr",
+      "d": "Casual, affordable Thai off Durham in the Heights. Try the Som Boon pad thai, crab fried rice, tiger cry and moo ping."
+    },
+    {
+      "n": "Memorial Trail Ice House",
+      "k": "bar",
+      "c": "Icehouse",
+      "a": "6202 Washington Ave",
+      "d": "Patio bar in a renovated 1932 building by Memorial Park, with 18 beers on tap and cocktails."
+    },
+    {
+      "n": "Almost Famous",
+      "k": "bar",
+      "c": "Neighborhood Bar",
+      "a": "807 W 19th St",
+      "d": "Heights bar on 19th St; Friday steak nights with Amexicun."
+    },
+    {
+      "n": "Teotihuacan Mexican Cafe Irvington #2",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "3707 Irvington Blvd",
+      "d": "Second Irvington location of the Northside Tex-Mex institution."
+    },
+    {
+      "n": "Loro Heights",
+      "k": "rest",
+      "c": "Asian Smokehouse",
+      "a": "1001 W 11th St",
+      "d": "Uchi x Franklin Barbecue Asian smokehouse in a converted 1940s church, with a dog-friendly patio."
+    },
+    {
+      "n": "Loro Kirby",
+      "k": "rest",
+      "c": "Asian Smokehouse",
+      "a": "5333 Kirby Dr",
+      "d": "Second Houston Loro near Rice Village: smoked meats with Southeast Asian flavors and boozy slushies."
+    },
+    {
+      "n": "Grand Prize Bar",
+      "k": "bar",
+      "c": "Cocktail Bar",
+      "a": "1010 Banks St",
+      "d": "Two-story Museum District bar with a long daily happy hour."
+    },
+    {
+      "n": "Brennan's of Houston",
+      "k": "rest",
+      "c": "Creole",
+      "a": "3300 Smith St",
+      "d": "Classic Texas Creole fine dining in a historic Midtown courtyard building."
+    },
+    {
+      "n": "Hotel Saint Augustine",
+      "k": "bar",
+      "c": "Hotel Bar",
+      "a": "4 Kensington Pl",
+      "d": "Boutique Montrose hotel next to the Menil with a lounge and French-style apéro hour."
+    },
+    {
+      "n": "Ramen Tatsu-ya",
+      "k": "rest",
+      "c": "Ramen",
+      "a": "1722 California St",
+      "d": "Austin ramen favorite in Montrose; happy hour twice a day."
+    },
+    {
+      "n": "Bar Buena",
+      "k": "bar",
+      "c": "Cocktail Bar",
+      "a": "2002 W Gray St",
+      "d": "Mexican-inspired bar near River Oaks with micheladas, tacos and $2 oyster Wednesdays."
+    },
+    {
+      "n": "Mayahuel",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "811 Buffalo Park Dr",
+      "d": "Upscale Mexican at Autry Park with a bar and patio happy hour.",
+      "ll": [
+        29.7617,
+        -95.3987
+      ]
+    },
+    {
+      "n": "The Marigold Club",
+      "k": "rest",
+      "c": "British Supper Club",
+      "a": "2531 Kuester St",
+      "d": "Glamorous British-French supper club; half-off martinis at Golden Hour."
+    },
+    {
+      "n": "Brasa's Brazilian Steakhouse",
+      "k": "rest",
+      "c": "Brazilian Steakhouse",
+      "a": "705 Main St",
+      "d": "Downtown churrascaria: all-you-can-eat meats carved tableside, salad and cheese bar."
+    },
+    {
+      "n": "Casa do Brasil",
+      "k": "rest",
+      "c": "Brazilian Steakhouse",
+      "a": "2800 Sage Rd",
+      "d": "Brazilian steakhouse from College Station near the Galleria: buffet plus rodizio."
+    },
+    {
+      "n": "Happy Lamb Hot Pot",
+      "k": "rest",
+      "c": "Hot Pot",
+      "a": "5901 Westheimer Rd",
+      "d": "All-you-can-eat Mongolian-style hot pot."
+    },
+    {
+      "n": "Picos",
+      "k": "rest",
+      "c": "Tex-Mex",
+      "a": "3601 Kirby Dr",
+      "d": "Upper Kirby Mexican institution known for margaritas and its Sunday brunch buffet."
+    },
+    {
+      "n": "Kirkwood",
+      "k": "rest",
+      "c": "Supper Club",
+      "a": "11720 Katy Fwy",
+      "d": "Mac Haik Restaurant Group supper club in Energy Tower II: Astrodome-replica entry, wraparound glass bar and Houston sports memorabilia.",
+      "b": "energy",
+      "p": 3
+    },
+    {
+      "n": "Christian's Tailgate Energy Corridor",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "1010 Highway 6 N",
+      "d": "Christian's only location outside the Loop: burgers, 35 local taps and plenty of TVs.",
+      "b": "energy",
+      "p": 2
+    },
+    {
+      "n": "Resilience Viet Kitchen & Bar",
+      "k": "rest",
+      "c": "Vietnamese",
+      "a": "1140 Eldridge Pkwy",
+      "d": "Stylish Vietnamese kitchen and bar: pho, banh mi, vermicelli and craft cocktails, with a popular happy hour.",
+      "b": "energy",
+      "p": 2
+    },
+    {
+      "n": "Lomonte's Italian Restaurant & Bar",
+      "k": "rest",
+      "c": "Italian",
+      "a": "14510 Grisby Rd",
+      "d": "Family-run Sicilian restaurant since 1986 with a heated covered patio. Closed Sundays.",
+      "b": "energy",
+      "p": 2
+    },
+    {
+      "n": "Lynn's Steakhouse",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "955 Dairy Ashford Rd",
+      "d": "Long-running west side steakhouse with an award-winning wine list.",
+      "b": "energy",
+      "p": 4
+    },
+    {
+      "n": "Kirby Ice House Memorial",
+      "k": "bar",
+      "c": "Icehouse",
+      "a": "1015 Gessner Rd",
+      "d": "The original Kirby Ice House backyard: huge patio, long bar, food trucks and plenty of screens.",
+      "b": "memorialcity",
+      "p": 2
+    },
+    {
+      "n": "Credence",
+      "k": "rest",
+      "c": "Southern",
+      "a": "9757 Katy Fwy",
+      "d": "Southern-inspired restaurant in Memorial City; its hidden cocktail bar Sidebar is reservation-only.",
+      "b": "memorialcity",
+      "p": 3
+    },
+    {
+      "n": "Sidebar at Credence",
+      "k": "bar",
+      "c": "Speakeasy",
+      "a": "9757 Katy Fwy",
+      "d": "Hidden cocktail bar inside Credence. Reservations required.",
+      "b": "memorialcity",
+      "p": 3
+    },
+    {
+      "n": "Perry's Steakhouse & Grille Memorial City",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "9827 Katy Fwy",
+      "d": "Perry's flagship-style steakhouse in Memorial City, famous for its pork chop; Bar 79 opens to the patio.",
+      "b": "memorialcity",
+      "p": 4
+    },
+    {
+      "n": "Brenner's Steakhouse Katy Freeway",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "10911 Katy Fwy",
+      "d": "Classic Landry's steakhouse with a cocktail bar.",
+      "b": "memorialcity",
+      "p": 4
+    },
+    {
+      "n": "Eddie V's City Centre",
+      "k": "rest",
+      "c": "Seafood & Steak",
+      "a": "12848 Queensbury Ln",
+      "d": "Upscale seafood and steaks with live jazz in the V Lounge.",
+      "b": "memorialcity",
+      "p": 4
+    },
+    {
+      "n": "The Capital Grille CityCentre",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "840 W Sam Houston Pkwy N",
+      "d": "Dry-aged steaks and a big wine list at CityCentre.",
+      "b": "memorialcity",
+      "p": 4
+    },
+    {
+      "n": "Fleming's Town & Country",
+      "k": "rest",
+      "c": "Steakhouse",
+      "a": "788 W Sam Houston Pkwy N",
+      "d": "Prime steakhouse by Town & Country with a wine bar.",
+      "b": "memorialcity",
+      "p": 4
+    },
+    {
+      "n": "Texas de Brazil",
+      "k": "rest",
+      "c": "Brazilian Steakhouse",
+      "a": "822 Town & Country Blvd",
+      "d": "Churrascaria with endless tableside carvings and a big salad area.",
+      "b": "memorialcity",
+      "p": 3
+    },
+    {
+      "n": "Tipping Point at Hotel ZaZa",
+      "k": "rest",
+      "c": "New American",
+      "a": "9787 Gaylord Dr",
+      "d": "Hotel ZaZa Memorial City restaurant and terrace overlooking the beach club.",
+      "b": "memorialcity",
+      "p": 3,
+      "ll": [
+        29.7818,
+        -95.5437
+      ]
+    },
+    {
+      "n": "Latuli",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "8900 Gaylord Dr",
+      "d": "Memorial-area restaurant with an adults-only bar and patio happy hour.",
+      "b": "memorialcity",
+      "p": 3
+    },
+    {
+      "n": "Jonathan's The Rub Campbell Place",
+      "k": "rest",
+      "c": "American",
+      "a": "9061 Gaylord Dr",
+      "d": "Jonathan's The Rub's Campbell Place location; Thursday steak night.",
+      "b": "memorialcity",
+      "p": 3
+    },
+    {
+      "n": "The Hideaway on Dunvale",
+      "k": "bar",
+      "c": "Neighborhood Bar",
+      "a": "3122 Dunvale Rd",
+      "d": "Westchase neighborhood bar with a steak night.",
+      "b": "westchase",
+      "p": 2
+    },
+    {
+      "n": "Fogo de Chão",
+      "k": "rest",
+      "c": "Brazilian Steakhouse",
+      "a": "8250 Westheimer Rd",
+      "d": "Rodizio churrascaria with a Market Table; all-day happy hour Mon–Thu.",
+      "b": "westchase",
+      "p": 4
+    },
+    {
+      "n": "Mikiya Wagyu Shabu House",
+      "k": "rest",
+      "c": "Hot Pot",
+      "a": "9896 Bellaire Blvd",
+      "d": "All-you-can-eat wagyu shabu-shabu in four tiers, 90-minute seatings.",
+      "b": "chinatown",
+      "p": 3
+    },
+    {
+      "n": "Shabu Zone",
+      "k": "rest",
+      "c": "Hot Pot",
+      "a": "11201 Bellaire Blvd",
+      "d": "All-you-can-eat shabu-shabu with individual induction pots.",
+      "b": "chinatown",
+      "p": 2
+    },
+    {
+      "n": "Hongdae 33",
+      "k": "rest",
+      "c": "Korean BBQ",
+      "a": "9889 Bellaire Blvd",
+      "d": "All-you-can-eat Korean BBQ from the Duck N Bao team in Dun Huang Plaza.",
+      "b": "chinatown",
+      "p": 2
+    },
+    {
+      "n": "Seven Sushi & Robata Chinatown",
+      "k": "rest",
+      "c": "Sushi",
+      "a": "9889 Bellaire Blvd",
+      "d": "The original Seven Sushi: all-you-can-eat sushi and robata in Dun Huang Plaza.",
+      "b": "chinatown",
+      "p": 2
+    },
+    {
+      "n": "Steak Spot Tunnel",
+      "k": "rest",
+      "c": "Halal Steak",
+      "a": "1001 McKinney St",
+      "p": 1,
+      "d": "Weekday lunch counter in the downtown tunnel serving Zabiha halal steaks, burgers, sandwiches and salad bowls. Steak plates run about $10–20."
+    },
+    {
+      "n": "Aye Candy",
+      "k": "bar",
+      "c": "Speakeasy",
+      "a": "1849 Bingle Rd",
+      "b": "springbranch",
+      "p": 2,
+      "d": "Speakeasy hidden behind a vintage candy shop: walk through a door disguised as a candy shelf into a dim 1920s-style cocktail lounge. 25+, dress code (no hats, flip-flops or athletic shorts)."
+    },
+    {
+      "n": "Hidden Cellar at Aye Candy",
+      "k": "bar",
+      "c": "Wine & Whiskey",
+      "a": "1849 Bingle Rd",
+      "b": "springbranch",
+      "p": 3,
+      "d": "A speakeasy inside a speakeasy: wine and whiskey bar behind a painting inside Aye Candy, with private lockers for regulars. Opened Nov 7, 2026."
+    },
+    {
+      "n": "The Raven Tower",
+      "k": "bar",
+      "c": "Icehouse",
+      "a": "310 North St",
+      "p": 2,
+      "d": "Icehouse beside White Oak Music Hall and Little White Oak Bayou: big picnic-table patio with cornhole and TVs, a covered pavilion for local acts, and the six-story tower with a deck up top."
+    },
+    {
+      "n": "Din Tai Fung",
+      "k": "rest",
+      "c": "Taiwanese",
+      "a": "5085 Westheimer Rd",
+      "p": 3,
+      "d": "Coming to The Galleria: the Taiwanese chain famous for hand-folded xiao long bao (soup dumplings), noodles and wontons. It would be Din Tai Fung's first Texas location; permits were filed in Oct 2026 and no opening date is set."
+    },
+    {
+      "n": "Social Junkie",
+      "k": "bar",
+      "c": "Sports Bar",
+      "a": "2412 Washington Ave",
+      "p": 2,
+      "d": "High-energy sports bar and kitchen on Washington Ave: big patio and rooftop with jumbotrons, DJs, hookah, seafood and lamb chops, daily happy hour and weekend day-party brunch. Valet about $20."
+    },
+    {
+      "n": "KPot Korean BBQ & Hot Pot",
+      "k": "rest",
+      "c": "Korean BBQ",
+      "a": "8845 W Loop S",
+      "p": 2,
+      "d": "All-you-can-eat Korean barbecue and hot pot chain; opened here in late Nov 2026 per state filings."
+    },
+    {
+      "n": "Khói Barbecue",
+      "k": "rest",
+      "c": "Barbecue",
+      "a": "201 E 20th St",
+      "p": 2,
+      "d": "The Vietnamese-Texan barbecue pop-up (brisket, sausages, lemongrass beef) filed for its own spot in the Heights in Dec 2026."
+    },
+    {
+      "n": "Handies Douzo West U",
+      "k": "rest",
+      "c": "Sushi",
+      "a": "3908 Bellaire Blvd",
+      "p": 2,
+      "d": "Duckstache Hospitality's hand-roll sushi bar, moving into a former fast-food building near Bellaire and Stella Link; slated for spring 2027."
+    },
+    {
+      "n": "Tacos Frontera",
+      "k": "rest",
+      "c": "Mexican",
+      "a": "7620 Katy Fwy",
+      "d": "Taqueria on the Katy Freeway with outdoor seating and vegetarian options; most plates run $10–20. Pickup and delivery available.",
+      "b": "memorialcity",
+      "p": 2
+    }
+  ]
 }
