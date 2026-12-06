@@ -33,12 +33,12 @@
       "keepHours": true
     },
     "Whataburger": {
-      "lat": 29.78392,
-      "lng": -95.599941,
+      "lat": 29.701637,
+      "lng": -95.362791,
       "hours": "Mon–Fri 7am–4pm",
-      "street": "12121 Katy Fwy",
+      "street": "3624 Old Spanish Trl",
       "source": "https://reviews.birdeye.com/whataburger-173504988706517",
-      "checked": "2026-12-05",
+      "checked": "2026-12-06",
       "notInDirectory": true,
       "geocodedBy": "Google Places",
       "beyond": "energy"
@@ -232,15 +232,16 @@
       "note": "Moved to The Rice building (909 Texas Ave) in Oct 2026"
     },
     "Pappas Bar-B-Q": {
-      "lat": 29.748271,
-      "lng": -95.368507,
-      "street": "1217 Pierce St",
+      "lat": 29.690071,
+      "lng": -95.417069,
+      "street": "8777 S Main St",
       "hours": "Sun–Thu 10:30am–10pm, Fri–Sat 10:30am–11pm",
       "phone": "(713) 659-1245",
       "website": "https://pappasbbq.com",
       "source": "https://lgbtq.visithoustontexas.com/listings/pappas-bar-b-q/22231/",
-      "checked": "2026-11-18",
-      "notInDirectory": true
+      "checked": "2026-12-06",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places"
     },
     "Aquarium Restaurant": {
       "lat": 29.764215,
@@ -1788,12 +1789,13 @@
       "notInDirectory": true
     },
     "Candente": {
-      "street": "4306 Yoakum Blvd",
-      "lat": 29.734376,
-      "lng": -95.39257,
+      "street": "5101 Bellaire Blvd",
+      "lat": 29.705168,
+      "lng": -95.468358,
       "source": "US Census geocoder",
-      "checked": "2026-11-26",
-      "notInDirectory": true
+      "checked": "2026-12-06",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places"
     },
     "BCN Taste & Tradition": {
       "street": "4210 Roseland St",
@@ -8254,12 +8256,13 @@
       "notInDirectory": true
     },
     "Wingbay": {
-      "street": "3520 S Shepherd Dr",
-      "lat": 29.734894,
-      "lng": -95.410714,
+      "street": "3218 S Loop W",
+      "lat": 29.678615,
+      "lng": -95.428547,
       "source": "US Census geocoder",
-      "checked": "2026-11-27",
-      "notInDirectory": true
+      "checked": "2026-12-06",
+      "notInDirectory": true,
+      "geocodedBy": "Google Places"
     },
     "Papa Geno's": {
       "street": "1801 Ella Blvd",
@@ -8884,11 +8887,11 @@
       "notInDirectory": true
     },
     "Mia's Table": {
-      "street": "1035 Gessner Rd Ste B",
-      "lat": 29.787539,
-      "lng": -95.544708,
+      "street": "5413 Bellaire Blvd",
+      "lat": 29.705152,
+      "lng": -95.475151,
       "source": "US Census geocoder",
-      "checked": "2026-12-05",
+      "checked": "2026-12-06",
       "notInDirectory": true,
       "geocodedBy": "Google Places",
       "beyond": "memorialcity"
@@ -9472,13 +9475,13 @@
       "checked": "2026-12-05"
     },
     "Escalante's Fine Tex-Mex": {
-      "street": "12821 Kimberley Ln",
-      "lat": 29.775829,
-      "lng": -95.561635,
+      "street": "590 Beechnut St",
+      "lat": 29.68872,
+      "lng": -95.459881,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Cyclone Anaya's Tex-Mex Kitchen": {
       "street": "800 Town and Country Blvd",
@@ -9526,13 +9529,13 @@
       "checked": "2026-12-05"
     },
     "Dish Society": {
-      "street": "12525 Memorial Dr #145",
-      "lat": 29.76576,
-      "lng": -95.55196,
+      "street": "4191 Bellaire Blvd",
+      "lat": 29.704864,
+      "lng": -95.444777,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Yard House": {
       "street": "800 Sorella Ct Spc 116",
@@ -9661,13 +9664,13 @@
       "checked": "2026-12-05"
     },
     "Snooze, an A.M. Eatery": {
-      "street": "600 W Sam Houston Pkwy N #500",
-      "lat": 29.774069,
-      "lng": -95.561864,
+      "street": "3191 W Holcombe Blvd A95",
+      "lat": 29.705742,
+      "lng": -95.426736,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Postino Town & Country": {
       "street": "791 Town and Country Blvd Ste 146",
@@ -10120,13 +10123,13 @@
       "checked": "2026-12-05"
     },
     "Starbucks Coffee Company": {
-      "street": "14607 Memorial Drive Memorial &",
-      "lat": 29.76985,
-      "lng": -95.60716,
+      "street": "3131 W Holcombe Blvd",
+      "lat": 29.704836,
+      "lng": -95.425656,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Cafe Express": {
       "street": "780 W Sam Houston Pkwy N Ste 100",
@@ -10309,13 +10312,13 @@
       "checked": "2026-12-05"
     },
     "la Madeleine": {
-      "street": "770 W Sam Houston Pkwy N Ste 100",
-      "lat": 29.776381,
-      "lng": -95.561912,
+      "street": "4700 Beechnut St Ste 620",
+      "lat": 29.688792,
+      "lng": -95.460111,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "SWEET": {
       "street": "801 Town and Country Blvd A120",
@@ -10498,13 +10501,13 @@
       "checked": "2026-12-05"
     },
     "Pizza Hut Express": {
-      "street": "984 Gessner Road Target - T1435",
-      "lat": 29.782703,
-      "lng": -95.541511,
+      "street": "8500 Main Street Target - T1336",
+      "lat": 29.692858,
+      "lng": -95.419099,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "North Italia": {
       "street": "818 Town and Country Blvd Ste 100",
@@ -10669,13 +10672,13 @@
       "checked": "2026-12-05"
     },
     "Liberty Taco": {
-      "street": "12365 Kingsride Ln",
-      "lat": 29.77874,
-      "lng": -95.546491,
+      "street": "1333 Old Spanish Trl #100-A",
+      "lat": 29.693407,
+      "lng": -95.412053,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Freebirds World Burrito": {
       "street": "9774 Katy Fwy Ste 700",
@@ -10687,13 +10690,13 @@
       "checked": "2026-12-05"
     },
     "Chipotle Mexican Grill": {
-      "street": "1120 Eldridge Pkwy S",
-      "lat": 29.768376,
-      "lng": -95.624118,
+      "street": "8825 W Loop S",
+      "lat": 29.68562,
+      "lng": -95.457475,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Lupe Tortilla Corporate Headquarters": {
       "street": "11111 Katy Fwy Suite 400",
@@ -10768,13 +10771,13 @@
       "checked": "2026-12-05"
     },
     "Southwell's Hamburger Grill": {
-      "street": "9410 Gaylord Dr",
-      "lat": 29.782084,
-      "lng": -95.525301,
+      "street": "2252 W Holcombe Blvd",
+      "lat": 29.706537,
+      "lng": -95.411642,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Shake Shack Town and Country": {
       "street": "700 Town and Country Blvd Ste 2400",
@@ -10795,13 +10798,13 @@
       "checked": "2026-12-05"
     },
     "The Burger Den": {
-      "street": "9766-B Katy Fwy",
-      "lat": 29.785683,
-      "lng": -95.535195,
+      "street": "3332 S Loop W",
+      "lat": 29.678569,
+      "lng": -95.429099,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Jody Grill's": {
       "street": "870 Attingham Dr",
@@ -10813,40 +10816,40 @@
       "checked": "2026-12-05"
     },
     "Sonic Drive-In": {
-      "street": "1101 Dairy Ashford St",
-      "lat": 29.779958,
-      "lng": -95.607017,
+      "street": "3626 Old Spanish Trl",
+      "lat": 29.70167,
+      "lng": -95.362379,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Raising Cane's Chicken Fingers": {
-      "street": "1105 Dairy Ashford Rd",
-      "lat": 29.780272,
-      "lng": -95.606913,
+      "street": "9530 S Main St",
+      "lat": 29.681423,
+      "lng": -95.425404,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Burger King": {
-      "street": "14504 Memorial Dr",
-      "lat": 29.77051,
-      "lng": -95.602644,
+      "street": "2411 S Wayside Dr",
+      "lat": 29.713718,
+      "lng": -95.315511,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Denny's Restaurant": {
-      "street": "9766-B Katy Fwy",
-      "lat": 29.785678,
-      "lng": -95.535205,
+      "street": "3332 S Loop W",
+      "lat": 29.678522,
+      "lng": -95.429089,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "The Decoy": {
       "street": "1222 Witte Rd",
@@ -11083,13 +11086,13 @@
       "checked": "2026-12-05"
     },
     "Panda Express": {
-      "street": "9758 Katy Fwy Ste 100",
-      "lat": 29.785611,
-      "lng": -95.53366,
+      "street": "8505 Main St",
+      "lat": 29.690873,
+      "lng": -95.416136,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Asian Gourmet Kitchen": {
       "street": "1005 Blalock Rd",
@@ -11299,13 +11302,13 @@
       "checked": "2026-12-05"
     },
     "Jersey Mike's Subs": {
-      "street": "1413 S Voss Rd D",
-      "lat": 29.751747,
-      "lng": -95.500445,
+      "street": "5107 Bellaire Blvd Suite 115",
+      "lat": 29.705138,
+      "lng": -95.469132,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Firehouse Subs Echo Lane": {
       "street": "9359 Katy Fwy",
@@ -11344,13 +11347,13 @@
       "checked": "2026-12-05"
     },
     "Walmart Deli": {
-      "street": "10750 Westview Dr",
-      "lat": 29.793238,
-      "lng": -95.564681,
+      "street": "2391 S Wayside Dr",
+      "lat": 29.716442,
+      "lng": -95.313109,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "LITTY WINGZ": {
       "street": "1005 Blalock Rd",
@@ -11425,13 +11428,13 @@
       "checked": "2026-12-05"
     },
     "Marble Slab Creamery": {
-      "street": "9746 Katy Fwy",
-      "lat": 29.786184,
-      "lng": -95.535075,
+      "street": "3175 W Holcombe Blvd",
+      "lat": 29.705535,
+      "lng": -95.426747,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Jeni's Splendid Ice Creams": {
       "street": "801 Town and Country Blvd Bldg A",
@@ -11443,13 +11446,13 @@
       "checked": "2026-12-05"
     },
     "Baskin-Robbins": {
-      "street": "14501 Memorial Dr",
-      "lat": 29.769932,
-      "lng": -95.60288,
+      "street": "5408 Bellaire Blvd",
+      "lat": 29.705964,
+      "lng": -95.474759,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Bahama Buck's - Houston, Katy Freeway": {
       "street": "11300 Katy Fwy",
@@ -11542,13 +11545,13 @@
       "checked": "2026-12-05"
     },
     "Charleys Cheesesteaks": {
-      "street": "303 Memorial City Mall #395D",
-      "lat": 29.780946,
-      "lng": -95.542712,
+      "street": "9540 S Main St",
+      "lat": 29.68124,
+      "lng": -95.42558,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Haywire": {
       "street": "947 Gessner Rd Ste A 100",
@@ -11560,13 +11563,13 @@
       "checked": "2026-12-05"
     },
     "Ramen Tatsu-Ya": {
-      "street": "600 W Sam Houston Pkwy N #605",
-      "lat": 29.774663,
-      "lng": -95.561976,
+      "street": "4672 Beechnut St",
+      "lat": 29.689559,
+      "lng": -95.457653,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "El Pulgarcito Tipico": {
       "street": "1315 Gessner Rd",
@@ -11758,13 +11761,13 @@
       "checked": "2026-12-05"
     },
     "Becks Prime": {
-      "street": "1202 Dairy Ashford Rd",
-      "lat": 29.783496,
-      "lng": -95.606,
+      "street": "4700 Beechnut Street",
+      "lat": 29.688796,
+      "lng": -95.461952,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Cafe Benedicte": {
       "street": "15455 Memorial Dr Ste 100",
@@ -12073,13 +12076,13 @@
       "checked": "2026-12-05"
     },
     "Panera Bread": {
-      "street": "851 Dairy Ashford Rd",
-      "lat": 29.775355,
-      "lng": -95.606841,
+      "street": "8845 W Loop S",
+      "lat": 29.685339,
+      "lng": -95.45742,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Citiline Cafe Woodbranch": {
       "street": "12140 Wickchester Ln #130",
@@ -12091,13 +12094,13 @@
       "checked": "2026-12-05"
     },
     "Popeyes Louisiana Kitchen": {
-      "street": "14467 Memorial Dr",
-      "lat": 29.769888,
-      "lng": -95.601493,
+      "street": "7159 Scott St",
+      "lat": 29.686512,
+      "lng": -95.364238,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Finn MacCool’s Irish Bar": {
       "street": "1127 Eldridge Pkwy Suite 600",
@@ -12244,13 +12247,13 @@
       "checked": "2026-12-05"
     },
     "Dairy Queen": {
-      "street": "735 S Texas 6",
-      "lat": 29.776393,
-      "lng": -95.64382,
+      "street": "3915 Old Spanish Trl",
+      "lat": 29.702893,
+      "lng": -95.357041,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-06"
     },
     "Hi Pizza": {
       "street": "1127 Eldridge Pkwy Suite 450",
@@ -12498,6 +12501,3742 @@
       "lat": 29.73794,
       "lng": -95.469568,
       "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Prime Grill & Bar": {
+      "street": "5621 Beechnut St Ste B",
+      "lat": 29.688354,
+      "lng": -95.48962,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Exodus Bar and Grill": {
+      "street": "80 Braeswood Square",
+      "lat": 29.678837,
+      "lng": -95.478561,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pepper Salt": {
+      "street": "5257 Beechnut St",
+      "lat": 29.688646,
+      "lng": -95.475347,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Two Hands Corn Dogs": {
+      "street": "4796 Beechnut St",
+      "lat": 29.689549,
+      "lng": -95.461078,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Doña Leti’s": {
+      "street": "10425 S Post Oak Rd",
+      "lat": 29.668422,
+      "lng": -95.461973,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "JLB Eatery": {
+      "street": "8806 Stella Link Rd",
+      "lat": 29.686652,
+      "lng": -95.44054,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "DAT 337 Creole Cookery": {
+      "street": "4852 Benning Dr Ste b",
+      "lat": 29.657186,
+      "lng": -95.462954,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mexicano": {
+      "street": "9804 Hillcroft Ave",
+      "lat": 29.673426,
+      "lng": -95.493485,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Fadi's Meyerland Mediterranean Grill": {
+      "street": "4738 Beechnut St",
+      "lat": 29.689627,
+      "lng": -95.460348,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Annies Hamburgers": {
+      "street": "10821 S Post Oak Rd",
+      "lat": 29.663207,
+      "lng": -95.463689,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "BAKERY INKA HAVANA": {
+      "street": "5361 W Bellfort Ave",
+      "lat": 29.657737,
+      "lng": -95.478703,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Ya Ya": {
+      "street": "5300 N Braeswood Blvd #28",
+      "lat": 29.679195,
+      "lng": -95.478168,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "H-Town Taco House": {
+      "street": "11102 S Post Oak Rd",
+      "lat": 29.657881,
+      "lng": -95.464414,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cafe Express Meyerland": {
+      "street": "210 Meyerland Plz",
+      "lat": 29.685568,
+      "lng": -95.460604,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Palaram bandi": {
+      "street": "10410 S Main St",
+      "lat": 29.672036,
+      "lng": -95.432842,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bucket Baddie": {
+      "street": "10410 S Main St",
+      "lat": 29.672036,
+      "lng": -95.432842,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Two Brothers Smokin' Oak Kitchen (Food Truck)": {
+      "street": "4101 W Bellfort Ave",
+      "lat": 29.672902,
+      "lng": -95.444496,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hu’s Garden": {
+      "street": "9905 S Post Oak Rd",
+      "lat": 29.673741,
+      "lng": -95.45882,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Shake Shack Meyerland": {
+      "street": "8815 W Loop S",
+      "lat": 29.685621,
+      "lng": -95.458244,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Peru Gourmet Restaurant": {
+      "street": "10804 S Post Oak Rd #375",
+      "lat": 29.663256,
+      "lng": -95.464821,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Akiko": {
+      "street": "728 Meyerland Plz",
+      "lat": 29.688049,
+      "lng": -95.462866,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Astro Wingz": {
+      "street": "11205 S Main St #110",
+      "lat": 29.664133,
+      "lng": -95.437604,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gourmet Burgers by Papa Zack": {
+      "street": "5266 Beechnut St Ste B",
+      "lat": 29.689484,
+      "lng": -95.475364,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "T ruchulu": {
+      "street": "10410 S Main St",
+      "lat": 29.672067,
+      "lng": -95.432668,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Laykie's Gourmet": {
+      "street": "5601 S Braeswood Blvd",
+      "lat": 29.673544,
+      "lng": -95.483311,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Fresco's Chicken & Grille": {
+      "street": "11997 S Main St",
+      "lat": 29.652922,
+      "lng": -95.446152,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "168 Szechuan Restaurant": {
+      "street": "10535 S Post Oak Rd",
+      "lat": 29.666589,
+      "lng": -95.462863,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Old Hickory Inn BBQ": {
+      "street": "9601 Hillcroft St",
+      "lat": 29.676644,
+      "lng": -95.492918,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Buzzy Bee Deli & Pizza": {
+      "street": "5312 W Bellfort Ave",
+      "lat": 29.660597,
+      "lng": -95.475463,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "SNOWFOX Sushi": {
+      "street": "10306 S Post Oak Rd",
+      "lat": 29.669157,
+      "lng": -95.463856,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Blazing Taqueria": {
+      "street": "5410 W Bellfort Ave",
+      "lat": 29.658444,
+      "lng": -95.479624,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "JJ Garden": {
+      "street": "4670 Beechnut St",
+      "lat": 29.689475,
+      "lng": -95.457228,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Saba's Grill & Wok": {
+      "street": "5413 S Braeswood Blvd",
+      "lat": 29.675644,
+      "lng": -95.477531,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Ranchero": {
+      "street": "5300 N Braeswood Blvd Ste 4-700",
+      "lat": 29.677803,
+      "lng": -95.478684,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Original Napoli Beechnut": {
+      "street": "5266 Beechnut St",
+      "lat": 29.689433,
+      "lng": -95.475394,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cozy Corner": {
+      "street": "11530 Burdine St UNIT A",
+      "lat": 29.65425,
+      "lng": -95.481491,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tipsy Tavern": {
+      "street": "10400 S Post Oak Rd Unit E",
+      "lat": 29.667863,
+      "lng": -95.463785,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Emmit's Place": {
+      "street": "4852 Benning Dr",
+      "lat": 29.657186,
+      "lng": -95.462954,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Sierra": {
+      "street": "11115 S Post Oak Rd",
+      "lat": 29.657609,
+      "lng": -95.463181,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hunters Pub": {
+      "street": "10549 S Post Oak Rd",
+      "lat": 29.665987,
+      "lng": -95.462829,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Drop of the Creator Spirits Co.": {
+      "street": "10929 Chimney Rock Rd",
+      "lat": 29.661574,
+      "lng": -95.475938,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gold Diggers Cabaret": {
+      "street": "11305 S Main St",
+      "lat": 29.663538,
+      "lng": -95.438288,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Miami Bar and Grill": {
+      "street": "11112 S Post Oak Rd",
+      "lat": 29.657493,
+      "lng": -95.464454,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "CoffeeTrend": {
+      "street": "4042 S Braeswood Blvd",
+      "lat": 29.689716,
+      "lng": -95.443108,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Lé French Press (Food Truck)": {
+      "street": "5425 W Bellfort Ave",
+      "lat": 29.657139,
+      "lng": -95.480689,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sweet Spot Cafe": {
+      "street": "5263 Beechnut St",
+      "lat": 29.688721,
+      "lng": -95.475544,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Classic Donuts": {
+      "street": "8409 Hillcroft St",
+      "lat": 29.687151,
+      "lng": -95.49217,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Dutch Bros Coffee": {
+      "street": "9937 S Post Oak Rd",
+      "lat": 29.673526,
+      "lng": -95.459826,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "610 & Braeswood": {
+      "street": "4660 N",
+      "lat": 29.682689,
+      "lng": -95.457882,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Crumby Bakeshop": {
+      "street": "4530 Beechnut St",
+      "lat": 29.689588,
+      "lng": -95.452439,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "NY Deli": {
+      "street": "9724 Hillcroft St",
+      "lat": 29.674345,
+      "lng": -95.494089,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "HTown coffee and donuts Mobile Coffee Shop": {
+      "street": "10811 S Post Oak Rd",
+      "lat": 29.663434,
+      "lng": -95.463425,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sharetea Meyerland Plaza": {
+      "street": "713 Meyerland Plz",
+      "lat": 29.688719,
+      "lng": -95.462086,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Teahouse Tapioca & Tea": {
+      "street": "4926 Beechnut St",
+      "lat": 29.689593,
+      "lng": -95.46385,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "TORCH Centre": {
+      "street": "9002 Chimney Rock Rd G",
+      "lat": 29.679497,
+      "lng": -95.477392,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Monarca": {
+      "street": "10804 S Post Oak Rd",
+      "lat": 29.663116,
+      "lng": -95.464916,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La fresca Pizza Corp": {
+      "street": "26 S Braeswood Blvd",
+      "lat": 29.678746,
+      "lng": -95.478491,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Michoacana Meat Market": {
+      "street": "6906 Atwell Dr",
+      "lat": 29.704332,
+      "lng": -95.482901,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Boo-ya Bowls Houston": {
+      "street": "11205 S Main St #110",
+      "lat": 29.664128,
+      "lng": -95.437612,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "TA’IM Mediterranean Cuisine": {
+      "street": "9806 Hillcroft Ave",
+      "lat": 29.673376,
+      "lng": -95.493479,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Munchies La Mangonada Refresqueria": {
+      "street": "11135 S Post Oak Rd Ste e",
+      "lat": 29.657217,
+      "lng": -95.463434,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Russo's New York Pizzeria & Italian Kitchen | Meyerland": {
+      "street": "4870 Beechnut St",
+      "lat": 29.689553,
+      "lng": -95.463081,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Houston Asiatown Tours": {
+      "street": "5300 N Braeswood Blvd Ste 4-207",
+      "lat": 29.677795,
+      "lng": -95.478723,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Fresca": {
+      "street": "6603 Kirby Dr",
+      "lat": 29.707603,
+      "lng": -95.418042,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Marco's Pizza": {
+      "street": "9540 S Main St",
+      "lat": 29.681201,
+      "lng": -95.425529,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "FireHouse Pizza": {
+      "street": "4534 Beechnut St",
+      "lat": 29.689552,
+      "lng": -95.452562,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Papa Johns Pizza": {
+      "street": "8200 S Main St Ste 200",
+      "lat": 29.6928,
+      "lng": -95.416337,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Little Caesars Pizza": {
+      "street": "3331 Telephone Rd Ste B",
+      "lat": 29.712009,
+      "lng": -95.315116,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Kamhos Inc": {
+      "street": "3615 Willowbend Blvd #406",
+      "lat": 29.663154,
+      "lng": -95.435801,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Poke Inn": {
+      "street": "4848 Beechnut St",
+      "lat": 29.689602,
+      "lng": -95.462462,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos El Zeba's (Food Truck)": {
+      "street": "10400 S Post Oak Rd",
+      "lat": 29.66849,
+      "lng": -95.463011,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Luzmakitchen": {
+      "street": "11205 S Main St",
+      "lat": 29.664174,
+      "lng": -95.437531,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Korean Garden Buffet": {
+      "street": "9637 Hillcroft St",
+      "lat": 29.676364,
+      "lng": -95.493137,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "GORDITAS Y TACOS LA BALA - S POST OAK": {
+      "street": "11107 S Post Oak Rd",
+      "lat": 29.65784,
+      "lng": -95.463269,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Chicken Factory": {
+      "street": "12355 S Main St",
+      "lat": 29.646163,
+      "lng": -95.460296,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Corporate Caterers": {
+      "street": "11205 S Main St #110",
+      "lat": 29.66413,
+      "lng": -95.437608,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Rey Taqueria y Pupuseria (Food Truck)": {
+      "street": "11221 S Post Oak Rd",
+      "lat": 29.65554,
+      "lng": -95.463441,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Firehouse Subs Meyerland": {
+      "street": "170 Meyerland Plz",
+      "lat": 29.68577,
+      "lng": -95.46388,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Ramos #1 (Food Truck)": {
+      "street": "10721 S Post Oak Rd",
+      "lat": 29.664618,
+      "lng": -95.463568,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Y Pupuseria Sanchez": {
+      "street": "11500 Chimney Rock Rd",
+      "lat": 29.6562,
+      "lng": -95.479261,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Costeñito (Food Truck)": {
+      "street": "10902 S Post Oak Rd",
+      "lat": 29.660778,
+      "lng": -95.464311,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Quality Taqueria": {
+      "street": "11997 S Main St",
+      "lat": 29.652924,
+      "lng": -95.446053,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taco El Milagro": {
+      "street": "12575 Hiram Clarke Rd",
+      "lat": 29.647761,
+      "lng": -95.446223,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taco Express Japanese Restaurant": {
+      "street": "12349 S Main St",
+      "lat": 29.646286,
+      "lng": -95.459782,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Quality Food": {
+      "street": "4702 Beechnut St",
+      "lat": 29.6896,
+      "lng": -95.459931,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Afghan Village": {
+      "street": "6413 Hillcroft St",
+      "lat": 29.713229,
+      "lng": -95.49435,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pupusa Restaurant": {
+      "street": "7909 Hillcroft St Ste A",
+      "lat": 29.692476,
+      "lng": -95.492488,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bob's Lounge & Grill": {
+      "street": "6401 Hillcroft Ave",
+      "lat": 29.713515,
+      "lng": -95.494676,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tiny's No. 5": {
+      "street": "3636 Rice Boulevard",
+      "lat": 29.717215,
+      "lng": -95.433478,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Rancherito Taqueria": {
+      "street": "6818 Chetwood Dr",
+      "lat": 29.704767,
+      "lng": -95.478685,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "David's Restaurant": {
+      "street": "7826 Hillcroft St",
+      "lat": 29.693769,
+      "lng": -95.493409,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Pollo Con Tajadas": {
+      "street": "5920 Bellaire Blvd K",
+      "lat": 29.705828,
+      "lng": -95.486007,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Kebab Shop": {
+      "street": "4024 Bellaire Blvd",
+      "lat": 29.706767,
+      "lng": -95.442139,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Maximo": {
+      "street": "6119 Edloe St",
+      "lat": 29.716123,
+      "lng": -95.43359,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria El Rincon De Jalisco": {
+      "street": "6001 Bissonnet St # B",
+      "lat": 29.697739,
+      "lng": -95.486816,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Osteria di Mercato": {
+      "street": "3642 University Blvd #101",
+      "lat": 29.715131,
+      "lng": -95.433537,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Los Lazo’s Pupuseria Y Restaurante": {
+      "street": "6124 Gulfton St",
+      "lat": 29.716749,
+      "lng": -95.489722,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The '401": {
+      "street": "6700 Ferris St #150",
+      "lat": 29.707131,
+      "lng": -95.47288,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Parrilla Colombiana": {
+      "street": "6053 Bissonnet St",
+      "lat": 29.69686,
+      "lng": -95.487814,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Birria de Chivo Trudis": {
+      "street": "6909 Hillcroft St",
+      "lat": 29.704305,
+      "lng": -95.492667,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tortilleria La Real": {
+      "street": "6711 Rampart St",
+      "lat": 29.706694,
+      "lng": -95.488412,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Arandas No. 25": {
+      "street": "5560 Gulfton St",
+      "lat": 29.716929,
+      "lng": -95.477167,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pollo Campero": {
+      "street": "5616 Bellaire Blvd",
+      "lat": 29.705902,
+      "lng": -95.479645,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Harar Ethiopian Restaurant": {
+      "street": "5506 Bellaire Blvd Ste c",
+      "lat": 29.705936,
+      "lng": -95.476839,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taquería El Sol de Mexico": {
+      "street": "6035 Bissonnet St",
+      "lat": 29.697258,
+      "lng": -95.487722,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hunan's Bistro & Sushi": {
+      "street": "3835 Bellaire Blvd",
+      "lat": 29.705374,
+      "lng": -95.437983,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos El Jaibo": {
+      "street": "5821 Bellaire Blvd",
+      "lat": 29.705055,
+      "lng": -95.484073,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Horn of Africa": {
+      "street": "5930 Renwick Dr Ste B",
+      "lat": 29.717349,
+      "lng": -95.48633,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Sultana Panaderia y Pupuseria": {
+      "street": "6039 Bissonnet St",
+      "lat": 29.69717,
+      "lng": -95.487808,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taquería El Sol De Mexico": {
+      "street": "6475 Hillcroft St",
+      "lat": 29.712049,
+      "lng": -95.493408,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tortilleria La Real #1": {
+      "street": "6275 Bissonnet St",
+      "lat": 29.694804,
+      "lng": -95.492165,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Mexico": {
+      "street": "6219 Bellaire Blvd",
+      "lat": 29.705007,
+      "lng": -95.490575,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "EL COMBO SEAFOOD": {
+      "street": "5727 A3",
+      "lat": 29.718566,
+      "lng": -95.488645,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Coma Pronto Comida Salvadorena": {
+      "street": "7909 Hillcroft Ave",
+      "lat": 29.692073,
+      "lng": -95.492594,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tortilleria San Luis": {
+      "street": "6106 Bissonnet St",
+      "lat": 29.69708,
+      "lng": -95.489324,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hibachi Grill": {
+      "street": "6225 Bellaire Blvd #100",
+      "lat": 29.704787,
+      "lng": -95.491596,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bahel Ethiopian Mart and Dining": {
+      "street": "6509 Chimney Rock Rd",
+      "lat": 29.709715,
+      "lng": -95.475938,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Chatt 'N Paan": {
+      "street": "6121 Hillcroft St M2",
+      "lat": 29.714549,
+      "lng": -95.494855,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Ostioneria La Reyna": {
+      "street": "6249 Bissonnet St",
+      "lat": 29.694826,
+      "lng": -95.491665,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Alif Cafe": {
+      "street": "4005 N Braeswood Blvd",
+      "lat": 29.691408,
+      "lng": -95.440389,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria El Jalisco": {
+      "street": "6615 Chimney Rock Rd",
+      "lat": 29.708629,
+      "lng": -95.475969,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Variedades El Salvador": {
+      "street": "5801 Bissonnet St",
+      "lat": 29.69986,
+      "lng": -95.482642,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hunan King": {
+      "street": "5714 Chimney Rock Rd",
+      "lat": 29.719562,
+      "lng": -95.477022,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "C.t. Buffet Inc.": {
+      "street": "5800 Bellaire Blvd #118",
+      "lat": 29.706583,
+      "lng": -95.4841,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Costa Lounge VIP": {
+      "street": "6221 Bellaire Blvd Ste A",
+      "lat": 29.705147,
+      "lng": -95.491262,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Velvet Lounge": {
+      "street": "6909 Ashcroft Dr",
+      "lat": 29.704371,
+      "lng": -95.490685,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "G-Spot Lounge": {
+      "street": "7320 Ashcroft Dr Suite 104",
+      "lat": 29.699866,
+      "lng": -95.491169,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Houston Eyes Wide Shut Alternative Lifestyle Lounge": {
+      "street": "7320 Ashcroft Dr Ste 105",
+      "lat": 29.699839,
+      "lng": -95.491177,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Abusadoras sports bar": {
+      "street": "7225 Hillcroft St",
+      "lat": 29.700993,
+      "lng": -95.492624,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Little Woodrow's Bellaire": {
+      "street": "4235 Bellaire Blvd",
+      "lat": 29.705629,
+      "lng": -95.446984,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Caribe": {
+      "street": "6916 Rampart St",
+      "lat": 29.703978,
+      "lng": -95.48898,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "PA Club": {
+      "street": "6469 Hillcroft St",
+      "lat": 29.712735,
+      "lng": -95.493432,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Htownpreparadasmix": {
+      "street": "7118 Atwell St",
+      "lat": 29.702258,
+      "lng": -95.482707,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Discoteca La Favorita": {
+      "street": "6909 Hillcroft St",
+      "lat": 29.704265,
+      "lng": -95.492252,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cafe Randevu": {
+      "street": "5608 Gulfton St Ste b",
+      "lat": 29.717629,
+      "lng": -95.478252,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Leven Bakery & Cafe": {
+      "street": "4191 Bellaire Blvd Ste 125",
+      "lat": 29.705026,
+      "lng": -95.445105,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Java Pura Coffee Roasters and Specialty Coffee Catering": {
+      "street": "5250 Gulfton St Ste 4-g",
+      "lat": 29.716767,
+      "lng": -95.471262,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bellaire Coffee Shop": {
+      "street": "5422 Bissonnet St",
+      "lat": 29.704367,
+      "lng": -95.475361,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Super chai n paan": {
+      "street": "6403 Hillcroft St",
+      "lat": 29.713466,
+      "lng": -95.49461,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cedar St. Cafe": {
+      "street": "5211 Cedar St",
+      "lat": 29.706698,
+      "lng": -95.47132,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Fusion en IRE": {
+      "street": "6223 Bellaire Blvd",
+      "lat": 29.704568,
+      "lng": -95.491478,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Bagel Shop Bakery": {
+      "street": "5422 Bellaire Blvd",
+      "lat": 29.706341,
+      "lng": -95.4759,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cafe Canaan": {
+      "street": "5803 Bellaire Blvd",
+      "lat": 29.705343,
+      "lng": -95.483328,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Frullino Home Bakery & Coffee": {
+      "street": "6300 W Loop S Ste 130",
+      "lat": 29.71273,
+      "lng": -95.461368,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Jeff's Bagel Run": {
+      "street": "3849 A Bellaire Blvd",
+      "lat": 29.705363,
+      "lng": -95.438679,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Fresh Choice Cafe": {
+      "street": "6330 W Loop S",
+      "lat": 29.711767,
+      "lng": -95.461051,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Toasted Yolk Cafe": {
+      "street": "5103 Bellaire Blvd Ste.160",
+      "lat": 29.705027,
+      "lng": -95.468624,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tiny's Milk & Cookies - West U": {
+      "street": "3636 Rice Boulevard",
+      "lat": 29.717252,
+      "lng": -95.433679,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gelato Rossa": {
+      "street": "4564 Bissonnet St",
+      "lat": 29.714709,
+      "lng": -95.454774,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Traila": {
+      "street": "6800 Rampart St",
+      "lat": 29.706382,
+      "lng": -95.488996,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Lecaroz Bakery": {
+      "street": "5990 Renwick Dr",
+      "lat": 29.717062,
+      "lng": -95.485358,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Panaderia Mana": {
+      "street": "6095 Glenmont Dr",
+      "lat": 29.719697,
+      "lng": -95.488439,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Droubi’s": {
+      "street": "7333 Hillcroft St",
+      "lat": 29.698435,
+      "lng": -95.492406,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pie Factory": {
+      "street": "5611 Bellaire Blvd Ste 128",
+      "lat": 29.705038,
+      "lng": -95.479357,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Moeller's": {
+      "street": "4201 Bellaire Blvd",
+      "lat": 29.705626,
+      "lng": -95.445452,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Champion Pizza": {
+      "street": "6101 Glenmont Dr c",
+      "lat": 29.719669,
+      "lng": -95.489456,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tastee Pizza & Wings": {
+      "street": "6455 Hillcroft St",
+      "lat": 29.712858,
+      "lng": -95.493914,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gold Tooth Tony’s": {
+      "street": "5225 Bellaire Blvd Ste B",
+      "lat": 29.705085,
+      "lng": -95.471302,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "M3 Pizza": {
+      "street": "4009 Bellaire Blvd",
+      "lat": 29.705064,
+      "lng": -95.441743,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Luigi's Pizzeria - Bellaire": {
+      "street": "4505 Bissonnet St",
+      "lat": 29.715482,
+      "lng": -95.451787,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Laras Pizzeria": {
+      "street": "5800 Bellaire Blvd Ste 6",
+      "lat": 29.705862,
+      "lng": -95.484258,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Jason's Deli - Express Deli": {
+      "street": "4001 Bellaire Blvd c",
+      "lat": 29.705412,
+      "lng": -95.44061,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Samurai": {
+      "street": "5317 Bissonnet St",
+      "lat": 29.704282,
+      "lng": -95.473523,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "COCO Deli-Mex": {
+      "street": "5909 W Loop S #170",
+      "lat": 29.717624,
+      "lng": -95.459366,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Baleadas & Taqueria Express": {
+      "street": "6112 Bellaire Blvd",
+      "lat": 29.706398,
+      "lng": -95.488995,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Momma's Tamales": {
+      "street": "5214 Cedar St",
+      "lat": 29.707274,
+      "lng": -95.470991,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Charlie's BBQ": {
+      "street": "4803 Bissonnet St",
+      "lat": 29.709564,
+      "lng": -95.462913,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hickory Pit": {
+      "street": "6601 S Rice Ave",
+      "lat": 29.707504,
+      "lng": -95.467754,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Brisket Bar-B-Q Catering": {
+      "street": "5422 Bellaire Blvd",
+      "lat": 29.70629,
+      "lng": -95.475897,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Dave’s Crunch House": {
+      "street": "5711 Bissonnet St",
+      "lat": 29.700497,
+      "lng": -95.481095,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "CASA Bar & Grill": {
+      "street": "5711 Bissonnet St",
+      "lat": 29.700376,
+      "lng": -95.481148,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Living Water Seafood": {
+      "street": "5737 Glenmont Dr",
+      "lat": 29.719545,
+      "lng": -95.482192,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Chinese Seafood Plus": {
+      "street": "6701 Chimney Rock Rd Ste A",
+      "lat": 29.707298,
+      "lng": -95.476028,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Super modelo seafood": {
+      "street": "6401 Hillcroft St",
+      "lat": 29.713504,
+      "lng": -95.494696,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "King Star": {
+      "street": "6223 Bellaire Blvd",
+      "lat": 29.70463,
+      "lng": -95.49145,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Southwest Seafood, Inc.": {
+      "street": "5411 Glenmont Dr",
+      "lat": 29.719887,
+      "lng": -95.476013,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hunan Garden": {
+      "street": "5714 Chimney Rock Rd",
+      "lat": 29.719569,
+      "lng": -95.477146,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Menciu's Chopstix": {
+      "street": "6755 Hillcroft St",
+      "lat": 29.70615,
+      "lng": -95.492483,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bee Bite Dumpling": {
+      "street": "5712 Bellaire Blvd",
+      "lat": 29.706122,
+      "lng": -95.4818,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Silver Palace": {
+      "street": "4005 Bellaire Blvd",
+      "lat": 29.705396,
+      "lng": -95.441173,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Chinese Restaurant": {
+      "street": "6225 Bellaire Blvd",
+      "lat": 29.704568,
+      "lng": -95.491673,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Buffet Chinois": {
+      "street": "5800 Renwick Dr",
+      "lat": 29.706644,
+      "lng": -95.484053,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Authentic Chinese Food": {
+      "street": "5712 Bellaire Blvd",
+      "lat": 29.706262,
+      "lng": -95.481227,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Thai Cottage Bellaire": {
+      "street": "5206 Bissonnet St",
+      "lat": 29.70659,
+      "lng": -95.470982,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Viet Nom Noms": {
+      "street": "5221 Bellaire Blvd",
+      "lat": 29.705106,
+      "lng": -95.471102,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pho Ben Bellaire": {
+      "street": "5422 Bellaire Blvd Unit C",
+      "lat": 29.706185,
+      "lng": -95.475782,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Lemongrass Cafe": {
+      "street": "5107 Bellaire Blvd Suite#120",
+      "lat": 29.705138,
+      "lng": -95.469151,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mama Mia Fusion - West University": {
+      "street": "4007 Bellaire Blvd Ste f",
+      "lat": 29.704962,
+      "lng": -95.441586,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Made in Medellin Bellaire": {
+      "street": "5901 Bellaire Blvd Ste 106",
+      "lat": 29.704901,
+      "lng": -95.485433,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bistro Mistral - Bellaire": {
+      "street": "5313 Bellaire Blvd Ste A",
+      "lat": 29.705272,
+      "lng": -95.473672,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Coco Crepes & Coffee": {
+      "street": "6700 S Rice Ave",
+      "lat": 29.706825,
+      "lng": -95.468168,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Pupusodromo": {
+      "street": "5902 Renwick Dr",
+      "lat": 29.718095,
+      "lng": -95.485313,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Pupusaton": {
+      "street": "6655 Ashcroft Dr",
+      "lat": 29.707822,
+      "lng": -95.490695,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Comida Hondureña 5 Estrellas (Food Truck)": {
+      "street": "6221 Bellaire Blvd Ste B",
+      "lat": 29.705147,
+      "lng": -95.491262,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pupuseria Y Taqueria La Estrella": {
+      "street": "6112 Gulfton St",
+      "lat": 29.716774,
+      "lng": -95.489092,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Paulie's Poboys": {
+      "street": "3823 Bellaire Blvd",
+      "lat": 29.705438,
+      "lng": -95.437819,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Firehouse Subs West U": {
+      "street": "3924 Bellaire Blvd",
+      "lat": 29.706406,
+      "lng": -95.44047,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Church's Texas Chicken": {
+      "street": "5600 Mykawa Rd",
+      "lat": 29.693502,
+      "lng": -95.328161,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Preferida Meat Market": {
+      "street": "5727 Rampart St A6",
+      "lat": 29.718607,
+      "lng": -95.48848,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Matamoros Meat Co Inc": {
+      "street": "6515 Chimney Rock Rd",
+      "lat": 29.709626,
+      "lng": -95.475859,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Torito": {
+      "street": "6909 Ashcroft Dr Ste 312",
+      "lat": 29.704286,
+      "lng": -95.490295,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bar en houston chaman bar and grill": {
+      "street": "7818 Hillcroft St #77081",
+      "lat": 29.693973,
+      "lng": -95.493389,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Zara Bar & Hookah Lounge": {
+      "street": "5914 Gulfton St",
+      "lat": 29.716814,
+      "lng": -95.485953,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Paul's Wine Pix": {
+      "street": "5424 Bissonnet St",
+      "lat": 29.704322,
+      "lng": -95.4754,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Marble Slab Creamery & Great American Cookies": {
+      "street": "5200 Bissonnet St",
+      "lat": 29.706687,
+      "lng": -95.470508,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cosmic Ice Cream Co.": {
+      "street": "12 Bellaire Triangle Arc",
+      "lat": 29.704724,
+      "lng": -95.475043,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Paletera": {
+      "street": "5720 Bellaire Blvd A",
+      "lat": 29.70588,
+      "lng": -95.482026,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Corina's Bakery & More": {
+      "street": "7908 Hillcroft St",
+      "lat": 29.693151,
+      "lng": -95.493358,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Fifth Street Gourmet Popsicle and Treats": {
+      "street": "5226 Cedar St",
+      "lat": 29.707271,
+      "lng": -95.471344,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Estrella's Bakery": {
+      "street": "5710 Bellaire Blvd",
+      "lat": 29.706006,
+      "lng": -95.481814,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Sabrosita": {
+      "street": "6112 Gulfton St",
+      "lat": 29.716956,
+      "lng": -95.489308,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gelato Constantino @ Mercato and Company": {
+      "street": "3642 University Blvd Ste 100",
+      "lat": 29.715119,
+      "lng": -95.433577,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Maria's All Natural Yogurt": {
+      "street": "5716 Bellaire Blvd F",
+      "lat": 29.706324,
+      "lng": -95.481078,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Las Ranas Refresqueria": {
+      "street": "6665 Hillcroft Ave",
+      "lat": 29.70812,
+      "lng": -95.492707,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Menchie's Frozen Yogurt": {
+      "street": "5122 Bissonnet St",
+      "lat": 29.706812,
+      "lng": -95.469914,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Panaderia Tierra Caliente #3": {
+      "street": "5800 Bellaire Blvd #1-128",
+      "lat": 29.706512,
+      "lng": -95.483562,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Refreskeria Coco": {
+      "street": "6114 Bissonnet St",
+      "lat": 29.696904,
+      "lng": -95.489643,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Mapache (Food Truck)": {
+      "street": "6245 Clarewood Dr #6217",
+      "lat": 29.708821,
+      "lng": -95.49162,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Super Pupusa": {
+      "street": "6240 Bissonnet St Ste J",
+      "lat": 29.695721,
+      "lng": -95.492081,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Panadería Disco Latino #2": {
+      "street": "7309 Hillcroft Ave",
+      "lat": 29.698971,
+      "lng": -95.49244,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pupuseria & taqueria El Shaddai": {
+      "street": "6095 Glenmont Dr",
+      "lat": 29.719624,
+      "lng": -95.488344,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tortilleria Y Taqueria San Luis": {
+      "street": "6026 Gulfton St",
+      "lat": 29.716679,
+      "lng": -95.488079,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pollos y tacos El Mapache (Food Truck)": {
+      "street": "5900 Dashwood Dr",
+      "lat": 29.707671,
+      "lng": -95.485012,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bonito Michoacán": {
+      "street": "5800 Bellaire Blvd #104",
+      "lat": 29.706889,
+      "lng": -95.484206,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Rosales": {
+      "street": "6150 Bissonnet St",
+      "lat": 29.696554,
+      "lng": -95.490059,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Las 3 Cachorras (Food Truck)": {
+      "street": "6115 Clarewood Dr",
+      "lat": 29.708844,
+      "lng": -95.489931,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria and Snacks Akechi": {
+      "street": "6223 Bellaire Blvd",
+      "lat": 29.704672,
+      "lng": -95.491158,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos y pollos león Guanajuato": {
+      "street": "6006 Bellaire Blvd",
+      "lat": 29.705863,
+      "lng": -95.487758,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Mapache #2": {
+      "street": "6740 Hillcroft St",
+      "lat": 29.706591,
+      "lng": -95.493571,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria El Huache": {
+      "street": "5700 5780 Alder Dr",
+      "lat": 29.719847,
+      "lng": -95.480887,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria leones": {
+      "street": "5720 Clarewood Dr",
+      "lat": 29.709435,
+      "lng": -95.482225,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sam Tacos (Food Truck)": {
+      "street": "5901 Bellaire Blvd",
+      "lat": 29.704918,
+      "lng": -95.485441,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Salsa Brava Taqueria": {
+      "street": "6229 Bellaire Blvd",
+      "lat": 29.705073,
+      "lng": -95.492152,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos La Joya (Food Truck)": {
+      "street": "6060 Bellaire Blvd",
+      "lat": 29.706003,
+      "lng": -95.488309,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Costeñita (Food Truck)": {
+      "street": "6193 Elm St",
+      "lat": 29.7125,
+      "lng": -95.490669,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacompadre (Food Truck)": {
+      "street": "5902 Gulfton St",
+      "lat": 29.716642,
+      "lng": -95.485053,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "A&A Cuisine": {
+      "street": "215 5th St",
+      "lat": 29.707299,
+      "lng": -95.470541,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria La Chona": {
+      "street": "5739 Bellaire Blvd",
+      "lat": 29.705153,
+      "lng": -95.481877,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Bueno Taqueria": {
+      "street": "6706 Hillcroft St",
+      "lat": 29.707121,
+      "lng": -95.49332,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Spirit Rancho": {
+      "street": "7201 Hillcroft St",
+      "lat": 29.701652,
+      "lng": -95.492571,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Houston Catering Concepts": {
+      "street": "5422 Bellaire Blvd",
+      "lat": 29.706598,
+      "lng": -95.476001,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Chacho's": {
+      "street": "2700 S Loop W",
+      "lat": 29.678409,
+      "lng": -95.421979,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gus's World Famous Fried Chicken": {
+      "street": "8110 Kirby Dr",
+      "lat": 29.690594,
+      "lng": -95.413652,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "7Spice": {
+      "street": "5950 Gulf Fwy",
+      "lat": 29.713276,
+      "lng": -95.313963,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mama's Oven": {
+      "street": "9295 S Main St",
+      "lat": 29.684008,
+      "lng": -95.421897,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Ultimate Kitchen": {
+      "street": "8001 S Main St #101",
+      "lat": 29.693389,
+      "lng": -95.414481,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Clutch City Cluckers South Main": {
+      "street": "9598 S Main St",
+      "lat": 29.68019,
+      "lng": -95.426036,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "M&M Grill": {
+      "street": "6921 Almeda Rd",
+      "lat": 29.701542,
+      "lng": -95.385687,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "JAPANESE RAMEN GACHI": {
+      "street": "2268 W Holcombe Blvd",
+      "lat": 29.706951,
+      "lng": -95.412159,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "BAD CHX - Medical Center, TX": {
+      "street": "7500 Almeda Rd",
+      "lat": 29.691552,
+      "lng": -95.390071,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sleepy's Po-Boys": {
+      "street": "9591 S Main St",
+      "lat": 29.679738,
+      "lng": -95.42493,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Ar-Haan": {
+      "street": "2231 W Holcombe Blvd",
+      "lat": 29.705928,
+      "lng": -95.410818,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Prima Pasta Italian Restaurant": {
+      "street": "6811 Kirby Dr",
+      "lat": 29.705468,
+      "lng": -95.417887,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Golden Krust": {
+      "street": "8236 Kirby Dr Ste 190",
+      "lat": 29.688694,
+      "lng": -95.413155,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hu's Cooking": {
+      "street": "2502 W Holcombe Blvd",
+      "lat": 29.706436,
+      "lng": -95.416952,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Smashburger": {
+      "street": "7811 S Main St",
+      "lat": 29.694585,
+      "lng": -95.413491,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Common Bond Bistro & Bakery": {
+      "street": "2278 W Holcombe Blvd",
+      "lat": 29.707229,
+      "lng": -95.412287,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Morningside Thai Restaurant": {
+      "street": "2473 S Braeswood Blvd Ste A Suite A",
+      "lat": 29.696031,
+      "lng": -95.416097,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taquerias Arandas": {
+      "street": "5931 Gulf Fwy",
+      "lat": 29.715118,
+      "lng": -95.313919,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tamashi Ramen Sushi- Holcombe Rice Village": {
+      "street": "2518 W Holcombe Blvd",
+      "lat": 29.70641,
+      "lng": -95.417229,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Slim Chickens": {
+      "street": "9599 S Main St",
+      "lat": 29.679909,
+      "lng": -95.425351,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gyro King": {
+      "street": "2424 Old Spanish Trl",
+      "lat": 29.698322,
+      "lng": -95.38758,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Timmy Chan Original": {
+      "street": "2596 S Loop W",
+      "lat": 29.67857,
+      "lng": -95.417678,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gyro Hut": {
+      "street": "2807 Old Spanish Trl",
+      "lat": 29.699505,
+      "lng": -95.385767,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Vasso Grill": {
+      "street": "7900 Fannin St #1100",
+      "lat": 29.691584,
+      "lng": -95.403199,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "French Corner": {
+      "street": "7000 Fannin St",
+      "lat": 29.703211,
+      "lng": -95.403154,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Antonio's Mexican Grille": {
+      "street": "3147 W Holcombe Blvd",
+      "lat": 29.704837,
+      "lng": -95.426841,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos los brothers": {
+      "street": "9365 S Main St",
+      "lat": 29.682642,
+      "lng": -95.423263,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Two Guys Pizzeria": {
+      "street": "2250 W Holcombe Blvd",
+      "lat": 29.706503,
+      "lng": -95.411524,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "RG Grill": {
+      "street": "7501 Fannin St #120",
+      "lat": 29.692749,
+      "lng": -95.400515,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Abu Omar Halal": {
+      "street": "7500 Almeda Rd",
+      "lat": 29.691404,
+      "lng": -95.389937,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Zalat Pizza": {
+      "street": "2303 W Holcombe Blvd Ste B",
+      "lat": 29.705845,
+      "lng": -95.413059,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Godo's": {
+      "street": "7235 Fannin St",
+      "lat": 29.697812,
+      "lng": -95.400506,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Naturalist Bar & Lounge": {
+      "street": "6750 Main St",
+      "lat": 29.707549,
+      "lng": -95.404468,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Prime 44 Bar and grill": {
+      "street": "3298 S Loop W",
+      "lat": 29.678989,
+      "lng": -95.428603,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bar Esperanto": {
+      "street": "8080 Main St",
+      "lat": 29.693735,
+      "lng": -95.415926,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Daiquiri Explosion": {
+      "street": "9223 S Main St",
+      "lat": 29.684514,
+      "lng": -95.420903,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cattleman's Club": {
+      "street": "8686 Kirby Dr",
+      "lat": 29.678766,
+      "lng": -95.412993,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "4TY711 Bar & Lounge": {
+      "street": "7017 Almeda Rd Suite 4085",
+      "lat": 29.696049,
+      "lng": -95.387461,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Garden Grille & Bar": {
+      "street": "6840 Almeda Rd",
+      "lat": 29.704586,
+      "lng": -95.385272,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Texan Blaze Tailgators": {
+      "street": "8831-8835 Kirby Dr",
+      "lat": 29.681659,
+      "lng": -95.411011,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Torc'n Tailgaters": {
+      "street": "8400 Fannin St",
+      "lat": 29.688031,
+      "lng": -95.404823,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sweettooth": {
+      "street": "8130 Kirby Dr",
+      "lat": 29.690503,
+      "lng": -95.414976,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Le Donut": {
+      "street": "2803 Old Spanish Trl",
+      "lat": 29.699542,
+      "lng": -95.386129,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Baker's Son - Houston, TX": {
+      "street": "8025 Main St Ste a",
+      "lat": 29.69297,
+      "lng": -95.414641,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Café at The Aquarium": {
+      "street": "1515 Holcombe Blvd",
+      "lat": 29.706971,
+      "lng": -95.397093,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bertner Cafe": {
+      "street": "6720 Bertner Ave",
+      "lat": 29.707418,
+      "lng": -95.400492,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cafe Anderson": {
+      "street": "1515 Holcombe Blvd",
+      "lat": 29.707189,
+      "lng": -95.397322,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "South Loop Cafe": {
+      "street": "2636 S Loop W Ste 115",
+      "lat": 29.679181,
+      "lng": -95.419748,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mary O's Café": {
+      "street": "1977 Butler Blvd",
+      "lat": 29.701079,
+      "lng": -95.392749,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cafe at the Park": {
+      "street": "1515 Holcombe Blvd",
+      "lat": 29.707846,
+      "lng": -95.397313,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cool Beans Cafe and Bakery": {
+      "street": "1155 Pressler St",
+      "lat": 29.704509,
+      "lng": -95.401106,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Breeze Cafe": {
+      "street": "7400 Fannin St",
+      "lat": 29.694424,
+      "lng": -95.401032,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Waterfall Cafe": {
+      "street": "0440960000027",
+      "lat": 29.704746,
+      "lng": -95.399873,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Patriot Cafe": {
+      "street": "2002 Holcombe Blvd",
+      "lat": 29.700103,
+      "lng": -95.388965,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Village Bakery": {
+      "street": "2563 Amherst St",
+      "lat": 29.700788,
+      "lng": -95.419616,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hermos": {
+      "street": "1515 Holcombe Blvd",
+      "lat": 29.707053,
+      "lng": -95.397123,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "cafe": {
+      "street": "2438 Sheridan St",
+      "lat": 29.707339,
+      "lng": -95.416458,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sunshine's Vegetarian Deli and Health Food Store": {
+      "street": "3102 Old Spanish Trl",
+      "lat": 29.699773,
+      "lng": -95.380598,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "พ": {
+      "street": "1515 Holcombe Blvd",
+      "lat": 29.707053,
+      "lng": -95.397123,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The French Corner Catering": {
+      "street": "1104 Old Spanish Trl",
+      "lat": 29.692075,
+      "lng": -95.413898,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Villa Roma Pizza": {
+      "street": "2132 Holly Hall St",
+      "lat": 29.684843,
+      "lng": -95.398558,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sarpino's Pizzeria Braeswood": {
+      "street": "2473 S Braeswood Blvd Ste B",
+      "lat": 29.696,
+      "lng": -95.4161,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Ayla Mediterranean Kitchen": {
+      "street": "6750 Main St",
+      "lat": 29.707501,
+      "lng": -95.404521,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pepperoni's Pizza - Med Center": {
+      "street": "8502 Main St Ste D",
+      "lat": 29.69184,
+      "lng": -95.41712,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos y Tortas El Pastorsito D.F. (Food Truck)": {
+      "street": "8000 N Stadium Dr",
+      "lat": 29.693356,
+      "lng": -95.408436,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Juicy Joint - Main St": {
+      "street": "3033 S Loop W",
+      "lat": 29.676657,
+      "lng": -95.426009,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Loaded Burger": {
+      "street": "6921 Almeda Rd",
+      "lat": 29.701542,
+      "lng": -95.385687,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bismillah Express": {
+      "street": "1740 Old Spanish Trl",
+      "lat": 29.695238,
+      "lng": -95.401136,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Urban Bird Hot Chicken": {
+      "street": "8505 S Main St #150",
+      "lat": 29.691026,
+      "lng": -95.415779,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "NXT Burger": {
+      "street": "2802 Old Spanish Trl",
+      "lat": 29.698627,
+      "lng": -95.386004,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Apicius Open Kitchen": {
+      "street": "77030",
+      "lat": 29.705508,
+      "lng": -95.395915,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Kr8zy Kajun": {
+      "street": "2626 S Loop W Ste 101",
+      "lat": 29.678525,
+      "lng": -95.421166,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "LOUISIANA Famous Fried Chicken & Seafood": {
+      "street": "8610 Almeda Rd Ste b",
+      "lat": 29.679329,
+      "lng": -95.394277,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pei Wei Asian Kitchen": {
+      "street": "8200 S Main St Ste 500",
+      "lat": 29.692865,
+      "lng": -95.416309,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "88 DUMPLING HOUSE": {
+      "street": "8017 Main St Ste 400",
+      "lat": 29.692848,
+      "lng": -95.414225,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pho 5Plus": {
+      "street": "8236 Kirby Dr Ste 160",
+      "lat": 29.688866,
+      "lng": -95.413166,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tuk Tuk": {
+      "street": "2126 Holly Hall St",
+      "lat": 29.684833,
+      "lng": -95.398884,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Desi Adda": {
+      "street": "2114 Holly Hall St",
+      "lat": 29.684807,
+      "lng": -95.399242,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bezawada Babai": {
+      "street": "1335 La Concha Ln",
+      "lat": 29.691457,
+      "lng": -95.409782,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Seoul Korean Restaurant": {
+      "street": "9510 S Main St",
+      "lat": 29.681625,
+      "lng": -95.425039,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hair Fashion Salon": {
+      "street": "8057 Kirby Dr",
+      "lat": 29.691674,
+      "lng": -95.412196,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bee Fit Foods": {
+      "street": "9555 S Main St",
+      "lat": 29.68057,
+      "lng": -95.423844,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Gorditas y Tacos La Bala": {
+      "street": "8057 Kirby Dr A",
+      "lat": 29.691949,
+      "lng": -95.412332,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "A J's Snack Shop": {
+      "street": "2600 S Loop W #110",
+      "lat": 29.678565,
+      "lng": -95.418495,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Alonti Catering Kitchen": {
+      "street": "7225 Fannin St Ste 203",
+      "lat": 29.698065,
+      "lng": -95.400481,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Liquid Smoke": {
+      "street": "2130 Holly Hall St",
+      "lat": 29.684774,
+      "lng": -95.398659,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Wingz Shack - Main St": {
+      "street": "9598 S Main St",
+      "lat": 29.680361,
+      "lng": -95.426025,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Atomic Wings": {
+      "street": "8505 S Main St #300",
+      "lat": 29.691023,
+      "lng": -95.41597,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Irie Sizzler": {
+      "street": "2122 Holly Hall St",
+      "lat": 29.684807,
+      "lng": -95.399242,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Plum Skybar and Lounge": {
+      "street": "7118 Bertner Ave",
+      "lat": 29.699622,
+      "lng": -95.399466,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tiff's Treats Cookie Delivery": {
+      "street": "1333 Old Spanish Trl",
+      "lat": 29.69354,
+      "lng": -95.411614,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Great American Cookies": {
+      "street": "3175 W Holcombe Blvd",
+      "lat": 29.705535,
+      "lng": -95.426747,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Gyro Guys": {
+      "street": "1333 Old Spanish Trl Ste E",
+      "lat": 29.693488,
+      "lng": -95.411657,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taquería los Chavalitos ,food truck": {
+      "street": "3033 S Loop W",
+      "lat": 29.676657,
+      "lng": -95.426009,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos los brothers#2": {
+      "street": "7901 Main St",
+      "lat": 29.693859,
+      "lng": -95.414348,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Salsa Brava Taqueria #2": {
+      "street": "3033 S Loop W Ste A",
+      "lat": 29.676657,
+      "lng": -95.426009,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Jorge - Medical Center": {
+      "street": "9200 S Main St",
+      "lat": 29.685061,
+      "lng": -95.422634,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Irma’s Deli": {
+      "street": "8550 Almeda Rd",
+      "lat": 29.681377,
+      "lng": -95.393423,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tokithai77": {
+      "street": "2126 Holly Hall St",
+      "lat": 29.684833,
+      "lng": -95.398884,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "B4 and After Gourmet Food Shop": {
+      "street": "2626 Holly Hall St",
+      "lat": 29.684334,
+      "lng": -95.388393,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "OJ'S Seafood and Soulfood": {
+      "street": "7018 Scott St",
+      "lat": 29.689276,
+      "lng": -95.363839,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cassy's Kitchen": {
+      "street": "4530 Griggs Rd Unit D",
+      "lat": 29.701119,
+      "lng": -95.347383,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The French Fry House": {
+      "street": "5090 Griggs Rd",
+      "lat": 29.697287,
+      "lng": -95.339686,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mooka Grill": {
+      "street": "5836 Martin Luther King Blvd",
+      "lat": 29.696232,
+      "lng": -95.337927,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Creole Kitchen and Daiquiris": {
+      "street": "3250 Old Spanish Trl",
+      "lat": 29.700541,
+      "lng": -95.376514,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "SNOGRILL": {
+      "street": "5909 Scott St",
+      "lat": 29.704192,
+      "lng": -95.358178,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "HOT CHKN": {
+      "street": "7200 Cullen Blvd",
+      "lat": 29.68401,
+      "lng": -95.356149,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Best Soul Food In Town": {
+      "street": "6903 Cullen Blvd",
+      "lat": 29.687941,
+      "lng": -95.353908,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Spivey’s": {
+      "street": "4913 Griggs Rd",
+      "lat": 29.699831,
+      "lng": -95.341191,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Caribbean Smoke Truck (Food Truck)": {
+      "street": "3690 Goodhope St",
+      "lat": 29.682729,
+      "lng": -95.370271,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Captain Mc's": {
+      "street": "5055 Griggs Rd",
+      "lat": 29.698824,
+      "lng": -95.3387,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bellfort Seafood": {
+      "street": "5851 Scott St",
+      "lat": 29.704856,
+      "lng": -95.358009,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "\"La Bendicion de Dios\" Tortilleria Y Pupusas": {
+      "street": "5810 Cullen Blvd",
+      "lat": 29.701427,
+      "lng": -95.349002,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Pop Bijoux's Creole Shack": {
+      "street": "6556 Peerless St Ste D",
+      "lat": 29.702233,
+      "lng": -95.370932,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Maxim Seafood": {
+      "street": "6510 Weston St",
+      "lat": 29.691814,
+      "lng": -95.346111,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bukka Island (Food Truck)": {
+      "street": "4300 Old Spanish Trl",
+      "lat": 29.703342,
+      "lng": -95.348889,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Krawfish Krazee & More": {
+      "street": "6556 Peerless St",
+      "lat": 29.702233,
+      "lng": -95.370932,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "American wings & more": {
+      "street": "6104 Scott St suit 100",
+      "lat": 29.701213,
+      "lng": -95.359974,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "American Deli": {
+      "street": "6120 Scott St E",
+      "lat": 29.700005,
+      "lng": -95.360181,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "JJ Fish & Chicken": {
+      "street": "3602 Old Spanish Trl Ste C",
+      "lat": 29.70161,
+      "lng": -95.364575,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Villa Arcos Tacos Express - OST": {
+      "street": "4300 Old Spanish Trl",
+      "lat": 29.703342,
+      "lng": -95.348889,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Original Timmy's": {
+      "street": "6418 Martin Luther King Blvd",
+      "lat": 29.684292,
+      "lng": -95.340766,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "EZ's Tacos y Mas (Food Truck)": {
+      "street": "3402 Old Spanish Trl",
+      "lat": 29.70124,
+      "lng": -95.369667,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Acadiana 713": {
+      "street": "6404 Tierwester St",
+      "lat": 29.701235,
+      "lng": -95.365097,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Burger Park": {
+      "street": "6704 Martin Luther King Blvd",
+      "lat": 29.680842,
+      "lng": -95.339261,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Villa Arcos Express": {
+      "street": "4300 Old Spanish Trl",
+      "lat": 29.703342,
+      "lng": -95.348889,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Luchador": {
+      "street": "7555 Scott St",
+      "lat": 29.681573,
+      "lng": -95.365761,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Golden Chick": {
+      "street": "2008 S Wayside Dr",
+      "lat": 29.717509,
+      "lng": -95.314759,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Mi Huachita (Food Truck)": {
+      "street": "3402 Old Spanish Trl",
+      "lat": 29.70124,
+      "lng": -95.369667,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Daiquiris To Go": {
+      "street": "3602 Old Spanish Trl",
+      "lat": 29.701616,
+      "lng": -95.36468,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Ike's BBQ (Food Truck)": {
+      "street": "3367 Old Spanish Trl",
+      "lat": 29.701925,
+      "lng": -95.370319,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "OST": {
+      "street": "3820 Old Spanish Trl",
+      "lat": 29.70185,
+      "lng": -95.359852,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "KAIZOO's BBQ, WINGS and FISH": {
+      "street": "3266 Old Spanish Trl",
+      "lat": 29.701021,
+      "lng": -95.363641,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Golden Crust": {
+      "street": "3602 Old Spanish Trl B",
+      "lat": 29.701615,
+      "lng": -95.36453,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sho Notchos": {
+      "street": "3520 Old Spanish Trl",
+      "lat": 29.701635,
+      "lng": -95.367576,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "JusWingIt": {
+      "street": "5102 Martin Luther King Blvd",
+      "lat": 29.705112,
+      "lng": -95.334781,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "B-Rich BBQ & Catering": {
+      "street": "4300 Old Spanish Trl",
+      "lat": 29.703342,
+      "lng": -95.348889,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Pit Stop Food Truck": {
+      "street": "4300 Old Spanish Trl",
+      "lat": 29.703342,
+      "lng": -95.348889,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria el Jinete (Food Truck)": {
+      "street": "4343 S Loop E",
+      "lat": 29.681473,
+      "lng": -95.357054,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Menu — Krab Kingz": {
+      "street": "3602 Old Spanish Trl Gulfgate",
+      "lat": 29.70161,
+      "lng": -95.364575,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mac, Me & I": {
+      "street": "7121 Cullen Blvd",
+      "lat": 29.68566,
+      "lng": -95.354499,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Taco Shack (Food Truck)": {
+      "street": "5914 Cullen Blvd Ste C",
+      "lat": 29.699868,
+      "lng": -95.349669,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Kay's Snack Shack": {
+      "street": "3352 Old Spanish Trl",
+      "lat": 29.701191,
+      "lng": -95.372159,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "On The Rocks Bar And Lounge": {
+      "street": "3934 Old Spanish Trl a",
+      "lat": 29.702183,
+      "lng": -95.356272,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Original Speak Easy": {
+      "street": "5826 Conley St",
+      "lat": 29.702335,
+      "lng": -95.353837,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Retreat": {
+      "street": "6556 Peerless St Ste a",
+      "lat": 29.702049,
+      "lng": -95.371014,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "CLM HOOKAH LOUNGE & BAR": {
+      "street": "5909 Scott St Ste i",
+      "lat": 29.704205,
+      "lng": -95.358208,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Club Foolery": {
+      "street": "4226 Yellowstone Blvd",
+      "lat": 29.691847,
+      "lng": -95.356382,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "CNC SPORTS BAR & GRILL": {
+      "street": "6324 Martin Luther King Blvd",
+      "lat": 29.687884,
+      "lng": -95.341163,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Magnolia": {
+      "street": "5056 Griggs Rd",
+      "lat": 29.698232,
+      "lng": -95.340668,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Liv'n Room": {
+      "street": "6613 Bowling Green St #1",
+      "lat": 29.702325,
+      "lng": -95.373147,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Fifty/50 Club": {
+      "street": "4546 Griggs Rd",
+      "lat": 29.700912,
+      "lng": -95.346751,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Lo Down Sports Lounge": {
+      "street": "5828 Martin Luther King Blvd",
+      "lat": 29.696482,
+      "lng": -95.337764,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Studio": {
+      "street": "7511 S Loop E",
+      "lat": 29.686172,
+      "lng": -95.378131,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "V Lounge": {
+      "street": "3338 Dixie Dr",
+      "lat": 29.704478,
+      "lng": -95.371496,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Nawlins Dshop": {
+      "street": "5828 Martin Luther King Blvd",
+      "lat": 29.696506,
+      "lng": -95.337756,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Club Reminesce": {
+      "street": "6656 Peerless St",
+      "lat": 29.701937,
+      "lng": -95.371059,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Three Keys Coffee | Roastery HQ & \"The Interlude\" Room": {
+      "street": "6306 Foster St",
+      "lat": 29.696118,
+      "lng": -95.352814,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Herban Elixirs Htx": {
+      "street": "4112 Old Spanish Trl Ste 22",
+      "lat": 29.702287,
+      "lng": -95.354063,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bud's House of Meat": {
+      "street": "6730 Cullen Blvd",
+      "lat": 29.689899,
+      "lng": -95.35381,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria gris": {
+      "street": "6524 Del Rio St",
+      "lat": 29.702271,
+      "lng": -95.369761,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Blue Check BBQ": {
+      "street": "3338 Natchez St",
+      "lat": 29.702348,
+      "lng": -95.372222,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "SixTen Desserts": {
+      "street": "6362 Martin Luther King Blvd Suite A",
+      "lat": 29.68674,
+      "lng": -95.342044,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tejas Meat Distributor": {
+      "street": "6320 Dumble St",
+      "lat": 29.693841,
+      "lng": -95.346863,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Chopped and Served Food Truck Park": {
+      "street": "5229 Chennault Rd",
+      "lat": 29.682726,
+      "lng": -95.340113,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Cajun Stop": {
+      "street": "902 Telephone Rd",
+      "lat": 29.733536,
+      "lng": -95.329143,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mimo": {
+      "street": "736 1/2 Telephone Rd",
+      "lat": 29.734106,
+      "lng": -95.330957,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "HTXFoodPlug": {
+      "street": "723 Telephone Rd",
+      "lat": 29.734552,
+      "lng": -95.329886,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Maga's": {
+      "street": "1123 Dumble St",
+      "lat": 29.736958,
+      "lng": -95.328342,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Ostionería Michoacán #11": {
+      "street": "5819 Gulf Fwy",
+      "lat": 29.716419,
+      "lng": -95.31572,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mr Sabor": {
+      "street": "1000 Telephone Rd",
+      "lat": 29.733102,
+      "lng": -95.328734,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Dichos Taquería": {
+      "street": "614 S Wayside Dr Ste 101",
+      "lat": 29.733112,
+      "lng": -95.308863,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "BROTHERS EGG HOUSE": {
+      "street": "6204 Long Dr",
+      "lat": 29.692115,
+      "lng": -95.319012,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taquería Monterrey | Chiquito Restaurant": {
+      "street": "1713 Telephone Rd",
+      "lat": 29.72498,
+      "lng": -95.32367,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Antojitos Hondurenos Mariela (Food Truck)": {
+      "street": "3131 Telephone Rd",
+      "lat": 29.713844,
+      "lng": -95.317144,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Monchy's": {
+      "street": "719 Telephone Rd",
+      "lat": 29.734738,
+      "lng": -95.330235,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos El Sabroso": {
+      "street": "2616 Telephone Rd",
+      "lat": 29.717328,
+      "lng": -95.320441,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Bohemeo's": {
+      "street": "708 Telephone Rd",
+      "lat": 29.734563,
+      "lng": -95.331446,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Elena": {
+      "street": "2312 S Wayside Dr #2264",
+      "lat": 29.716423,
+      "lng": -95.315029,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria El Rey Del Tacorriendo (Food Truck)": {
+      "street": "3100 Telephone Rd",
+      "lat": 29.713906,
+      "lng": -95.317838,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "The Big Melt": {
+      "street": "2008 S Wayside Dr",
+      "lat": 29.717912,
+      "lng": -95.315438,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria El Cilantro": {
+      "street": "6070-6098 S Wayside Dr",
+      "lat": 29.71231,
+      "lng": -95.316157,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tha KoopHTX": {
+      "street": "5259 Griggs Rd",
+      "lat": 29.697488,
+      "lng": -95.334135,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Sazon Guzman": {
+      "street": "6141 S Loop E",
+      "lat": 29.695301,
+      "lng": -95.319938,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tortillería La Real #7": {
+      "street": "910 S Wayside Dr #500",
+      "lat": 29.729726,
+      "lng": -95.310817,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Jezebel's Table": {
+      "street": "5259 Griggs Rd",
+      "lat": 29.697488,
+      "lng": -95.334135,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria El Aragan (Food Truck)": {
+      "street": "700 S Wayside Dr",
+      "lat": 29.731989,
+      "lng": -95.308658,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "CHONA'S TAQUERIA": {
+      "street": "6003 Gulf Fwy",
+      "lat": 29.714086,
+      "lng": -95.312395,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "888 Chinese Restaurant": {
+      "street": "2410 S Wayside Dr",
+      "lat": 29.71431,
+      "lng": -95.316251,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Asadero Albe (Food Truck)": {
+      "street": "5702 Gulf Fwy",
+      "lat": 29.717304,
+      "lng": -95.319921,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "TAQUERIA LA GUERA Y EL RUSSO": {
+      "street": "3801 Telephone Rd",
+      "lat": 29.70754,
+      "lng": -95.31087,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "REFRESQUERIA DELICIAS DEL BARRIO": {
+      "street": "711 Telephone Rd",
+      "lat": 29.734973,
+      "lng": -95.330618,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Takonero (Food Truck)": {
+      "street": "2525 S Wayside Dr",
+      "lat": 29.71233,
+      "lng": -95.316144,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "¡Que Pollaso!": {
+      "street": "3927 Telephone Rd",
+      "lat": 29.706865,
+      "lng": -95.309349,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Por Mís Cazuelas Taqueria y Pizzeria": {
+      "street": "807 Telephone Rd",
+      "lat": 29.73415,
+      "lng": -95.32932,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taco taco": {
+      "street": "5702 Gulf Fwy",
+      "lat": 29.717365,
+      "lng": -95.319929,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Antojitos Salvadorenos Restaurante": {
+      "street": "1011 Telephone Rd",
+      "lat": 29.73303,
+      "lng": -95.327936,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Katrachitas (Food Truck)": {
+      "street": "6003 Gulf Fwy",
+      "lat": 29.713901,
+      "lng": -95.312492,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Triple L Eatery": {
+      "street": "3235 Real St A",
+      "lat": 29.700248,
+      "lng": -95.313282,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Hotdogs mexicanos 11:11": {
+      "street": "2490 S Wayside Dr",
+      "lat": 29.713686,
+      "lng": -95.31646,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mi Pueblito Refresquería": {
+      "street": "4008 Telephone Rd a1",
+      "lat": 29.705556,
+      "lng": -95.308333,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taquería los cebollines": {
+      "street": "2505 Beatty St",
+      "lat": 29.709561,
+      "lng": -95.310542,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mario's Tortas Lopez": {
+      "street": "2008 S Wayside Dr",
+      "lat": 29.717912,
+      "lng": -95.315438,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Taqueria Latin-mex": {
+      "street": "6141 S Loop E",
+      "lat": 29.695291,
+      "lng": -95.319975,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Coral Sword": {
+      "street": "1318 Telephone Rd",
+      "lat": 29.730731,
+      "lng": -95.327477,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sabinas Bar": {
+      "street": "2206 Telephone Rd",
+      "lat": 29.721756,
+      "lng": -95.322678,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Micheladas El Guero": {
+      "street": "2490 S Wayside Dr",
+      "lat": 29.713697,
+      "lng": -95.316479,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Refresqueria El Caribeno": {
+      "street": "2525 S Wayside Dr Ste j",
+      "lat": 29.711879,
+      "lng": -95.316327,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Peculiar Perk Coffee": {
+      "street": "5997 Beekman Rd",
+      "lat": 29.694737,
+      "lng": -95.33231,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Greenway Coffee Company Roastery": {
+      "street": "1302 Telephone Rd",
+      "lat": 29.731066,
+      "lng": -95.327801,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "IDILIK Coffee": {
+      "street": "5638 Lawndale St",
+      "lat": 29.725861,
+      "lng": -95.316081,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mary Lee Donuts": {
+      "street": "6150 Gulf Fwy",
+      "lat": 29.712011,
+      "lng": -95.31205,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Bolillo": {
+      "street": "2421 S Wayside Dr",
+      "lat": 29.713183,
+      "lng": -95.315487,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Imperial Bakery": {
+      "street": "732 Telephone Rd",
+      "lat": 29.734531,
+      "lng": -95.330827,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Mr. Donut": {
+      "street": "5420 Lawndale St",
+      "lat": 29.727209,
+      "lng": -95.320791,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Matamoros Meat Market": {
+      "street": "4953 Polk St",
+      "lat": 29.736315,
+      "lng": -95.326726,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El Kiosko - Wayside": {
+      "street": "900 S Wayside Dr",
+      "lat": 29.729383,
+      "lng": -95.310464,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Sauce Co. Shoppette": {
+      "street": "4300 S Wayside Dr Ste 102",
+      "lat": 29.698296,
+      "lng": -95.32117,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Andys Golden Reception Hall": {
+      "street": "3601 Telephone Rd",
+      "lat": 29.708295,
+      "lng": -95.312416,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "El cua cua taqueria": {
+      "street": "6015 Long Dr",
+      "lat": 29.694148,
+      "lng": -95.322879,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Quality Texas Meat": {
+      "street": "6141 Griggs Rd",
+      "lat": 29.703333,
+      "lng": -95.316519,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Trip Six HTX": {
+      "street": "6230 Rupley Cir BLDG #D",
+      "lat": 29.690781,
+      "lng": -95.315461,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Walmart Bakery": {
+      "street": "2391 S Wayside Dr",
+      "lat": 29.716069,
+      "lng": -95.313028,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "La Unica Bakery": {
+      "street": "3341 Telephone Rd",
+      "lat": 29.712068,
+      "lng": -95.312516,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos Y Tortas Tampico #2": {
+      "street": "6353 S Loop E",
+      "lat": 29.697744,
+      "lng": -95.311284,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-06"
+    },
+    "Tacos El argan": {
+      "street": "700 S Wayside Dr",
+      "lat": 29.732033,
+      "lng": -95.308561,
+      "geocodedBy": "Google Places",
       "notInDirectory": true,
       "checked": "2026-12-06"
     }
