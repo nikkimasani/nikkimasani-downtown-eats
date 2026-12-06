@@ -943,3 +943,6 @@ body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .crow .cmain b{overflow-wrap:anywhere}
 
 .linkbtn{border:0;background:none;color:#e8590c;font:inherit;font-weight:700;text-decoration:underline;padding:0;cursor:pointer}
+
+.tag.hall{background:color-mix(in srgb,#7048e8 16%,transparent);color:#7048e8;font-weight:700}
+[data-theme=dark] .tag.hall,.dark .tag.hall{color:#b197fc}
