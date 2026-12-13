@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T13:29:16.031Z",
+ "at": "2026-12-13T17:24:37.642Z",
  "notes": [],
  "salesTaxFields": [
   "tp_number",
@@ -42,44 +42,58 @@
   "oobF": "out_of_business_date",
   "naicsF": "naics"
  },
- "st_77002": 871,
+ "st_77002": 872,
  "st_77003": 225,
- "st_77004": 411,
- "st_77005": 216,
+ "st_77004": 410,
+ "st_77005": 214,
  "st_77006": 499,
- "st_77007": 586,
- "st_77008": 415,
- "st_77009": 308,
+ "st_77007": 580,
+ "st_77008": 411,
+ "st_77009": 307,
  "st_77010": 58,
  "st_77011": 130,
  "st_77012": 91,
- "st_77019": 223,
+ "st_77019": 222,
  "st_77020": 159,
- "st_77021": 146,
+ "st_77021": 147,
  "st_77023": 168,
  "st_77025": 179,
  "st_77026": 84,
- "st_77027": 251,
+ "st_77027": 250,
  "st_77030": 186,
  "st_77046": 35,
- "st_77054": 239,
- "st_77056": 461,
- "st_77057": 581,
- "st_77081": 282,
- "st_77087": 228,
+ "st_77054": 240,
+ "st_77056": 458,
+ "st_77057": 579,
+ "st_77081": 284,
+ "st_77087": 227,
  "st_77096": 174,
- "st_77098": 293,
- "st_77401": 118,
- "salesTaxAddresses": 4081,
- "liquorRows": 69402,
- "liquorLatestMonth": "2026-11-30T00:00:00.000",
- "places": 1589,
+ "st_77098": 290,
+ "st_77401": 119,
+ "salesTaxAddresses": 4075,
+ "liquorRows": 69709,
+ "liquorLatestMonth": "2026-12-31T00:00:00.000",
+ "places": 2483,
  "closedSalesTax": [
   {
-   "name": "Glitter Karaoke",
-   "addr": "2621 Milam St",
-   "outOfBusiness": "2025-11-19",
-   "outlet": "GLITTER KARAOKE HOUSTON",
+   "name": "The Spot 3rd Ward",
+   "addr": "4709 Emancipation Ave",
+   "outOfBusiness": "2026-07-31",
+   "outlet": "THE SPOT LOUNGE & BAR",
+   "liquorStopped": true
+  },
+  {
+   "name": "Ministry",
+   "addr": "709 Franklin St",
+   "outOfBusiness": "2024-04-30",
+   "outlet": "MINISTRY",
+   "liquorStopped": false
+  },
+  {
+   "name": "Brewingz",
+   "addr": "6006 Gulf Fwy",
+   "outOfBusiness": "2026-09-14",
+   "outlet": "BREWINGZ",
    "liquorStopped": true
   },
   {
@@ -97,14 +111,149 @@
    "liquorStopped": false
   },
   {
-   "name": "Memorial Trail Ice House",
-   "addr": "6202 Washington Ave",
-   "outOfBusiness": "2024-10-16",
-   "outlet": "MEMORIAL TRAIL ICE HOUSE",
-   "liquorStopped": true
+   "name": "Rollin Phatties",
+   "addr": "5353 W Alabama St",
+   "outOfBusiness": "2025-10-01",
+   "outlet": "ROLLIN PHATTIES",
+   "liquorStopped": false
+  },
+  {
+   "name": "FireHouse Pizza",
+   "addr": "4534 Beechnut St",
+   "outOfBusiness": "2025-12-31",
+   "outlet": "FIREHOUSE PIZZA",
+   "liquorStopped": false
+  },
+  {
+   "name": "Cafe Canaan",
+   "addr": "5803 Bellaire Blvd",
+   "outOfBusiness": "2023-12-31",
+   "outlet": "CAFE CANAAN",
+   "liquorStopped": false
+  },
+  {
+   "name": "Chinese Seafood Plus",
+   "addr": "6701 Chimney Rock Rd Ste A",
+   "outOfBusiness": "2024-09-30",
+   "outlet": "CHINESE SEAFOOD PLUS",
+   "liquorStopped": false
+  },
+  {
+   "name": "Taqueria Las 3 Cachorras (Food Truck)",
+   "addr": "6115 Clarewood Dr",
+   "outOfBusiness": "2023-12-31",
+   "outlet": "TAQUERIA LAS 3 CACHORRAS",
+   "liquorStopped": false
+  },
+  {
+   "name": "Sleepy's Po-Boys",
+   "addr": "9591 S Main St",
+   "outOfBusiness": "2024-07-31",
+   "outlet": "SLEEPY'S PO-BOYS",
+   "liquorStopped": false
+  },
+  {
+   "name": "Pepperoni's Pizza - Med Center",
+   "addr": "8502 Main St Ste D",
+   "outOfBusiness": "2025-12-31",
+   "outlet": "PEPPERONI'S",
+   "liquorStopped": false
+  },
+  {
+   "name": "Loaded Burger",
+   "addr": "6921 Almeda Rd",
+   "outOfBusiness": "2026-02-28",
+   "outlet": "LOADED BURGER",
+   "liquorStopped": false
+  },
+  {
+   "name": "Tiff's Treats Cookie Delivery",
+   "addr": "1333 Old Spanish Trl",
+   "outOfBusiness": "2025-09-30",
+   "outlet": "TREATS BY UNBOUND",
+   "liquorStopped": false
+  },
+  {
+   "name": "Irma’s Deli",
+   "addr": "8550 Almeda Rd",
+   "outOfBusiness": "2024-04-01",
+   "outlet": "IRMA'S DELI",
+   "liquorStopped": false
+  },
+  {
+   "name": "OJ'S Seafood and Soulfood",
+   "addr": "7018 Scott St",
+   "outOfBusiness": "2026-03-31",
+   "outlet": "OJ'S SEAFOOD AND SOULFOOD",
+   "liquorStopped": false
+  },
+  {
+   "name": "Menu — Krab Kingz",
+   "addr": "3602 Old Spanish Trl Gulfgate",
+   "outOfBusiness": "2023-04-11",
+   "outlet": "KRAB KINGZ",
+   "liquorStopped": false
+  },
+  {
+   "name": "The Liv'n Room",
+   "addr": "6613 Bowling Green St #1",
+   "outOfBusiness": "2025-09-30",
+   "outlet": "THE LIV'N ROOM",
+   "liquorStopped": false
+  },
+  {
+   "name": "Nawlins Dshop",
+   "addr": "5828 Martin Luther King Blvd",
+   "outOfBusiness": "2024-02-21",
+   "outlet": "NAWLINS D SHOP",
+   "liquorStopped": false
+  },
+  {
+   "name": "CHONA'S TAQUERIA",
+   "addr": "6003 Gulf Fwy",
+   "outOfBusiness": "2024-12-25",
+   "outlet": "TAQUERIA CHONA",
+   "liquorStopped": false
+  },
+  {
+   "name": "Andys Golden Reception Hall",
+   "addr": "3601 Telephone Rd",
+   "outOfBusiness": "2023-12-31",
+   "outlet": "ANDY'S GOLDEN NUGGET BALL ROOM",
+   "liquorStopped": false
   }
  ],
  "liquorStopped": [
+  {
+   "name": "Ojos Locos Sports Cantina - Memorial",
+   "addr": "10516 Katy Fwy",
+   "lastFiling": "2025-03-31",
+   "permit": "OJOS LOCOS SPORTS CANTINA"
+  },
+  {
+   "name": "Ciro's",
+   "addr": "9755 Katy Fwy",
+   "lastFiling": "2026-09-30",
+   "permit": "CIRO'S ITALIAN GRILL"
+  },
+  {
+   "name": "Dolce & Cannoli 303 Memorial City Way",
+   "addr": "303 Memorial City Way Ste 571",
+   "lastFiling": "2026-06-30",
+   "permit": "ROUXPOUR"
+  },
+  {
+   "name": "Twisted Grilled Cheese (Memorial City Mall)",
+   "addr": "303 Memorial City Mall Ste 395g",
+   "lastFiling": "2026-06-30",
+   "permit": "ROUXPOUR"
+  },
+  {
+   "name": "The Allegory Bar at The Moran Hotel",
+   "addr": "800 Sorella Ct",
+   "lastFiling": "2026-06-30",
+   "permit": "THE MORAN AT CITY CENTRE"
+  },
   {
    "name": "Saint Arnold",
    "addr": "2000 Lyons St, Houston, TX",
@@ -112,8 +261,8 @@
    "permit": "SAINT ARNOLD BREWING COMPANY"
   }
  ],
- "confirmedOpen": 1252,
- "unknown": 332,
+ "confirmedOpen": 1632,
+ "unknown": 824,
  "activeFields": [
   "taxpayer_number",
   "taxpayer_name",
@@ -137,33 +286,40 @@
  ],
  "act_77002": 528,
  "act_77003": 122,
- "act_77004": 181,
+ "act_77004": 182,
  "act_77005": 154,
  "act_77006": 302,
- "act_77007": 329,
- "act_77008": 263,
+ "act_77007": 328,
+ "act_77008": 260,
  "act_77009": 188,
- "act_77010": 47,
+ "act_77010": 46,
  "act_77011": 80,
  "act_77012": 48,
- "act_77019": 145,
- "act_77020": 81,
+ "act_77019": 144,
+ "act_77020": 80,
  "act_77021": 70,
- "act_77023": 95,
+ "act_77023": 94,
  "act_77025": 115,
- "act_77026": 48,
+ "act_77026": 46,
  "act_77027": 169,
- "act_77030": 119,
+ "act_77030": 120,
  "act_77046": 20,
- "act_77054": 143,
- "act_77056": 275,
+ "act_77054": 144,
+ "act_77056": 276,
  "act_77057": 328,
- "act_77081": 167,
- "act_77087": 127,
+ "act_77081": 169,
+ "act_77087": 128,
  "act_77096": 108,
  "act_77098": 194,
  "act_77401": 77,
  "newCandidates": [
+  {
+   "name": "FREE RANGE HCC, LLC",
+   "addr": "1718 JACKSON ST",
+   "zip": "77003",
+   "naics": "722511",
+   "first": "2027-03-01"
+  },
   {
    "name": "UN CAFFE HIFI",
    "addr": "2327 COMMERCE ST STE 110",
@@ -193,11 +349,11 @@
    "first": "2027-01-21"
   },
   {
-   "name": "VASSO GRILL",
-   "addr": "6400 FANNIN ST STE 218",
-   "zip": "77030",
-   "naics": "722513",
-   "first": "2027-01-20"
+   "name": "BLACK BOX SOULFOOD STOP LLC",
+   "addr": "2646 S LOOP W STE 170",
+   "zip": "77054",
+   "naics": "722511",
+   "first": "2027-01-11"
   },
   {
    "name": "THE DEUCE ON CANAL",
@@ -212,6 +368,13 @@
    "zip": "77002",
    "naics": "722511",
    "first": "2027-01-02"
+  },
+  {
+   "name": "PETROLEUM CLUB OF HOUSTON",
+   "addr": "1201 LOUISIANA ST # F35",
+   "zip": "77002",
+   "naics": "722511",
+   "first": "2027-01-01"
   },
   {
    "name": "CSS 14 LLC",
@@ -242,11 +405,32 @@
    "first": "2027-01-01"
   },
   {
+   "name": "PC UPTOWN HTX LLC",
+   "addr": "5085 WESTHEIMER RD STE K133",
+   "zip": "77056",
+   "naics": "722513",
+   "first": "2027-01-01"
+  },
+  {
+   "name": "HIGH TOWER CAFE - 5444",
+   "addr": "5444 WESTHEIMER RD STE 125",
+   "zip": "77056",
+   "naics": "722511",
+   "first": "2027-01-01"
+  },
+  {
    "name": "ELC WHISPERING WOODS ENTERPRISES LLC",
    "addr": "2055 WESTHEIMER RD STE 100",
    "zip": "77098",
    "naics": "722513",
    "first": "2026-12-25"
+  },
+  {
+   "name": "HABIBI DELI",
+   "addr": "6665 S BRAESWOOD BLVD",
+   "zip": "77096",
+   "naics": "722513",
+   "first": "2026-12-23"
   },
   {
    "name": "P.TERRY'S BURGER STAND",
@@ -256,18 +440,18 @@
    "first": "2026-12-15"
   },
   {
+   "name": "TAKUMI FOODS LLC",
+   "addr": "5310 S RICE AVE",
+   "zip": "77081",
+   "naics": "722513",
+   "first": "2026-12-14"
+  },
+  {
    "name": "NEYDA SERRANO",
    "addr": "2509 NAVIGATION BLVD",
    "zip": "77003",
    "naics": "722513",
    "first": "2026-12-11"
-  },
-  {
-   "name": "KHOI LLC",
-   "addr": "201 E 20TH ST",
-   "zip": "77008",
-   "naics": "722511",
-   "first": "2026-12-09"
   },
   {
    "name": "BELLAIRE NUTRITION",
@@ -291,6 +475,13 @@
    "first": "2026-12-01"
   },
   {
+   "name": "THE BIRRIA QRAVE",
+   "addr": "2850 FANNIN ST STE 500",
+   "zip": "77002",
+   "naics": "722513",
+   "first": "2026-12-01"
+  },
+  {
    "name": "ROSE NOIR",
    "addr": "3611 GULF FWY STE C",
    "zip": "77003",
@@ -302,13 +493,6 @@
    "addr": "4835 CALHOUN RD STE E",
    "zip": "77004",
    "naics": "722513",
-   "first": "2026-12-01"
-  },
-  {
-   "name": "SOCIAL JUNKIE",
-   "addr": "2412 WASHINGTON AVE",
-   "zip": "77007",
-   "naics": "722511",
    "first": "2026-12-01"
   },
   {
@@ -331,13 +515,6 @@
    "zip": "77056",
    "naics": "722515",
    "first": "2026-12-01"
-  },
-  {
-   "name": "KPOT KOREAN BBQ HOT POT SUSHI",
-   "addr": "8845 WEST LOOP S BLDG F",
-   "zip": "77096",
-   "naics": "722511",
-   "first": "2026-11-24"
   },
   {
    "name": "LEHOOKUPTX LLC",
@@ -375,6 +552,13 @@
    "first": "2026-11-01"
   },
   {
+   "name": "JEFF'S BAGEL RUN THE HEIGHTS",
+   "addr": "2702 YALE ST STE 101",
+   "zip": "77008",
+   "naics": "722515",
+   "first": "2026-11-01"
+  },
+  {
    "name": "TACO BELL 42008",
    "addr": "201 PATTON ST",
    "zip": "77009",
@@ -385,13 +569,6 @@
    "name": "DH ICE HOUSE",
    "addr": "7529 ABILENE ST",
    "zip": "77020",
-   "naics": "722410",
-   "first": "2026-11-01"
-  },
-  {
-   "name": "MAGNOLIA BAR & LOUNGE",
-   "addr": "5056 GRIGGS RD",
-   "zip": "77021",
    "naics": "722410",
    "first": "2026-11-01"
   },
@@ -417,13 +594,6 @@
    "first": "2026-11-01"
   },
   {
-   "name": "DUTCH BROS COFFEE TX5302",
-   "addr": "9937 S POST OAK RD",
-   "zip": "77096",
-   "naics": "722515",
-   "first": "2026-11-01"
-  },
-  {
    "name": "GRUBBOS",
    "addr": "2608 S SHEPHERD DR",
    "zip": "77098",
@@ -443,13 +613,6 @@
    "zip": "77002",
    "naics": "722513",
    "first": "2026-10-26"
-  },
-  {
-   "name": "CHARLEYS CHEESESTEAKS AND WINGS #2478",
-   "addr": "9540 MAIN ST STE 160",
-   "zip": "77025",
-   "naics": "722513",
-   "first": "2026-10-19"
   },
   {
    "name": "ROSE GARDEN",
@@ -494,13 +657,6 @@
    "first": "2026-10-01"
   },
   {
-   "name": "AMERICAN WINGS & MORE 2 LLC",
-   "addr": "6104 SCOTT ST STE 100",
-   "zip": "77021",
-   "naics": "722511",
-   "first": "2026-10-01"
-  },
-  {
    "name": "AUNTIE ANNE'S PRETZELS",
    "addr": "5135 W ALABAMA ST UNIT K-130A",
    "zip": "77056",
@@ -511,20 +667,6 @@
    "name": "HEAVEN RESTAURANT & LOUNGE",
    "addr": "5888 RICHMOND AVE",
    "zip": "77057",
-   "naics": "722511",
-   "first": "2026-10-01"
-  },
-  {
-   "name": "SAM TACOS",
-   "addr": "5901 BELLAIRE BLVD",
-   "zip": "77081",
-   "naics": "722513",
-   "first": "2026-10-01"
-  },
-  {
-   "name": "THE BURGER PALACE",
-   "addr": "5214 BELLAIRE BLVD",
-   "zip": "77401",
    "naics": "722511",
    "first": "2026-10-01"
   },
@@ -571,13 +713,6 @@
    "first": "2026-09-15"
   },
   {
-   "name": "ASADOS EL TORITO",
-   "addr": "6909 ASHCROFT DR STE 312",
-   "zip": "77081",
-   "naics": "722511",
-   "first": "2026-09-15"
-  },
-  {
    "name": "MATCHA NIOR",
    "addr": "3530 HARRISBURG BLVD UNIT 4408",
    "zip": "77003",
@@ -592,23 +727,9 @@
    "first": "2026-09-06"
   },
   {
-   "name": "HERBAN ELIXIRS HTX",
-   "addr": "4112 OLD SPANISH TRL STE 22",
-   "zip": "77021",
-   "naics": "722515",
-   "first": "2026-09-03"
-  },
-  {
    "name": "RADO MARKET & CAFE",
    "addr": "2310 ELGIN ST",
    "zip": "77004",
-   "naics": "722511",
-   "first": "2026-09-01"
-  },
-  {
-   "name": "HANDIES DOUZO",
-   "addr": "3908 BELLAIRE BLVD",
-   "zip": "77025",
    "naics": "722511",
    "first": "2026-09-01"
   },
@@ -630,13 +751,6 @@
    "name": "TEPPAY HOSPITALITY GROUP",
    "addr": "6516 WESTHEIMER RD STE A2",
    "zip": "77057",
-   "naics": "722511",
-   "first": "2026-09-01"
-  },
-  {
-   "name": "EL POLLO CON TAJADAS RESTAURANTE CORP",
-   "addr": "5920 BELLAIRE BLVD STE K",
-   "zip": "77081",
    "naics": "722511",
    "first": "2026-09-01"
   },
@@ -702,13 +816,6 @@
    "zip": "77007",
    "naics": "722515",
    "first": "2026-08-06"
-  },
-  {
-   "name": "SABA'S GRILL & WOK",
-   "addr": "5427 S BRAESWOOD BLVD",
-   "zip": "77096",
-   "naics": "722513",
-   "first": "2026-08-05"
   },
   {
    "name": "STARSHIP HOSPITALITY GROUP LLC",
@@ -785,13 +892,6 @@
    "addr": "11137 ALBURY DR",
    "zip": "77096",
    "naics": "722515",
-   "first": "2026-08-01"
-  },
-  {
-   "name": "SABA'S KOSHER RESTAURANT",
-   "addr": "5413 S BRAESWOOD BLVD",
-   "zip": "77096",
-   "naics": "722511",
    "first": "2026-08-01"
   },
   {
@@ -907,20 +1007,6 @@
    "first": "2026-07-01"
   },
   {
-   "name": "TACOS Y POLLOS LEON GUANAJUATO LLC",
-   "addr": "6006 BELLAIRE BLVD",
-   "zip": "77081",
-   "naics": "722511",
-   "first": "2026-07-01"
-  },
-  {
-   "name": "TAQUERIA EL SOL DE MEXICO",
-   "addr": "6475 HILLCROFT AVE STE C",
-   "zip": "77081",
-   "naics": "722511",
-   "first": "2026-07-01"
-  },
-  {
    "name": "CROSSROADS AT SAGE PLAZA",
    "addr": "5151 SAN FELIPE ST",
    "zip": "77056",
@@ -991,13 +1077,6 @@
    "first": "2026-06-13"
   },
   {
-   "name": "SEAFOOD MAN",
-   "addr": "6109 HIRSCH RD",
-   "zip": "77026",
-   "naics": "722511",
-   "first": "2026-06-12"
-  },
-  {
    "name": "HAPPY FOX HOSPITALITY LLC",
    "addr": "1609 WESTHEIMER RD",
    "zip": "77006",
@@ -1058,13 +1137,6 @@
    "addr": "2524 S VOSS RD",
    "zip": "77057",
    "naics": "722515",
-   "first": "2026-06-01"
-  },
-  {
-   "name": "JEFF'S BAGEL RUN",
-   "addr": "6401 WOODWAY DR STE 131",
-   "zip": "77057",
-   "naics": "722513",
    "first": "2026-06-01"
   },
   {
@@ -1145,13 +1217,6 @@
    "first": "2026-05-08"
   },
   {
-   "name": "PANERA BREAD",
-   "addr": "8845 WEST LOOP S",
-   "zip": "77096",
-   "naics": "722513",
-   "first": "2026-05-06"
-  },
-  {
    "name": "SUPER HEALTHY PACKZ PLUS",
    "addr": "2411 EMANCIPATION AVE",
    "zip": "77004",
@@ -1201,27 +1266,6 @@
    "first": "2026-05-01"
   },
   {
-   "name": "PARIS BAGUETTE",
-   "addr": "1835 N SHEPHERD DR STE B",
-   "zip": "77008",
-   "naics": "722513",
-   "first": "2026-05-01"
-  },
-  {
-   "name": "REFRESQUERIA DELICIAS DEL BARRIO",
-   "addr": "711 TELEPHONE RD",
-   "zip": "77023",
-   "naics": "722515",
-   "first": "2026-05-01"
-  },
-  {
-   "name": "THE ULTIMATE KITCHEN",
-   "addr": "8001 MAIN ST STE 101",
-   "zip": "77025",
-   "naics": "722511",
-   "first": "2026-05-01"
-  },
-  {
    "name": "CHICK-FIL-A AT ESSEX ADP",
    "addr": "3900 ESSEX LN",
    "zip": "77027",
@@ -1233,13 +1277,6 @@
    "addr": "1776 YORKTOWN ST",
    "zip": "77056",
    "naics": "722513",
-   "first": "2026-05-01"
-  },
-  {
-   "name": "LOS LAZOS PUPUSERIA Y RESTAURANTE",
-   "addr": "6124 GULFTON ST",
-   "zip": "77081",
-   "naics": "722511",
    "first": "2026-05-01"
   },
   {
@@ -1320,24 +1357,17 @@
    "first": "2026-04-01"
   },
   {
-   "name": "AIRLINE EXPRESS",
-   "addr": "1836 AIRLINE DR",
-   "zip": "77009",
+   "name": "FAJITA PETE'S",
+   "addr": "5710 MEMORIAL DR STE C",
+   "zip": "77007",
    "naics": "722513",
    "first": "2026-04-01"
   },
   {
-   "name": "SWEET TOOTH",
-   "addr": "8130 KIRBY DR",
-   "zip": "77054",
-   "naics": "722515",
-   "first": "2026-04-01"
-  },
-  {
-   "name": "BISMILLAH EXPRESS",
-   "addr": "1740 OLD SPANISH TRL",
-   "zip": "77054",
-   "naics": "722514",
+   "name": "AIRLINE EXPRESS",
+   "addr": "1836 AIRLINE DR",
+   "zip": "77009",
+   "naics": "722513",
    "first": "2026-04-01"
   },
   {
@@ -1383,32 +1413,11 @@
    "first": "2026-03-20"
   },
   {
-   "name": "GYRO HUT",
-   "addr": "6609 MAIN ST",
-   "zip": "77030",
-   "naics": "722511",
-   "first": "2026-03-18"
-  },
-  {
-   "name": "GYRO HUT",
-   "addr": "3821 FARNHAM ST",
-   "zip": "77098",
-   "naics": "722511",
-   "first": "2026-03-18"
-  },
-  {
    "name": "KAISEN SUSHI TEXAS LLC",
    "addr": "2616 BLODGETT ST # K38",
    "zip": "77004",
    "naics": "722513",
    "first": "2026-03-17"
-  },
-  {
-   "name": "KING STAR SEAFOOD BUFFET",
-   "addr": "6223 BELLAIRE BLVD STE A",
-   "zip": "77081",
-   "naics": "722511",
-   "first": "2026-03-16"
   },
   {
    "name": "GRANNY'S LEMONADE",
@@ -1443,13 +1452,6 @@
    "addr": "5832 FAIRDALE LN",
    "zip": "77057",
    "naics": "722513",
-   "first": "2026-03-01"
-  },
-  {
-   "name": "EL RANCHERITO TAQUERIA AND RESTAURANT INC",
-   "addr": "6818 CHETWOOD DR",
-   "zip": "77081",
-   "naics": "722511",
    "first": "2026-03-01"
   },
   {
@@ -1495,13 +1497,6 @@
    "first": "2026-02-17"
   },
   {
-   "name": "DESI ADDA CATERING LLC",
-   "addr": "2114 HOLLY HALL ST",
-   "zip": "77054",
-   "naics": "722511",
-   "first": "2026-02-09"
-  },
-  {
    "name": "FRENCHY'S CHICKEN",
    "addr": "5605 TELEPHONE RD",
    "zip": "77087",
@@ -1544,24 +1539,10 @@
    "first": "2026-02-01"
   },
   {
-   "name": "GOLDEN CHICK",
-   "addr": "2008 S WAYSIDE DR",
-   "zip": "77023",
-   "naics": "722513",
-   "first": "2026-02-01"
-  },
-  {
    "name": "BOBA HOUSE LLC",
    "addr": "5353 W ALABAMA ST STE 100",
    "zip": "77056",
    "naics": "722515",
-   "first": "2026-02-01"
-  },
-  {
-   "name": "BRASSICA SANDWICHES AND SALADS",
-   "addr": "1413 S VOSS RD STE A",
-   "zip": "77057",
-   "naics": "722511",
    "first": "2026-02-01"
   },
   {
@@ -1649,13 +1630,6 @@
    "first": "2026-01-05"
   },
   {
-   "name": "LARA'S PIZZERIA",
-   "addr": "5800 BELLAIRE BLVD STE 6",
-   "zip": "77081",
-   "naics": "722513",
-   "first": "2026-01-02"
-  },
-  {
    "name": "BARRIO SANTAFE LLC",
    "addr": "2303 SMITH ST",
    "zip": "77006",
@@ -1719,13 +1693,6 @@
    "first": "2026-01-01"
   },
   {
-   "name": "J & A LE JULICA DONUTS",
-   "addr": "2803 OLD SPANISH TRL",
-   "zip": "77054",
-   "naics": "722515",
-   "first": "2026-01-01"
-  },
-  {
    "name": "FRUTERIA TROPICAL Y MAS",
    "addr": "6116 SOUTHWEST FWY # 105-205",
    "zip": "77057",
@@ -1770,20 +1737,6 @@
   {
    "name": "LISAK LLC",
    "addr": "4534 BEECHNUT ST",
-   "zip": "77096",
-   "naics": "722511",
-   "first": "2026-01-01"
-  },
-  {
-   "name": "SHAKE SHACK TEXAS BEVERAGE COMPANY LLC",
-   "addr": "8815 WEST LOOP S",
-   "zip": "77096",
-   "naics": "722513",
-   "first": "2026-01-01"
-  },
-  {
-   "name": "OLD HICKORY INN",
-   "addr": "9601 HILLCROFT AVE",
    "zip": "77096",
    "naics": "722511",
    "first": "2026-01-01"
@@ -1849,13 +1802,6 @@
    "addr": "2328 W HOLCOMBE BLVD",
    "zip": "77030",
    "naics": "722511",
-   "first": "2025-12-15"
-  },
-  {
-   "name": "SHARETEA",
-   "addr": "713 MEYERLAND PLAZA MALL",
-   "zip": "77096",
-   "naics": "722515",
    "first": "2025-12-15"
   },
   {
@@ -2041,27 +1987,6 @@
    "first": "2025-11-01"
   },
   {
-   "name": "FASTRICK FOOD INC.",
-   "addr": "5712 BELLAIRE BLVD",
-   "zip": "77081",
-   "naics": "722511",
-   "first": "2025-11-01"
-  },
-  {
-   "name": "TAQUERIA EL JALISCO",
-   "addr": "6615 CHIMNEY ROCK RD",
-   "zip": "77081",
-   "naics": "722511",
-   "first": "2025-11-01"
-  },
-  {
-   "name": "JERSEY MIKES #65134",
-   "addr": "5107 BELLAIRE BLVD STE 115",
-   "zip": "77401",
-   "naics": "722513",
-   "first": "2025-11-01"
-  },
-  {
    "name": "DTVENDING",
    "addr": "5010 DINCANS ST",
    "zip": "77005",
@@ -2188,13 +2113,6 @@
    "first": "2025-09-18"
   },
   {
-   "name": "SNOGRILL",
-   "addr": "5909 SCOTT ST STE K",
-   "zip": "77021",
-   "naics": "722511",
-   "first": "2025-09-15"
-  },
-  {
    "name": "EINSTEIN BROS. BAGELS #5041",
    "addr": "5706 SAN FELIPE ST",
    "zip": "77057",
@@ -2244,13 +2162,6 @@
    "first": "2025-09-01"
   },
   {
-   "name": "MIA'S TABLE BELLAIRE",
-   "addr": "5413 BELLAIRE BLVD",
-   "zip": "77401",
-   "naics": "722513",
-   "first": "2025-09-01"
-  },
-  {
    "name": "ROOSTER 8 LLC",
    "addr": "5757 WESTHEIMER RD STE 105",
    "zip": "77057",
@@ -2289,13 +2200,6 @@
    "name": "OMG BURGER GALLERIA",
    "addr": "5333 WESTHEIMER RD STE 101",
    "zip": "77056",
-   "naics": "722511",
-   "first": "2025-08-10"
-  },
-  {
-   "name": "MEXICANO",
-   "addr": "9804 HILLCROFT AVE",
-   "zip": "77096",
    "naics": "722511",
    "first": "2025-08-10"
   },
@@ -2392,30 +2296,9 @@
   },
   {
    "name": "ZALAT HOUSTON LLC",
-   "addr": "2303 W HOLCOMBE BLVD STE B",
-   "zip": "77030",
-   "naics": "722511",
-   "first": "2025-07-01"
-  },
-  {
-   "name": "MAD DOGS GALLERIA",
-   "addr": "5353 W ALABAMA ST STE 100-7",
-   "zip": "77056",
-   "naics": "722513",
-   "first": "2025-07-01"
-  },
-  {
-   "name": "ZALAT HOUSTON LLC",
    "addr": "5750 WOODWAY DR STE 118",
    "zip": "77057",
    "naics": "722511",
-   "first": "2025-07-01"
-  },
-  {
-   "name": "CHAMAN BAR & GRILL .0, LLC",
-   "addr": "7818 HILLCROFT AVE",
-   "zip": "77081",
-   "naics": "722410",
    "first": "2025-07-01"
   },
   {
@@ -2471,13 +2354,6 @@
    "name": "OMO DADA LLC",
    "addr": "4640 SCOTT ST",
    "zip": "77004",
-   "naics": "722513",
-   "first": "2025-06-01"
-  },
-  {
-   "name": "CLUTCH CITY KITCHEN",
-   "addr": "2520 AIRLINE DR STE 100",
-   "zip": "77009",
    "naics": "722513",
    "first": "2025-06-01"
   },
@@ -2545,13 +2421,6 @@
    "first": "2025-05-01"
   },
   {
-   "name": "VILLA ARCOS TACOS EXPRESS - OST",
-   "addr": "4300 OLD SPANISH TRL",
-   "zip": "77021",
-   "naics": "722513",
-   "first": "2025-05-01"
-  },
-  {
    "name": "TACOS FOREVER LLC",
    "addr": "3507 PENWOOD WAY",
    "zip": "77023",
@@ -2601,24 +2470,10 @@
    "first": "2025-05-01"
   },
   {
-   "name": "QUEEN BEE'S TEA ROOM, LLC",
-   "addr": "201 W 15TH ST",
-   "zip": "77008",
-   "naics": "722511",
-   "first": "2025-04-30"
-  },
-  {
    "name": "FOREIGN GRILL LLC",
    "addr": "401 FRANKLIN ST",
    "zip": "77002",
    "naics": "722513",
-   "first": "2025-04-28"
-  },
-  {
-   "name": "TAQERIA ARANDAS NO.25",
-   "addr": "5560 GULFTON ST",
-   "zip": "77081",
-   "naics": "722511",
    "first": "2025-04-28"
   },
   {
@@ -2634,20 +2489,6 @@
    "zip": "77081",
    "naics": "722513",
    "first": "2025-04-22"
-  },
-  {
-   "name": "THIRD PLACE",
-   "addr": "420 E 20TH ST STE A",
-   "zip": "77008",
-   "naics": "722511",
-   "first": "2025-04-18"
-  },
-  {
-   "name": "MAFI VENTURES",
-   "addr": "5085 WESTHEIMER RD STE K122",
-   "zip": "77056",
-   "naics": "722513",
-   "first": "2025-04-15"
   }
  ]
 }
