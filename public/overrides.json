@@ -6336,7 +6336,9 @@
       "lng": -95.385778,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
       "checked": "2026-11-26",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
     },
     "Pappasito's Cantina|2515": {
       "street": "2515 S Loop W",
@@ -6864,7 +6866,9 @@
       "lng": -95.377276,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
       "checked": "2026-11-26",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
     },
     "Hungry's Cafe & Bistro|5750": {
       "street": "5750 Woodway Dr",
@@ -16586,7 +16590,9 @@
       "lng": -95.38972,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
       "checked": "2026-12-13",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
     },
     "The Cheesecake Factory Of Houston|5015": {
       "street": "5015 Westheimer",
@@ -17362,7 +17368,401 @@
       "lng": -95.407308,
       "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
       "checked": "2026-12-13",
-      "notInDirectory": true
+      "notInDirectory": true,
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "El Regio Mexican Grill|1000": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Taka Sushi|930": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Uncle Sharkii Poke Bar HTX|711": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Village Real Pit Barbeque|815": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Samurai Noodle|411": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Figo Sugo|409": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Lawless Spirits & Kitchen|909": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Lightnin's Good Times|1201": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Provecho|3030": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sneaks Coffee + Lounge|3030": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Pastry War|310": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-05)"
+    },
+    "Ivy House|2811": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Unicorn Disco|2416": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Lincoln Bar & Kitchen|5110": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "40 Love|3030": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Fiora's Bottle Shop|888": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Lustre Pearl|2016": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Cobos|2012": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Stephanie's Icehouse|5434": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Brian O'Neill's|5555": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Kelvin Arms|2424": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Kubo's Sushi|2414": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Upper Kirby Bistro|2736": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Kanomwan|736": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Peli Peli Galleria|5085": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "ZOA Moroccan Kitchen Bellaire|6700": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Stone's Throw|1417": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Fedora Lounge|2726": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Mr. Peeples Seafood + Steak|1911": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "MAM's House of Ice|1040": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Platypus Brewing|1902": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Lucky's Pub Heights|2520": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Down House|1801": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-05)"
+    },
+    "Black Page Brewing|210": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Herand's Kitchen|2601": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "East River9 & Riverhouse Houston|65": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Lumen Lounge|5020": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Ministry|709": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Blue Fish House|2241": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Wallstreet Almeda|5101": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Mezcal Houston Fine Mexican Cuisine|2600": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Five Central|2736": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sugar Factory Express|5015": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Ciel Restaurant & Lounge|4411": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sporting Club Houston|5102": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Los Chilaquiles Restaurante San Miguel Cuyutlan|702": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Kinokawa|3119": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sheger Ethiopian Restaurant|5506": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Kokee Kitchen|1801": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Wittness Cafe|1018": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Vue|413": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "New York Subs|4015": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sam's Cafe|920": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Monroe|2600": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Koya|2600": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "4Play Sports Bar|5110": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Zen Lounge|5316": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Tacos A Go Go Heights|2912": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Jimmie's Ice House|2803": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Brasa's Brazilian Steakhouse|705": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Luv 'Em Leches Galleria|5353": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Thrive Juices Galleria|5353": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Brisket Bar-B-Q Catering|5422": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Leaf Pub": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Z Pizza": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Go Fish|1709": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sushi King": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Big Casino Bar": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Nook Cafe": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "AHH, Coffee!": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Penny Whistle Pub|1625": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Glazed the Doughnut Cafe|1333": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Akashi Asian Sushi Cuisine & Wine Bar|8216": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Oakmont Houston|1916": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Studewood Cantine|1111": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "In D Kitchen|2301": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Mico's Hot Chicken|2400": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "KIKI|2409": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Helen in the Heights|1111": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "XX3|2736": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Fu Belly": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Napoli's Wine Cafe|4601": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Hella Bubble|2015": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Vinny's|1201": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Waffle Bus|1835": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Cookshack|4015": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Smoosh|718": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Space Cowboy": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Sushigami": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Meo Bar|1848": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Emma Jane": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Mondo's Subs": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Eleven Eleven|2402": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Spanish Village|4720": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "La Villa|4315": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The Kid|1815": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "Rare|4105": {
+      "status": "closed",
+      "closedNote": "Google lists as permanently closed (2026-12-13)"
+    },
+    "The District7 Restaurant|610": {
+      "status": "duplicate",
+      "dupeNote": "same place as DistrictMarket at this address"
     }
   }
 }
