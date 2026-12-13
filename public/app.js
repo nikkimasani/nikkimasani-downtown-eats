@@ -1,4 +1,4 @@
-const APP_V = 'de-v83';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v84';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -187,10 +187,10 @@ function timeFit(r, d = new Date()) {
   return has('Late Night') || openLate(r) ? 1 : -0.3;
 }
 let WX = null;   // { temp °F, rain mm, code } for downtown Houston, from Open-Meteo
-const wxWet = () => WX && (WX.rain > 0.1 || WX.code >= 51 || WX.recent >= 0.5 || WX.soon >= 0.5);   // raining, rained in the last 12 h (wet seats), or about to
+const wxWet = () => WX && (WX.rain > 0 || WX.code >= 45 || WX.recent >= 0.1 || WX.soon >= 0.1 || WX.prob >= 40 || (WX.hum >= 92 && WX.cloud >= 90));   // raining, rained in the last 12 h (wet seats), or about to
 const wxBad = () => WX && (wxWet() || WX.temp >= 93 || WX.temp <= 45);
 const wxNice = () => WX && !wxBad() && WX.temp >= 62 && WX.temp <= 86;
-const weatherFit = (r) => !WX ? 0 : wxBad() ? (r.tunnel ? 1 : 0) - (isPatio(r) ? 0.8 : 0) : wxNice() && isPatio(r) ? 0.8 : 0;
+const weatherFit = (r) => !WX ? 0 : wxBad() ? (r.tunnel ? 1 : 0) - (isPatio(r) ? (wxWet() ? 2 : 0.8) : 0) : wxNice() && isPatio(r) ? 0.8 : 0;
 const gameLive = (e, d = new Date()) => { const t = Date.parse(e.start); return d.getTime() >= t && d.getTime() < t + 2.75 * 3600e3; };   // an NBA/MLB game runs about 2.5–3 hours
 function eventLine(d = new Date()) {   // a home game today: warn about crowds around the venue
   const e = EVENTS.find((x) => { const t = new Date(x.start); return t.toDateString() === d.toDateString() && t.getTime() + 3 * 3600e3 > d.getTime(); }); if (!e) return '';
@@ -200,18 +200,20 @@ function eventLine(d = new Date()) {   // a home game today: warn about crowds a
 }
 function wxLine() {
   if (!WX) return ''; const t = Math.round(WX.temp);
-  if (WX.rain > 0.1 || WX.code >= 51) return `☔ ${t}° and wet — tunnel spots first, patios skipped`;
-  if (WX.soon >= 0.5) return `🌦️ ${t}° — rain on the way, patios skipped`;
-  if (WX.recent >= 0.5) return `🌧️ ${t}° — rained earlier, patios are probably wet, so they're skipped`;
+  if (WX.rain > 0 || WX.code >= 51) return `☔ ${t}° and wet — tunnel spots first, patios skipped`;
+  if (WX.soon >= 0.1 || WX.prob >= 40) return `🌦️ ${t}° — rain likely soon, patios skipped`;
+  if (WX.code >= 45 || (WX.hum >= 92 && WX.cloud >= 90)) return `🌫️ ${t}° — damp out, patios skipped`;
+  if (WX.recent >= 0.1) return `🌧️ ${t}° — rained earlier, patios are probably wet, so they're skipped`;
   if (WX.temp >= 93) return `🥵 ${t}° — air-conditioned and tunnel spots first`;
   if (WX.temp <= 45) return `🧥 ${t}° — staying indoors, tunnel spots first`;
   if (wxNice()) return `☀️ ${t}° — patio weather, patios get a boost`;
   return `🌤️ ${t}° downtown`;
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (!WX || Date.now() - (WX.at || 0) > 600000)) loadWeather(); });
 async function loadWeather() {
-  try { const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=29.76&longitude=-95.37&current=temperature_2m,precipitation,weather_code&hourly=precipitation&past_hours=12&forecast_hours=3&temperature_unit=fahrenheit')).json();
+  try { const j = await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=29.76&longitude=-95.37&current=temperature_2m,precipitation,weather_code,relative_humidity_2m,cloud_cover&hourly=precipitation,precipitation_probability&past_hours=12&forecast_hours=3&temperature_unit=fahrenheit')).json();
     const hp = j.hourly?.precipitation || [], hi = (j.hourly?.time || []).findIndex((x) => x >= j.current.time), cut = hi < 0 ? Math.max(0, hp.length - 3) : hi, sum = (a) => a.reduce((x, y) => x + (y || 0), 0);
-    WX = { temp: j.current.temperature_2m, rain: j.current.precipitation, code: j.current.weather_code, recent: sum(hp.slice(0, cut)), soon: sum(hp.slice(cut)) }; renderPick(); if ($('#v-home')?.classList.contains('on')) renderHome(); if (city) { city.preferTunnel = wxBad(); city.weather = WX; } } catch (e) {}
+    WX = { temp: j.current.temperature_2m, rain: j.current.precipitation, code: j.current.weather_code, recent: sum(hp.slice(0, cut)), soon: sum(hp.slice(cut)), prob: Math.max(0, ...(j.hourly?.precipitation_probability || []).slice(cut).map((x) => x || 0)), hum: j.current.relative_humidity_2m, cloud: j.current.cloud_cover, at: Date.now() }; renderPick(); if ($('#v-home')?.classList.contains('on')) renderHome(); if (city) { city.preferTunnel = wxBad(); city.weather = WX; } } catch (e) {}
 }
 // what you've eaten lately: skip repeats, nudge toward what you haven't had in a while
 let LOG = store.get('log', []);   // [{ n: name, t: ms, c: cuisine type, $: spent }]
