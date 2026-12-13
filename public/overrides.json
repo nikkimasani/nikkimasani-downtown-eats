@@ -10123,13 +10123,13 @@
       "checked": "2026-12-05"
     },
     "Starbucks Coffee Company": {
-      "street": "3131 W Holcombe Blvd",
-      "lat": 29.704836,
-      "lng": -95.425656,
+      "street": "710 Meyerland Plz",
+      "lat": 29.68885,
+      "lng": -95.46205,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-06"
+      "checked": "2026-12-13"
     },
     "Cafe Express": {
       "street": "780 W Sam Houston Pkwy N Ste 100",
@@ -10690,13 +10690,13 @@
       "checked": "2026-12-05"
     },
     "Chipotle Mexican Grill": {
-      "street": "8825 W Loop S",
-      "lat": 29.68562,
-      "lng": -95.457475,
+      "street": "8505 S Main St",
+      "lat": 29.690927,
+      "lng": -95.41591,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-06"
+      "checked": "2026-12-13"
     },
     "Lupe Tortilla Corporate Headquarters": {
       "street": "11111 Katy Fwy Suite 400",
@@ -11482,13 +11482,13 @@
       "checked": "2026-12-05"
     },
     "Crumbl Cookies": {
-      "street": "9774 Katy Fwy #400",
-      "lat": 29.785845,
-      "lng": -95.536712,
+      "street": "5103 Bellaire Blvd Suite 140",
+      "lat": 29.705124,
+      "lng": -95.468925,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "memorialcity",
-      "checked": "2026-12-05"
+      "checked": "2026-12-13"
     },
     "Ay Jalisco Paleteria Y Neveria": {
       "street": "10064 A Long Point Rd",
@@ -12391,13 +12391,13 @@
       "checked": "2026-12-05"
     },
     "Kroger Bakery": {
-      "street": "14344 Memorial Dr",
-      "lat": 29.771135,
-      "lng": -95.599231,
+      "street": "10306 S Post Oak Rd",
+      "lat": 29.669607,
+      "lng": -95.463721,
       "geocodedBy": "Google Places",
       "notInDirectory": true,
       "beyond": "energy",
-      "checked": "2026-12-05"
+      "checked": "2026-12-13"
     },
     "Tacos Frontera": {
       "street": "7620 Katy Fwy",
@@ -16240,957 +16240,177 @@
       "notInDirectory": true,
       "checked": "2026-12-06"
     },
-    "Crocker Bar|2312": {
-      "street": "2312 Crocker St",
-      "lat": 29.748681,
-      "lng": -95.38972,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Nonno's Pizza|1613": {
-      "street": "1613 Richmond Ave",
-      "lat": 29.734353,
-      "lng": -95.399846,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Pondicheri|2800": {
-      "street": "2800 Kirby Dr",
-      "lat": 29.740874,
-      "lng": -95.418837,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Pluckers Wing Bar|1400": {
-      "street": "1400 Shepherd Dr",
-      "lat": 29.773462,
-      "lng": -95.409458,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Bb's Tex-Orleans|515": {
-      "street": "515 Westheimer Rd",
-      "lat": 29.744474,
-      "lng": -95.387507,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Teotihuacan Mexican Cafe|1511": {
-      "street": "1511 Airline Dr",
-      "lat": 29.799085,
-      "lng": -95.381914,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Harrys Restaurant|318": {
-      "street": "318 Tuam St",
-      "lat": 29.746972,
-      "lng": -95.381419,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Continental Club|3700": {
-      "street": "3700 Main St",
-      "lat": 29.738465,
-      "lng": -95.37964,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Relish Restaurant & Bar|2810": {
-      "street": "2810 Westheimer Rd",
-      "lat": 29.742236,
-      "lng": -95.421266,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Original Ninfa's Uptown Houston|1700": {
-      "street": "1700 Post Oak Blvd",
-      "lat": 29.748844,
-      "lng": -95.461334,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Da Marco|1520": {
-      "street": "1520 Westheimer Rd",
-      "lat": 29.742858,
-      "lng": -95.397789,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Taqueria Tepatitlan No 11|5545": {
-      "street": "5545 Southwest Fwy",
-      "lat": 29.725388,
-      "lng": -95.475738,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Armandos|2630": {
-      "street": "2630 Westheimer Rd",
-      "lat": 29.742356,
-      "lng": -95.419154,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Shilo Club|1321": {
-      "street": "1321 Studewood St",
-      "lat": 29.795042,
-      "lng": -95.387975,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Cantina Barba|3701": {
-      "street": "3701 N Main St",
-      "lat": 29.790973,
-      "lng": -95.373288,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Candente|4306": {
-      "street": "4306 Yoakum Blvd",
-      "lat": 29.734376,
-      "lng": -95.39257,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Chili's Grill & Bar|2425": {
-      "street": "2425 Katy Fwy",
-      "lat": 29.776707,
-      "lng": -95.385046,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Barbarella Houston|2404": {
-      "street": "2404 San Jacinto St",
-      "lat": 29.745274,
-      "lng": -95.371692,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Uptown Lounge|5706": {
-      "street": "5706 Richmond Ave",
-      "lat": 29.731576,
-      "lng": -95.479064,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Kirby Ice House|3333": {
-      "street": "3333 Eastside St",
-      "lat": 29.73591,
-      "lng": -95.424677,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Escalante's Mexican Grille|4053": {
-      "street": "4053 Westheimer Rd",
-      "lat": 29.741626,
-      "lng": -95.446656,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "2.0|2320": {
-      "street": "2320 Crocker St",
-      "lat": 29.748636,
-      "lng": -95.38972,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Cheesecake Factory Of Houston|5015": {
-      "street": "5015 Westheimer",
-      "lat": 29.740708,
-      "lng": -95.461161,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Mia Bella Trattoria|3773": {
-      "street": "3773 Richmond Ave",
-      "lat": 29.732643,
-      "lng": -95.437176,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Los Tios|5161": {
-      "street": "5161 San Felipe St",
-      "lat": 29.750119,
-      "lng": -95.46542,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Blue Sushi Sake Grill|600": {
-      "street": "600 N Shepherd Dr",
-      "lat": 29.78157,
-      "lng": -95.40913,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Grooves Of Houston|2300": {
-      "street": "2300 Pierce St",
-      "lat": 29.742695,
-      "lng": -95.359673,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Snooze|5000": {
-      "street": "5000 Westheimer Rd",
-      "lat": 29.740959,
-      "lng": -95.460977,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Liberty Kitchen River Oaks|4224": {
-      "street": "4224 San Felipe St",
-      "lat": 29.746705,
-      "lng": -95.448768,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Taco Stand|2018": {
-      "street": "2018 N Shepherd Dr",
-      "lat": 29.804031,
-      "lng": -95.410084,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Torchy's Tacos|2400": {
-      "street": "2400 Times Blvd",
-      "lat": 29.716728,
-      "lng": -95.415006,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "T-Bone's Sports Pub|1971": {
-      "street": "1971 W T C Jester Blvd",
-      "lat": 29.802894,
-      "lng": -95.432777,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "T K Bitterman's|2010": {
-      "street": "2010 W Alabama St",
-      "lat": 29.738643,
-      "lng": -95.408528,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Catbirds|1336": {
-      "street": "1336 Westheimer Rd",
-      "lat": 29.743777,
-      "lng": -95.395209,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "King Ranch Texas Kitchen|1605": {
-      "street": "1605 Post Oak Blvd",
-      "lat": 29.75163,
-      "lng": -95.460679,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Shady Acres Saloon & Grill|1115": {
-      "street": "1115 W 19th St",
-      "lat": 29.802771,
-      "lng": -95.418387,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sam's Boat Galleria|5720": {
-      "street": "5720 Richmond Ave",
-      "lat": 29.731578,
-      "lng": -95.479586,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Shokku Ramen|933": {
-      "street": "933 Studewood St",
-      "lat": 29.788204,
-      "lng": -95.387858,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Pacific Coast Tacos|6329": {
-      "street": "6329 Washington Ave",
-      "lat": 29.773663,
-      "lng": -95.425351,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Laurenzo's Grille Dello Sport|4412": {
-      "street": "4412 Washington Ave",
-      "lat": 29.770491,
-      "lng": -95.405513,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Toasted Yolk Cafe|4601": {
-      "street": "4601 Washington Ave",
-      "lat": 29.77043,
-      "lng": -95.407308,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Songkran|1101": {
-      "street": "1101 Uptown Park Blvd",
-      "lat": 29.758152,
-      "lng": -95.456054,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Agnes|2132": {
-      "street": "2132 Bissonnet St",
-      "lat": 29.72565,
-      "lng": -95.409737,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Jackson & Company|707": {
-      "street": "707 Hawthorne St",
-      "lat": 29.742342,
-      "lng": -95.388021,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Postino Wine Cafe|805": {
-      "street": "805 Pacific St",
-      "lat": 29.746645,
-      "lng": -95.389747,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Lupe Tortilla Mexican Restaurant|1511": {
-      "street": "1511 Shepherd Dr",
-      "lat": 29.774239,
-      "lng": -95.409617,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Postino Wine Cafe|1151": {
-      "street": "1151 Uptown Park Blvd",
-      "lat": 29.755802,
-      "lng": -95.45764,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Voodoo Queen|322": {
-      "street": "322 Milby St",
-      "lat": 29.747548,
-      "lng": -95.337665,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Capital Grille|5365": {
-      "street": "5365 Westheimer Rd",
-      "lat": 29.739276,
-      "lng": -95.469961,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Cyclone Anaya's Mexican Kitchen|1710": {
-      "street": "1710 Durham Dr",
-      "lat": 29.775681,
-      "lng": -95.410607,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Velvet Taco Rice Village|2525": {
-      "street": "2525 Rice Blvd",
-      "lat": 29.71739,
-      "lng": -95.417144,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Big Star Bar|1005": {
-      "street": "1005 W 19th St",
-      "lat": 29.802779,
-      "lng": -95.416177,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sorrento Ristorante Italiano|415": {
-      "street": "415 Westheimer Rd",
-      "lat": 29.744507,
-      "lng": -95.386173,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Double Trouble Caffeine & Cocktails|3622": {
-      "street": "3622 Main St",
-      "lat": 29.738928,
-      "lng": -95.379271,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Spanish Flowers Mexican Bar & Grill|903": {
-      "street": "903 Durham Dr",
-      "lat": 29.769774,
-      "lng": -95.410644,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Watami Japanese BBQ|1616": {
-      "street": "1616 Post Oak Blvd",
-      "lat": 29.750683,
-      "lng": -95.461239,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Micheaux's Table|3755": {
-      "street": "3755 Southmore Blvd",
-      "lat": 29.711752,
-      "lng": -95.356277,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Club Morena's|8031": {
-      "street": "8031 Harrisburg Blvd",
-      "lat": 29.729421,
-      "lng": -95.281535,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Juju Cafe & Bar|2610": {
-      "street": "2610 Briar Ridge Dr",
-      "lat": 29.738824,
-      "lng": -95.49168,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Porch Swing Pub|69": {
-      "street": "69 Heights Blvd",
-      "lat": 29.770121,
-      "lng": -95.397369,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Lost & Found|160": {
-      "street": "160 W Gray St",
-      "lat": 29.753324,
-      "lng": -95.381356,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Rustic|1121": {
-      "street": "1121 Uptown Park Blvd",
-      "lat": 29.756854,
-      "lng": -95.457647,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sole Lounge|1515": {
-      "street": "1515 Pease St",
-      "lat": 29.749085,
-      "lng": -95.364556,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Micheladitas Bar & Grill|7046": {
-      "street": "7046 Lawndale St",
-      "lat": 29.717264,
-      "lng": -95.296471,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "El Kilaso Sports Bar|6835": {
-      "street": "6835 Griggs Rd",
-      "lat": 29.713337,
-      "lng": -95.296766,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "El Solo Vino Billares Sport Bar|7717": {
-      "street": "7717 Harrisburg Blvd",
-      "lat": 29.731282,
-      "lng": -95.287742,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Blackwood Educational Land Institute|401": {
-      "street": "401 Franklin St",
-      "lat": 29.76538,
-      "lng": -95.366226,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "La Tapatia Taqueria|1749": {
-      "street": "1749 Richmond Ave",
-      "lat": 29.734252,
-      "lng": -95.403238,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Fundraiser|2140": {
-      "street": "2140 Westheimer Rd",
-      "lat": 29.742593,
-      "lng": -95.413263,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sophi's Chateau HTX|1112": {
-      "street": "1112 Southmore Blvd",
-      "lat": 29.727854,
-      "lng": -95.386462,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Coastline Artisan Pizzeria|1720": {
-      "street": "1720 Houston Ave",
-      "lat": 29.773174,
-      "lng": -95.372315,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Mantra|4104": {
-      "street": "4104 Fannin St",
-      "lat": 29.735454,
-      "lng": -95.38074,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Darkhorse Tavern|2207": {
-      "street": "2207 Washington Ave",
-      "lat": 29.768082,
-      "lng": -95.380648,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Mambo Seafood|6697": {
-      "street": "6697 Hillcroft St",
-      "lat": 29.707358,
-      "lng": -95.493018,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Mediterra Cafe|6218": {
-      "street": "6218 Richmond Ave",
-      "lat": 29.731844,
-      "lng": -95.490459,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Seven Restaurant Houston|3300": {
-      "street": "3300 Kirby Dr",
-      "lat": 29.735652,
-      "lng": -95.418762,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Leap Life Essentials Advancement Program|902": {
-      "street": "902 Mcgowen St",
-      "lat": 29.745841,
-      "lng": -95.374912,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sagesse|1615": {
-      "street": "1615 S Loop W",
-      "lat": 29.678678,
-      "lng": -95.402064,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Velvet Rail|505": {
-      "street": "505 Main St",
-      "lat": 29.760641,
-      "lng": -95.361944,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Segari's Restaurant & Bar|1503": {
-      "street": "1503 Shepherd Dr",
-      "lat": 29.774189,
-      "lng": -95.409618,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sunset Heights Civic Club|200": {
-      "street": "200 E 23rd St",
-      "lat": 29.806957,
-      "lng": -95.397159,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Kapri Ultra Lounge|5718": {
-      "street": "5718 Fairdale Ln",
-      "lat": 29.73318,
-      "lng": -95.4788,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Despechados|1833": {
-      "street": "1833 Richmond Ave",
-      "lat": 29.734211,
-      "lng": -95.405907,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Paparruchos|3055": {
-      "street": "3055 Sage Rd",
-      "lat": 29.734953,
-      "lng": -95.466663,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Eddie V's Prime Seafood|2800": {
-      "street": "2800 Kirby Dr",
-      "lat": 29.740874,
-      "lng": -95.418837,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Grace's On Kirby|3111": {
-      "street": "3111 Kirby Dr",
-      "lat": 29.736992,
-      "lng": -95.418654,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Carrabba's|3115": {
-      "street": "3115 Kirby Dr",
-      "lat": 29.736851,
-      "lng": -95.418651,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Poison Girl|1641": {
-      "street": "1641 Westheimer Rd",
-      "lat": 29.742733,
-      "lng": -95.401094,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Red Lion|2316": {
-      "street": "2316 S Shepherd Dr",
-      "lat": 29.745307,
-      "lng": -95.410714,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "By Popular Demand|2710": {
-      "street": "2710 Bissonnet St",
-      "lat": 29.725487,
-      "lng": -95.420824,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Barcode|817": {
-      "street": "817 Fairview Ave",
-      "lat": 29.748074,
-      "lng": -95.389816,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "El Tiempo Cantina|5602": {
-      "street": "5602 Washington Ave",
-      "lat": 29.770828,
-      "lng": -95.418556,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Pimlico|810": {
-      "street": "810 Waugh Dr",
-      "lat": 29.758723,
-      "lng": -95.39821,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Railyard|4200": {
-      "street": "4200 San Felipe St",
-      "lat": 29.746705,
-      "lng": -95.448637,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Drake's Hollywood|1100": {
-      "street": "1100 Westheimer Rd",
-      "lat": 29.744701,
-      "lng": -95.392706,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Truluck's Steak & Stone Crab|5350": {
-      "street": "5350 Westheimer Rd",
-      "lat": 29.739937,
-      "lng": -95.468879,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Bollo|2202": {
-      "street": "2202 W Alabama St",
-      "lat": 29.738602,
-      "lng": -95.413017,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Nouveau Antique Art Bar|2913": {
-      "street": "2913 Main St",
-      "lat": 29.743375,
-      "lng": -95.375596,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "La Griglia|2817": {
-      "street": "2817 W Dallas St",
-      "lat": 29.757346,
-      "lng": -95.395254,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Pizzana|2029": {
-      "street": "2029 W Gray St",
-      "lat": 29.752969,
-      "lng": -95.40971,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Ragin Cajun|4302": {
-      "street": "4302 Richmond Ave",
-      "lat": 29.73255,
-      "lng": -95.448154,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Demeris Bar-B-Q|1702": {
-      "street": "1702 West Loop N",
-      "lat": 29.799034,
-      "lng": -95.449012,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Dog House Tavern|2517": {
-      "street": "2517 Bagby St",
-      "lat": 29.748939,
-      "lng": -95.378799,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Pistoleros|1517": {
-      "street": "1517 Westheimer Rd",
-      "lat": 29.742738,
-      "lng": -95.398362,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Lei Low|6412": {
-      "street": "6412 N Main St",
-      "lat": 29.80832,
-      "lng": -95.38952,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Caracol|2200": {
-      "street": "2200 Post Oak Blvd",
-      "lat": 29.743228,
-      "lng": -95.461142,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Happy Go Lucky|2102": {
-      "street": "2102 N Shepherd Dr",
-      "lat": 29.804892,
-      "lng": -95.410091,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Gyu-Kaku Restaurant|510": {
-      "street": "510 Gray St",
-      "lat": 29.751219,
-      "lng": -95.375632,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Numbers|300": {
-      "street": "300 Westheimer Rd",
-      "lat": 29.744658,
-      "lng": -95.384853,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Kura Revolving Sushi Bar|3510": {
-      "street": "3510 Main St",
-      "lat": 29.739683,
-      "lng": -95.378671,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Agnes & Sherman|250": {
-      "street": "250 W 19th St",
-      "lat": 29.80286,
-      "lng": -95.40032,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "True Food Kitchen|1700": {
-      "street": "1700 Post Oak Blvd",
-      "lat": 29.748844,
-      "lng": -95.461334,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "The Spaghetti Western Italian Cafe|1951": {
-      "street": "1951 W T C Jester Blvd",
-      "lat": 29.802815,
-      "lng": -95.43196,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Skeeter's|5529": {
-      "street": "5529 Weslayan St",
-      "lat": 29.72195,
-      "lng": -95.441216,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Sunrise Breakfast House|1830": {
-      "street": "1830 W Alabama St",
-      "lat": 29.738673,
-      "lng": -95.40575,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Hopdoddy Burger Bar|449": {
-      "street": "449 W 19th St",
-      "lat": 29.80292,
-      "lng": -95.404721,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Gristworkz|1504": {
-      "street": "1504 Chapman St",
-      "lat": 29.774614,
-      "lng": -95.353707,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Katz's Deli & Bar|616": {
-      "street": "616 Westheimer Rd",
-      "lat": 29.744568,
-      "lng": -95.388966,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
-    },
-    "Buena Vista Cuban Cafe|4601": {
-      "street": "4601 Washington Ave",
-      "lat": 29.77043,
-      "lng": -95.407308,
-      "source": "Texas Comptroller mixed-beverage permits + US Census geocoder",
-      "checked": "2026-12-13",
-      "notInDirectory": true
+    "Snowflake Donuts": {
+      "street": "10780 Westview Dr #D",
+      "lat": 29.791346,
+      "lng": -95.565504,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "Sam's Club Cafe": {
+      "street": "10488 Katy Fwy",
+      "lat": 29.787788,
+      "lng": -95.554325,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "KC BURGERS": {
+      "street": "303 Memorial City Way",
+      "lat": 29.782496,
+      "lng": -95.536464,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "Yamang": {
+      "street": "10001 Long Point Rd",
+      "lat": 29.79392,
+      "lng": -95.54052,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "Bacchus Wine Accessories": {
+      "street": "14053 Memorial Dr 228 M",
+      "lat": 29.77,
+      "lng": -95.59097,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "Mango Biche Mia": {
+      "street": "303 Memorial City Way Ste 5702",
+      "lat": 29.780634,
+      "lng": -95.538022,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "Las Flautas": {
+      "street": "10893 Katy Fwy",
+      "lat": 29.783708,
+      "lng": -95.569618,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "memorialcity",
+      "checked": "2026-12-13"
+    },
+    "Avila Cafe & Bakery": {
+      "street": "840 N Eldridge Pkwy Ste 140",
+      "lat": 29.778428,
+      "lng": -95.617581,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-13"
+    },
+    "Kiewit Cafe": {
+      "street": "585 N Dairy Ashford Rd 2nd Floor",
+      "lat": 29.786861,
+      "lng": -95.616987,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-13"
+    },
+    "Pizza Hut": {
+      "street": "710 S Wayside Dr",
+      "lat": 29.731661,
+      "lng": -95.308755,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-13"
+    },
+    "Grangers": {
+      "street": "410 Nottingham Oaks Trail",
+      "lat": 29.763361,
+      "lng": -95.613077,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-13"
+    },
+    "Mejana Grill & Lounge": {
+      "street": "14545 Memorial Dr",
+      "lat": 29.769554,
+      "lng": -95.604467,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "beyond": "energy",
+      "checked": "2026-12-13"
+    },
+    "Taconazo": {
+      "street": "5605 Bellaire Blvd",
+      "lat": 29.705034,
+      "lng": -95.47867,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "RESTAURANTE VYKY": {
+      "street": "6113 Clarewood Dr",
+      "lat": 29.708792,
+      "lng": -95.490685,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "Jami’s Fine Foods": {
+      "street": "4130 Byron St",
+      "lat": 29.712684,
+      "lng": -95.444322,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "Tacos La Bala": {
+      "street": "6030 Dashwood Dr",
+      "lat": 29.707625,
+      "lng": -95.488555,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "Chophouse Barber Company": {
+      "street": "6715 Weslayan St",
+      "lat": 29.707,
+      "lng": -95.440892,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "Green Fork": {
+      "street": "8334 Fannin St",
+      "lat": 29.687065,
+      "lng": -95.405952,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "The Teahouse": {
+      "street": "8224 Kirby Dr",
+      "lat": 29.691778,
+      "lng": -95.41322,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
+    },
+    "Nav": {
+      "street": "7000 Fannin St",
+      "lat": 29.70352,
+      "lng": -95.403019,
+      "geocodedBy": "Google Places",
+      "notInDirectory": true,
+      "checked": "2026-12-13"
     }
   }
 }
