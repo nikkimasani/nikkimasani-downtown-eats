@@ -168,19 +168,21 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 
 <section class="view" id="v-browse">
   <div class="subtabs"><button data-v="browse" class="on">🍽️ Food</button><button data-v="coffee" class="">☕ Coffee</button><button data-v="night" class="">🌙 Bars</button><button data-v="steak" class="">🥩 Steak</button><button data-v="ayce" class="">🍣 AYCE</button></div>
-  <h2>All inner loop spots</h2>
+  <h2>All spots</h2>
   <input class="search" id="q" placeholder="Search name, cuisine, dish, street, tunnel…" enterkeyhint="search">
   <div class="qchips" id="qChips"></div>
   <div class="row exrow" style="margin-top:10px">
     <select class="chip zonesel" id="bArea" aria-label="Area"></select>
     <button class="chip" id="openOnly">🟢 Open now</button>
-    <button class="chip" id="favTop">♥ Saved</button>
-    <button class="chip" id="compactBtn" aria-pressed="false">☰ Compact</button>
     <button class="chip" id="toggleF">Filters ▾</button>
-    <select class="chip" id="sort" aria-label="Sort"><option value="best">Best right now</option><option value="rating">★ Top rated</option><option value="name">A–Z</option><option value="price">Price ↑</option><option value="priced">Price ↓</option></select>
     <button class="chip clearf" id="bClear" disabled>✕ Clear</button>
   </div>
   <div class="filters" id="filters">
+    <div class="fgroup"><label class="h">Show</label><div class="chips">
+    <button class="chip" id="favTop">♥ Saved</button>
+    <button class="chip" id="compactBtn" aria-pressed="false">☰ Compact</button>
+    <select class="chip" id="sort" aria-label="Sort"><option value="best">Best right now</option><option value="rating">★ Top rated</option><option value="name">A–Z</option><option value="price">Price ↑</option><option value="priced">Price ↓</option></select>
+    </div></div>
     <div class="fgroup"><label class="h">Cuisine</label><div class="chips" id="fCuisine"></div></div>
     <button class="chip" id="favOnly" hidden>♥ Favorites</button>
     <div class="fgroup"><div class="chips"><button class="chip" id="hhOnly">🍹 Happy hour</button></div></div>
