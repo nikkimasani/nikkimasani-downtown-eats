@@ -167,11 +167,12 @@
    "n": "McGonigel's Mucky Duck",
    "addr": "2425 Norfolk St",
    "days": [
+    "Mon",
     "Thu",
     "Fri",
     "Sat"
    ],
-   "what": "Early set about 7pm and late set about 9:15pm. Weekly Irish session night too (day varies).",
+   "what": "Early set ~7pm and late set ~9:15pm Thu–Sat. Monday open mic (sign-up 6:30pm, starts 7pm). Weekly Irish session night too (day varies).",
    "src": "Life & Homes, DiningOut",
    "url": "https://lifeandhomeshouston.com/best-live-music-in-houston/",
    "as": "2026",
@@ -181,13 +182,15 @@
    "n": "Avant Garden",
    "addr": "411 Westheimer Rd",
    "days": [
-    "Mon"
+    "Mon",
+    "Tue"
    ],
-   "what": "Monday jazz in the garden.",
+   "what": "Montrose courtyard bar. Monday jazz jam (late, per a 2024 listing), Tuesday singer-songwriter open mic, and other weekly music nights.",
    "src": "Community Impact",
    "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
    "as": "2024",
-   "verify": true
+   "verify": true,
+   "time": "Mon late-night jam"
   },
   {
    "n": "Neighbors",
@@ -233,9 +236,10 @@
    "n": "The Flat",
    "addr": "1701 Commonwealth St",
    "days": [
+    "Tue",
     "Fri"
    ],
-   "what": "Midday jazz on Fridays; DJs spin most nights.",
+   "what": "Tuesday jazz jam (older listing), Friday midday jazz, DJs most nights.",
    "src": "Community Impact, Houstonia",
    "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
    "as": "2024",
@@ -346,6 +350,64 @@
    "url": "https://dimhour.com/houston/v/by-the-wayside/",
    "as": "2026",
    "verify": true
+  },
+  {
+   "n": "The Cottonmouth Club",
+   "addr": "108 Main St",
+   "days": [
+    "Mon"
+   ],
+   "what": "Monday open mic for local musicians, with Espolon drink specials.",
+   "src": "CultureMap",
+   "url": "https://houston.culturemap.com/eventdetail/cottonmouth-plug-n-play-music-group-open-mic-night",
+   "as": "undated",
+   "verify": true
+  },
+  {
+   "n": "Rudyard's British Pub",
+   "addr": "2010 Waugh Dr",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Montrose pub with live bands upstairs most nights of the week. Lineups vary, so check their calendar.",
+   "src": "Punch, CultureMap",
+   "url": "https://punchdrink.com/articles/the-best-live-music-bars-in-houston/",
+   "as": "2015–2026",
+   "verify": true,
+   "m": "Rudyard's"
+  },
+  {
+   "n": "Tribeca",
+   "addr": "2222 Emancipation Ave",
+   "days": [
+    "Sun"
+   ],
+   "what": "“The Jam HTX”: Sunday open mic with a live band, 9pm to midnight.",
+   "src": "r/houstonmusic",
+   "url": "https://cal1.lr.ggtyler.dev/r/houstonmusic/comments/1hi2onw/open_mics_in_houston_area",
+   "as": "2024",
+   "verify": true,
+   "time": "9pm–midnight"
+  },
+  {
+   "n": "Silver Lining Bar at Understory",
+   "addr": "800 Capitol St",
+   "days": [
+    "Fri"
+   ],
+   "what": "Free singer-songwriter open mic every Friday evening, with local original music.",
+   "src": "Houston Press",
+   "url": "https://www.houstonpress.com/event/free-singer-songwriter-open-mic-night-at-understory-15291315",
+   "as": "undated",
+   "verify": true,
+   "cost": "Free",
+   "m": "Silver Lining"
   }
  ]
 }

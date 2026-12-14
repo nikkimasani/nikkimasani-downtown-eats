@@ -957,3 +957,8 @@ body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 #bClear:disabled { display: none; }
 #bClear:not(:disabled) { flex: 0 0 auto; }
 #filters #sort { max-width: 100%; }
+
+/* sub-tab row: icon over label so all six fit on a phone */
+.subtabs button{flex-direction:column;gap:1px;padding:5px 2px;line-height:1.15;font-size:11.5px;font-weight:700}
+.subtabs button i{font-style:normal;font-size:17px;line-height:1}
+.subtabs button span{display:block}
