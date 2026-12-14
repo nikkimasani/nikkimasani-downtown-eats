@@ -678,6 +678,21 @@
    "src": "Buried Seeds on Threads, Corner",
    "url": "https://www.threads.com/@buried.seeds",
    "as": "2026-06"
+  },
+  {
+   "n": "Emilia's Havana",
+   "addr": "1800 Post Oak Blvd, Ste 6170",
+   "days": [
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Hidden Cuban speakeasy in the Galleria area with a house band playing live bossa nova-style music at every seating, plus DJs Friday and Saturday. Open Thursday to Saturday nights; Thursday has a Latin night later on. Reservations recommended.",
+   "time": "Thu 7:30pm–12:30am · Fri/Sat 7:30pm–2am",
+   "src": "OpenTable, Atly, PaperCity",
+   "url": "https://www.opentable.com/r/emilias-havana-houston",
+   "as": "2026",
+   "verify": true
   }
  ]
 }
