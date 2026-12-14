@@ -1,4 +1,4 @@
-const APP_V = 'de-v92';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v93';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -531,6 +531,7 @@ async function renderHome() {
   const T = [
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#a8432a'],
+    ['holiday', '🎄', 'Holiday pop-ups', 'Through the new year', '#c0392b'],
     ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#2f7d6d'],
     ['ayce', '🍣', 'All-you-can-eat', 'Buffets, KBBQ', '#7048e8'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
@@ -1371,6 +1372,35 @@ $('#liveMap').onclick = async () => {
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
 };
 
+
+// ---------- holiday pop-ups (public/holiday-popups.json) ----------
+let HOL = null;
+async function loadHoliday() { if (HOL) return HOL; try { HOL = await (await fetch('holiday-popups.json')).json(); } catch { HOL = { spots: [] }; } return HOL; }
+function holDaysLeft(x) { if (!x.to) return null; const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(x.to + 'T00:00:00') - t) / 864e5); }
+async function renderHoliday() {
+  await loadHoliday();
+  const rows = HOL.spots.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr), left: holDaysLeft(x) })).filter((x) => x.left == null || x.left >= 0)
+    .sort((a, b) => (a.left ?? 99) - (b.left ?? 99));
+  $('#holList').innerHTML = `<div class="grid">${rows.map((x) => { const r = x.r, w = r ? walkMinsTo(r) : null;
+    const end = x.left == null ? 'Check end date' : x.left === 0 ? 'Last night' : x.left <= 3 ? `Ends in ${x.left} day${x.left === 1 ? '' : 's'}` : 'Through ' + new Date(x.to + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return `<div class="card bar"><div class="chead">${r ? tile(r) : '<span class="ctile" style="--tc:#c0392b">🎄</span>'}<div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.addr)}</div></div></div>
+    <div class="tags"><span class="tag ${x.left != null && x.left <= 3 ? 'closed' : 'open'}">${end}</span>${x.verify ? '<span class="tag closed">Check details</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
+    <div class="meta" style="margin-top:6px"><b>${esc(x.when)}</b> · ${esc(x.cost)}</div><div class="meta" style="margin-top:4px">${esc(x.what)}</div>
+    <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></div>
+    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n.replace(/ at .*|:.*/, '') + ' ' + x.addr + ' Houston TX')}">Open in Maps</a></div>`}</div>`; }).join('')}</div>`;
+  $('#holSub').textContent = `${rows.length} pop-ups open now, soonest to end first`;
+  $('#holCount').textContent = '';
+  $('#holNote').textContent = `Checked ${HOL.checked || ''}. ${HOL.note || ''}`;
+}
+document.addEventListener('click', (e) => { const o = e.target.closest('#holList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
+$('#holMap').onclick = async () => {
+  await loadHoliday();
+  const ids = HOL.spots.filter((x) => { const l = holDaysLeft(x); return l == null || l >= 0; }).map((x) => steakSpot(x.m || x.n, x.addr)).filter(Boolean);
+  show('map'); mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120);
+  const bar = $('#mapFound'); bar.innerHTML = `<div><b>🎄 Holiday pop-ups</b><div class="meta">${ids.length} spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit holiday view</button>`;
+  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
+};
+
 // ---------- you are here + walking navigation ----------
 let watchId = null, compass = null;
 const DEMO = { lat: 29.75935, lng: -95.36345, acc: 8, heading: null, demo: true };   // Main Street Square
@@ -1515,7 +1545,7 @@ function show(v) {
   document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + v));
   $('#top').style.display = v === 'map' ? 'none' : ''; document.body.dataset.view = v;
   if (v === 'home') renderHome();
-  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive();
+  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive(); if (v === 'holiday') renderHoliday();
   if (v === 'map' && !GEO_READY && !city) { loadGeo().then(() => { if ($('#v-map').classList.contains('on')) show('map'); }); return; }
   if (v === 'map') { initMap(); city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
   if (city) city.paused = v !== 'map' || !$('#areaView').hidden;
@@ -1613,7 +1643,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
   try { localStorage.setItem('de_hdr', $('#hdr').innerHTML.replace(/<b>\d+<\/b>/, '<b>·</b>')); } catch (_) {}
   renderPick();
-  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce', 'live'].includes(h)) show(h); else show('home');
+  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce', 'live', 'holiday'].includes(h)) show(h); else show('home');
   document.getElementById('splash')?.classList.add('gone'); setTimeout(() => document.getElementById('splash')?.remove(), 600); showBusy();
   if (h.startsWith('vote=')) openVote(h.slice(5));
   if (h.startsWith('sync=')) { SYNC = h.slice(5); store.set('syncKey', SYNC); syncPull(); toast('🔄 This device is now synced'); show('week'); }

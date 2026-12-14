@@ -143,6 +143,15 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <p class="disclaim">From the Downtown Houston directory, refreshed daily. Tunnel cafés usually keep weekday office hours.</p>
 </section>
 
+<section class="view" id="v-holiday">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2>Holiday pop-ups 🎄</h2>
+  <p class="sub" id="holSub"></p>
+  <div class="row" style="margin-top:10px;align-items:center"><button class="chip" id="holMap">🗺️ On the map</button><span class="count" id="holCount" style="margin:0 0 0 auto"></span></div>
+  <div id="holList" style="margin-top:10px"></div>
+  <p class="disclaim" id="holNote"></p>
+</section>
+
 <section class="view" id="v-live">
   <div class="subtabs"><button data-v="browse" class=""><i>🍽️</i><span>Food</span></button><button data-v="coffee" class=""><i>☕</i><span>Coffee</span></button><button data-v="night" class=""><i>🌙</i><span>Bars</span></button><button data-v="steak" class=""><i>🥩</i><span>Steak</span></button><button data-v="ayce" class=""><i>🍣</i><span>AYCE</span></button><button data-v="live" class="on"><i>🎵</i><span>Live</span></button></div>
   <h2>Live music 🎵</h2>
