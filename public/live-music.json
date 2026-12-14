@@ -237,7 +237,7 @@
    "days": [
     "Wed"
    ],
-   "what": "“Jazz in the Jungle” on Wednesday nights at the plant shop.",
+   "what": "Coffee-and-plants shop that turns into a music room: “Jazz in the Jungle” on Wednesday nights, and reviewers say it hosts live music many other nights too.",
    "src": "Community Impact",
    "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
    "as": "2024",
@@ -506,6 +506,52 @@
    "url": "https://www.houstonmagazine.com/live-jazz/",
    "as": "2026",
    "time": "Fri/Sat 7pm–midnight · Sun brunch noon–3pm"
+  },
+  {
+   "n": "Bar Madonna at The Marlene",
+   "m": "Bar Madonna",
+   "addr": "109 Stratford St",
+   "days": [
+    "Sun"
+   ],
+   "jazz": [
+    "Sun"
+   ],
+   "what": "Wine-and-boards bar at The Marlene. Live jazz every Sunday afternoon with a rotating lineup of Houston musicians, in the garden when the weather's good. No cover.",
+   "time": "3–6pm",
+   "cost": "Free",
+   "src": "The Marlene",
+   "url": "https://www.themarlene.com/happenings/jazz-sundays-at-bar-madonna-live-music-every-week-in-montrose",
+   "as": "2026"
+  },
+  {
+   "n": "Montrose Grocer",
+   "addr": "Montrose",
+   "days": [
+    "Sun"
+   ],
+   "jazz": [
+    "Sun"
+   ],
+   "what": "Wine bar and shop with live jazz every other Sunday, so check which Sundays.",
+   "src": "Do713, Queen Persephone's Local's List",
+   "url": "https://do713.com/p/queen-persephone-best-wine-bars-in-houston",
+   "verify": true,
+   "as": "2026"
+  },
+  {
+   "n": "Bohemeo's",
+   "addr": "708 Telephone Rd",
+   "days": [
+    "Wed",
+    "Fri",
+    "Sat"
+   ],
+   "what": "East End coffee, beer and music spot. Wednesday song-circle open mic at 6pm; bands and benefit shows many Fridays and Saturdays (doors ~6:30pm).",
+   "time": "Wed 6pm · Fri/Sat doors ~6:30pm",
+   "src": "Bohemeo's weekly events",
+   "url": "https://bohemeos.com/",
+   "as": "2026-11"
   }
  ]
 }
