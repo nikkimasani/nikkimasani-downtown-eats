@@ -7,6 +7,7 @@
 // Writes public/ratings.json ({ spots: { "Name|123": { r, n, u, at } } }). Needs GOOGLE_PLACES_KEY (a GitHub
 // Actions secret). The key is read from the environment and never printed or written anywhere.
 import fs from 'node:fs';
+import { kindOf, left, spend, usage } from './places-budget.mjs';
 const KEY = process.env.GOOGLE_PLACES_KEY;
 if (!KEY) { console.log('GOOGLE_PLACES_KEY is not set: nothing to do'); process.exit(0); }
 // Google's weekdayDescriptions ("Monday: 11:00 AM – 2:00 PM, 5:00 – 10:00 PM") -> the app's compact "Mon 11am–2pm, Mon 5pm–10pm"
@@ -34,11 +35,14 @@ const norm = (s) => (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g
 const dist = (a, b) => Math.hypot((b.lng - a.lng) * Math.cos(a.lat * Math.PI / 180) * 111320, (b.lat - a.lat) * 110540);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function call(url, body, mask) {
+  const kind = kindOf(url, mask);
+  if (!left(kind)) return null;   // free allowance used up this month: never billed
   for (let a = 0; a < 3; a++) {
     try {
       const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': mask }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
       if (r.status === 429 || r.status >= 500) { await sleep(2000 * (a + 1)); continue; }
       const j = await r.json();
+      if (r.ok) spend(kind);
       if (!r.ok) {
         const why = (j.error && (j.error.status + ' ' + (j.error.message || ''))) || '';
         console.error('Places API', r.status, why.slice(0, 160));
@@ -59,6 +63,7 @@ for (const p of P) {
 // 1. match new pins to Google place IDs (closest same-name result within 250 m)
 let matched = 0, missed = 0;
 for (const p of pins.filter((x) => !(x.k in IDS.ids)).slice(0, MAX_MATCH)) {
+  if (!left('search')) break;
   const j = await call('https://places.googleapis.com/v1/places:searchText', {
     textQuery: `${p.name}, ${p.address}`, maxResultCount: 5,
     locationBias: { circle: { center: { latitude: p.lat, longitude: p.lng }, radius: 400 } },
@@ -78,6 +83,7 @@ IDS.loose ||= {};
 const FOODTY = /restaurant|bar|pub|cafe|coffee|bakery|food|night_club|brewery|winery|meal|pizza|diner|steak|sushi|ice_cream|dessert|deli|taco|burger|barbecue|brunch/;
 let loose = 0;
 for (const p of pins.filter((x) => IDS.ids[x.k] === null && !IDS.loose[x.k]).slice(0, MAX_MATCH)) {
+  if (!left('search')) break;
   IDS.loose[p.k] = 1;
   const j = await call('https://places.googleapis.com/v1/places:searchText', {
     textQuery: `${p.name} Houston TX`, maxResultCount: 8,
@@ -96,6 +102,7 @@ for (const p of pins.filter((x) => IDS.ids[x.k] === null && !IDS.loose[x.k]).sli
 IDS.loose3 ||= {};
 let third = 0;
 for (const p of pins.filter((x) => IDS.ids[x.k] === null && !IDS.loose3[x.k]).slice(0, MAX_MATCH)) {
+  if (!left('search')) break;
   IDS.loose3[p.k] = 1;
   const j = await call('https://places.googleapis.com/v1/places:searchText', {
     textQuery: `${p.name} ${p.address}`, maxResultCount: 10,
@@ -117,6 +124,7 @@ fs.writeFileSync('data/google-place-ids.json', JSON.stringify(IDS));
 const MAX_TYPES = +process.env.MAX_TYPES || 4000;
 let typed = 0;
 for (const p of pins.filter((x) => IDS.ids[x.k] && !(OUT.spots[x.k] || {}).t).slice(0, MAX_TYPES)) {
+  if (!left('pro')) break;
   const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'primaryType,types,businessStatus');
   if (!j) continue;
   const o = (OUT.spots[p.k] ||= { u: '', at: '' });
@@ -131,6 +139,7 @@ const todo = pins.filter((p) => IDS.ids[p.k]).sort((a, b) => rank(a).localeCompa
 const PL = { PRICE_LEVEL_FREE: 0, PRICE_LEVEL_INEXPENSIVE: 1, PRICE_LEVEL_MODERATE: 2, PRICE_LEVEL_EXPENSIVE: 3, PRICE_LEVEL_VERY_EXPENSIVE: 4 };
 let got = 0;
 for (const p of todo) {
+  if (!left('enterprise')) break;
   const j = await call(`https://places.googleapis.com/v1/places/${IDS.ids[p.k]}`, null, 'rating,userRatingCount,googleMapsUri,businessStatus,regularOpeningHours.weekdayDescriptions,priceLevel,websiteUri,nationalPhoneNumber');
   if (!j) continue;
   const prev = OUT.spots[p.k] || {};
@@ -145,4 +154,5 @@ for (const k of Object.keys(OUT.spots)) if (!live.has(k)) delete OUT.spots[k];
 OUT.updated = new Date().toISOString().slice(0, 10);
 OUT.src = 'Google';
 fs.writeFileSync('public/ratings.json', JSON.stringify(OUT));
+console.log('Google free allowance used', usage());
 console.log(`pins ${pins.length} · looser matches ${loose} · third-pass matches ${third} · types read ${typed} · newly matched ${matched} · no match ${missed} · ratings refreshed ${got} · rated total ${Object.keys(OUT.spots).length} · Google says closed ${Object.keys(OUT.closed || {}).length}`);

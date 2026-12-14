@@ -4,6 +4,7 @@
 // Each spot's Google place ID is saved to data/google-place-ids.json so ratings.mjs fills in rating, hours, price and phone next.
 // Needs GOOGLE_PLACES_KEY (read from the environment, never printed or written).
 import fs from 'node:fs';
+import { left, spend, usage } from './places-budget.mjs';
 const KEY = process.env.GOOGLE_PLACES_KEY;
 if (!KEY) { console.log('GOOGLE_PLACES_KEY is not set: nothing to do'); process.exit(0); }
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -45,12 +46,14 @@ let id = Math.max(0, ...C.map((c) => c.id)); const have = [...P.places].map((p) 
 const knownIds = new Set(Object.values(IDS.ids).filter(Boolean));
 const found = new Map();
 async function search(q, area, token) {
+  if (!left('search')) return null;   // free allowance used up this month: never billed
   const body = { textQuery: `${q} in Houston TX`, pageSize: 20, locationRestriction: { rectangle: { low: area.low, high: area.high } }, ...(token ? { pageToken: token } : {}) };
   for (let a = 0; a < 3; a++) {
     try {
       const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': KEY, 'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.location,places.types,places.primaryType,places.businessStatus,nextPageToken' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
       if (r.status === 429 || r.status >= 500) { await sleep(2000 * (a + 1)); continue; }
       if (!r.ok) { console.log('search failed', r.status); return null; }
+      spend('search');
       return await r.json();
     } catch { await sleep(1500); }
   }
@@ -65,7 +68,7 @@ for (const area of AREAS) for (const q of QUERIES) {
   }
   await sleep(100);
 }
-console.log('google results', found.size);
+console.log('google results', found.size, '·', usage());
 let added = 0, skipped = 0;
 for (const { g, area, inner } of found.values()) {
   const name = (g.displayName && g.displayName.text || '').trim(), pt = g.primaryType || '', ty = g.types || [];

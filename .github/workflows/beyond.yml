@@ -7,7 +7,7 @@ on:
       which: { description: 'outer (Memorial City, Energy Corridor), inner (Meyerland, Bellaire, Med Center, MacGregor, Gulfgate) or all', default: 'outer' }
 permissions:
   contents: write
-concurrency: { group: beyond, cancel-in-progress: false }
+concurrency: { group: google-places, cancel-in-progress: false }
 jobs:
   discover:
     runs-on: ubuntu-latest
@@ -28,5 +28,5 @@ jobs:
         run: |
           git config user.name "downtown-eats-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/places.json public/curated.json public/overrides.json public/ratings.json data/google-place-ids.json 2>/dev/null || true
+          git add public/places.json public/curated.json public/overrides.json public/ratings.json data/google-place-ids.json data/places-usage.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Add discovered spots" && (git push || (git pull --rebase -X theirs && git push)))
