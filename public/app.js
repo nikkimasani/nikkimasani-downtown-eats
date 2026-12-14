@@ -1,4 +1,4 @@
-const APP_V = 'de-v87';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v88';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1330,7 +1330,7 @@ $('#steakMap').onclick = async () => {
 
 
 // ---------- live music (public/live-music.json, gathered from press + venue pages; "verify" = older source) ----------
-let LIVE = null, liveDay = 'today';
+let LIVE = null, liveDay = 'today', liveGenre = 'all';
 async function loadLive() { if (LIVE) return LIVE; try { LIVE = await (await fetch('live-music.json')).json(); } catch { LIVE = { spots: [] }; } return LIVE; }
 function liveTonight(r) { if (!LIVE) return null; const d = steakToday(), k = snorm(r.name); return LIVE.spots.find((x) => snorm(x.n) === k && x.days.includes(d) && !x.verify) || null; }
 async function renderLive() {
@@ -1338,29 +1338,32 @@ async function renderLive() {
   const today = steakToday(), day = liveDay === 'today' ? today : liveDay;
   $('#liveDays').innerHTML = [['today', `Tonight (${today})`], ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [d, d]), ['all', 'All week']].map(([k, l]) => `<button class="chip ${liveDay === k ? 'on' : ''}" data-ld="${k}">${l}</button>`).join('');
   $('#lArea').value = barea; $('#lArea').classList.toggle('on', barea !== 'any');
-  $('#lClear').disabled = liveDay === 'today' && barea === 'any';
+  $('#liveGenre').innerHTML = [['all', '🎵 All music'], ['jazz', '🎷 Jazz']].map(([k, l]) => `<button class="chip ${liveGenre === k ? 'on' : ''}" data-lg="${k}">${l}</button>`).join('');
+  $('#lClear').disabled = liveDay === 'today' && barea === 'any' && liveGenre === 'all';
+  const dayHit = (x, d) => (liveGenre === 'jazz' ? (x.jazz || []).includes(d) : x.days.includes(d));
   const rows = LIVE.spots.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = liveDay === 'all' ? order : [day];
   const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#2f7d6d">🎵</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
     <div class="meta">${esc(x.time || '')}${x.time && x.cost ? ' · ' : ''}${x.cost ? '<b>' + esc(x.cost) + '</b>' : ''}${x.time || x.cost ? ' · ' : ''}${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
     <div class="meta" style="margin-top:6px">${esc(x.what)}</div>
-    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
+    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${(x.jazz || []).length ? `<span class="tag">🎷 Jazz${x.jazz.length < 7 ? ' · ' + x.jazz.join(' · ') : ' · most nights'}</span>` : ''}${x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ''}</div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Outside our map area</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '') + ' Houston TX')}">Open in Maps</a></div>`}</div>`; };
   let n = 0;
-  $('#liveList').innerHTML = days.map((d) => { const list = rows.filter((x) => x.days.includes(d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
+  $('#liveList').innerHTML = days.map((d) => { const list = rows.filter((x) => dayHit(x, d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
     return `${days.length > 1 || liveDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(cardOf).join('') || `<div class="empty">No live music listed for ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
-  $('#liveSub').textContent = `${LIVE.spots.length} spots with weekly live music in and around the inner loop`;
+  $('#liveSub').textContent = `${LIVE.spots.length} spots with weekly live music (${LIVE.spots.filter((x) => (x.jazz || []).length).length} with jazz) in and around the inner loop`;
   $('#liveCount').textContent = `${n} listing${n === 1 ? '' : 's'}`;
   $('#liveNote').textContent = `Checked ${LIVE.checked || ''}. ${LIVE.note || ''}`;
 }
-$('#lClear').onclick = () => { liveDay = 'today'; barea = 'any'; store.set('barea', barea); renderLive(); };
+$('#lClear').onclick = () => { liveDay = 'today'; liveGenre = 'all'; barea = 'any'; store.set('barea', barea); renderLive(); };
+$('#liveGenre').onclick = (e) => { const b = e.target.closest('[data-lg]'); if (!b) return; liveGenre = b.dataset.lg; renderLive(); };
 $('#liveDays').onclick = (e) => { const b = e.target.closest('[data-ld]'); if (!b) return; liveDay = b.dataset.ld; renderLive(); };
 document.addEventListener('click', (e) => { const o = e.target.closest('#liveList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
 $('#liveMap').onclick = async () => {
   await loadLive(); const d = liveDay === 'today' ? steakToday() : liveDay;
-  const ids = LIVE.spots.filter((x) => liveDay === 'all' || x.days.includes(d)).map((x) => steakSpot(x.m || x.n, x.addr)).filter(Boolean);
+  const ids = LIVE.spots.filter((x) => liveDay === 'all' ? (liveGenre === 'jazz' ? (x.jazz || []).length : true) : (liveGenre === 'jazz' ? (x.jazz || []).includes(d) : x.days.includes(d))).map((x) => steakSpot(x.m || x.n, x.addr)).filter(Boolean);
   show('map'); mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120);
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>🎵 Live music${liveDay === 'all' ? '' : ' · ' + SDAY_L[d]}</b><div class="meta">${ids.length} spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit live music view</button>`;
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
