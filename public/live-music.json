@@ -331,6 +331,21 @@
    "url": "https://www.yelp.com/search?find_desc=Live+Music+Wednesday+Night&find_loc=Houston%2C+TX",
    "as": "undated",
    "verify": true
+  },
+  {
+   "n": "By The Wayside",
+   "addr": "5644 Navigation Blvd",
+   "days": [
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Cocktail bar and live-music room in the Second Ward. Local bands and DJs run late Thursday through Saturday (open until 2am); Fridays are Vinyl Fridays. Occasional free weeknight shows too, like a Wednesday jazz trio. Specific lineups are posted on their site and Eventbrite.",
+   "time": "Late nights, open till 2am",
+   "src": "Dim Hour, Eventbrite, venue listings",
+   "url": "https://dimhour.com/houston/v/by-the-wayside/",
+   "as": "2026",
+   "verify": true
   }
  ]
 }
