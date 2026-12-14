@@ -962,3 +962,11 @@ body.sheet-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .subtabs button{flex-direction:column;gap:1px;padding:5px 2px;line-height:1.15;font-size:11.5px;font-weight:700}
 .subtabs button i{font-style:normal;font-size:17px;line-height:1}
 .subtabs button span{display:block}
+
+/* home tiles: equal-height rows, subtitles wrap instead of spilling out */
+#homeTiles{grid-auto-rows:1fr;align-items:stretch}
+.htile{min-height:76px}
+.htile small{white-space:normal;overflow-wrap:normal;line-height:1.25}
+.htile b{overflow-wrap:normal;hyphens:none;font-size:14px}
+.htile>span:last-child{flex:1}
+#bgBusy{bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px);font-size:13px;padding:8px 12px}

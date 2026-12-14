@@ -1,4 +1,4 @@
-const APP_V = 'de-v93';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v94';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -531,9 +531,9 @@ async function renderHome() {
   const T = [
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#a8432a'],
-    ['holiday', '🎄', 'Holiday pop-ups', 'Through the new year', '#c0392b'],
+    ['holiday', '🎄', 'Holiday bars', 'Pop-ups thru New Year', '#c0392b'],
     ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#2f7d6d'],
-    ['ayce', '🍣', 'All-you-can-eat', 'Buffets, KBBQ', '#7048e8'],
+    ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#7048e8'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
   ];
   $('#homeTiles').innerHTML = T.map(([v, e, l, s, c]) => `<button class="htile" data-go="${v}" style="--tc:${c}"><span class="hico">${e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');
