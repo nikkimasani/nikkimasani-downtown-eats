@@ -1,4 +1,4 @@
-const APP_V = 'de-v84';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v85';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -527,9 +527,11 @@ async function renderHome() {
   drawHomeMeal();
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
   await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday())).length;
+  await loadLive(); const lv = LIVE.spots.filter((x) => x.days.includes(steakToday())).length;
   const T = [
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#a8432a'],
+    ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#2f7d6d'],
     ['ayce', '🍣', 'All-you-can-eat', 'Buffets, KBBQ', '#7048e8'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
   ];
@@ -679,10 +681,11 @@ $('#toggleF').onclick = () => $('#filters').classList.toggle('on');
 $('#favOnly').onclick = () => { fav1 = !fav1; renderBrowse(); };
 $('#favTop').onclick = () => { fav1 = !fav1; renderBrowse(); };
 $('#compactBtn').onclick = () => { compact = !compact; store.set('compact', compact); renderBrowse(); };
-for (const id of ['#bArea', '#nArea', '#cArea', '#sArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
+for (const id of ['#bArea', '#nArea', '#cArea', '#sArea', '#lArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
 $('#bArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderBrowse(); };
 $('#nArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderNight(); };
 $('#sArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderSteak(); };
+$('#lArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderLive(); };
 $('#cArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderCoffee(); };
 $('#tunOnly').onclick = () => { tun1 = !tun1; renderBrowse(); };
 $('#patOnly').onclick = () => { pat1 = !pat1; renderBrowse(); };
@@ -1202,7 +1205,7 @@ function barCard(r) {
   <button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${favs.has(r.name) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${favs.has(r.name) ? '♥' : '♡'}</button>
   <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
   <div class="meta">${esc(r.type)} · ${esc((r.address || '').replace(', Houston, TX', ''))}${r.tunnel ? ' · 🚇 tunnel' : ''}</div></div></div>
-  <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
+  <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${liveTonight(r) ? `<span class="tag open">🎵 Live music tonight</span>` : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
   ${h ? `<div class="hhbox ${hn ? 'on' : ''}"><b>🍹 ${hn ? 'Happy hour now' + (hn.closesAt ? ' · till ' + esc(hn.closesAt) : '') : esc(h.when)}</b><span>${esc(h.deals)}</span>${h.confidence === 'verify' ? '<em>Double-check before you go</em>' : ''}</div>`
       : r.hhListed ? `<div class="hhbox"><b>🍹 Listed for happy hour</b><span>Times and prices aren't published yet — check with the bar.</span></div>` : ''}
   <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div></div>`;
@@ -1322,6 +1325,44 @@ $('#steakMap').onclick = async () => {
   const ids = STEAK.nights.filter((x) => steakDay === 'all' || x.days.includes(d)).map((x) => steakSpot(x.m || x.n)).filter(Boolean);
   show('map'); mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120);
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>🥩 Steak nights${steakDay === 'all' ? '' : ' · ' + SDAY_L[d]}</b><div class="meta">${ids.length} steak spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit steak view</button>`;
+  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
+};
+
+
+// ---------- live music (public/live-music.json, gathered from press + venue pages; "verify" = older source) ----------
+let LIVE = null, liveDay = 'today';
+async function loadLive() { if (LIVE) return LIVE; try { LIVE = await (await fetch('live-music.json')).json(); } catch { LIVE = { spots: [] }; } return LIVE; }
+function liveTonight(r) { if (!LIVE) return null; const d = steakToday(), k = snorm(r.name); return LIVE.spots.find((x) => snorm(x.n) === k && x.days.includes(d) && !x.verify) || null; }
+async function renderLive() {
+  await loadLive();
+  const today = steakToday(), day = liveDay === 'today' ? today : liveDay;
+  $('#liveDays').innerHTML = [['today', `Tonight (${today})`], ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [d, d]), ['all', 'All week']].map(([k, l]) => `<button class="chip ${liveDay === k ? 'on' : ''}" data-ld="${k}">${l}</button>`).join('');
+  $('#lArea').value = barea; $('#lArea').classList.toggle('on', barea !== 'any');
+  $('#lClear').disabled = liveDay === 'today' && barea === 'any';
+  const rows = LIVE.spots.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
+  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = liveDay === 'all' ? order : [day];
+  const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
+    return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#2f7d6d">🎵</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
+    <div class="meta">${esc(x.time || '')}${x.time && x.cost ? ' · ' : ''}${x.cost ? '<b>' + esc(x.cost) + '</b>' : ''}${x.time || x.cost ? ' · ' : ''}${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
+    <div class="meta" style="margin-top:6px">${esc(x.what)}</div>
+    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
+    <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ''}</div>
+    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Outside our map area</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '') + ' Houston TX')}">Open in Maps</a></div>`}</div>`; };
+  let n = 0;
+  $('#liveList').innerHTML = days.map((d) => { const list = rows.filter((x) => x.days.includes(d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
+    return `${days.length > 1 || liveDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(cardOf).join('') || `<div class="empty">No live music listed for ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
+  $('#liveSub').textContent = `${LIVE.spots.length} spots with weekly live music in and around the inner loop`;
+  $('#liveCount').textContent = `${n} listing${n === 1 ? '' : 's'}`;
+  $('#liveNote').textContent = `Checked ${LIVE.checked || ''}. ${LIVE.note || ''}`;
+}
+$('#lClear').onclick = () => { liveDay = 'today'; barea = 'any'; store.set('barea', barea); renderLive(); };
+$('#liveDays').onclick = (e) => { const b = e.target.closest('[data-ld]'); if (!b) return; liveDay = b.dataset.ld; renderLive(); };
+document.addEventListener('click', (e) => { const o = e.target.closest('#liveList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
+$('#liveMap').onclick = async () => {
+  await loadLive(); const d = liveDay === 'today' ? steakToday() : liveDay;
+  const ids = LIVE.spots.filter((x) => liveDay === 'all' || x.days.includes(d)).map((x) => steakSpot(x.m || x.n, x.addr)).filter(Boolean);
+  show('map'); mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120);
+  const bar = $('#mapFound'); bar.innerHTML = `<div><b>🎵 Live music${liveDay === 'all' ? '' : ' · ' + SDAY_L[d]}</b><div class="meta">${ids.length} spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit live music view</button>`;
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
 };
 
@@ -1463,13 +1504,13 @@ document.addEventListener('click', (e) => { const b = e.target.closest('.subtabs
 // ---------- tabs ----------
 document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => show(b.dataset.v)));
 function show(v) {
-  const grp = ['browse', 'coffee', 'night', 'steak', 'ayce'].includes(v) ? 'explore' : null;
+  const grp = ['browse', 'coffee', 'night', 'steak', 'ayce', 'live'].includes(v) ? 'explore' : null;
   document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x.dataset.v === v || (grp && x.dataset.group === grp)));
   document.querySelectorAll('.subtabs button').forEach((x) => x.classList.toggle('on', x.dataset.v === v));
   document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + v));
   $('#top').style.display = v === 'map' ? 'none' : ''; document.body.dataset.view = v;
   if (v === 'home') renderHome();
-  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce();
+  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive();
   if (v === 'map' && !GEO_READY && !city) { loadGeo().then(() => { if ($('#v-map').classList.contains('on')) show('map'); }); return; }
   if (v === 'map') { initMap(); city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
   if (city) city.paused = v !== 'map' || !$('#areaView').hidden;
@@ -1567,7 +1608,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
   try { localStorage.setItem('de_hdr', $('#hdr').innerHTML.replace(/<b>\d+<\/b>/, '<b>·</b>')); } catch (_) {}
   renderPick();
-  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce'].includes(h)) show(h); else show('home');
+  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce', 'live'].includes(h)) show(h); else show('home');
   document.getElementById('splash')?.classList.add('gone'); setTimeout(() => document.getElementById('splash')?.remove(), 600); showBusy();
   if (h.startsWith('vote=')) openVote(h.slice(5));
   if (h.startsWith('sync=')) { SYNC = h.slice(5); store.set('syncKey', SYNC); syncPull(); toast('🔄 This device is now synced'); show('week'); }

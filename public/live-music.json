@@ -1,0 +1,336 @@
+{
+ "note": "Weekly live-music nights at restaurants and bars in and around the inner loop, gathered from Houston press, venue pages and listings. 'as' is the source date; anything marked verify comes from an older or undated source, so check the venue's calendar before you go. Bands and covers change week to week.",
+ "checked": "2026-12-13",
+ "spots": [
+  {
+   "n": "Doc's Houston",
+   "addr": "1201 Westheimer Rd",
+   "days": [
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Jazz supper club in the Tower Theatre. Live jazz, R&B, soul and blues Tuesday through Saturday; tickets and reservations through the club.",
+   "src": "Doc's Houston (venue)",
+   "url": "https://docs-montrose.turntabletickets.com/",
+   "as": "2026-12"
+  },
+  {
+   "n": "Axelrad Beer Garden",
+   "addr": "1517 Alabama St",
+   "days": [
+    "Tue",
+    "Wed",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Wednesday live jazz (about 7–10pm), Tuesday open mic upstairs, Friday Cumbia and Tejano nights; weekend sets often start 6–8pm.",
+   "src": "Life & Homes Houston, CultureMap",
+   "url": "https://lifeandhomeshouston.com/best-live-music-in-houston/",
+   "as": "2026",
+   "time": "Wed jazz ~7–10pm",
+   "verify": true,
+   "m": "Axelrad"
+  },
+  {
+   "n": "The Continental Club",
+   "addr": "3700 Main St",
+   "days": [
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Shows most Wednesday to Saturday nights, with the long-running Thursday happy-hour residency. Lineup changes weekly.",
+   "src": "Continental Club calendar via Shazam",
+   "url": "https://www.shazam.com/event/venue/IC0B6E912D9361AC2",
+   "as": "2026-12",
+   "time": "Doors ~7pm"
+  },
+  {
+   "n": "Shoeshine Charley's Big Top Lounge",
+   "addr": "3700 Main St",
+   "days": [
+    "Wed"
+   ],
+   "what": "Wednesday-night residency at the Continental Club's circus-themed sister lounge.",
+   "src": "Houston Press",
+   "url": "https://www.houstonpress.com/?p=357825",
+   "as": "2019",
+   "verify": true
+  },
+  {
+   "n": "The Big Easy Social and Pleasure Club",
+   "addr": "5731 Kirby Dr",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Live blues six nights a week and zydeco on Sundays. Wednesday blues jam (8pm, musicians welcome, no cover); Tuesday quartet is free. Small cover on weekends.",
+   "src": "Houstonia, Houston Press",
+   "url": "https://www.houstoniamag.com/bars/the-big-easy-social-and-pleasure-club",
+   "as": "2026",
+   "time": "From ~8–9pm",
+   "cost": "Mostly free; small weekend cover",
+   "m": "The Big Easy"
+  },
+  {
+   "n": "Dan Electro's Guitar Bar",
+   "addr": "1031 E 24th St",
+   "days": [
+    "Tue",
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Tuesday no-cover jam with Shawn Allen (7:30–10:30pm); Thursday Mojo Blues Jam (free, 9pm–1am). Shows most other nights, many with no cover.",
+   "src": "CultureMap, Free Press Houston",
+   "url": "https://houston.culturemap.com/news/entertainment/music-venues-affordable-concerts-houston/",
+   "as": "2025",
+   "cost": "Jams are free",
+   "verify": true,
+   "m": "Dan Electro's"
+  },
+  {
+   "n": "Last Concert Cafe",
+   "addr": "1403 Nance St",
+   "days": [
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Tex-Mex restaurant with live bands Wednesday through Saturday until 2am; Sunday afternoon acoustic jam.",
+   "src": "Houstonia, Houston Press",
+   "url": "https://www.houstoniamag.com/businesses/last-concert-cafe",
+   "as": "undated",
+   "verify": true
+  },
+  {
+   "n": "House of Blues Houston",
+   "addr": "1204 Caroline St",
+   "days": [
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Concerts most often Thursday to Sunday, shows around 7–8pm. Foundation Room has live music Fridays about 8pm–midnight.",
+   "src": "Life & Homes Houston",
+   "url": "https://lifeandhomeshouston.com/best-live-music-in-houston/",
+   "as": "2026",
+   "verify": true,
+   "m": "House of Blues"
+  },
+  {
+   "n": "Scott Gertner's Rhythm Room",
+   "addr": "5535 Memorial Dr, Ste G",
+   "days": [
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Live jazz and R&B. Other sources list Friday and Saturday only, so check the calendar.",
+   "src": "Community Impact, Life & Homes",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "time": "Fri/Sat ~8pm–midnight",
+   "verify": true
+  },
+  {
+   "n": "Ready Room",
+   "addr": "2626 White Oak Dr",
+   "days": [
+    "Fri",
+    "Sat"
+   ],
+   "what": "Jazz 9pm to midnight. Reservation required and a $30 minimum beverage purchase per person.",
+   "src": "Community Impact",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "time": "9pm–midnight",
+   "cost": "$30 drink minimum",
+   "verify": true
+  },
+  {
+   "n": "McGonigel's Mucky Duck",
+   "addr": "2425 Norfolk St",
+   "days": [
+    "Thu",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Early set about 7pm and late set about 9:15pm. Weekly Irish session night too (day varies).",
+   "src": "Life & Homes, DiningOut",
+   "url": "https://lifeandhomeshouston.com/best-live-music-in-houston/",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "Avant Garden",
+   "addr": "411 Westheimer Rd",
+   "days": [
+    "Mon"
+   ],
+   "what": "Monday jazz in the garden.",
+   "src": "Community Impact",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "verify": true
+  },
+  {
+   "n": "Neighbors",
+   "addr": "3401 Harrisburg Blvd, Ste A",
+   "days": [
+    "Mon",
+    "Fri",
+    "Sat"
+   ],
+   "what": "Monday jazz 8–10pm with a free slice of pizza with a drink (free entry); often Friday and Saturday late too.",
+   "src": "Community Impact, Life & Homes",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "time": "Mon 8–10pm",
+   "cost": "Free Monday",
+   "verify": true
+  },
+  {
+   "n": "Eden Plant Company",
+   "addr": "3401 Harrisburg Blvd, Ste J",
+   "days": [
+    "Wed"
+   ],
+   "what": "“Jazz in the Jungle” on Wednesday nights at the plant shop.",
+   "src": "Community Impact",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "verify": true
+  },
+  {
+   "n": "Phil & Derek's",
+   "addr": "1701 Webster St",
+   "days": [
+    "Thu"
+   ],
+   "what": "Creole restaurant with live jazz Thursday nights. Reservations required.",
+   "src": "Community Impact",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "verify": true
+  },
+  {
+   "n": "The Flat",
+   "addr": "1701 Commonwealth St",
+   "days": [
+    "Fri"
+   ],
+   "what": "Midday jazz on Fridays; DJs spin most nights.",
+   "src": "Community Impact, Houstonia",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "time": "Lunch hour",
+   "verify": true
+  },
+  {
+   "n": "Urban Smoke",
+   "addr": "3913 Richmond Ave",
+   "days": [
+    "Wed",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Live jazz Wednesdays, Saturdays and the first Sunday of the month.",
+   "src": "Community Impact",
+   "url": "https://communityimpact.com/houston/bellaire-meyerland-west-university/arts-entertainment/2024/02/16/12-places-to-hear-live-jazz-in-houstons-inner-loop/",
+   "as": "2024",
+   "verify": true
+  },
+  {
+   "n": "Shady Acres Saloon",
+   "addr": "1115 W 19th St",
+   "days": [
+    "Fri",
+    "Sat"
+   ],
+   "what": "Outdoor stage with live music Friday and Saturday nights.",
+   "src": "ATLY, Houston Heights Life",
+   "url": "https://www.atly.com/united-states/texas/houston/northside/best-live-music",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "Loch Bar",
+   "addr": "4444 Westheimer Rd, Ste G110",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Live music every night, 9pm to midnight.",
+   "src": "DiningOut",
+   "url": "https://diningout.com/houston/where-houston-eats-to-the-beat-top-restaurants-and-bars-with-live-music/",
+   "as": "2026",
+   "time": "9pm–midnight",
+   "verify": true
+  },
+  {
+   "n": "Turner's",
+   "addr": "1800 Post Oak Blvd",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Pianist nightly, with vocalists added Friday and Saturday.",
+   "src": "DiningOut",
+   "url": "https://diningout.com/houston/where-houston-eats-to-the-beat-top-restaurants-and-bars-with-live-music/",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "Leo's River Oaks",
+   "addr": "2009 W Gray St",
+   "days": [
+    "Thu",
+    "Fri"
+   ],
+   "what": "Live music Thursday and Friday.",
+   "src": "DiningOut",
+   "url": "https://diningout.com/houston/where-houston-eats-to-the-beat-top-restaurants-and-bars-with-live-music/",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "MKT Bar",
+   "addr": "1001 Austin St",
+   "days": [
+    "Thu",
+    "Sun"
+   ],
+   "what": "Live bands on Thursday nights and live music at Sunday brunch.",
+   "src": "Yelp reviews",
+   "url": "https://www.yelp.com/search?find_desc=Live+Music+Wednesday+Night&find_loc=Houston%2C+TX",
+   "as": "undated",
+   "verify": true
+  }
+ ]
+}
