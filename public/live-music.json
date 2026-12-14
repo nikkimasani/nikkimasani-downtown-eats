@@ -663,6 +663,21 @@
    "src": "Yelp, venue listings",
    "url": "https://www.yelp.com/search?find_desc=Live+Music+Tuesday&find_loc=Houston%2C+TX",
    "as": "2026"
+  },
+  {
+   "n": "Buried Seeds Wine Bar",
+   "addr": "1133 Providence St",
+   "days": [
+    "Wed"
+   ],
+   "jazz": [
+    "Wed"
+   ],
+   "what": "Natural wine bar in Northside Village with live jazz every Wednesday by Houston musicians. Service starts at 6pm, first come first served; music around 8pm. Also happy hour all day Thursday.",
+   "time": "Wed ~8pm (doors 6pm)",
+   "src": "Buried Seeds on Threads, Corner",
+   "url": "https://www.threads.com/@buried.seeds",
+   "as": "2026-06"
   }
  ]
 }
