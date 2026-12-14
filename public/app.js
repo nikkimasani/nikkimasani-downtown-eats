@@ -1,4 +1,4 @@
-const APP_V = 'de-v89';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v90';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1347,13 +1347,15 @@ async function renderLive() {
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#2f7d6d">🎵</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
     <div class="meta">${esc(x.time || '')}${x.time && x.cost ? ' · ' : ''}${x.cost ? '<b>' + esc(x.cost) + '</b>' : ''}${x.time || x.cost ? ' · ' : ''}${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
     <div class="meta" style="margin-top:6px">${esc(x.what)}</div>
-    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${(x.jazz || []).length ? `<span class="tag">🎷 Jazz${x.jazz.length < 7 ? ' · ' + x.jazz.join(' · ') : ' · most nights'}</span>` : ''}${x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
+    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${(x.jazz || []).length ? `<span class="tag">🎷 Jazz${x.jazz.length < 7 ? ' · ' + x.jazz.join(' · ') : ' · most nights'}</span>` : ''}${x.flex ? '<span class="tag closed">Call for nights</span>' : x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ''}</div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Outside our map area</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '') + ' Houston TX')}">Open in Maps</a></div>`}</div>`; };
   let n = 0;
   $('#liveList').innerHTML = days.map((d) => { const list = rows.filter((x) => dayHit(x, d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
     return `${days.length > 1 || liveDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(cardOf).join('') || `<div class="empty">No live music listed for ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
-  $('#liveSub').textContent = `${LIVE.spots.length} spots with weekly live music (${LIVE.spots.filter((x) => (x.jazz || []).length).length} with jazz) in and around the inner loop`;
+  const fl = liveGenre === 'all' && liveDay !== 'all' ? rows.filter((x) => x.flex) : [];
+  if (fl.length) $('#liveList').insertAdjacentHTML('beforeend', `<h3 style="margin:18px 0 4px">Live music, nights vary</h3><p class="meta" style="margin:0 0 8px">These host music but don't publish fixed nights. Check their page or call before you go.</p><div class="grid">${fl.map(cardOf).join('')}</div>`);
+  $('#liveSub').textContent = `${LIVE.spots.filter((x) => !x.flex).length} spots with weekly live music (${LIVE.spots.filter((x) => (x.jazz || []).length).length} with jazz) in and around the inner loop`;
   $('#liveCount').textContent = `${n} listing${n === 1 ? '' : 's'}`;
   $('#liveNote').textContent = `Checked ${LIVE.checked || ''}. ${LIVE.note || ''}`;
 }

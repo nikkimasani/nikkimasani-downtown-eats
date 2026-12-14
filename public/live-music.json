@@ -552,6 +552,117 @@
    "src": "Bohemeo's weekly events",
    "url": "https://bohemeos.com/",
    "as": "2026-11"
+  },
+  {
+   "n": "Black Hole Coffee House",
+   "addr": "Museum District",
+   "days": [],
+   "flex": true,
+   "what": "Museum District coffee house listed for live music. Nights aren't published, so check their page or call.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Coffee+Shops+With+Live+Music&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "Antidote Coffee",
+   "addr": "729 Studewood St",
+   "days": [],
+   "flex": true,
+   "what": "Heights coffee shop listed for live music; no fixed nights found.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Coffee+Shops+With+Live+Music&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "The Nook Cafe",
+   "addr": "Third Ward",
+   "days": [],
+   "flex": true,
+   "what": "Third Ward café where reviewers mention live music; nights vary.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Coffee+Shops+With+Live+Music&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "Agora",
+   "addr": "1712 Westheimer Rd",
+   "days": [],
+   "flex": true,
+   "what": "Montrose coffee and wine café listed for live music; check their social pages for nights.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Coffee+Shops+With+Live+Music&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "13 Celsius",
+   "addr": "Midtown",
+   "days": [],
+   "flex": true,
+   "what": "Midtown wine bar that comes up for live-music searches; nights aren't published.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Wine+Bar+With+Live+Music&find_loc=Houston%2C+TX",
+   "as": "2026",
+   "m": "13 Celsius"
+  },
+  {
+   "n": "Reata Cellars",
+   "addr": "The Heights",
+   "days": [],
+   "flex": true,
+   "what": "Heights wine bar that comes up for live-music searches; nights aren't published.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Wine+Bar+With+Live+Music&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "Under the Volcano",
+   "addr": "2349 Bissonnet St",
+   "days": [],
+   "flex": true,
+   "what": "Rice Village bar with regular live music, mostly Americana and rock. Nights vary by month.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Live+Music+Tuesday&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "West Alabama Ice House",
+   "addr": "1919 W Alabama St",
+   "days": [],
+   "flex": true,
+   "what": "Patio bar with live music on some nights; check the schedule.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Live+Music+Tuesday&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "Velvet Oak Tavern",
+   "addr": "2221 W Alabama St",
+   "days": [],
+   "flex": true,
+   "what": "Upper Kirby neighborhood bar that lists weekly live music; days vary.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Live+Music+Tuesday&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "Moon Tower Inn",
+   "addr": "3004 Canal St",
+   "days": [],
+   "flex": true,
+   "what": "EaDo beer garden with periodic live music; no fixed nights found.",
+   "src": "Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Live+Music+Tuesday&find_loc=Houston%2C+TX",
+   "as": "2026"
+  },
+  {
+   "n": "Notsuoh",
+   "addr": "314 Main St",
+   "days": [],
+   "flex": true,
+   "what": "Downtown venue with live music most weeks; days vary.",
+   "src": "Yelp, venue listings",
+   "url": "https://www.yelp.com/search?find_desc=Live+Music+Tuesday&find_loc=Houston%2C+TX",
+   "as": "2026"
   }
  ]
 }
