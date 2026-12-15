@@ -61,11 +61,11 @@
    "days": [
     "Wed"
    ],
-   "what": "Geeks Who Drink trivia on Wednesday nights.",
-   "src": "Yelp, TriviaNearMe",
-   "url": "https://trivianearme.net/houston",
+   "what": "Geeks Who Drink pub trivia on Wednesday nights; free to play.",
+   "src": "Atly, The Buzz",
+   "url": "https://www.atly.com/united-states/texas/houston/washington-avenue-coalition-memorial-park/best-bar-steak",
    "as": "2026",
-   "verify": true
+   "time": "7–8pm"
   },
   {
    "n": "Little Woodrow's Midtown",
@@ -212,6 +212,20 @@
    "src": "Patterson Park events page",
    "url": "https://pattersonparkhouston.com",
    "as": "2026-12"
+  },
+  {
+   "n": "Nettbar Shady Acres",
+   "addr": "1717 W 22nd St",
+   "kind": "trivia",
+   "days": [
+    "Tue"
+   ],
+   "time": "7:30pm",
+   "what": "Geeks Who Drink trivia on Tuesdays, free to play.",
+   "src": "The Buzz event listing",
+   "url": "https://thebuzzmagazines.com/node/34218",
+   "as": "older",
+   "verify": true
   }
  ]
 }
