@@ -199,6 +199,19 @@
    "url": "https://laughinglmao.com/best-comedy-clubs-in-houston-texas/",
    "as": "2025",
    "flex": true
+  },
+  {
+   "n": "Patterson Park",
+   "addr": "2205 Patterson St",
+   "kind": "trivia",
+   "days": [
+    "Thu"
+   ],
+   "time": "7:30pm",
+   "what": "Trivia every Thursday after steak night on the patio.",
+   "src": "Patterson Park events page",
+   "url": "https://pattersonparkhouston.com",
+   "as": "2026-12"
   }
  ]
 }

@@ -1144,6 +1144,18 @@
    "src": "@fusioneatstaco on Instagram",
    "url": "https://www.instagram.com/fusioneatstaco/",
    "as": "2026-12"
+  },
+  {
+   "n": "Patterson Park",
+   "addr": "2205 Patterson St",
+   "days": [
+    "Thu"
+   ],
+   "time": "Dinner from 5:30pm",
+   "deal": "Steak Night & Trivia Thursday at the Rice Military patio bar: steak dinner from 5:30pm, then trivia at 7:30pm.",
+   "src": "Patterson Park events page",
+   "url": "https://pattersonparkhouston.com",
+   "as": "2026-12"
   }
  ]
 }
