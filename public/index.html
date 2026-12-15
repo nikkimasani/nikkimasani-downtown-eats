@@ -102,11 +102,12 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <div class="chips" id="weekSlot" style="margin-bottom:10px"></div>
   <div class="week" id="week"></div>
   <div id="monthBox" style="margin-top:14px"></div>
+  <div id="listsBox"></div>
   <div class="row weekacts" style="margin-top:12px">
-    <button class="btn" id="planBtn">🗓️ Plan my week</button>
+    <button class="btn" id="planBtn">Plan my week</button>
     <button class="btn ghost" id="copyWeek">Copy plan</button>
-    <button class="btn ghost" id="shareWeek">📤 Share</button>
-    <button class="btn ghost" id="calWeek">📅 Calendar</button>
+    <button class="btn ghost" id="shareWeek">Share</button>
+    <button class="btn ghost" id="calWeek">Calendar</button>
   </div>
 </section>
 
@@ -141,6 +142,22 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   </div>
   <div class="grid" id="coffeeList" style="margin-top:10px"></div>
   <p class="disclaim">From the Downtown Houston directory, refreshed daily. Tunnel cafés usually keep weekday office hours.</p>
+</section>
+
+<section class="view" id="v-tonight">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2 id="tonTitle">Tonight</h2>
+  <p class="sub" id="tonSub"></p>
+  <div class="daygrid seven" id="tonDays"></div>
+  <div id="tonList" style="margin-top:14px"></div>
+  <p class="disclaim">Steak, live music, trivia, karaoke and comedy nights come from venue calendars and local press. Tap the calendar button to save one with a reminder.</p>
+</section>
+
+<section class="view" id="v-collect">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2 id="collTitle"></h2>
+  <p class="sub" id="collSub"></p>
+  <div id="collList"></div>
 </section>
 
 <section class="view" id="v-holiday">

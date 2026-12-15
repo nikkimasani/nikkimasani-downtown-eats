@@ -1,0 +1,204 @@
+{
+ "note": "Weekly trivia, karaoke and comedy nights from venue calendars, directories and listings. Anything marked check comes from reviews or a directory, so confirm before you go.",
+ "checked": "2026-12-14",
+ "spots": [
+  {
+   "n": "Axelrad",
+   "addr": "1517 Alabama St",
+   "kind": "trivia",
+   "days": [
+    "Wed"
+   ],
+   "what": "Weekly trivia in the beer garden, before the Wednesday jazz.",
+   "src": "TriviaNearMe",
+   "url": "https://trivianearme.net/houston",
+   "as": "2026-12",
+   "time": "6:30pm",
+   "m": "Axelrad"
+  },
+  {
+   "n": "True Anomaly Brewing",
+   "addr": "2012 Dallas St",
+   "kind": "trivia",
+   "days": [
+    "Tue"
+   ],
+   "what": "Five-round brewery trivia in EaDo with beer prizes.",
+   "src": "Oazis listing",
+   "url": "https://oazis.app/en/event/new-years-eve-houston",
+   "as": "2026"
+  },
+  {
+   "n": "Social Beer Garden",
+   "addr": "3101 San Jacinto St",
+   "kind": "trivia",
+   "days": [
+    "Thu"
+   ],
+   "what": "Free weekly trivia with prizes at the Midtown beer garden; free parking lot.",
+   "src": "Oazis, Yelp",
+   "url": "https://www.yelp.com/search?find_desc=Trivia+Night+on+Wednesday&find_loc=EaDo%2C+Houston%2C+TX",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "Ladybird's",
+   "addr": "5519 Allen St",
+   "kind": "trivia",
+   "days": [
+    "Wed"
+   ],
+   "what": "Wednesday trivia night at the Washington Ave bar.",
+   "src": "Yelp reviews",
+   "url": "https://www.yelp.com/search?find_desc=Trivia+Wednesday&find_loc=Houston%2C+TX",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "NettBar",
+   "addr": "4504 Nett St",
+   "kind": "trivia",
+   "days": [
+    "Wed"
+   ],
+   "what": "Geeks Who Drink trivia on Wednesday nights.",
+   "src": "Yelp, TriviaNearMe",
+   "url": "https://trivianearme.net/houston",
+   "as": "2026",
+   "verify": true
+  },
+  {
+   "n": "Little Woodrow's Midtown",
+   "addr": "2306 Brazos St",
+   "kind": "trivia",
+   "days": [],
+   "what": "Weekly Geeks Who Drink pub trivia (teams up to six, bar-cash prizes). Night not confirmed.",
+   "src": "Oazis listing",
+   "url": "https://oazis.app/en/event/nye-houston-experience-crawl-december-31-2026",
+   "as": "2026",
+   "flex": true
+  },
+  {
+   "n": "Glitter Karaoke",
+   "addr": "2621 Milam St",
+   "kind": "karaoke",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Midtown karaoke bar running every night of the week, 6pm to 2am. Known for its Thursday chef pop-up dinners too.",
+   "src": "KaraLocal",
+   "url": "https://www.karalocal.com/karaoke/texas/houston",
+   "as": "2026",
+   "time": "6pm–2am"
+  },
+  {
+   "n": "The Secret Group",
+   "addr": "2101 Polk St",
+   "kind": "karaoke",
+   "days": [
+    "Thu"
+   ],
+   "what": "Thursday karaoke on a real stage with real sound in EaDo.",
+   "src": "Houston.com",
+   "url": "https://houston.com/entertainment/best-karaoke-bars-in-houston",
+   "as": "2026"
+  },
+  {
+   "n": "Nightingale Karaoke Bar",
+   "addr": "2700 Milam St",
+   "kind": "karaoke",
+   "days": [],
+   "what": "Private-room and open karaoke four nights a week in the old Spotlight Midtown space; check which nights.",
+   "src": "Houston.com",
+   "url": "https://houston.com/entertainment/best-karaoke-bars-in-houston",
+   "as": "2026",
+   "flex": true
+  },
+  {
+   "n": "Pearl Bar",
+   "addr": "4216 Washington Ave",
+   "kind": "karaoke",
+   "days": [
+    "Mon",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Karaoke 5pm to 2am six nights a week (closed Tuesdays), per a karaoke directory.",
+   "src": "FindKaraoke",
+   "url": "https://findkaraoke.net/houston",
+   "as": "2026",
+   "time": "5pm–2am",
+   "verify": true
+  },
+  {
+   "n": "Riot Comedy Club (above Rudyard's)",
+   "addr": "2010 Waugh Dr",
+   "kind": "comedy",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Montrose comedy room booking seven nights: Monday open mic, Wednesday and Thursday showcases, weekend headliners.",
+   "src": "Houston.com",
+   "url": "https://houston.com/entertainment/houston-comedy-clubs-guide",
+   "as": "2026",
+   "m": "Rudyard's"
+  },
+  {
+   "n": "The Secret Group",
+   "addr": "2101 Polk St",
+   "kind": "comedy",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "EaDo's alt-comedy anchor: comedy every night across a 100-seat room and a cabaret room.",
+   "src": "Houston.com",
+   "url": "https://houston.com/entertainment/houston-comedy-clubs-guide",
+   "as": "2026"
+  },
+  {
+   "n": "The Mood Room Garden and Bar",
+   "addr": "711 Milby St",
+   "kind": "comedy",
+   "days": [
+    "Thu"
+   ],
+   "what": "Thursday open mic comedy, 8 to 10pm, hosted by Blake Jones.",
+   "src": "The Mood Room events",
+   "url": "https://www.themoodroomhouston.com/events",
+   "as": "2026-11",
+   "time": "8–10pm"
+  },
+  {
+   "n": "Avant Garden",
+   "addr": "411 Westheimer Rd",
+   "kind": "comedy",
+   "days": [],
+   "what": "Open mic comedy and showcases in the Montrose courtyard bar; night varies.",
+   "src": "Laughing LMAO",
+   "url": "https://laughinglmao.com/best-comedy-clubs-in-houston-texas/",
+   "as": "2025",
+   "flex": true
+  }
+ ]
+}

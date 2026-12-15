@@ -1,4 +1,4 @@
-const APP_V = 'de-v98';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v99';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -528,20 +528,24 @@ async function renderHome() {
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
   await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday())).length;
   await loadLive(); const lv = LIVE.spots.filter((x) => x.days.includes(steakToday())).length;
+  await loadWeekly(); const tn = hh + sk + lv + WEEK.spots.filter((x) => !x.flex && x.days.includes(steakToday())).length;
   const T = [
+    ['tonight', '✨', 'Tonight', `${tn} things on tonight`, '#e8336a'],
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#7a1a38'],
     ['holiday', '🎄', 'Holiday bars', 'Pop-ups thru New Year', '#ff7a55'],
     ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#e8336a'],
     ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#b8336a'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
+    ['brunch', '🍳', 'Brunch', 'Weekend spots', '#f2a33a'],
+    ...(typeof wxNice === 'function' && WX && wxNice() ? [['patio', '☀️', 'Patio weather', 'Outdoor spots open now', '#ff7a55']] : []),
   ];
-  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c], i) => `<button class="htile" data-go="${v}" style="--tc:${c};--i:${i}"><span class="hico">${icon(v) || e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');
+  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c], i) => `<button class="htile${v === 'tonight' ? ' wide' : ''}" data-go="${v}" style="--tc:${c};--i:${i}"><span class="hico">${icon(v) || e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');
   const open = ranked({ meal: 'Any' }).map(([r]) => r).filter((r) => isOpen(r) && !r.beyond).slice(0, 10);
   $('#homeStrip').innerHTML = open.map((r) => `<button class="mini-card" data-open="${r.id}">${tile(r)}<b>${esc(r.name)}</b><small>${$$(r.price)} · ${esc(r.type)}</small></button>`).join('') || '<div class="meta">Nothing open right now — try the Plan tab for later.</div>';
 }
 $('#homeMeal').onclick = (e) => { const b = e.target.closest('[data-hm]'); if (!b) return; homeMeal = b.dataset.hm; buzz(5); drawHomeMeal(); $('#homeRolled').innerHTML = ''; $('#homeReel').hidden = false; };
-$('#homeTiles').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { buzz(6); show(b.dataset.go); } };
+$('#homeTiles').onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; buzz(6); const g = b.dataset.go; if (g === 'brunch' || g === 'patio') openColl(g); else show(g); };
 $('#homeStrip').onclick = (e) => { const b = e.target.closest('[data-open]'); if (b) openSheet(+b.dataset.open); };
 $('#homeRoll').onclick = () => {
   buzz([6, 30, 6]); const r = homePick(), out = $('#homeRolled');
@@ -707,7 +711,7 @@ function renderWeek() {
     const o = r ? openState(r.hours, dayDate(i, week.slot)) : null;
     return `<div class="day" style="${today === i + 1 ? 'outline:2px solid var(--accent)' : ''}"><div class="d">${d}<small>${today === i + 1 ? 'Today' : ''}</small></div>
     ${r ? tile(r) : '<span class="ctile blank">＋</span>'}<div>${r ? `<div class="nm" data-open="${r.id}">${esc(r.name)}</div><div class="meta"><span class="price">${$$(r.price)}</span> · ${esc(r.type)}${r.tunnel ? ' · 🚇' : ''}${o?.known && !o.open ? ' · ⚠️ may be closed' : ''}</div>` : '<div class="meta">Not planned</div>'}</div>
-    <div class="acts"><button class="icon ${e.lock ? 'on' : ''}" data-lock="${d}" title="Lock">🔒</button><button class="icon" data-swap="${d}" title="Swap">🔄</button></div></div>`;
+    <div class="acts"><button class="icon ${e.lock ? 'on' : ''}" data-lock="${d}" title="Lock">${icon('lock')}</button><button class="icon" data-swap="${d}" title="Swap">${icon('swap')}</button></div></div>`;
   }).join('');
 }
 function planDay(d, used) {
@@ -821,7 +825,7 @@ function openSheet(id, from = null) {
   </div>
 
   <div class="ds-card">
-    <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
+    <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button> <button class="linkbtn" data-addlist="${r.id}" style="font-size:12.5px;margin-top:3px;margin-left:10px">＋ Add to a list</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
     <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected === 'your fix' ? ' · added by you' : r.corrected ? ' · from the restaurant' : r.hoursFrom ? ' · from ' + r.hoursFrom : ''}</div><div class="hedit"><button class="linkbtn" data-hedit="${r.id}" style="font-size:12.5px;margin-top:3px">✏️ ${r.hours ? 'Edit hours' : 'Add hours'}</button></div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
     <div class="ds-row"><span>⭐</span><div><b>Reviews</b>${rateFor(r) ? `<div class="meta">★ ${rateFor(r).r.toFixed(1)} from ${rateFor(r).n.toLocaleString()} reviews on Google</div>` : ''}<div class="revlinks"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Read reviews on Google ›</a></div></div></div>
     <div class="ds-row"><span>🅿️</span><div><b>Parking</b><div class="meta" id="sPark">${parkText(r) ?? 'Looking for nearby lots…'}</div><a class="meta" href="https://www.google.com/maps/search/${encodeURIComponent('parking near ' + r.address)}" target="_blank" rel="noopener">Find parking nearby ›</a></div></div>
@@ -1349,9 +1353,18 @@ const ICON = {
   holiday: '<path d="M12 3l5 7h-3l4.5 6.5H13.5V21h-3v-4.5H5.5L10 10H7z"/>',
 };
 ICON.browse = ICON.food;
+ICON.tonight = '<path d="M14.5 4a7 7 0 1 0 5.5 11.4A8 8 0 0 1 14.5 4z"/><path d="M18 3v3M16.5 4.5h3"/>';
+ICON.brunch = '<circle cx="10" cy="13" r="6"/><circle cx="10" cy="13" r="2.2"/><path d="M16 13h5"/>';
+ICON.patio = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M5.2 18.8L7 17M17 7l1.8-1.8"/>';
+ICON.cal = '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4M12 13v4M10 15h4"/>';
+ICON.lock = '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+ICON.swap = '<path d="M4 8h13l-3-3M20 16H7l3 3"/>';
+ICON.list = '<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/>';
+
 function icon(n) { return ICON[n] ? `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>` : ''; }
 function decorateIcons() {
   document.querySelectorAll('.subtabs button i').forEach((i) => { if (!i.querySelector('svg')) i.innerHTML = icon(i.parentElement.dataset.v); });
+  document.querySelectorAll('button').forEach((b) => { const t = b.firstChild; if (t && t.nodeType === 3 && /^\s*🗺️/.test(t.textContent)) { t.textContent = t.textContent.replace(/^\s*🗺️\s*/, ' '); b.insertAdjacentHTML('afterbegin', icon('map')); b.classList.add('wico'); } });
   document.querySelectorAll('.tabs button > span').forEach((s) => { const v = s.parentElement.dataset.v; if (!s.querySelector('svg')) s.innerHTML = icon(v === 'browse' ? 'explore' : v); });
 }
 // a calendar-style strip: today first, then the next six days; optional 'All' cell
@@ -1362,6 +1375,94 @@ function dayStrip(cur, attr, withAll = true) {
     out.push(`<button class="${on ? 'on' : ''}${i === 0 ? ' today' : ''}" data-${attr}="${i === 0 ? 'today' : k}"><small>${i === 0 ? 'Today' : k}</small><b>${d.getDate()}</b></button>`); }
   if (withAll) out.push(`<button class="${cur === 'all' ? 'on' : ''}" data-${attr}="all"><small>Week</small><b>All</b></button>`);
   return out.join('');
+}
+
+
+// ---------- weekly trivia / karaoke / comedy (public/weekly-nights.json) ----------
+let WEEK = null;
+async function loadWeekly() { if (WEEK) return WEEK; try { WEEK = await (await fetch('weekly-nights.json')).json(); } catch { WEEK = { spots: [] }; } return WEEK; }
+const KIND = { trivia: ['🧠', 'Trivia'], karaoke: ['🎤', 'Karaoke'], comedy: ['😂', 'Comedy'] };
+
+// ---------- add-to-calendar reminders (.ics with a 1-hour alert) ----------
+let CAL = [];
+function nextDate(k) { const K = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], t = new Date(); if (k === 'today') return t; for (let i = 0; i < 7; i++) { const d = new Date(t); d.setDate(t.getDate() + i); if (K[d.getDay()] === k) return d; } return t; }
+function parseClock(s) { const m = /(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(s || ''); if (!m) return [19, 0]; return [(+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0), +(m[2] || 0)]; }
+function addToCal(c) {
+  const d = nextDate(c.day), [h, mi] = parseClock(c.time); d.setHours(h, mi, 0, 0); const e = new Date(d.getTime() + 2 * 36e5);
+  const f = (x) => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}T${String(x.getHours()).padStart(2, '0')}${String(x.getMinutes()).padStart(2, '0')}00`;
+  const clean = (s) => String(s || '').replace(/[,;\\]/g, (m) => '\\' + m).replace(/\n/g, ' ');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Inner Loop Eats//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@innerloopeats`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(d)}`, `DTEND:${f(e)}`, `SUMMARY:${clean(c.title)}`, `LOCATION:${clean(c.where)}`, `DESCRIPTION:${clean(c.notes)}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${clean(c.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); const a = document.createElement('a'); a.href = url; a.download = c.title.replace(/[^\w ]+/g, '').trim().slice(0, 40) + '.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+  toast('📅 Calendar event ready, with a reminder an hour before');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-cal]'); if (b) { e.stopPropagation(); addToCal(CAL[+b.dataset.cal]); } }, true);
+const calBtn = (c) => `<button class="tbtn ico-only" data-cal="${CAL.push(c) - 1}" aria-label="Add ${esc(c.title)} to calendar">${icon('cal')}</button>`;
+
+// ---------- Tonight: everything on for a day in one place ----------
+let tonDay = 'today';
+async function renderTonight() {
+  await Promise.all([loadSteak(), loadLive(), loadHoliday(), loadWeekly()]);
+  CAL = []; const today = steakToday(), d = tonDay === 'today' ? today : tonDay, isToday = d === today;
+  $('#tonDays').innerHTML = dayStrip(tonDay === 'all' ? 'today' : tonDay, 'td', false);
+  $('#tonTitle').textContent = isToday ? 'Tonight' : SDAY_L[d];
+  const row = (r, name, line, emoji, c) => `<div class="trow">${r ? tile(r) : `<span class="ctile">${emoji}</span>`}<div class="tmain"><b>${esc(name)}</b><span>${esc(line)}</span></div><div class="tact">${c ? calBtn(c) : ''}${r ? `<button class="tbtn" data-topen="${r.id}">Details</button>` : `<a class="tbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(name + ' Houston TX')}">Map</a>`}</div></div>`;
+  const sec = (title, ico, items, go) => items.length ? `<section class="tsec"><div class="thead"><h3>${icon(ico)}<span>${title}</span></h3><span class="tcount">${items.length}</span>${go && items.length > 6 ? `<button class="tsee" data-v="${go}">See all</button>` : ''}</div>${items.slice(0, go ? 6 : 12).join('')}</section>` : '';
+  const at = (x) => (x.time ? x.time + ' · ' : '');
+  const hh = isToday ? DATA.filter((r) => !r.beyond && hhNow(r)).map((r) => [r, hhNow(r)]).sort((a, b) => (rateFor(b[0])?.r || 0) - (rateFor(a[0])?.r || 0)).slice(0, 8).map(([r, h]) => row(r, r.name, `Happy hour till ${h.closesAt}`, '🍹')) : [];
+  const steak = STEAK.nights.filter((x) => x.days.includes(d) && !x.hiatus).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, at(x) + (x.price ? x.price + ' · ' : '') + x.deal, '🥩', { title: `Steak night: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.deal }); });
+  const live = LIVE.spots.filter((x) => !x.flex && x.days.includes(d)).sort((a, b) => !!a.verify - !!b.verify).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, ((x.jazz || []).includes(d) ? 'Jazz · ' : '') + at(x) + x.what, '🎵', { title: `Live music: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
+  const wk = WEEK.spots.filter((x) => !x.flex && x.days.includes(d)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, (r ? r.name : x.n), KIND[x.kind][1] + ' · ' + at(x) + x.what, KIND[x.kind][0], { title: `${KIND[x.kind][1]}: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
+  const hol = HOL.spots.filter((x) => { const l = holDaysLeft(x); return l == null || l >= 0; }).slice(0, 6).map((x) => row(steakSpot(x.m || x.n, x.addr), x.n, x.when, '🎄'));
+  const n = hh.length + steak.length + live.length + wk.length + hol.length;
+  $('#tonSub').textContent = `${n} things on${isToday ? ' tonight' : ' ' + SDAY_L[d]} in and around the inner loop`;
+  $('#tonList').innerHTML = sec('Happy hour now', 'night', hh, 'night') + sec('Steak nights', 'steak', steak, 'steak') + sec('Live music', 'live', live, 'live') + sec('Trivia, karaoke & comedy', 'pick', wk, null) + sec('Holiday pop-ups', 'holiday', hol, 'holiday') || '<div class="empty">Nothing listed for this day yet.</div>';
+}
+$('#tonDays').onclick = (e) => { const b = e.target.closest('[data-td]'); if (!b) return; tonDay = b.dataset.td; renderTonight(); };
+$('#tonList').addEventListener('click', (e) => { const o = e.target.closest('[data-topen]'); if (o) openSheet(+o.dataset.topen); const s = e.target.closest('.tsee'); if (s) show(s.dataset.v); });
+
+// ---------- collections: weekend brunch, patio weather, saved lists ----------
+let COLL = 'brunch', LISTS = store.get('lists', {});
+const saveLists = () => store.set('lists', LISTS);
+const BRUNCH_MUSIC = [['Empire State Jazz Cafe', 'Sunday jazz brunch, noon–3pm'], ['MKT Bar', 'Live music at Sunday brunch'], ['Bar Madonna', 'Sunday jazz in the garden, 3–6pm']];
+function renderCollect() {
+  let title = '', sub = '', list = [], extra = '';
+  if (COLL === 'brunch') {
+    title = 'Weekend brunch'; list = DATA.filter((r) => !r.beyond && r.meals.includes('Brunch')).sort((a, b) => (rateFor(b)?.r || 0) - (rateFor(a)?.r || 0));
+    sub = `${list.length} brunch spots, best rated first`;
+    extra = `<section class="tsec"><div class="thead"><h3>${icon('live')}<span>Brunch with music</span></h3></div>${BRUNCH_MUSIC.map(([n, l]) => { const r = steakSpot(n, ''); return `<div class="trow">${r ? tile(r) : '<span class="ctile">🎷</span>'}<div class="tmain"><b>${esc(r ? r.name : n)}</b><span>${esc(l)}</span></div><div class="tact">${r ? `<button class="tbtn" data-topen="${r.id}">Details</button>` : ''}</div></div>`; }).join('')}</section>`;
+  } else if (COLL === 'patio') {
+    title = 'Patio weather'; list = DATA.filter((r) => !r.beyond && isPatio(r) && isOpen(r)).sort((a, b) => (rateFor(b)?.r || 0) - (rateFor(a)?.r || 0));
+    sub = `${WX ? wxLine().split(' — ')[0] + ' · ' : ''}${list.length} patios, rooftops and gardens open now`;
+  } else if (COLL.startsWith('list:')) {
+    const nm = COLL.slice(5), names = new Set(LISTS[nm] || []); title = nm; list = DATA.filter((r) => names.has(r.name));
+    sub = `${list.length} saved spot${list.length === 1 ? '' : 's'}`;
+    extra = `<div class="row" style="margin:0 0 12px"><button class="btn sm" data-lshare="${esc(nm)}">Share this list</button><button class="btn ghost sm" data-ldel="${esc(nm)}">Delete list</button></div>`;
+  }
+  $('#collTitle').textContent = title; $('#collSub').textContent = sub;
+  $('#collList').innerHTML = extra + `<div class="grid">${list.slice(0, 80).map((r) => card(r)).join('') || '<div class="empty">Nothing here yet. Open any place and tap “Add to a list”.</div>'}</div>`;
+}
+function openColl(k) { COLL = k; show('collect'); }
+$('#collList').addEventListener('click', (e) => { const o = e.target.closest('[data-topen]'); if (o) openSheet(+o.dataset.topen); });
+function shareList(nm) {
+  const url = location.origin + location.pathname + '#list=' + encodeURIComponent(JSON.stringify({ n: nm, p: LISTS[nm] || [] }));
+  if (navigator.share) navigator.share({ title: `${nm} · Inner Loop Eats`, url }).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => toast('Link copied'));
+}
+function renderLists() {
+  const el = $('#listsBox'); if (!el) return; const names = Object.keys(LISTS);
+  el.innerHTML = `<h3 class="sec" style="margin-top:22px">Your lists</h3>${names.length ? names.map((n) => `<div class="trow"><span class="ctile">${icon('list')}</span><div class="tmain"><b>${esc(n)}</b><span>${LISTS[n].length} spot${LISTS[n].length === 1 ? '' : 's'}</span></div><div class="tact"><button class="tbtn" data-lshare="${esc(n)}">Share</button><button class="tbtn" data-lview="${esc(n)}">Open</button></div></div>`).join('') : '<p class="meta">Make lists like “Date night” or “Out-of-towners”: open any place and tap “Add to a list”.</p>'}`;
+}
+document.addEventListener('click', (e) => {
+  const ad = e.target.closest('[data-addlist]'); if (ad) { const r = DATA[+ad.dataset.addlist], names = Object.keys(LISTS);
+    const nm = (prompt(`Add ${r.name} to which list?${names.length ? '\nYour lists: ' + names.join(', ') : ''}`, names[0] || 'Date night') || '').trim(); if (!nm) return;
+    LISTS[nm] = [...new Set([...(LISTS[nm] || []), r.name])]; saveLists(); renderLists(); toast(`Added to ${nm}`); return; }
+  const sh = e.target.closest('[data-lshare]'); if (sh) { shareList(sh.dataset.lshare); return; }
+  const lv = e.target.closest('[data-lview]'); if (lv) { openColl('list:' + lv.dataset.lview); return; }
+  const ld = e.target.closest('[data-ldel]'); if (ld && confirm(`Delete the list “${ld.dataset.ldel}”?`)) { delete LISTS[ld.dataset.ldel]; saveLists(); renderLists(); show('week'); }
+});
+function importListFromHash() {
+  if (!location.hash.startsWith('#list=')) return false;
+  try { const o = JSON.parse(decodeURIComponent(location.hash.slice(6))); if (o && o.n && Array.isArray(o.p)) { LISTS[o.n] = [...new Set([...(LISTS[o.n] || []), ...o.p])]; saveLists(); history.replaceState(null, '', location.pathname); setTimeout(() => openColl('list:' + o.n), 300); return true; } } catch {}
+  return false;
 }
 
 // ---------- live music (public/live-music.json, gathered from press + venue pages; "verify" = older source) ----------
@@ -1580,7 +1681,7 @@ function show(v) {
   document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + v));
   $('#top').style.display = v === 'map' ? 'none' : ''; document.body.dataset.view = v;
   if (v === 'home') renderHome();
-  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive(); if (v === 'holiday') renderHoliday();
+  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive(); if (v === 'holiday') renderHoliday(); if (v === 'tonight') renderTonight(); if (v === 'collect') renderCollect(); if (v === 'week') renderLists();
   if (v === 'map' && !GEO_READY && !city) { loadGeo().then(() => { if ($('#v-map').classList.contains('on')) show('map'); }); return; }
   if (v === 'map') { initMap(); city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
   if (city) city.paused = v !== 'map' || !$('#areaView').hidden;
@@ -1678,7 +1779,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
   try { localStorage.setItem('de_hdr', $('#hdr').innerHTML.replace(/<b>\d+<\/b>/, '<b>·</b>')); } catch (_) {}
   renderPick();
-  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce', 'live', 'holiday'].includes(h)) show(h); else show('home');
+  const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce', 'live', 'holiday', 'tonight'].includes(h)) show(h); else show('home');
   document.getElementById('splash')?.classList.add('gone'); setTimeout(() => document.getElementById('splash')?.remove(), 600); showBusy();
   if (h.startsWith('vote=')) openVote(h.slice(5));
   if (h.startsWith('sync=')) { SYNC = h.slice(5); store.set('syncKey', SYNC); syncPull(); toast('🔄 This device is now synced'); show('week'); }
@@ -1804,5 +1905,6 @@ $('#alOpen').onclick = () => { alOpenOnly = !alOpenOnly; renderAreaView(); };
 
 $('#bCount').addEventListener('click', (e) => { if (e.target.closest('#bBeyond')) { barea = 'beyond'; store.set('barea', barea); renderBrowse(); } });
 
-decorateIcons();
+decorateIcons(); importListFromHash();
 ['homeRoll','pickBtn'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }); });
+document.addEventListener('click', (e) => { const b = e.target.closest('section.view > .chip[data-v]'); if (b) show(b.dataset.v); });
