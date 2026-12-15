@@ -752,6 +752,18 @@
    "src": "OpenTable, WhatNow, DiningOut",
    "url": "https://www.opentable.com/r/aperitivo-houston",
    "as": "2026"
+  },
+  {
+   "n": "The Podium at Porsche River Oaks",
+   "m": "The Podium at Porsche River Oaks",
+   "addr": "4007B Greenbriar Dr",
+   "days": [],
+   "flex": true,
+   "jazzflex": true,
+   "what": "Café-bar in a restored lumber barn by the Porsche dealership. Hosts live jazz nights (like Sax on the Vine, Thursday 6:30–8:30pm) and acoustic sets, often on Thursday evenings; see their monthly schedule.",
+   "src": "The Podium, HappeningNext, Shazam",
+   "url": "https://thepodiumatporscheriveroaks.com/",
+   "as": "2026"
   }
  ]
 }
