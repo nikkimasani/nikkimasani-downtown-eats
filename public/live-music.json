@@ -754,6 +754,28 @@
    "src": "The Podium, HappeningNext, Shazam",
    "url": "https://thepodiumatporscheriveroaks.com/",
    "as": "2026"
+  },
+  {
+   "n": "Casa Nomad",
+   "m": "Casa Nomad",
+   "addr": "600 N Shepherd Dr, Ste 499",
+   "days": [],
+   "flex": true,
+   "what": "Tulum-style patio cocktail bar at M-K-T Heights. Mostly rotating DJs (Wednesday to Saturday nights), with occasional live music and special events.",
+   "src": "M-K-T, Chamber of Commerce, Roses Sanders",
+   "url": "https://www.themkt.com/explore/casa-nomad",
+   "as": "2026"
+  },
+  {
+   "n": "Provaré",
+   "m": "Provare",
+   "addr": "5102 Washington Ave",
+   "days": [],
+   "flex": true,
+   "what": "Creole-Italian restaurant and rooftop lounge on Washington Ave with a DJ in the bar and live saxophone on some nights; themed parties (like a Harlem Nights NYE ball with live music).",
+   "src": "Atly, Mindtrip, Eventnoire",
+   "url": "https://provarerestaurants.com/locations",
+   "as": "2026"
   }
  ]
 }
