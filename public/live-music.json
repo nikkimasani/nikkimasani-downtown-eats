@@ -693,6 +693,32 @@
    "url": "https://www.opentable.com/r/emilias-havana-houston",
    "as": "2026",
    "verify": true
+  },
+  {
+   "n": "Marmo",
+   "addr": "888 Westheimer Rd, Ste 109",
+   "days": [
+    "Fri",
+    "Sat",
+    "Sun"
+   ],
+   "what": "Italian chophouse at Montrose Collective with a lounge pianist: piano-bar standards and requests on Friday nights, plus a house pianist at weekend brunch from noon.",
+   "time": "Fri 7–11pm · Sat/Sun brunch from noon",
+   "src": "Thomas Cokinos schedule, Houstonia",
+   "url": "https://www.houstoniamag.com/eat-and-drink/brunch-restaurants-with-music-houston/",
+   "as": "2025-11"
+  },
+  {
+   "n": "The Hideaway on Dunvale",
+   "addr": "3122 Dunvale Rd",
+   "days": [
+    "Tue"
+   ],
+   "what": "Tuesday steak night with a live blues band (Rick Lee & The Night Owls have played it). West of the loop.",
+   "src": "Houston Press",
+   "url": "https://www.houstonpress.com/?p=304588",
+   "as": "older",
+   "verify": true
   }
  ]
 }

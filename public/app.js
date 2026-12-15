@@ -1,4 +1,4 @@
-const APP_V = 'de-v100';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v101';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1423,7 +1423,7 @@ $('#tonList').addEventListener('click', (e) => { const o = e.target.closest('[da
 // ---------- collections: weekend brunch, patio weather, saved lists ----------
 let COLL = 'brunch', LISTS = store.get('lists', {});
 const saveLists = () => store.set('lists', LISTS);
-const BRUNCH_MUSIC = [['Empire State Jazz Cafe', 'Sunday jazz brunch, noon–3pm'], ['MKT Bar', 'Live music at Sunday brunch'], ['Bar Madonna', 'Sunday jazz in the garden, 3–6pm']];
+const BRUNCH_MUSIC = [['Empire State Jazz Cafe', 'Sunday jazz brunch, noon–3pm'], ['MKT Bar', 'Live music at Sunday brunch'], ['Bar Madonna', 'Sunday jazz in the garden, 3–6pm'], ['Marmo', 'House pianist at weekend brunch from noon']];
 function renderCollect() {
   let title = '', sub = '', list = [], extra = '';
   if (COLL === 'brunch') {

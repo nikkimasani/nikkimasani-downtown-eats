@@ -257,12 +257,13 @@
    "n": "The Hideaway on Dunvale",
    "addr": "3122 Dunvale Rd (outside the loop)",
    "days": [
+    "Tue",
     "Sat"
    ],
    "time": "all day",
-   "deal": "16-oz ribeye with two sides",
-   "src": "Tip from a comment on the @foodiesinhouston guide",
-   "url": "https://www.instagram.com/foodiesinhouston/",
+   "deal": "Tuesday steak night (steak and baked potato, often with a live blues band) and Saturday 16-oz ribeye with two sides ($22).",
+   "src": "Houston Press, @foodiesinhouston guide",
+   "url": "https://www.houstonpress.com/?p=304588",
    "verify": true,
    "price": "$22",
    "as": "2026-10"
