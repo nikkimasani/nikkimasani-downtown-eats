@@ -17771,6 +17771,14 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-15"
+    },
+    "Angie's Pizza": {
+      "street": "1002 W 11th St",
+      "lat": 29.790496,
+      "lng": -95.407093,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-15"
     }
   }
 }

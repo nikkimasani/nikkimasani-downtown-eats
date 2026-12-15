@@ -49560,5 +49560,25 @@
   "type": "Cocktail Bar",
   "note": "Café and cocktail bar in a restored lumber barn at Porsche River Oaks: lattes by day, cocktails later, big patio, live jazz nights and Cars & Coffee meetups.",
   "tryit": ""
+ },
+ {
+  "id": 2438,
+  "name": "Angie's Pizza",
+  "address": "1002 W 11th St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Pizza"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Chef Angelo Emiliani's wood-fired pizzeria in the Heights (Bianco-trained), with small plates and pastas; Bar Angie cocktail bar is upstairs.",
+  "tryit": ""
  }
 ]
