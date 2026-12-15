@@ -719,6 +719,28 @@
    "url": "https://www.houstonpress.com/?p=304588",
    "as": "older",
    "verify": true
+  },
+  {
+   "n": "Sophie Cocktail & Terrace Bar",
+   "m": "Sophie Cocktail & Terrace Bar",
+   "addr": "910 Westheimer Rd",
+   "days": [],
+   "flex": true,
+   "what": "French Riviera-style cocktail bar at Montrose Collective with live music on the second-floor terrace, plus DJ nights and weekend brunch. Nights aren't published.",
+   "src": "OpenTable, Postcard",
+   "url": "https://www.opentable.com/r/sophie-cocktail-and-terrace-bar-houston",
+   "as": "2026"
+  },
+  {
+   "n": "The Alley Kat Bar & Lounge",
+   "m": "The Alley Kat Bar & Lounge",
+   "addr": "3718 Main St",
+   "days": [],
+   "flex": true,
+   "what": "Midtown lounge behind the Breakfast Klub with several rooms: live music upstairs, DJs and karaoke nights. Busiest Fridays and Saturdays; no fixed music nights published.",
+   "src": "Houstonia, Wanderlog, Texas Music Office",
+   "url": "https://www.houstoniamag.com/bars/the-alley-kat-bar-and-lounge",
+   "as": "2026"
   }
  ]
 }
