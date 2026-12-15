@@ -17763,6 +17763,14 @@
     "The District7 Restaurant|610": {
       "status": "duplicate",
       "dupeNote": "same place as DistrictMarket at this address"
+    },
+    "The Podium at Porsche River Oaks": {
+      "street": "4007B Greenbriar Dr",
+      "lat": 29.730366,
+      "lng": -95.412787,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-15"
     }
   }
 }

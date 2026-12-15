@@ -49539,5 +49539,26 @@
   "type": "Restaurant",
   "note": "",
   "tryit": ""
+ },
+ {
+  "id": 2437,
+  "name": "The Podium at Porsche River Oaks",
+  "address": "4007B Greenbriar Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Cocktail Bar"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "drinks",
+   "nightlife"
+  ],
+  "type": "Cocktail Bar",
+  "note": "Café and cocktail bar in a restored lumber barn at Porsche River Oaks: lattes by day, cocktails later, big patio, live jazz nights and Cars & Coffee meetups.",
+  "tryit": ""
  }
 ]
