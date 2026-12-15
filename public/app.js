@@ -1,4 +1,4 @@
-const APP_V = 'de-v94';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v95';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -11,7 +11,7 @@ const q = encodeURIComponent;
 // app theme: follows the phone by default; the header button cycles Auto → Light → Dark
 const THEMES = ['auto', 'light', 'dark'], THEME_ICON = { auto: '🌓', light: '☀️', dark: '🌙' };
 function applyTheme(t) { const h = document.documentElement; if (t === 'auto') delete h.dataset.theme; else h.dataset.theme = t; const b = document.querySelector('#themeBtn'); if (b) { b.textContent = THEME_ICON[t]; b.title = 'Theme: ' + t; }
-  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#17120f' : '#d9481e'); }
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1c0910' : '#fff5dc'); }
 let THEME = (() => { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } })(); applyTheme(THEME);
 document.addEventListener('click', (e) => { if (e.target.id !== 'themeBtn') return; THEME = THEMES[(THEMES.indexOf(THEME) + 1) % 3]; try { localStorage.setItem('theme', THEME); } catch (_) {} applyTheme(THEME); toast(THEME === 'auto' ? '🌓 Theme follows your phone' : THEME === 'dark' ? '🌙 Dark theme' : '☀️ Light theme'); });
 // bigger text for easier reading: the header "A" button steps 100% → 115% → 130%
@@ -530,10 +530,10 @@ async function renderHome() {
   await loadLive(); const lv = LIVE.spots.filter((x) => x.days.includes(steakToday())).length;
   const T = [
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
-    ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#a8432a'],
-    ['holiday', '🎄', 'Holiday bars', 'Pop-ups thru New Year', '#c0392b'],
-    ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#2f7d6d'],
-    ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#7048e8'],
+    ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#7a1a38'],
+    ['holiday', '🎄', 'Holiday bars', 'Pop-ups thru New Year', '#ff7a55'],
+    ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#e8336a'],
+    ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#b8336a'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
   ];
   $('#homeTiles').innerHTML = T.map(([v, e, l, s, c]) => `<button class="htile" data-go="${v}" style="--tc:${c}"><span class="hico">${e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');

@@ -3,8 +3,8 @@
  "short_name": "Inner Loop Eats",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#fbf6ef",
- "theme_color": "#d9481e",
+ "background_color": "#fff5dc",
+ "theme_color": "#4a0d21",
  "icons": [
   {
    "src": "icon-192.png",
