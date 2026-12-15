@@ -1,4 +1,4 @@
-const APP_V = 'de-v96';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v97';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -381,13 +381,13 @@ function miniMap(r) {
 const cornerTxt = (r) => { const g = gridSpot(r); if (g) return `${g.av} & ${g.cr}`; const sp = SPOTOF?.get(r.id); return sp?.offGrid ? `${(r.address || '').split(',')[0]} · Warehouse District` : ''; };
 function card(r, hero, map) {
   return `<div class="card tap ${hero ? 'hero spin' : ''}" data-open="${r.id}">
-  <button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${favs.has(r.name) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${favs.has(r.name) ? '♥' : '♡'}</button>
-  ${hero ? '' : `<button class="cdir" data-dir="${r.id}" aria-label="${walkMode(r) ? 'Walk to' : 'Directions to'} ${esc(r.name)}">${walkMode(r) ? '🧭' : '🚗'}</button>`}
+  <div class="cact"><button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${favs.has(r.name) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${favs.has(r.name) ? '♥' : '♡'}</button>
+  ${hero ? '' : `<button class="cdir" data-dir="${r.id}" aria-label="${walkMode(r) ? 'Walk to' : 'Directions to'} ${esc(r.name)}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L20 4l-7.5 16-2-6.5z"/></svg></button>`}</div>
   <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
-  <div class="meta"><span class="price" title="${PRICE_TXT[r.price] || ''} per person">${$$(r.price)}</span> · ${esc(r.type)} · ${esc(r.address.replace(', Houston, TX', ''))}${areaTag(r) ? ` · <span class="zone">${esc(areaTag(r))}</span>` : ''}</div></div></div>
+  <div class="meta mtype">${esc(r.type)} · <span class="price" title="${PRICE_TXT[r.price] || ''} per person">${$$(r.price)}</span></div><div class="meta maddr">${esc(r.address.replace(', Houston, TX', ''))}</div></div></div>
   ${map && miniMap(r) ? `<div class="locrow">${miniMap(r)}<div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}<div class="corner">📍 ${esc(cornerTxt(r))}${r.tunnel ? ' · 🚇 tunnel level' : ''}</div></div></div>` : r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
   ${hero && r.tryit ? `<p class="try">Try: ${esc(r.tryit)}</p>` : ''}
-  <div class="tags">${statusTags(r)}</div>
+  <div class="tags">${areaTag(r) ? `<span class="tag">${esc(areaTag(r))}</span>` : ''}${statusTags(r)}</div>
   ${hero ? `<button class="open-btn" data-open="${r.id}">Details, hours & specials →</button>` : ''}</div>`;
 }
 function chipRow(el, items, isOn, onClick, after = renderPick) {

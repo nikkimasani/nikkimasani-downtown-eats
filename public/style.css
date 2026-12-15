@@ -1149,3 +1149,23 @@ header#top.brandbar .brand,body[data-view=home] header#top.brandbar .brand{displ
 #v-pick .whenrow{flex-wrap:nowrap !important;overflow-x:auto}
 :root[data-theme=dark] .htile .hico{color:color-mix(in srgb,var(--tc) 40%,#fff)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .htile .hico{color:color-mix(in srgb,var(--tc) 40%,#fff)}}
+
+/* ================= pass 3: explore cards + happy-hour colors ================= */
+.card .cact{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:1}
+.card .cact .fav,.card:not(.hero) .cact .cdir{position:static;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;font-size:17px;line-height:1;color:var(--accent);top:auto;right:auto}
+.card .cact .cdir svg.ico{width:17px;height:17px;color:var(--ink)}
+.card.tap .chead h3{margin-right:80px}
+.card.hero .chead h3{margin-right:44px}
+.card .meta.mtype{color:var(--ink);font-weight:500}
+.card .meta.maddr{margin-top:1px}
+.card .price{color:var(--accent);font-weight:700}
+.card p.note{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.tag.hh{background:#ffe6c7;color:#8a3d00}
+.tag.hh.on{background:var(--accent2);color:#fff}
+:root[data-theme=dark] .tag.hh{background:#3d2410;color:#ffc58a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.hh{background:#3d2410;color:#ffc58a}}
+:root[data-theme=dark] .tag.hh.on{background:var(--accent2);color:#fff}
+.tag.hall{background:var(--chip);color:var(--ink)}
+.hhcard{border:1.5px solid color-mix(in srgb,var(--accent2) 55%,transparent) !important;background:color-mix(in srgb,var(--accent2) 11%,var(--card)) !important;border-radius:18px !important}
+.hhcard em{color:var(--accent) !important}
+.hhbox{border:1.5px solid color-mix(in srgb,var(--accent2) 45%,transparent) !important;background:color-mix(in srgb,var(--accent2) 9%,var(--card)) !important;border-radius:14px !important}
