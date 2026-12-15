@@ -45,7 +45,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <div class="rollbox">
     <div class="reel" id="homeReel" aria-hidden="true"><div class="slot"><div class="strip"><span>🌮</span></div></div><div class="slot"><div class="strip"><span>🏙️</span></div></div><div class="slot"><div class="strip"><span>$$</span></div></div></div>
     <div class="seg" id="homeMeal" role="radiogroup" aria-label="What are you rolling for?"></div>
-    <button class="btn big game" id="homeRoll">🎲 <span id="homeRollTxt">Roll</span></button>
+    <button class="btn big game" id="homeRoll"><span class="die">🎲</span> <span id="homeRollTxt">Roll</span></button>
     <div id="homeRolled" aria-live="polite"></div>
   </div>
   <h3 class="sec">Open now</h3>
@@ -57,7 +57,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 <section class="view" id="v-pick">
   <h2 class="pickh">What are you after?</h2>
   <div class="chips whenrow" id="meal"></div>
-  <details class="pickfilters" id="filtBox"><summary><span>⚙️ Filters<b class="fcount" id="filtCount" hidden></b></span><em id="filtSum">Any budget · Anywhere</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
+  <details class="pickfilters" id="filtBox"><summary><span>Filters<b class="fcount" id="filtCount" hidden></b></span><em id="filtSum">Any budget · Anywhere</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
     <h3>Budget</h3>
     <div class="chips" id="budget"></div>
     <h3>Diet <small class="meta">— stays on · best guess from listings</small></h3>
@@ -70,7 +70,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <h2 class="pickh">Vibe <small class="meta">optional</small></h2>
   <div class="mood" id="moods"></div>
   <div style="margin-top:18px" class="row pickrow">
-    <button class="btn big" id="pickBtn">🎲 Pick for me</button>
+    <button class="btn big" id="pickBtn"><span class="die">🎲</span> Pick for me</button>
     <button class="btn ghost big" id="groupBtn" title="Pick for a group">👯 Group</button>
   </div>
   <div class="wxline" id="wxLine"></div>

@@ -1051,3 +1051,101 @@ body:not([data-view=home]) header#top.brandbar h1{font-size:17px !important;whit
 .btn,.btn.ghost,.btn.sm{box-shadow:none !important}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}}
 .chead .ctile{border-radius:50%}
+
+/* ================= pass 2: even layout, drawn icons, motion ================= */
+/* header: one tidy row on every screen */
+header#top.brandbar .brand{gap:10px}
+.brand-logo,body:not([data-view=home]) .brand-logo{width:40px !important;height:40px !important;border-radius:12px}
+.brand-txt{min-width:0;flex:1}
+header#top.brandbar h1,body:not([data-view=home]) header#top.brandbar h1{font-size:clamp(15px,4.4vw,19px) !important;white-space:nowrap !important;overflow:hidden;text-overflow:clip}
+body[data-view=home] header#top.brandbar h1 .wm1,body[data-view=home] header#top.brandbar h1 .wm2{display:inline}
+.brand-tag{display:none}
+.brand-btns{gap:6px}
+.brand-btns .hbtn{width:32px !important;height:32px !important;border-width:1.5px;font-size:13px}
+
+/* drawn icons */
+svg.ico{width:22px;height:22px;display:block}
+.tabs button>span{display:grid;place-items:center;height:24px}
+.tabs button svg.ico{width:23px;height:23px}
+.subtabs button i{display:grid;place-items:center;height:22px}
+.subtabs button svg.ico{width:20px;height:20px}
+.htile .hico{color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,var(--card));border:0}
+:root[data-theme=dark] .htile .hico{color:color-mix(in srgb,var(--tc) 55%,#fff)}
+.htile .hico svg.ico{width:22px;height:22px}
+
+/* rows that used to wrap unevenly now sit on one line and scroll */
+#meal,.mood,#liveGenre,#nightChips,#coffeeChips{display:flex !important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding-bottom:2px}
+#meal::-webkit-scrollbar,.mood::-webkit-scrollbar{display:none}
+#meal .chip,.mood button,#liveGenre .chip{flex:none}
+.mood button{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px}
+.mood button b{display:inline;font-size:18px;margin:0}
+
+/* Filters summary: label left, summary under it, chevron right */
+.pickfilters{border:1.5px solid var(--line) !important;border-radius:18px !important;background:var(--card)}
+.pickfilters summary{display:grid !important;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;padding:12px 16px !important}
+.pickfilters summary>span{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:15px;color:var(--ink)}
+.pickfilters summary em{grid-column:1;text-align:left !important;font-size:13px}
+.pickfilters summary::after{grid-column:2;grid-row:1/3;align-self:center;content:'' !important;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.pickfilters[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.pickfilters summary .clearf{grid-column:2;grid-row:1}
+.pickfilters h3{text-transform:none !important;letter-spacing:0 !important;font-size:14px !important;color:var(--ink) !important}
+.pickrow{display:grid !important;grid-template-columns:1fr auto;gap:10px}
+.pickrow .btn{width:100%}
+
+/* calendar date strip (Live, Steak) */
+.daygrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:4px 0 2px}
+.daygrid button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.daygrid small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.daygrid b{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:17px;line-height:1}
+.daygrid button.today{border-color:var(--accent)}
+.daygrid button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.daygrid button.on small{color:rgba(255,255,255,.85)}
+@media (max-width:360px){.daygrid{gap:4px}.daygrid b{font-size:15px}}
+
+/* filter row under the date strip: one line */
+#v-live>.row,#v-steak>.row{flex-wrap:nowrap !important;gap:8px}
+#lArea,#sArea{flex:1 1 auto;min-width:0}
+#lClear:disabled,#sClear:disabled{display:none}
+#liveCount,#steakCount{white-space:nowrap}
+
+/* sticky sub-tabs stop showing content around them */
+.subtabs{box-shadow:0 0 0 8px var(--bg),0 -20px 0 8px var(--bg)}
+
+/* cards: consistent rhythm */
+.card.bar{padding:16px}
+.card .chead{align-items:flex-start}
+.card .chead h3{font-family:var(--disp);font-stretch:108%;font-weight:800;font-size:17px;line-height:1.2;margin:0 0 3px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.facts span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:10px;background:var(--chip);color:var(--ink);line-height:1.25}
+.facts span.hot{background:var(--soft);color:var(--accent)}
+:root[data-theme=dark] .facts span.hot{color:#ff9bb5}
+p.desc{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .tags{margin-top:10px}
+.bar-actions{display:grid !important;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.bar-actions>*{width:100%;justify-content:center;text-align:center;display:flex;align-items:center;min-height:42px}
+.bar-actions>.meta{justify-content:flex-start}
+.bar-actions>:only-child{grid-column:1/-1}
+.disclaim{font-size:12px;line-height:1.5}
+
+/* motion — one entrance per screen, tactile presses; off for reduced-motion */
+@media (prefers-reduced-motion:no-preference){
+  section.view.on{animation:viewIn .32s cubic-bezier(.2,.8,.2,1)}
+  @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  body[data-view=home] .htile{animation:tileIn .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0) * 45ms + 120ms)}
+  @keyframes tileIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .btn,.chip,.htile,.mini-card,.daygrid button,.subtabs button,.tabs button,.hbtn{transition:transform .14s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+  .btn:active,.chip:active,.htile:active,.mini-card:active,.daygrid button:active,.hbtn:active{transform:scale(.95)}
+  .tabs button.on svg.ico,.subtabs button.on svg.ico{animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
+  @keyframes pop{from{transform:scale(.6) rotate(-8deg)}to{transform:none}}
+  .btn .die{display:inline-block}
+  .btn.spin .die{animation:dieRoll .7s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes dieRoll{0%{transform:rotate(0) scale(1)}40%{transform:rotate(300deg) scale(1.25)}100%{transform:rotate(720deg) scale(1)}}
+  .brand-logo{transition:transform .3s}
+  body[data-view=home] .brand-logo{animation:logoIn .6s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes logoIn{from{transform:rotate(-12deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+  .daygrid button.on{animation:pop .3s ease}
+}
+header#top.brandbar .brand,body[data-view=home] header#top.brandbar .brand{display:grid !important;grid-template-areas:"logo title btns" !important;grid-template-columns:auto minmax(0,1fr) auto !important;align-items:center}
+#v-pick .whenrow{flex-wrap:nowrap !important;overflow-x:auto}
+:root[data-theme=dark] .htile .hico{color:color-mix(in srgb,var(--tc) 40%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .htile .hico{color:color-mix(in srgb,var(--tc) 40%,#fff)}}

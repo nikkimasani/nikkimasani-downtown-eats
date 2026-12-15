@@ -1,4 +1,4 @@
-const APP_V = 'de-v95';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v96';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -536,7 +536,7 @@ async function renderHome() {
     ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#b8336a'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
   ];
-  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c]) => `<button class="htile" data-go="${v}" style="--tc:${c}"><span class="hico">${e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');
+  $('#homeTiles').innerHTML = T.map(([v, e, l, s, c], i) => `<button class="htile" data-go="${v}" style="--tc:${c};--i:${i}"><span class="hico">${icon(v) || e}</span><span><b>${l}</b><small>${esc(s)}</small></span></button>`).join('');
   const open = ranked({ meal: 'Any' }).map(([r]) => r).filter((r) => isOpen(r) && !r.beyond).slice(0, 10);
   $('#homeStrip').innerHTML = open.map((r) => `<button class="mini-card" data-open="${r.id}">${tile(r)}<b>${esc(r.name)}</b><small>${$$(r.price)} · ${esc(r.type)}</small></button>`).join('') || '<div class="meta">Nothing open right now — try the Plan tab for later.</div>';
 }
@@ -1272,15 +1272,16 @@ async function loadSteak() { if (STEAK) return STEAK; try { STEAK = await (await
 async function renderSteak() {
   await loadSteak();
   const today = steakToday(), day = steakDay === 'today' ? today : steakDay;
-  $('#steakDays').innerHTML = [['today', `Tonight (${today})`], ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => [d, d]), ['all', 'All week']].map(([k, l]) => `<button class="chip ${steakDay === k ? 'on' : ''}" data-sd="${k}">${l}</button>`).join('');
+  $('#steakDays').innerHTML = dayStrip(steakDay, 'sd'); $('#steakDays').className = 'daygrid';
   $('#sArea').value = barea; $('#sArea').classList.toggle('on', barea !== 'any');
   $('#sClear').disabled = steakDay === 'today' && barea === 'any';
   const rows = STEAK.nights.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = steakDay === 'all' ? order : [day];
   const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#a33">🥩</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
-    <div class="meta">${esc(x.time || '')}${x.price ? ' · <b>' + esc(x.price) + '</b>' : ''} · ${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
-    <div class="meta" style="margin-top:6px">${esc(x.deal)}</div>
+    <div class="meta">${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
+    ${x.time || x.price ? `<div class="facts">${x.time ? `<span>${esc(x.time)}</span>` : ''}${x.price ? `<span class="hot">${esc(x.price)}</span>` : ''}</div>` : ''}
+    <p class="desc">${esc(x.deal)}</p>
     <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length > 1 ? `<span class="tag">${x.days.join(' · ')}</span>` : ''}${x.hiatus ? '<span class="tag closed">On hiatus</span>' : x.verify ? '<span class="tag closed">Call ahead</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ' · older or undated'}</div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Not on our map (outside the 610 area)</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '').replace(/\s*\(.*\)/, '') + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
@@ -1330,6 +1331,39 @@ $('#steakMap').onclick = async () => {
 };
 
 
+
+// ---------- drawn icon set (replaces emoji in nav, sub-tabs and home tiles) ----------
+const ICON = {
+  home: '<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>',
+  pick: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>',
+  explore: '<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  map: '<path d="M9 4.5L4 6.5v13l5-2 6 2 5-2v-13l-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  week: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
+  ask: '<path d="M12 4l1.8 4.2L18 10l-4.2 1.8L12 16l-1.8-4.2L6 10l4.2-1.8z"/>',
+  food: '<path d="M6 3v5a2 2 0 0 0 4 0V3M8 10v11M16.5 3c-2.2 2.2-2.2 6.5 0 8.5V21"/>',
+  coffee: '<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5c-1 1 1 2 0 3.5M12.5 3.5c-1 1 1 2 0 3.5"/>',
+  night: '<path d="M5 5h14l-7 8zM12 13v7M8 20h8M15.5 5L18 2.5"/>',
+  steak: '<path d="M7 7.5c3.2-4 10-3.6 12.4.6 1.8 3.2-.4 7.6-4.4 8.4-2.8.6-3.6 3.5-7 3.5-2.8 0-4.6-2.6-3.8-5.4.5-2 1.4-4.9 2.8-7.1z"/><circle cx="14.5" cy="11" r="2"/>',
+  ayce: '<path d="M4 12h16a8 8 0 0 1-16 0zM9.5 20.5h5M13 3.5l-3.5 7M18.5 4.5L12 10.5"/>',
+  live: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  holiday: '<path d="M12 3l5 7h-3l4.5 6.5H13.5V21h-3v-4.5H5.5L10 10H7z"/>',
+};
+ICON.browse = ICON.food;
+function icon(n) { return ICON[n] ? `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>` : ''; }
+function decorateIcons() {
+  document.querySelectorAll('.subtabs button i').forEach((i) => { if (!i.querySelector('svg')) i.innerHTML = icon(i.parentElement.dataset.v); });
+  document.querySelectorAll('.tabs button > span').forEach((s) => { const v = s.parentElement.dataset.v; if (!s.querySelector('svg')) s.innerHTML = icon(v === 'browse' ? 'explore' : v); });
+}
+// a calendar-style strip: today first, then the next six days; optional 'All' cell
+function dayStrip(cur, attr, withAll = true) {
+  const K = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], t = new Date(), out = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(t); d.setDate(t.getDate() + i); const k = K[d.getDay()];
+    const on = cur === k || (cur === 'today' && i === 0);
+    out.push(`<button class="${on ? 'on' : ''}${i === 0 ? ' today' : ''}" data-${attr}="${i === 0 ? 'today' : k}"><small>${i === 0 ? 'Today' : k}</small><b>${d.getDate()}</b></button>`); }
+  if (withAll) out.push(`<button class="${cur === 'all' ? 'on' : ''}" data-${attr}="all"><small>Week</small><b>All</b></button>`);
+  return out.join('');
+}
+
 // ---------- live music (public/live-music.json, gathered from press + venue pages; "verify" = older source) ----------
 let LIVE = null, liveDay = 'today', liveGenre = 'all';
 async function loadLive() { if (LIVE) return LIVE; try { LIVE = await (await fetch('live-music.json')).json(); } catch { LIVE = { spots: [] }; } return LIVE; }
@@ -1337,7 +1371,7 @@ function liveTonight(r) { if (!LIVE) return null; const d = steakToday(), k = sn
 async function renderLive() {
   await loadLive();
   const today = steakToday(), day = liveDay === 'today' ? today : liveDay;
-  $('#liveDays').innerHTML = [['today', `Tonight (${today})`], ...['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [d, d]), ['all', 'All week']].map(([k, l]) => `<button class="chip ${liveDay === k ? 'on' : ''}" data-ld="${k}">${l}</button>`).join('');
+  $('#liveDays').innerHTML = dayStrip(liveDay, 'ld'); $('#liveDays').className = 'daygrid';
   $('#lArea').value = barea; $('#lArea').classList.toggle('on', barea !== 'any');
   $('#liveGenre').innerHTML = [['all', '🎵 All music'], ['jazz', '🎷 Jazz']].map(([k, l]) => `<button class="chip ${liveGenre === k ? 'on' : ''}" data-lg="${k}">${l}</button>`).join('');
   $('#lClear').disabled = liveDay === 'today' && barea === 'any' && liveGenre === 'all';
@@ -1346,8 +1380,9 @@ async function renderLive() {
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = liveDay === 'all' ? order : [day];
   const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#2f7d6d">🎵</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
-    <div class="meta">${esc(x.time || '')}${x.time && x.cost ? ' · ' : ''}${x.cost ? '<b>' + esc(x.cost) + '</b>' : ''}${x.time || x.cost ? ' · ' : ''}${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
-    <div class="meta" style="margin-top:6px">${esc(x.what)}</div>
+    <div class="meta">${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
+    ${x.time || x.cost ? `<div class="facts">${x.time ? `<span>${esc(x.time)}</span>` : ''}${x.cost ? `<span class="hot">${esc(x.cost)}</span>` : ''}</div>` : ''}
+    <p class="desc">${esc(x.what)}</p>
     <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${(x.jazz || []).length ? `<span class="tag">🎷 Jazz${x.jazz.length < 7 ? ' · ' + x.jazz.join(' · ') : ' · most nights'}</span>` : ''}${x.flex ? '<span class="tag closed">Call for nights</span>' : x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ''}</div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Outside our map area</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '') + ' Houston TX')}">Open in Maps</a></div>`}</div>`; };
@@ -1385,7 +1420,7 @@ async function renderHoliday() {
     const end = x.left == null ? 'Check end date' : x.left === 0 ? 'Last night' : x.left <= 3 ? `Ends in ${x.left} day${x.left === 1 ? '' : 's'}` : 'Through ' + new Date(x.to + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     return `<div class="card bar"><div class="chead">${r ? tile(r) : '<span class="ctile" style="--tc:#c0392b">🎄</span>'}<div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.addr)}</div></div></div>
     <div class="tags"><span class="tag ${x.left != null && x.left <= 3 ? 'closed' : 'open'}">${end}</span>${x.verify ? '<span class="tag closed">Check details</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
-    <div class="meta" style="margin-top:6px"><b>${esc(x.when)}</b> · ${esc(x.cost)}</div><div class="meta" style="margin-top:4px">${esc(x.what)}</div>
+    <div class="facts"><span>${esc(x.when)}</span><span class="hot">${esc(x.cost)}</span></div><p class="desc">${esc(x.what)}</p>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n.replace(/ at .*|:.*/, '') + ' ' + x.addr + ' Houston TX')}">Open in Maps</a></div>`}</div>`; }).join('')}</div>`;
   $('#holSub').textContent = `${rows.length} pop-ups open now, soonest to end first`;
@@ -1768,3 +1803,6 @@ $('#alOpen').onclick = () => { alOpenOnly = !alOpenOnly; renderAreaView(); };
   new MutationObserver(() => { if (!t) t = setTimeout(fit, 60); }).observe(document.body, { childList: true, subtree: true }); addEventListener('load', fit); setTimeout(fit, 800); })();
 
 $('#bCount').addEventListener('click', (e) => { if (e.target.closest('#bBeyond')) { barea = 'beyond'; store.set('barea', barea); renderBrowse(); } });
+
+decorateIcons();
+['homeRoll','pickBtn'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }); });
