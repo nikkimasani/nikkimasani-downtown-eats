@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T09:07:59.713Z",
+ "updated": "2026-12-16T05:36:06.759Z",
  "source": "ESPN public schedules",
  "events": [
   {
@@ -29,6 +29,13 @@
    "venue": "Toyota Center",
    "vs": "Cleveland Cavaliers",
    "start": "2027-01-04T00:00:00.000Z"
+  },
+  {
+   "team": "Rockets",
+   "emoji": "🏀",
+   "venue": "Toyota Center",
+   "vs": "Minnesota Timberwolves",
+   "start": "2027-01-06T01:00:00.000Z"
   }
  ]
 }
