@@ -76,7 +76,8 @@
    "cost": "$25 Wed · $50 Thu–Sat (incl. 1 cocktail)",
    "what": "Palm-meets-poinsettia Cuban speakeasy with live music, photo spots and holiday cocktails. Reserve ahead.",
    "src": "Houston on the Cheap, DiningOut",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/"
+   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
+   "m": "Emilia's Havana"
   },
   {
    "n": "Christmas Lights at Bandista",
@@ -119,17 +120,19 @@
    "cost": "No cover",
    "what": "Christmas pop-up bar inside the Chifley Hotel. Walk-ins welcome; free self-parking.",
    "src": "Tinseltown Houston",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/"
+   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
+   "m": "The Chifley"
   },
   {
    "n": "Best Regards: Après Ski Lodge",
    "addr": "222 W 11th St",
    "to": "2027-01-01",
-   "when": "Check hours",
+   "when": "Daily through New Year's",
    "cost": "Cocktails ~$17",
-   "what": "Après-ski lodge in the Heights, open through New Year's.",
-   "src": "Houstonia",
-   "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/"
+   "what": "The Heights bar is now a cozy après-ski lodge: twinkling lights, snowy décor and a holiday menu with tamales, turkey-and-stuffing empanadas, pistachio martinis and “Not Your Abuelita's” hot cocoa.",
+   "src": "Best Regards & Stuff To Do In Houston (Instagram), Houstonia",
+   "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
+   "m": "Best Regards"
   },
   {
    "n": "Julep: Holiday Spectacular",
