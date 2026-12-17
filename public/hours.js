@@ -65,7 +65,6 @@ export function parseHours(text) {
     const aRaw = tm[1].toLowerCase().replace(/\./g, '');
     let start = parseTime(aRaw, (aRaw.match(/(a|p)m?$/) || [])[1] || (endAp === 'p' && parseInt(aRaw) >= 10 && parseInt(aRaw) < 12 ? 'a' : endAp === 'p' && parseInt(aRaw) < 6 ? 'p' : 'a'));
     if (start == null || end == null) continue;
-    if (end === 720 && start < 720 && start >= 300 && /^12/.test(b)) end = 1440;   // listings that write midnight as "12PM"
     if (end <= start) end += 24 * 60;           // past midnight
     rules.push({ days, start, end });
     lastDays = days;
@@ -75,7 +74,18 @@ export function parseHours(text) {
 
 export const fmt = (m) => { m = ((m % 1440) + 1440) % 1440; let h = Math.floor(m / 60), mm = m % 60; const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; };
 
-export function openState(text, date = new Date()) {
+const central = new Intl.DateTimeFormat('en-US',{ timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23' });
+let minuteKey, wallTime;
+export function houstonNow(){
+  const minute=Math.floor(Date.now()/60000);
+  if(minuteKey!==minute){
+    const p=Object.fromEntries(central.formatToParts(new Date()).map(x=>[x.type,x.value]));
+    wallTime=new Date(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);
+    minuteKey=minute;
+  }
+  return new Date(wallTime);
+}
+export function openState(text, date = houstonNow()) {
   const p = parseHours(text);
   if (!p) return { known: false, open: null, label: text ? 'See hours' : 'Hours not listed' };
   if (p.always) return { known: true, open: true, label: 'Open 24 hours' };

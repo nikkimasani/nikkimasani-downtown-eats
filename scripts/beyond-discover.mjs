@@ -5,7 +5,7 @@
 // Needs GOOGLE_PLACES_KEY (read from the environment, never printed or written).
 import fs from 'node:fs';
 import { left, spend, usage } from './places-budget.mjs';
-const KEY = process.env.GOOGLE_PLACES_KEY;
+const KEY = null; // Disabled on both deployments to prevent paid Places calls.
 if (!KEY) { console.log('GOOGLE_PLACES_KEY is not set: nothing to do'); process.exit(0); }
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const C = read('public/curated.json', []), OF = read('public/overrides.json', { spots: {} }), O = OF.spots, P = read('public/places.json', { places: [] });

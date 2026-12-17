@@ -8,7 +8,7 @@
 // Actions secret). The key is read from the environment and never printed or written anywhere.
 import fs from 'node:fs';
 import { kindOf, left, spend, usage } from './places-budget.mjs';
-const KEY = process.env.GOOGLE_PLACES_KEY;
+const KEY = null; // Disabled on both deployments to prevent paid Places calls.
 if (!KEY) { console.log('GOOGLE_PLACES_KEY is not set: nothing to do'); process.exit(0); }
 // Google's weekdayDescriptions ("Monday: 11:00 AM – 2:00 PM, 5:00 – 10:00 PM") -> the app's compact "Mon 11am–2pm, Mon 5pm–10pm"
 const hoursText = (h) => {

@@ -88,12 +88,12 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 </section>
 
 <section class="view" id="v-ask">
-  <h2>Tell Claude what you're craving</h2>
-  <p class="sub">Describe your mood, who you're with, time and budget. Claude picks from the full downtown list, using today's hours.</p>
-  <textarea id="askTxt" placeholder="e.g. Rainy Tuesday, want something warm and spicy, under $20, ideally reachable through the tunnels"></textarea>
+  <h2>What sounds good?</h2>
+  <p class="sub">Search locally by dish, meal, neighborhood or vibe. Prices are approximate. Check dietary needs with the restaurant.</p>
+  <textarea id="askTxt" placeholder="e.g. sushi lunch under $25"></textarea>
   <div class="chips" style="margin:10px 0" id="askIdeas"></div>
-  <button class="btn big" id="askBtn">✨ Get recommendations</button>
-  <div id="askOut" style="margin-top:14px"></div>
+  <p><label><input type="checkbox" id="askOpen" checked> Open now</label> · <label>Round trip <select id="breakTime"><option value="0">Any length</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label></p><p class="sub">Timed breaks include both walks and 20 minutes to order and eat. Wait times vary.</p><button class="btn big" id="askBtn">✨ Get recommendations</button>
+  <div id="askOut" aria-live="polite" style="margin-top:14px"></div>
 </section>
 
 <section class="view" id="v-week">
