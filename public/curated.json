@@ -18602,7 +18602,8 @@
   "address": "1001 Missouri St, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Bar"
+   "Bar",
+   "Mediterranean"
   ],
   "meals": [
    "Happy Hour",
@@ -18613,8 +18614,8 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
-  "note": "",
+  "type": "Listening Bar",
+  "note": "Montrose listening bar built around a hi-fi sound system and two turntables: rotating DJs (jazz, French house, '80s, disco), Mediterranean small plates and cocktails. Reservations online.",
   "tryit": ""
  },
  {
