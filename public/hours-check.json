@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "sitesWithHours": 23,
  "flags": {
   "Artistry": {
@@ -71,6 +71,11 @@
    "site": "Sun 10am–5pm · Mon 10am–5pm · Tue closed · Wed closed · Thu closed · Fri 10am–5pm · Sat 10am–5pm",
    "url": "https://isamatcha.com/",
    "slots": 14
+  },
+  "Applebee's": {
+   "site": "Sun 11am–2am · Mon 11am–2am · Tue 11am–2am · Wed 11am–2am · Thu 11am–11pm · Fri 11am–2am · Sat 11am–2am",
+   "url": "https://restaurants.applebees.com/en-us/tx/houston/2959-north-loop-west-80023",
+   "slots": 6
   },
   "McGonigel's Mucky Duck": {
    "site": "Sun closed · Mon 11am–12am · Tue 11am–12am · Wed 11am–12am · Thu 11am–12am · Fri 11am–12am · Sat 11am–12am",
