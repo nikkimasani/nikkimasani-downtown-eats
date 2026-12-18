@@ -44,7 +44,16 @@ function parseDays(spec) {
   return [...out];
 }
 
+const parsed = new Map();
 export function parseHours(text) {
+  if (!text) return null;
+  if (!parsed.has(text)) {
+    if (parsed.size >= 4096) parsed.clear();
+    parsed.set(text, readHours(text));
+  }
+  return parsed.get(text);
+}
+function readHours(text) {
   if (!text) return null;
   const t = text.replace(/ /g, ' ').replace(/·/g, ',').replace(/;/g, ',').replace(/\n/g, ',');
   if (/24 ?hours|open 24/i.test(t)) return { always: true, rules: [] };
@@ -96,7 +105,7 @@ export function openState(text, date = houstonNow()) {
     const y = (d + 6) % 7;                         // yesterday's late-night window
     if (r.days.includes(y) && r.end > 1440 && now < r.end - 1440) return { known: true, open: true, closesAt: r.end - 1440, label: 'Open · closes ' + fmt(r.end) };
   }
-  for (let k = 0; k < 7; k++) {
+  for (let k = 0; k <= 7; k++) {
     const dd = (d + k) % 7;
     const opts = p.rules.filter((r) => !r.closed && r.days.includes(dd) && (k > 0 || r.start > now)).sort((a, b) => a.start - b.start);
     if (opts.length) return { known: true, open: false, opensAt: opts[0].start, label: 'Closed · opens ' + (k === 0 ? '' : k === 1 ? 'tomorrow ' : DAYS[dd][0].toUpperCase() + DAYS[dd].slice(1) + ' ') + fmt(opts[0].start) };

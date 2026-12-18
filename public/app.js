@@ -1,4 +1,4 @@
-const APP_V = 'de-v114';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v115';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -84,6 +84,66 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const st = { moods: new Set(store.get('moods', [])), meal: store.get('meal', 'Any'), budget: store.get('budget', 0), extras: new Set(store.get('extras', [])), area: store.get('area', 'any') };
 let favs = new Set(store.get('favs', [])), visits = store.get('visits', {});
 const placeKey=r=>JSON.stringify([r.name,r.address]);
+const branches=new Map();
+const locate=k=>branches.get(k) || DATA.find(r=>r.name===k);
+const pinOnly=r=>/^Houston,? TX$/i.test(r.address||'') || !r.address;
+const destination=r=>pinOnly(r)&&r.lat&&r.lng ? r.lat+','+r.lng : r.name+' '+r.address;
+const shortAddr=r=>pinOnly(r)? (r.lat&&r.lng?'Map pin · '+Number(r.lat).toFixed(4)+', '+Number(r.lng).toFixed(4):'Address unavailable') : r.address.replace(', Houston, TX','');
+const branchLabel=r=>r.name+' · '+shortAddr(r);
+const sharedKey=r=>encodeURIComponent(placeKey(r));
+function decodeLink(v){try{return decodeURIComponent(v)}catch{return ''}}
+function pollOptions(v){
+ const s=decodeLink(v);
+ try{const keys=JSON.parse(s); if(Array.isArray(keys))return keys.map(locate).filter(Boolean)}catch{}
+ return s.split('|').map(locate).filter(Boolean);
+}
+const savedHours=r=>HFIX[placeKey(r)] || (!r.multiple && HFIX[r.name]);
+function applyHours(r){
+ const h=savedHours(r);
+ if(h){r.hours=h;r.corrected='your fix';}
+}
+function restoreHours(r){
+ delete HFIX[placeKey(r)];if(!r.multiple)delete HFIX[r.name];
+ r.hours=r.sourceHours;r.corrected=r.sourceCorrection;r.hoursFrom=null;
+ refreshKinds(); _serves.clear(); store.set('hoursFix',HFIX); save(); renderPick();
+}
+
+const pref=store.get('placeFeedback',{});
+const feedback=r=>pref[placeKey(r)] || '';
+const allowed=r=>feedback(r)!=='hide' && !r.soon;
+const preference=r=>feedback(r)==='like'?1.6:feedback(r)==='less'?0.25:1;
+function refreshStats(){
+ const el=$('#hdr .open b');
+ if(el)el.textContent=DATA.filter(r=>!r.beyond && !r.soon && isOpen(r)).length;
+}
+function catalogInfo(){
+ const uncertain=DATA.filter(r=>!openLabel(r).known).length;
+ const date=META.refreshed?.slice(0,10)||'unknown';
+ const hidden=DATA.filter(r=>feedback(r)==='hide');
+ return `<details class="card" style="margin:12px 0"><summary>Restaurant data & preferences</summary>
+ <p class="meta">Directory refresh ${esc(date)} UTC · ${DATA.length} listings</p>
+ <p class="meta">${uncertain} without confirmed hours · ${DATA.filter(pinOnly).length} without street addresses · ${Object.keys(HCHK).length} hours conflicts to review in Explore</p>
+ <p class="meta">Automated Google Places updates and paid 3D tiles are off. Ratings are saved snapshots. This app does not track your Google bill.</p>
+ <p>Hidden from picks (${hidden.length})</p>
+ ${hidden.map(r=>`<button class="chip" data-unhide="${r.id}">Restore ${esc(branchLabel(r))}</button>`).join('')}
+ </details>`;
+}
+function updatePreference(r,value){
+ const k=placeKey(r);
+ if(!value || pref[k]===value)delete pref[k];else pref[k]=value;
+ store.set('placeFeedback',pref);
+ $('#groupOut').replaceChildren();
+ if(feedback(r)==='hide'){
+   $('#homeRolled').replaceChildren();$('#homeReel').hidden=false;
+   if(!$('#pickOut .poll'))$('#pickOut').replaceChildren();
+ }
+ renderPick();renderHome();renderWeek();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-unhide]');
+ if(b)updatePreference(DATA[Number(b.dataset.unhide)],'');
+});
+
 const visitCount=r=>visits[placeKey(r)] ?? visits[r.name] ?? 0;
 const isSaved=r=>favs.has(placeKey(r)) || favs.has(r.name);
 let week = store.get('week', { slot: 'Lunch', days: {} });
@@ -95,7 +155,7 @@ async function syncPull() {
     for (const n of d.favs || []) favs.add(n); for (const [n, c] of Object.entries(d.visits || {})) visits[n] = Math.max(visits[n] || 0, c);
     const seen = new Set(LOG.map((x) => x.t + x.n)); for (const x of d.log || []) if (!seen.has(x.t + x.n)) LOG.push(x); LOG.sort((a, b) => a.t - b.t); store.set('log', LOG);
     if (d.week && (d.at || 0) > (store.get('syncAt', 0))) week = d.week; if (d.diet) { DIET = new Set([...DIET, ...d.diet]); store.set('diet', [...DIET]); }
-    if (!OFFICE && d.office) { OFFICE = d.office; store.set('office', OFFICE); } Object.assign(HFIX, d.hfix || {}); store.set('hoursFix', HFIX);
+    if (!OFFICE && d.office) { OFFICE = d.office; store.set('office', OFFICE); } Object.assign(HFIX, d.hfix || {}); store.set('hoursFix', HFIX); DATA.forEach(applyHours); _serves.clear();
     store.set('syncAt', Date.now()); save(); renderPick(); } catch (e) {}
 }
 // ---------- small backend (Supabase): live votes, sync across devices, push reminders ----------
@@ -104,13 +164,13 @@ async function sb(path, opt = {}) { const r = await fetch(SB + '/rest/v1/' + pat
 const rpc = (fn, args) => sb('rpc/' + fn, { method: 'POST', body: JSON.stringify(args) });
 const save = () => { store.set('moods', [...st.moods]); store.set('meal', st.meal); store.set('budget', st.budget); store.set('extras', [...st.extras]); store.set('area', st.area); store.set('favs', [...favs]); store.set('visits', visits); store.set('week', week); syncSoon(); };
 
-const hhFor = r => HH.spots[r.name+'|'+((r.address||'').match(/^\d+/)||[''])[0]] || HH.spots[r.name] || null;
+const hhFor = r => HH.spots[r.name+'|'+((r.address||'').match(/^\d+/)||[''])[0]] || (!r.multiple && HH.spots[r.name]) || null;
 // is happy hour on right now? (the "when" text uses the same day/time grammar as opening hours)
 // is happy hour on right now? (the "when" text uses the same day/time grammar as opening hours)
 // Not on days the place is closed, and never past closing time; "till" is shown as a clock time.
 const closedAllDay = (r, d) => { const p = parseHours(r.hours); if (!p || p.always) return false; const day = d.getDay(); return !p.rules.some((x) => !x.closed && x.days.includes(day)); };
 const hhNow = (r, d = houstonNow()) => { const h = hhFor(r); if (!h) return null; const s = openState(h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, ''), d); if (!(s.known && s.open)) return null;
-  if (closedAllDay(r, d)) return null; const o = openState(r.hours, d); if (o.known && !o.open) return null; let end = s.closesAt; if (o.known && o.open && o.closesAt != null && o.closesAt < end) end = o.closesAt;
+  const o = openState(r.hours, d); if (o.known && !o.open) return null; let end = s.closesAt; if (o.known && o.open && o.closesAt != null && o.closesAt < end) end = o.closesAt;
   return { ...s, end, closesAt: end != null ? fmt(end) : null }; };
 const navLinks = (r) => { const w = walkMode(r); const dest = r.lat ? `${r.lat},${r.lng}` : encodeURIComponent(r.address); return { apple: `https://maps.apple.com/?daddr=${dest}&dirflg=${w ? 'w' : 'd'}`, google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${w ? 'walking' : 'driving'}` }; };
 let DT = !!store.get('dtMode', false);   // downtown mode: walking directions + walk times for places in the downtown core
@@ -132,9 +192,9 @@ function driveMinsTo(r) {   // rough: straight line x1.35 for the street grid, ~
 const isOpen = (r, d) => { const s = openState(r.hours, d); return s.known ? s.open : (r.tunnel ? null : null); };
 const openLabel = (r) => openState(r.hours);
 const links = (r) => ({
-  maps: 'https://www.google.com/maps/search/?api=1&query=' + q(r.name + ' ' + r.address),
-  menu: r.menuUrl || 'https://www.google.com/search?q=' + q(r.name + ' downtown Houston menu'),
-  specials: 'https://www.google.com/search?q=' + q(r.name + ' downtown Houston happy hour specials'),
+  maps: 'https://www.google.com/maps/search/?api=1&query=' + q(destination(r)),
+  menu: r.menuUrl || 'https://www.google.com/search?q=' + q(r.name + ' ' + r.address + ' menu'),
+  specials: 'https://www.google.com/search?q=' + q(r.name + ' ' + r.address + ' happy hour specials'),
   ig: r.instagram || 'https://www.google.com/search?q=' + q(r.name + ' Houston instagram'),
   reviews: 'https://www.google.com/search?q=' + q(r.name + ' ' + r.address + ' reviews'),
 });
@@ -169,7 +229,7 @@ function matches(r, opt = {}) {
     if (x === 'tunnel') { if (!r.tunnel) return false; }
     else if (x === 'street') { if (r.tunnel) return false; }
     else if (x === 'open') { if (opt.date === undefined && isOpen(r) !== true) return false; }
-    else if (x === 'nohours') { if (r.hours) return false; }
+    else if (x === 'nohours') { if (openLabel(r).known) return false; }
     else if (x === 'nogoogle') { if (rateFor(r)) return false; }
     else if (x === 'notfav') { if (isSaved(r) || visitCount(r)) return false; }
     else if (!r.meals.includes(x)) return false;
@@ -180,7 +240,7 @@ function matches(r, opt = {}) {
 // what suits right now: the time of day and the weather outside
 let OUTDOOR_SRC = {};
 const isPatio = (r) => r.meals.includes('Patio') || /patio|rooftop|terrace|garden|deck/i.test((r.note || '') + ' ' + (r.type || ''));
-function timeFit(r, d = new Date()) {
+function timeFit(r, d = houstonNow()) {
   const h = d.getHours() + d.getMinutes() / 60, has = (m) => r.meals.includes(m);
   if (h >= 6 && h < 10.5) return has('Breakfast') || isCoffee(r) ? 1 : -0.5;
   if (h >= 10.5 && h < 14) return (has('Lunch') ? 0.8 : 0) + (r.price <= 2 ? 0.3 : 0);
@@ -266,15 +326,29 @@ function score(r) {
 function ranked(opt) {
   const ms0 = (opt?.meal ?? st.meal).split('|'); const q=opt ? '' : $('#craving').value.trim(), minutes=opt ? 0 : Number($('#breakTime').value);
   const source=q || minutes ? localPicks(q,minutes,st.extras.has('open')).map(x=>x.r) : null;
-  const list = (source ?? ((ms0.includes('Happy Hour') && !ms0.some((m) => MEAL_AT[m] != null)) ? DATA : FOOD)).filter((r) => matches(r, opt));   // happy hour: bars count too
+  const list = (source ?? ((ms0.includes('Happy Hour') && !ms0.some((m) => MEAL_AT[m] != null)) ? DATA : FOOD)).filter((r) => allowed(r) && matches(r, opt));   // happy hour: bars count too
   if (!st.moods.size) {   // no mood picked: open now first, then happy hour, favourites, closest
     const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (isSaved(r) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r) + drinkFit(r) + rateFit(r);
     return list.map((r) => [r, 1 + (isOpen(r) ? 0.5 : 0), k(r)]).sort((x, y) => y[2] - x[2] || x[0].name.localeCompare(y[0].name)).map(([r, s]) => [r, s]);
   }
   return list.map((r) => [r, score(r)]).filter((x) => x[1] >= 1).sort((a, b) => b[1] - a[1]);
 }
+
+let rolls=store.get('recentRolls',[]);
+function rememberPick(r){
+ lastPick=placeKey(r);
+ rolls=[{k:lastPick,t:Date.now()},...rolls.filter(x=>x.k!==lastPick && Date.now()-x.t<7*86400000)].slice(0,500);
+ store.set('recentRolls',rolls);
+}
+function variedPool(list){
+ const cutoff=Date.now()-7*86400000;
+ const recent=new Set(rolls.filter(x=>x.t>cutoff).map(x=>x.k));
+ for(const x of LOG)if(x.t>cutoff)recent.add(x.address?placeKey({name:x.n,address:x.address}):x.n);
+ const fresh=list.filter(([r])=>!recent.has(placeKey(r))&&!recent.has(r.name));
+ return fresh.length?fresh:list;
+}
 function weightedPick(list, avoid = new Set()) {
-  const pool = list.filter(([r]) => !avoid.has(r.name)); const L = pool.length ? pool : list; if (!L.length) return null;
+  list=list.filter(([r])=>allowed(r)).map(([r,s])=>[r,s*preference(r)]); const pool = list.filter(([r]) => !avoid.has(r.name) && !avoid.has(placeKey(r))); const L = variedPool(pool.length ? pool : list); if (!L.length) return null;
   const tot = L.reduce((a, [, s]) => a + s * s, 0); let x = Math.random() * tot;
   for (const [r, s] of L) { x -= s * s; if (x <= 0) return r; } return L[0][0];
 }
@@ -285,7 +359,7 @@ let RATE = {}, SITEH = {};
 const rateRaw = (r) => RATE[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]] || null;
 const rateFor = (r) => { const g = rateRaw(r); return g && g.r ? g : null; };
 const fmtN = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n));
-const rateTag = (r) => { const g = rateFor(r); return g ? `<span class="tag rate" title="Google rating">★ ${g.r.toFixed(1)} <small>(${fmtN(g.n)}) Google</small></span>` : '<span class="tag">☆ No Google rating yet</span>'; };
+const rateTag = (r) => { const g = rateFor(r); return g ? `<span class="tag rate" title="Saved Google rating">★ ${g.r.toFixed(1)} <small>(${fmtN(g.n)}) Google${g.at?' · '+esc(g.at):''}</small></span>` : '<span class="tag">☆ No Saved Google rating yet</span>'; };
 
 // ---------- what kind of place is it? Google's place types + one consistent description for every card ----------
 const G_BAR = /^(bar|night_club|pub|wine_bar|cocktail_bar|sports_bar|irish_pub|brewery|brewpub|beer_garden|karaoke|hookah_bar|lounge_bar|live_music_venue|comedy_club|dance_hall|bar_stool)$/;
@@ -340,8 +414,8 @@ function refreshKinds() {
         const L = gLabel(t); if (L && GENERIC_T.test(r.type0.trim()) && r.kind) r.type = L;
       }
     }
-    { const sh = SITEH[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]]; if (sh?.h && !r.hours) { r.hours = sh.h; r.hoursFrom = 'their website'; } }
-    if (HFIX[r.name]) { r.hours = HFIX[r.name]; r.corrected = 'your fix'; }
+    { const sh = SITEH[r.name + '|' + ((r.address || '').match(/^\d+/) || [''])[0]]; if (sh?.h && (!r.hours || r.hoursFrom==='Google')) { r.hours = sh.h; r.hoursFrom = 'their website'; } }
+    applyHours(r);
     if (r.kind === 'rest' && !r.hasBar) r.hasBar = !!r.bar || /full bar/i.test(r.note0);
     // meals vs. drinks, night map
     const barish = /\b(bar|lounge|pub|nightclub|club|saloon|tavern|nightlife|speakeasy)\b/i.test(r.type || '');
@@ -390,7 +464,7 @@ function card(r, hero, map) {
   <div class="cact"><button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${isSaved(r) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${isSaved(r) ? '♥' : '♡'}</button>
   ${hero ? '' : `<button class="cdir" data-dir="${r.id}" aria-label="${walkMode(r) ? 'Walk to' : 'Directions to'} ${esc(r.name)}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L20 4l-7.5 16-2-6.5z"/></svg></button>`}</div>
   <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
-  <div class="meta mtype">${esc(r.type)} · <span class="price" title="${PRICE_TXT[r.price] || ''} per person">${$$(r.price)}</span></div><div class="meta maddr">${esc(r.address.replace(', Houston, TX', ''))}</div></div></div>
+  <div class="meta mtype">${esc(r.type)} · <span class="price" title="${PRICE_TXT[r.price] || ''} per person">${$$(r.price)}${hero ? " · est. "+(PRICE_TXT[r.price]||"") : ""}</span></div><div class="meta maddr">${esc(shortAddr(r))}</div></div></div>
   ${map && miniMap(r) ? `<div class="locrow">${miniMap(r)}<div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}<div class="corner">📍 ${esc(cornerTxt(r))}${r.tunnel ? ' · 🚇 tunnel level' : ''}</div></div></div>` : r.note ? `<p class="note">${esc(r.note)}</p>` : ''}
   ${hero && r.tryit ? `<p class="try">Try: ${esc(r.tryit)}</p>` : ''}
   <div class="tags">${areaTag(r) ? `<span class="tag">${esc(areaTag(r))}</span>` : ''}${statusTags(r)}</div>
@@ -432,7 +506,8 @@ function renderPick() {
   const minutes=Number($('#breakTime').value);
   const ex0 = DIET.size ? ` · ${[...DIET].map((k) => DIETS.find((d) => d.k === k).l.split(' ').pop()).join(', ')}` : '';
   const areas = st.area === 'any' ? [] : st.area.split('|');
-  const ex = (minutes ? ' · '+minutes+' min round trip' : '') + ex0 + (areas.length ? ` · ${areas.length > 2 ? areas.length + ' areas' : areas.map(areaLabel).join(' + ')}` : ' · Anywhere') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
+  const ex = (minutes ? ' · '+minutes+' min round trip' : '') + ex0 + (areas.length ? ` · ${areas.length > 2 ? areas.length + ' areas' : areas.map(areaLabel).join(' + ')}` : ' · Anywhere') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : ''); 
+  if($('#pickHint'))$('#pickHint').textContent=/\b(?:no|without) pork\b/i.test($('#craving').value)?'Hides listed pork items only. Confirm ingredients with the restaurant.':'Prices are estimates per person before drinks.';
   $('#pickClear').hidden = !($('#craving').value || minutes || st.moods.size || st.meal !== 'Any' || st.budget || DIET.size || st.extras.size || st.area !== 'any');
   const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
   const nf = Number(!!minutes) + (st.budget ? 1 : 0) + DIET.size + areas.length + st.extras.size; $('#filtCount').hidden = !nf; $('#filtCount').textContent = nf; $('#filtBox').classList.toggle('active', nf > 0);
@@ -465,10 +540,13 @@ $('#moods').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) r
 let lastPick = null;
 $('#pickBtn').onclick = () => {
   buzz([6, 30, 6, 30, 14]);
-  let pool = ranked(); { const openNow = pool.filter(([x]) => isOpen(x) !== false); if (openNow.length >= 5) pool = openNow; }   // closed places only come up when little else fits
+  let pool = ranked();
+  const timing = !st.extras.has('nohours') && st.meal==='Any' && !/\b(breakfast|brunch|lunch|dinner|happy hour)\b/i.test($('#craving').value);
+  const available=pool.filter(([r])=>isOpen(r)===true);
+  if(timing || available.length>=5)pool=available;
   const r = weightedPick(pool, new Set(lastPick ? [lastPick] : []));
-  if (!r) { $('#pickOut').innerHTML = '<div class="empty">No matches — loosen a filter.</div>'; return; }
-  lastPick = r.name;
+  if (!r) { $('#pickOut').innerHTML = '<div class="empty">No matches. Try a different meal time or loosen a filter.</div>'; return; }
+  rememberPick(r);
   const estimate = Number($('#breakTime').value) ? '<p class="meta">About '+(walkMinsTo(r)*2+20)+' min including both walks and 20 min to eat</p>' : '';
   $('#pickOut').innerHTML = estimate + card(r, true).replace('hero spin', 'rolled') + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${walkMode(r) ? '<span>🧭</span>Walk there' : '<span>🚗</span>Directions'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
   $('#sharePick').onclick = () => sharePlace(r);
@@ -501,11 +579,11 @@ function rollReveal(reel, out, r) {
   reel.hidden = false; out.classList.remove('pop'); out.classList.add('pending');
   spinReel(reel, reelFinals(r), () => { out.classList.remove('pending'); void out.offsetWidth; out.classList.add('pop'); });
 }
-{ const _pick = $('#pickBtn').onclick; $('#pickBtn').onclick = () => { _pick(); rollReveal($('#pickReel'), $('#pickOut'), DATA.find((x) => x.name === lastPick)); }; }
+{ const _pick = $('#pickBtn').onclick; $('#pickBtn').onclick = () => { clearInterval(_voteT); _pick(); rollReveal($('#pickReel'), $('#pickOut'), branches.get(lastPick)); }; }
 
 // ---------- home: a calm front door with the roll and a few big doors into the app ----------
 const HMEALS = [['Breakfast', '🍳'], ['Lunch', '🥪'], ['Dinner', '🍽️'], ['Drinks', '🍹'], ['Late', '🌙']];
-const mealNow = (h = houstonNow().getHours() + new Date().getMinutes() / 60) => (h >= 5 && h < 10.5 ? 'Breakfast' : h >= 10.5 && h < 15 ? 'Lunch' : h >= 15 && h < 17.5 ? 'Drinks' : h >= 17.5 && h < 22 ? 'Dinner' : 'Late');
+const mealNow = (h = houstonNow().getHours() + houstonNow().getMinutes() / 60) => (h >= 5 && h < 10.5 ? 'Breakfast' : h >= 10.5 && h < 15 ? 'Lunch' : h >= 15 && h < 17.5 ? 'Drinks' : h >= 17.5 && h < 22 ? 'Dinner' : 'Late');
 let homeMeal = null;   // null = follow the clock
 const mealFit = (r, m) => {
   const ms = r.meals || [];
@@ -519,7 +597,7 @@ const mealFit = (r, m) => {
 };
 function homePick() {
   const m = homeMeal || mealNow(), now = m === mealNow(), avoid = new Set(lastPick ? [lastPick] : []);
-  const L = DATA.filter((r) => dietOk(r) && !r.beyond && !r.soon && mealFit(r, m) && (!now || isOpen(r) === true))
+  const L = DATA.filter((r) => allowed(r) && dietOk(r) && !r.beyond && !r.soon && mealFit(r, m) && (!now || isOpen(r) === true))
     .map((r) => [r, Math.max(0.2, 1 + (now && isOpen(r) ? 1 : 0) + (m === 'Drinks' && hhNow(r) ? 1 : 0) + timeFit(r) * (now ? 1 : 0) + weatherFit(r) * 0.5 + rateFit(r) + (isSaved(r) ? 0.6 : 0))]);
   return weightedPick(L, avoid);
 }
@@ -531,7 +609,7 @@ function drawHomeMeal() {
 async function renderHome() {
   const h = houstonNow().getHours();
   $('#helloTxt').textContent = h < 5 ? 'Up late?' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-  $('#helloSub').textContent = (WX ? wxLine().split(' — ')[0].replace(' downtown', '') + ' · ' : '') + `${DATA.filter((r) => !r.beyond && isOpen(r)).length} places open right now`;
+  $('#helloSub').textContent = (WX ? wxLine().split(' — ')[0].replace(' downtown', '') + ' · ' : '') + `${DATA.filter((r) => !r.soon && !r.beyond && isOpen(r)).length} places open right now`;
   drawHomeMeal();
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
   await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday())).length;
@@ -558,7 +636,7 @@ $('#homeStrip').onclick = (e) => { const b = e.target.closest('[data-open]'); if
 $('#homeRoll').onclick = () => {
   buzz([6, 30, 6]); const r = homePick(), out = $('#homeRolled');
   if (!r) { out.innerHTML = '<div class="empty">Nothing fits that right now. Try another meal.</div>'; return; }
-  lastPick = r.name;
+  rememberPick(r);
   out.innerHTML = card(r, false).replace('class="card tap ', 'class="card tap rolled ') + `<div class="row homeacts"><button class="btn ghost sm" id="hAgain">🎲 Roll again</button><button class="btn ghost sm" id="hWalk">${dirLabel(r)}</button><button class="btn ghost sm" id="hShare">📤 Share</button></div>`;
   $('#hAgain').onclick = () => $('#homeRoll').click(); $('#hWalk').onclick = () => walkTo(r); $('#hShare').onclick = () => sharePlace(r);
   rollReveal($('#homeReel'), out, r);
@@ -569,10 +647,12 @@ let _voteT = null;
 async function openVote(id) {
   clearInterval(_voteT); show('pick');
   const draw = async () => { let p, votes; try { [p] = await sb('de_polls?id=eq.' + id + '&select=*'); votes = await sb('de_votes?poll_id=eq.' + id + '&select=voter,choice'); } catch (e) { return; } if (!p) { $('#pickOut').innerHTML = '<div class="empty">That vote link has expired.</div>'; return; }
-    const me = store.get('voterName', ''), opts = p.options.map((n) => DATA.find((x) => x.name === n)).filter(Boolean), tally = opts.map((_, i) => votes.filter((v) => v.choice === i)), total = votes.length || 1, mine = votes.find((v) => v.voter === me);
+    const me = store.get('voterName', ''), opts = p.options.map(locate), tally = opts.map((_, i) => votes.filter((v) => v.choice === i)), total = votes.length || 1, mine = votes.find((v) => v.voter === me); 
+    if(!opts.length || opts.some(x=>!x)){ $('#pickOut').textContent='A location in this vote is no longer available. Please start a new vote.';clearInterval(_voteT);return; }
+    if(document.activeElement?.id==='voterName' || (!me && $('#voterName')?.value))return;
     $('#pickOut').innerHTML = `<div class="card poll"><h3>🗳️ ${esc(p.title || 'Where should we eat?')}</h3><div class="meta">${votes.length} vote${votes.length === 1 ? '' : 's'} so far · updates live${me ? ` · you're “${esc(me)}”` : ''}</div>
       ${me ? '' : `<input id="voterName" class="vname" placeholder="Your name (so friends know who voted)" maxlength="40">`}
-      ${opts.map((x, i) => `<button class="pollopt ${mine && mine.choice === i ? 'mine' : ''}" data-v="${i}">${tile(x)}<span><b>${esc(x.name)}</b><em>${$$(x.price)} · ${esc(x.type)} · ${esc(openLabel(x).label || '')}</em><i class="bar" style="width:${Math.round((tally[i].length / total) * 100)}%"></i><small>${tally[i].length} ${tally[i].length ? '· ' + esc(tally[i].map((v) => v.voter).join(', ')) : ''}</small></span></button>`).join('')}
+      ${opts.map((x, i) => `<button class="pollopt ${mine && mine.choice === i ? 'mine' : ''}" data-v="${i}">${tile(x)}<span><b>${esc(branchLabel(x))}</b><em>${$$(x.price)} · ${esc(x.type)} · ${esc(openLabel(x).label || '')}</em><i class="bar" style="width:${Math.round((tally[i].length / total) * 100)}%"></i><small>${tally[i].length} ${tally[i].length ? '· ' + esc(tally[i].map((v) => v.voter).join(', ')) : ''}</small></span></button>`).join('')}
       <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="voteShare">📤 Share link</button>${votes.length ? `<button class="btn sm" id="voteGo">🧭 Go with the winner</button>` : ''}</div></div>`;
     $('#voteShare').onclick = () => shareText('Where should we eat?', 'Vote for where we eat — results update live', appUrl() + '#vote=' + id);
     if ($('#voteGo')) $('#voteGo').onclick = () => { const w = tally.map((t, i) => [t.length, i]).sort((a, b) => b[0] - a[0])[0][1]; clearInterval(_voteT); walkTo(opts[w]); };
@@ -591,18 +671,20 @@ function renderGroup() {
 }
 function groupPick() {
   const cap = Math.min(...group.map((p) => p.budget || 9)), avoid = new Set(lastPick ? [lastPick] : []);
-  const list = FOOD.filter((r) => r.price <= cap && isOpen(r) === true && matches(r)).map((r) => {
+  const keywords = $("#craving").value.trim(), limit = Number($("#breakTime").value);
+  const candidates=keywords||limit ? localPicks(keywords,limit,true).map(x=>x.r) : FOOD;
+  const list = variedPool(candidates.filter((r) => allowed(r) && r.price <= cap && isOpen(r) === true && matches(r)).map((r) => {
     let s = 0.5 + timeFit(r) * 0.5 + weatherFit(r) * 0.5, happy = 0; for (const p of group) { const hit = p.moods.filter((m) => r.vibes.includes(m)).length; s += hit * 2; if (!p.moods.length || hit) happy++; }
     return [r, s + (happy === group.length ? 3 : 0), happy];
-  }).sort((a, b) => b[1] - a[1]).slice(0, 12);
-  const r = weightedPick(list.map(([r, s]) => [r, s]), avoid); if (!r) { $('#groupOut').innerHTML = '<div class="empty">Nothing open fits everyone — try loosening a budget.</div>'; return; }
-  lastPick = r.name; const happy = list.find((x) => x[0] === r)[2];
+  }).sort((a, b) => b[1] - a[1])).slice(0, 12);
+  const r = weightedPick(list.map(([r, s]) => [r, s]), avoid); if (!r) { $('#groupOut').innerHTML = '<div class="empty">No open matches. Check the search, budget and round-trip time.</div>'; return; }
+  rememberPick(r); const happy = list.find((x) => x[0] === r)[2];
   $('#groupOut').innerHTML = card(r, true) + `<div class="meta" style="margin:6px 2px">${happy === group.length ? '✅ Matches everyone’s mood' : `Fits ${happy} of ${group.length} moods`} · within ${cap < 9 ? '$'.repeat(cap) : 'any'} budget</div><div class="row"><button class="btn ghost" id="gAgain">🎲 Another</button><button class="btn ghost" id="gShare">📤 Send to the group</button></div>`;
   $('#gAgain').onclick = groupPick; $('#gShare').onclick = () => sharePlace(r);
-  $('#groupOut').insertAdjacentHTML('beforeend', `<button class="btn ghost" id="gPoll" style="margin-top:8px">🗳️ Send a 3-way vote instead</button>`);
-  $('#gPoll').onclick = async () => { const top = list.slice(0, 3).map(([x]) => x.name);
-    try { const [p] = await sb('de_polls', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ options: top }) }); shareText('Where should we eat?', 'Vote for where we eat — results update live:\n' + top.map((n, i) => `${i + 1}. ${n}`).join('\n'), appUrl() + '#vote=' + p.id); openVote(p.id); }
-    catch (e) { shareText('Where should we eat?', 'Vote for where we eat:\n' + top.map((n, i) => `${i + 1}. ${n}`).join('\n'), appUrl() + '#poll=' + encodeURIComponent(top.join('|'))); } };
+  if(list.length<2)return; $('#groupOut').insertAdjacentHTML('beforeend', `<button class="btn ghost" id="gPoll" style="margin-top:8px">🗳️ Send a ${Math.min(3,list.length)}-way vote instead</button>`);
+  $('#gPoll').onclick = async () => { const top = list.slice(0, 3).map(([x]) => placeKey(x));
+    try { const [p] = await sb('de_polls', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ options: top }) }); shareText('Where should we eat?', 'Vote for where we eat — results update live:\n' + top.map((n, i) => `${i + 1}. ${branchLabel(locate(n))}`).join('\n'), appUrl() + '#vote=' + p.id); openVote(p.id); }
+    catch (e) { shareText('Where should we eat?', 'Vote for where we eat:\n' + top.map((n, i) => `${i + 1}. ${branchLabel(locate(n))}`).join('\n'), appUrl() + '#poll=' + encodeURIComponent(JSON.stringify(top))); } };
 }
 $('#groupBtn').onclick = () => { $('#groupBox').classList.toggle('on'); renderGroup(); $('#groupOut').innerHTML = ''; };
 $('#groupBox').addEventListener('click', (e) => {
@@ -713,7 +795,7 @@ const dayDate = (i, slot) => { const d = houstonNow(); const diff = (i + 1) - d.
 function renderWeek() {
   chipRow($('#weekSlot'), ['Breakfast', 'Lunch', 'Dinner', 'Happy Hour'], (x) => x === week.slot, (x) => { week.slot = x; }, renderWeek);
   const today = houstonNow().getDay();
-  $('#monthBox').innerHTML = monthLine() + officeLine() + `<div class="officerow">🔄 ${SYNC ? `Synced across devices · <button class="linkbtn" id="syncLink">add another device</button> · <button class="linkbtn" id="syncOff">turn off</button>` : `<button class="linkbtn" id="syncOn">Sync favourites, history and plan across your devices</button>`}</div>`;
+  $('#monthBox').innerHTML = monthLine() + officeLine() + catalogInfo() + `<div class="officerow">🔄 ${SYNC ? `Device sync on · <button class="linkbtn" id="syncLink">add another device</button> · <button class="linkbtn" id="syncOff">turn off</button>` : `<button class="linkbtn" id="syncOn">Sync favourites, history and plan across your devices</button>`}</div>`;
   $('#week').innerHTML = DAYS.map((d, i) => {
     const e = week.days[d] || {}; const r = DATA.find((x) => x.name === e.name && x.address === e.address);
     const o = r ? openState(r.hours, dayDate(i, week.slot)) : null;
@@ -725,16 +807,18 @@ function renderWeek() {
 function planDay(d, used) {
   const date = dayDate(DAYS.indexOf(d), week.slot);
   let list = ranked({ meal: week.slot, date });
-  if (!list.filter(([r]) => !used.has(r.name)).length) list = FOOD.filter((r) => matches(r, { meal: week.slot, date })).map((r) => [r, score(r) + 1]);
+  if (!list.filter(([r]) => !used.has(r.name)).length) list = FOOD.filter((r) => allowed(r) && matches(r, { meal: week.slot, date })).map((r) => [r, score(r) + 1]);
   const usedTypes = new Set(Object.entries(week.days).filter(([k, v]) => k !== d && v.name).map(([, v]) => (DATA.find((x) => x.name === v.name) || {}).type));
   const varied = list.filter(([r]) => !usedTypes.has(r.type));
-  const r = weightedPick(varied.length ? varied : list, used);
+  const unique=list.filter(([r])=>!used.has(r.name));
+  const both=varied.filter(([r])=>!used.has(r.name));
+  const r=weightedPick(both.length?both:unique.length?unique:list,used);
   if (r) { week.days[d] = { name: r.name, address: r.address, lock: false }; used.add(r.name); }
 }
 $('#planBtn').onclick = () => {
   const used = new Set(Object.values(week.days).filter((v) => v.lock).map((v) => v.name));
   DAYS.forEach((d) => { if (!(week.days[d] || {}).lock) delete week.days[d]; });
-  DAYS.forEach((d) => { if (!week.days[d]) planDay(d, used); }); save(); renderWeek(); toast('Week planned');
+  DAYS.forEach((d) => { if (!week.days[d]) planDay(d, used); }); save(); renderWeek(); toast(DAYS.every(d=>week.days[d])?'Week planned':'Some days have no confirmed matches. Check your filters.');
 };
 $('#week').onclick = (e) => {
   const l = e.target.closest('[data-lock]'), s = e.target.closest('[data-swap]'), o = e.target.closest('[data-open]');
@@ -743,20 +827,22 @@ $('#week').onclick = (e) => {
   if (o) openSheet(+o.dataset.open);
 };
 // calendar: an .ics file your phone opens straight into Calendar, with the walk built in
-function nextSlot(slot = st.meal.split('|')[0]) { const d = new Date(), at = { Breakfast: 8, Brunch: 11, Lunch: 12, Dinner: 19, 'Happy Hour': 17, 'Late Night': 22 }[slot]; if (at == null) { d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15 + 15, 0, 0); return d; } d.setHours(at, 0, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1); return d; }
+function nextSlot(slot = st.meal.split('|')[0]) { const d = houstonNow(), at = { Breakfast: 8, Brunch: 11, Lunch: 12, Dinner: 19, 'Happy Hour': 17, 'Late Night': 22 }[slot]; if (at == null) { d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15 + 15, 0, 0); return d; } d.setHours(at, 0, 0, 0); if (d < houstonNow()) d.setDate(d.getDate() + 1); return d; }
 function downloadIcs(file, items) {
   const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), esc2 = (s) => String(s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+  const wall=d=>[d.getFullYear(),d.getMonth()+1,d.getDate(),'T',d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>n==='T'?n:String(n).padStart(2,'0')).join('');
   const ev = items.map(({ r, start, mins }) => { const w = walkMinsTo(r), s = new Date(start.getTime() - (w || 0) * 60e3), e = new Date(start.getTime() + mins * 60e3);
-    return ['BEGIN:VEVENT', 'UID:' + start.getTime() + '-' + r.id + '@downtown-eats', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(s), 'DTEND:' + z(e), 'SUMMARY:' + esc2((w ? '🚶 ' : '') + r.name), 'LOCATION:' + esc2(r.address), 'DESCRIPTION:' + esc2((w ? `${w} min walk included. ` : '') + (hhFor(r) ? 'Happy hour: ' + hhFor(r).when + '. ' : '') + appUrl() + '#p=' + encodeURIComponent(r.name)), 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2('Head to ' + r.name), 'END:VALARM', 'END:VEVENT'].join('\r\n'); });
+    return ['BEGIN:VEVENT', 'UID:' + start.getTime() + '-' + r.id + '@downtown-eats', 'DTSTAMP:' + z(new Date()), 'DTSTART;TZID=America/Chicago:' + wall(s), 'DTEND;TZID=America/Chicago:' + wall(e), 'SUMMARY:' + esc2((w ? '🚶 ' : '') + r.name), 'LOCATION:' + esc2(pinOnly(r)?destination(r):r.address), 'DESCRIPTION:' + esc2((w ? `${w} min walk included. ` : '') + (hhFor(r) ? 'Happy hour: ' + hhFor(r).when + '. ' : '') + appUrl() + '#p=' + sharedKey(r)), 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2('Head to ' + r.name), 'END:VALARM', 'END:VEVENT'].join('\r\n'); });
   const blob = new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Inner Loop Eats//EN\r\n' + ev.join('\r\n') + '\r\nEND:VCALENDAR\r\n'], { type: 'text/calendar' });
   const u = URL.createObjectURL(blob), aEl = document.createElement('a'); aEl.href = u; aEl.download = file; document.body.appendChild(aEl); aEl.click(); aEl.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('📅 Calendar file ready — open it to add');
 }
-$('#calWeek').onclick = () => { const items = DAYS.map((d, i) => { const e = week.days[d], r = e && DATA.find((x) => x.name === e.name); return r ? { r, start: dayDate(i, week.slot), mins: 60 } : null; }).filter(Boolean); if (!items.length) { toast('Plan your week first'); return; } downloadIcs('downtown-week.ics', items); };
+$('#calWeek').onclick = () => { const items = DAYS.map((d, i) => { const e = week.days[d], r = e && DATA.find((x) => x.name === e.name && (!e.address || x.address===e.address)); return r ? { r, start: dayDate(i, week.slot), mins: 60 } : null; }).filter(Boolean); if (!items.length) { toast('Plan your week first'); return; } downloadIcs('downtown-week.ics', items); };
 // spend log: optional, private to this phone
 function askSpend(r) {
+  const entry=LOG[LOG.length-1];
   const box = document.createElement('div'); box.className = 'spendask'; box.innerHTML = `<span>💵 Roughly what did you spend?</span>${[10, 20, 35, 60, 100].map((v) => `<button class="chip" data-sp="${v}">$${v}</button>`).join('')}<button class="chip" data-sp="0">Skip</button>`;
   document.body.appendChild(box); setTimeout(() => box.classList.add('on'), 20);
-  box.onclick = (e) => { const b = e.target.closest('[data-sp]'); if (!b) return; const v = +b.dataset.sp; if (v) { LOG[LOG.length - 1].$ = v; store.set('log', LOG); toast('Saved'); } box.classList.remove('on'); setTimeout(() => box.remove(), 300); };
+  box.onclick = (e) => { const b = e.target.closest('[data-sp]'); if (!b) return; const v = +b.dataset.sp; if (v) { entry.$ = v; store.set('log', LOG); syncSoon(); toast('Saved'); } box.classList.remove('on'); setTimeout(() => box.remove(), 300); };
   setTimeout(() => { if (box.isConnected) { box.classList.remove('on'); setTimeout(() => box.remove(), 300); } }, 12000);
 }
 function officeLine() { return `<div class="officerow">🏢 ${OFFICE ? `Walk times start from <b>${esc(OFFICE.name)}</b> when location is off · <button class="linkbtn" id="clearOffice">change</button>` : 'Set your office from any place’s details (“🏢 I work near here”) to get walk times without GPS.'}</div>`; }
@@ -770,7 +856,7 @@ function monthLine() {
   const now = new Date(), m = LOG.filter((x) => { const d = new Date(x.t); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }); if (!m.length) return '';
   const spent = m.reduce((s, x) => s + (x.$ || 0), 0), by = {}; for (const x of m) if (x.c) by[x.c] = (by[x.c] || 0) + 1; const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
   const places = {}; for (const x of m) places[x.n] = (places[x.n] || 0) + 1; const fav = Object.entries(places).sort((a, b) => b[1] - a[1])[0];
-  return `<div class="card month"><h3>📊 ${now.toLocaleString('en-US', { month: 'long' })} so far</h3><div class="meta">${m.length} meal${m.length > 1 ? 's' : ''} out${spent ? ` · about $${spent}` : ''}${top ? ` · mostly ${esc(top[0])}` : ''}${fav && fav[1] > 1 ? ` · ${esc(fav[0])} ×${fav[1]}` : ''}</div><div class="meta" style="margin-top:4px">Only on this phone. Log a visit with ✅ I'm going.</div></div>`;
+  return `<div class="card month"><h3>📊 ${now.toLocaleString('en-US', { month: 'long' })} so far</h3><div class="meta">${m.length} meal${m.length > 1 ? 's' : ''} out${spent ? ` · about $${spent.toFixed(2)}` : ''}${top ? ` · mostly ${esc(top[0])}` : ''}${fav && fav[1] > 1 ? ` · ${esc(fav[0])} ×${fav[1]}` : ''}</div><div class="meta" style="margin-top:4px">${m.some(x=>x.$)?'Average $'+(spent/m.filter(x=>x.$).length).toFixed(2)+' per priced meal · ':''}${m.filter(x=>x.$).length} of ${m.length} meals with spending logged</div></div>`;
 }
 // sharing: a link that opens straight to the place (or the plan) in the app
 const appUrl = () => location.origin + location.pathname;
@@ -778,10 +864,15 @@ async function shareText(title, text, url) {
   try { if (navigator.share) { await navigator.share({ title, text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + (url ? '\n' + url : '')); toast('Link copied'); } catch (e) { toast('Copy blocked — long-press to select'); }
 }
-const sharePlace = (r) => shareText(r.name, `${r.name} — ${r.address.replace(', Houston, TX', '')}${hhFor(r) ? ' · 🍹 ' + hhFor(r).when : ''}`, appUrl() + '#p=' + encodeURIComponent(r.name));
+const sharePlace = (r) => shareText(r.name, `${r.name} — ${shortAddr(r)}${hhFor(r) ? ' · 🍹 ' + hhFor(r).when : ''}`, appUrl() + '#p=' + sharedKey(r));
+function decodePlan(raw){
+ const s=decodeLink(raw);
+ try{const v=JSON.parse(s);if(Array.isArray(v)&&v.every(x=>typeof x==='string'))return v;}catch{}
+ return s.split('|');
+}
 $('#shareWeek').onclick = () => {
-  const names = DAYS.map((d) => week.days[d]?.name || '');
-  shareText('My downtown week', 'Downtown eats — ' + week.slot + '\n' + DAYS.map((d, i) => d + ': ' + (names[i] || '—')).join('\n'), appUrl() + '#plan=' + encodeURIComponent(week.slot + '|' + names.join('|')));
+  const names = DAYS.map((d) => week.days[d]?.address ? placeKey(week.days[d]) : week.days[d]?.name || '');
+  shareText('My downtown week', 'Downtown eats — ' + week.slot + '\n' + DAYS.map((d, i) => d + ': ' + (locate(names[i]) ? branchLabel(locate(names[i])) : '—')).join('\n'), appUrl() + '#plan=' + encodeURIComponent(JSON.stringify([week.slot,...names])));
 };
 $('#copyWeek').onclick = async () => {
   const txt = 'Downtown eats — ' + week.slot + '\n' + DAYS.map((d) => { const e = week.days[d]; return d + ': ' + (e ? e.name + ' (' + e.address.replace(', Houston, TX', '') + ')' : '—'); }).join('\n');
@@ -828,13 +919,13 @@ function openSheet(id, from = null) {
   <div class="ds-actions">
     <button class="ds-act main" id="sNav">${walkMode(r) ? '<span>🧭</span>Walk there' : '<span>🚗</span>Directions'}</button>
     ${tel ? `<a class="ds-act" href="tel:${esc(tel)}"><span>📞</span>Call</a>` : r.website ? `<a class="ds-act" href="${esc(r.website)}" target="_blank" rel="noopener"><span>🌐</span>Website</a>` : `<a class="ds-act" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener"><span>🔎</span>Google</a>`}
-    <a class="ds-act" href="${esc(L.menu)}" target="_blank" rel="noopener"><span>📋</span>Menu</a>
+    <a class="ds-act" href="${esc(L.menu)}" target="_blank" rel="noopener"><span>📋</span>${r.menuUrl?"Menu":"Find menu"}</a>
     ${canReserve(r) ? `<a class="ds-act wide" href="https://www.opentable.com/s?covers=2&term=${encodeURIComponent(r.name + ' Houston')}" target="_blank" rel="noopener"><span>🍽️</span>Reserve a table</a><div class="meta rsv">Not on OpenTable? Try <a href="https://resy.com/cities/hou?query=${encodeURIComponent(r.name)}" target="_blank" rel="noopener">Resy</a>${RATE_URL(r) ? ` · <a href="${esc(RATE_URL(r))}" target="_blank" rel="noopener">Google Maps</a>` : ''}${r.phone ? ` · <a href="tel:${esc(r.phone)}">call them</a>` : ''}</div>` : ''}
   </div>
 
   <div class="ds-card">
-    <div class="ds-row"><span>📍</span><div>${esc(r.address.replace(', Houston, TX', ''))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button> <button class="linkbtn" data-addlist="${r.id}" style="font-size:12.5px;margin-top:3px;margin-left:10px">＋ Add to a list</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
-    <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Not listed')}${r.corrected === 'your fix' ? ' · added by you' : r.corrected ? ' · from the restaurant' : r.hoursFrom ? ' · from ' + r.hoursFrom : ''}</div><div class="hedit"><button class="linkbtn" data-hedit="${r.id}" style="font-size:12.5px;margin-top:3px">✏️ ${r.hours ? 'Edit hours' : 'Add hours'}</button></div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
+    <div class="ds-row"><span>📍</span><div>${esc(shortAddr(r))}<div class="meta">${r.tunnel ? `🚇 Underground · ${esc(r.tunnel)} — tunnel shops are mostly weekday daytime` : (r.beyond ? `🚗 Beyond the Loop · ${areaTag(r)}` : areaOf(r) === 'downtown' ? '🏙️ Downtown · street level' : (areaTag(r) || 'Houston'))}</div>${r.lat && !r.beyond ? `<button class="linkbtn" data-office="${r.id}" style="font-size:12.5px;margin-top:3px">${areaOf(r) === 'downtown' ? '🏢 I work near here' : '📍 Start walk times from here'}</button> <button class="linkbtn" data-addlist="${r.id}" style="font-size:12.5px;margin-top:3px;margin-left:10px">＋ Add to a list</button>` : ''}</div><a href="#" id="sMap" class="ds-mini">Map</a></div>
+    <div class="ds-row"><span>🕒</span><div>${o.known ? `<b class="${o.open ? 'ok' : 'no'}">${esc(o.label)}</b>` : '<b>Hours</b>'}<div class="meta">${esc(r.hours || 'Unconfirmed. Check the restaurant before leaving.')}${r.hoursFrom==='Google' && !r.corrected && rateRaw(r)?.at?' · snapshot '+esc(rateRaw(r).at):''}${r.corrected === 'your fix' ? ' · added by you' : r.corrected ? ' · from the restaurant' : r.hoursFrom ? ' · from ' + r.hoursFrom : ''}</div><div class="hedit"><button class="linkbtn" data-hedit="${r.id}" style="font-size:12.5px;margin-top:3px">✏️ ${r.hours ? 'Edit hours' : 'Add hours'}</button></div>${HCHK[r.name] ? `<div class="ds-warn">⚠️ Their website lists different hours: ${esc(HCHK[r.name].site)} — <a href="${esc(HCHK[r.name].url)}" target="_blank" rel="noopener">check</a><div class="row" style="margin-top:6px"><button class="btn sm" data-hfix="${r.id}">Use website hours</button><button class="btn ghost sm" data-hkeep="${r.id}">Ours are right</button></div></div>` : ''}${r.movedTo ? `<div class="ds-warn">📦 Moved to ${esc(r.movedTo)}</div>` : ''}</div></div>
     <div class="ds-row"><span>⭐</span><div><b>Reviews</b>${rateFor(r) ? `<div class="meta">★ ${rateFor(r).r.toFixed(1)} from ${rateFor(r).n.toLocaleString()} reviews on Google</div>` : ''}<div class="revlinks"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX'))}" target="_blank" rel="noopener">Read reviews on Google ›</a></div></div></div>
     <div class="ds-row"><span>🅿️</span><div><b>Parking</b><div class="meta" id="sPark">${parkText(r) ?? 'Looking for nearby lots…'}</div><a class="meta" href="https://www.google.com/maps/search/${encodeURIComponent('parking near ' + r.address)}" target="_blank" rel="noopener">Find parking nearby ›</a></div></div>
     ${r.phone ? `<div class="ds-row"><span>📞</span><div><a href="tel:${esc(tel)}">${esc(r.phone)}</a></div></div>` : ''}
@@ -851,9 +942,12 @@ function openSheet(id, from = null) {
   <div class="ds-quick">
     <button class="ds-chip" id="sFav">${isSaved(r) ? '♥ Saved' : '♡ Save'}</button>
     <button class="ds-chip" id="sGo">✅ I'm going${visitCount(r) ? ` · ${visitCount(r)}×` : ''}</button>
-    <button class="ds-chip" id="sDay">🗓️ Add to today</button>
+    <button class="ds-chip" id="sDay">🗓️ Add to ${DAYS[houstonNow().getDay()-1] || "Mon"}</button>
   </div>
 
+  <div class="ds-card"><div class="ds-cap">Recommendations on this device</div>
+  <div class="chips">${[['like','More often'],['less','Less often'],['hide','Never pick']].map(([k,l])=>`<button class="chip ${feedback(r)===k?'on':''}" data-taste="${k}" aria-pressed="${feedback(r)===k}">${l}</button>`).join('')}</div>
+  <div class="meta" style="margin-top:8px">Applies to this location. Tap again to undo.</div></div>
 
 
   <details class="ds-more"><summary>More links</summary>
@@ -871,6 +965,9 @@ function openSheet(id, from = null) {
   $('#sBack').onclick = () => (from ? listSheet(from.places, from.title, from.walk) : closeSheet());
   $('#sheet').scrollTop = 0; $('#panel').scrollTop = 0;
   $('#sFav').onclick = () => { toggleFav(r); openSheet(id); };
+  $('#panel').querySelectorAll('[data-taste]').forEach(b=>b.onclick=()=>{
+    updatePreference(r,b.dataset.taste); openSheet(id,from);
+  });
   $('#sGo').dataset.place=String(id); $('#sGo').onclick = () => { closeSheet(); logVisit(r); };
   $('#sDay').onclick = () => { const d = DAYS[houstonNow().getDay() - 1] || 'Mon'; week.days[d] = { name: r.name, address: r.address, lock: true }; save(); renderWeek(); toast('Added to ' + d); };
   $('#sMap').onclick = (e) => { e.preventDefault(); if (r.beyond) { window.open(links(r).maps, '_blank', 'noopener'); return; } closeSheet(); onMap(()=>{ if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); city?.setPick(r.id); }); };
@@ -881,18 +978,22 @@ function openSheet(id, from = null) {
 let listCtx = null;
 function listSheet(places, title, walk) {
   listCtx = { places, title, walk };
-  $('#panel').innerHTML = `<div class="sheet-top"><button class="backbtn" id="lBack">‹ Back to map</button><button class="close" id="cls">×</button></div><h2>${esc(title)}</h2><p class="meta">${places.length} spots ${walk ? 'within about a block — closest first' : 'here' + (places[0].tunnel ? ' · underground' : '')}</p>
+  $('#panel').innerHTML = `<div class="sheet-top"><button class="backbtn" id="lBack">‹ Back</button><button class="close" id="cls">×</button></div><h2>${esc(title)}</h2><p class="meta">${places.length} spots ${walk ? 'within about a block — closest first' : 'here' + (places[0].tunnel ? ' · underground' : '')}</p>
   ${!walk && places.length >= 3 ? `<div class="hallplan" aria-label="Stalls inside">${places.map((r) => { const o = openLabel(r); return `<button class="stall ${o.known ? (o.open ? 'open' : 'shut') : ''}" data-open="${r.id}" style="--tc:${styleFor(r).color || '#888'}"><span>${styleFor(r).emoji}</span><b>${esc(r.name.replace(/ at .*$| @ .*$/, ''))}</b></button>`; }).join('')}</div><p class="meta" style="margin:6px 0 10px">Stalls inside — green dot means open now. Layout is a guide, not to scale.</p>` : ''}
-  ${places.map((r) => { const o = openLabel(r); return `<div class="list-item" data-open="${r.id}"><div><b>${styleFor(r).emoji} ${esc(r.name)}</b><div class="meta">${$$(r.price)} · ${esc(r.type)}${walk ? ` · ${r.tunnel ? '🚇 tunnel · ' : ''}~${walk.get(r.id)} min walk` : ''}</div></div><span class="tag ${o.known ? (o.open ? 'open' : 'closed') : ''}">${esc(o.known ? (o.open ? 'Open' : 'Closed') : '—')}</span></div>`; }).join('')}`;
+  ${places.map((r) => { const o = openLabel(r); return `<div class="list-item" data-open="${r.id}"><div><b>${styleFor(r).emoji} ${esc(r.multiple?branchLabel(r):r.name)}</b><div class="meta">${$$(r.price)} · ${esc(r.type)}${walk ? ` · ${r.tunnel ? '🚇 tunnel · ' : ''}~${walk.get(r.id)} min walk` : ''}</div></div><span class="tag ${o.known ? (o.open ? 'open' : 'closed') : ''}">${esc(o.known ? (o.open ? 'Open' : 'Closed') : '—')}</span></div>`; }).join('')}`;
   $('#sheet').classList.add('on'); lockBody(); $('#cls').onclick = closeSheet; $('#lBack').onclick = closeSheet; $('#panel').scrollTop = 0;
 }
 let _lockY = 0;
 function lockBody() { if (document.body.classList.contains('sheet-open')) return; _lockY = window.scrollY; document.body.style.top = -_lockY + 'px'; document.body.classList.add('sheet-open'); }
 function closeSheet() { $('#sheet').classList.remove('on'); if (document.body.classList.contains('sheet-open')) { document.body.classList.remove('sheet-open'); document.body.style.top = ''; window.scrollTo(0, _lockY); } }
 // happy-hour reminders: a notification 15 minutes before it starts (while the app is open), plus a toast
-function nextHH(r, from = new Date()) {
+function nextHH(r, from = houstonNow()) {
   const h = hhFor(r); if (!h) return null; const clean = h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, '');
-  for (let k = 5; k <= 12 * 60; k += 5) { const d = new Date(from.getTime() + k * 60e3); const s = openState(clean, d); if (s.known && s.open && !closedAllDay(r, d)) return { at: d, m: d.getHours() * 60 + d.getMinutes() }; }
+  for(let k=1;k<=720;k++){
+    const d=new Date(from.getTime()+k*60000);
+    if(openState(clean,d).open && isOpen(r,d)!==false)
+      return {at:new Date(Date.now()+k*60000),m:d.getHours()*60+d.getMinutes()};
+  }
   return null;
 }
 const REMIND = new Map();
@@ -901,15 +1002,15 @@ async function pushSub() {   // web push needs the installed app on iPhone (Shar
   try { const reg = await navigator.serviceWorker.ready; let s = await reg.pushManager.getSubscription(); if (!s) { if (Notification.permission !== 'granted' && (await Notification.requestPermission()) !== 'granted') return null; const key = Uint8Array.from(atob(VAPID.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - VAPID.length % 4) % 4)), (c) => c.charCodeAt(0)); s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }); } return s.toJSON(); } catch (e) { return null; }
 }
 async function remindHH(r) {
-  const n = nextHH(r); if (!n) return; const when = n.at.getTime() - 15 * 60e3, wait = Math.max(5e3, when - Date.now());
-  const sub = await pushSub(); if (sub) { try { await rpc('de_remind', { p_sub: sub, p_title: '🍹 Happy hour soon', p_body: `${r.name} starts happy hour at ${fmt(n.m)} — ${hhFor(r).deals.slice(0, 90)}`, p_url: appUrl() + '#p=' + encodeURIComponent(r.name), p_at: new Date(when).toISOString() }); toast(`🔔 Reminder set for ${fmt(n.m - 15)} — it'll arrive even if the app is closed`); return; } catch (e) {} }
+  const n = nextHH(r); if (!n) return; const when = Math.max(Date.now()+5000,n.at.getTime() - 15 * 60e3), wait = Math.max(5e3, when - Date.now());
+  const sub = await pushSub(); if (sub) { try { await rpc('de_remind', { p_sub: sub, p_title: '🍹 Happy hour soon', p_body: `${r.name} starts happy hour at ${fmt(n.m)} — ${hhFor(r).deals.slice(0, 90)}`, p_url: appUrl() + '#p=' + sharedKey(r), p_at: new Date(when).toISOString() }); toast(`🔔 Reminder set for ${fmt(n.m - 15)} — it'll arrive even if the app is closed`); return; } catch (e) {} }
   try { if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission(); } catch (e) {}
-  clearTimeout(REMIND.get(r.name)); REMIND.set(r.name, setTimeout(() => { const msg = `🍹 Happy hour at ${r.name} starts in 15 min`; toast(msg); buzz([10, 60, 10]); try { if (Notification.permission === 'granted') new Notification('Inner Loop Eats', { body: msg, icon: 'icon-192.png' }); } catch (e) {} }, wait));
+  clearTimeout(REMIND.get(placeKey(r))); REMIND.set(placeKey(r), setTimeout(() => { const msg = `🍹 Happy hour at ${r.name} starts at ${fmt(n.m)}`; toast(msg); buzz([10, 60, 10]); try { if (Notification.permission === 'granted') new Notification('Inner Loop Eats', { body: msg, icon: 'icon-192.png' }); } catch (e) {} }, wait));
   toast(`🔔 I'll remind you at ${fmt(n.m - 15)} — keep the app open`);
 }
 function fixHours(r, useSite) {
-  if (useSite) { HFIX[r.name] = HCHK[r.name].site; r.hours = HFIX[r.name]; r.corrected = 'your fix'; } else HFIX[r.name] = HFIX[r.name] || r.hours;
-  delete HCHK[r.name]; store.set('hoursFix', HFIX); toast(useSite ? '✅ Updated to the website hours' : '👍 Kept — won’t ask again'); renderPick();
+  if (useSite) { HFIX[placeKey(r)] = HCHK[r.name].site; r.hours = HFIX[placeKey(r)]; r.corrected = 'your fix'; } else HFIX[placeKey(r)] = HFIX[placeKey(r)] || r.hours;
+  delete HCHK[r.name]; store.set('hoursFix', HFIX); toast(useSite ? '✅ Updated to the website hours' : '👍 Kept — won’t ask again'); _serves.clear(); save(); refreshStats(); renderPick();
 }
 $('#sheet').onclick = (e) => {
   const rm = e.target.closest('[data-remind]'); if (rm) { remindHH(DATA[+rm.dataset.remind]); return; }
@@ -917,9 +1018,9 @@ $('#sheet').onclick = (e) => {
   const he = e.target.closest('[data-hedit]'); if (he) { const r = DATA[+he.dataset.hedit], box = he.parentElement;
     box.innerHTML = `<input class="hin" id="hin" value="${esc(r.hours || '')}" placeholder="Mon-Fri 11am-10pm, Sat-Sun 10am-11pm" autocomplete="off" style="width:100%;margin-top:6px;padding:9px 10px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit"><div class="meta" style="margin-top:4px">Days and times, like “Mon-Thu 11am-9pm, Fri-Sat 11am-11pm”. Leave a day out if closed.</div><div class="row" style="margin-top:6px"><button class="btn sm" data-hsave="${r.id}">Save hours</button><button class="btn ghost sm" data-hcancel="${r.id}">Cancel</button></div>`; box.querySelector('input').focus(); return; }
   const hs = e.target.closest('[data-hsave]'); if (hs) { const r = DATA[+hs.dataset.hsave], v = ($('#hin').value || '').trim();
-    if (!v) { delete HFIX[r.name]; store.set('hoursFix', HFIX); toast('Removed your hours'); openSheet(r.id, sheetFrom); return; }
+    if (!v) { restoreHours(r); toast('Removed your hours'); openSheet(r.id, sheetFrom); return; }
     if (!openState(v).known) { toast('Couldn’t read that — try “Mon-Fri 11am-10pm, Sat 10am-11pm”'); return; }
-    HFIX[r.name] = v; r.hours = v; r.corrected = 'your fix'; store.set('hoursFix', HFIX); save(); toast('✅ Hours saved'); _serves.clear?.(); renderPick(); openSheet(r.id, sheetFrom); return; }
+    HFIX[placeKey(r)] = v; delete HCHK[r.name]; r.hours = v; r.corrected = 'your fix'; store.set('hoursFix', HFIX); save(); toast('✅ Hours saved'); _serves.clear?.(); refreshStats(); renderPick(); openSheet(r.id, sheetFrom); return; }
   const hc = e.target.closest('[data-hcancel]'); if (hc) { openSheet(+hc.dataset.hcancel, sheetFrom); return; }
   const hf = e.target.closest('[data-hfix]'), hk = e.target.closest('[data-hkeep]');
   if (hf || hk) { const r = DATA[+(hf || hk).dataset[hf ? 'hfix' : 'hkeep']]; fixHours(r, !!hf); openSheet(r.id, sheetFrom); return; } if (e.target.id === 'sheet') closeSheet(); const li = e.target.closest('.list-item'); if (li) openSheet(+li.dataset.open, listCtx); };
@@ -1640,7 +1741,7 @@ $('#povBtn')?.addEventListener('click', () => openStreetView(null)); window._pov
 $('#walkView').onclick = () => toggleWalk();
 const milesFromDowntown = () => { if (!USER) return '?'; const dy = (USER.lat - 29.7575) * 110850, dx = (USER.lng + 95.364) * 96680; return (Math.hypot(dx, dy) / 1609).toFixed(1); };
 function walkTo(r) {
-  if (!walkMode(r)) { window.open('https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(r.name + ' ' + (r.address || 'Houston, TX')), '_blank', 'noopener'); return; }   // Houston is a driving town: directions open in your maps app, unless downtown mode is on
+  if (!walkMode(r)) { window.open('https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(destination(r)), '_blank', 'noopener'); return; }   // Houston is a driving town: directions open in your maps app, unless downtown mode is on
   if(!city){ closeSheet(); onMap(()=>walkTo(r)); return; } show('map'); closeSheet(); if (city && !city.sceneOk(r)) setScene(r.night && !r.day ? 'night' : 'day', true);
   const go = () => {
     if (!city) return;
@@ -1703,27 +1804,28 @@ function show(v) {
 let cravingTimer;
 function updateCraving(){
   clearTimeout(cravingTimer);
-  $('#pickOut').replaceChildren();
+  clearInterval(_voteT); $('#pickOut').replaceChildren(); $('#groupOut').replaceChildren();
   renderPick();
 }
 $('#craving').oninput=()=>{clearTimeout(cravingTimer); cravingTimer=setTimeout(updateCraving,220);};
 $('#craving').onkeydown=e=>{if(e.key==='Enter'){ e.preventDefault(); updateCraving(); e.target.blur(); $('#matchBox').open=true; $('#matchBox').scrollIntoView({block:'center'}); }};
 $('#breakTime').onchange=updateCraving;
 function localPicks(input, minutes, nowOnly) {
-  const q=input.toLowerCase(), budget=q.match(/(?:under|below|max|\$)\s*\$?(\d+)/);
-  const cap=budget ? (+budget[1]<=15?1:+budget[1]<=25?2:3) : /cheap|budget/.test(q)?1:4;
-  const meal=['Breakfast','Brunch','Lunch','Dinner'].find(m=>q.includes(m.toLowerCase()));
+  const q=input.toLowerCase().replace(/\b(?:no|without) pork\b/g,' '), budget=q.match(/(?:under|below|max|\$)\s*\$?(\d+)/);
+  const cap=budget ? (+budget[1]<=15?1:+budget[1]<=30?2:+budget[1]<=60?3:4) : /cheap|budget/.test(q)?1:4;
+  const meal=['Breakfast','Brunch','Lunch','Dinner'].find(m=>q.split(/[^a-z]+/).includes(m.toLowerCase()));
   const hh=/happy hour/.test(q), tunnel=/tunnel/.test(q), patio=/patio|outdoor/.test(q);
-  const terms=q.replace(/happy hour|open now|gluten[- ]free/g,' ').split(/[^a-z0-9]+/).filter(t=>t.length>2 && !/^(want|looking|need|the|try|nearby|for|and|with|some|near|under|below|max|quick|cheap|budget|breakfast|brunch|lunch|dinner|tunnels?|patio|outdoors?|vegan|vegetarian|halal|please|something|minutes?|around|downtown|houston|today|right|now|that|from|would|like|eat|find|show|food)$/.test(t));
+  const terms=q.replace(/(?:under|below|max|\$)\s*\$?\d+/g,' ').replace(/happy hour|open now|gluten[- ]free/g,' ').split(/[^a-z0-9]+/).filter(t=>t.length>2 && !/^(want|looking|need|the|try|nearby|for|and|with|some|near|under|below|max|quick|cheap|budget|breakfast|brunch|lunch|dinner|tunnels?|patio|outdoors?|vegan|vegetarian|halal|please|something|minutes?|around|houston|today|right|now|that|from|would|like|eat|find|show|food)$/.test(t));
   const diet=DIETS.filter(d=>q.includes(d.l.split(' ').pop().toLowerCase()) || (d.k==='gf' && /gluten.free/.test(q)));
   const rows=[], now=houstonNow();
   for(const r of DATA){
+    if(/\b(?:no|without) pork\b/i.test(input) && /\b(pork|ham|bacon|prosciutto|pepperoni|pancetta|lard|carnitas|chorizo)\b/i.test(dietText(r)))continue;
     if(r.soon || !dietOk(r) || r.price>cap || (meal && !mealFit(r,meal)) || (tunnel&&!r.tunnel) || (patio&&!r.meals.includes('Patio'))) continue;
     const w=walkMinsTo(r), o=openState(r.hours,now);
     if((minutes || nowOnly || /open now/.test(q)) && !o.open) continue;
     if(minutes && (!w || w*2+20>minutes || (o.closesAt!=null && o.closesAt<=now.getHours()*60+now.getMinutes()+w+20))) continue;
     if(hh && !(nowOnly || minutes ? hhNow(r) : hhFor(r))) continue;
-    const txt=[r.name,dietText(r),r.address,areaTag(r)].join(' ').toLowerCase();
+    const txt=[r.name,dietText(r),r.address,areaTag(r),areaOf(r),r.venue,r.tunnel].join(' ').toLowerCase();
     if(!diet.every(d=>d.re.test(dietText(r)))) continue;
     const hits=terms.filter(t=>txt.includes(t) || (t.endsWith('s') && txt.includes(t.slice(0,-1))));
     if(hits.length<terms.length) continue;
@@ -1784,14 +1886,14 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     const [pj, hj, oj, ms] = await Promise.all([fetch('places.json').then((r) => r.json()), fetch('happyhour.json').then((r) => r.json()).catch(() => ({ spots: {} })), fetch('overrides.json').then((r) => r.json()).catch(() => ({ spots: {} })), fetch('metro-static.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
     metroStatic = ms;
     META = { refreshed: pj.refreshed }; HH = hj;
-    fetch('hours-check.json').then((r) => r.json()).then((j) => { HCHK = j.flags || {}; for (const n of Object.keys(HFIX)) delete HCHK[n]; if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
-    // the Cloudflare copy reads the monthly ratings from the Vercel site
-    fetch(/pages\.dev$/.test(location.hostname) ? 'https://downtown-eats-nine.vercel.app/ratings.json' : 'ratings.json').then((x) => x.json()).then((j) => {
+    fetch('hours-check.json').then((r) => r.json()).then((j) => { HCHK = j.flags || {}; for(const n of Object.keys(HCHK)){const r=DATA.find(x=>x.name===n); if(!r || r.multiple || savedHours(r))delete HCHK[n];} if($('#v-week').classList.contains('on'))renderWeek(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
+    // Each deployment serves its local snapshots.
+    fetch('ratings.json').then((x) => x.json()).then((j) => {
       RATE = j.spots || {};
       refreshKinds();
-      _serves.clear?.(); renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); if ($('#v-home').classList.contains('on')) renderHome();
+      _serves.clear?.(); refreshStats(); if($('#v-week').classList.contains('on'))renderWeek(); renderPick(); if ($('#v-browse').classList.contains('on')) renderBrowse(); if ($('#v-home').classList.contains('on')) renderHome();
     }).catch(() => {});
-    fetch(/pages\.dev$/.test(location.hostname) ? 'https://downtown-eats-nine.vercel.app/site-hours.json' : 'site-hours.json').then((x) => x.json()).then((j) => { SITEH = j.spots || {}; refreshKinds(); _serves.clear?.(); renderPick(); if ($('#v-home').classList.contains('on')) renderHome(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
+    fetch('site-hours.json').then((x) => x.json()).then((j) => { SITEH = j.spots || {}; refreshKinds(); _serves.clear?.(); refreshStats(); if($('#v-week').classList.contains('on'))renderWeek(); renderPick(); if ($('#v-home').classList.contains('on')) renderHome(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
     fetch('events.json').then((r) => r.json()).then((j) => { EVENTS = j.events || []; city?.setEvents(EVENTS); renderGameChip(); renderPick(); }).catch(() => {});
     DATA = pj.places.map((p, i) => {
       const o = { ...(p.official || {}) };
@@ -1811,25 +1913,35 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     for (const r of DATA) if (/^(from openstreetmap\.|[\w &'’-]{1,30} restaurant\.|(bar|pub|lounge|cocktails|coffee|sports bar|wine bar|nightclub|bar & lounge|cafe|café|restaurant|deli|bakery|food truck|brewery)\.)$/i.test((r.note || '').trim())) r.note = '';
     DATA = DATA.map((r, i) => ({ ...r, id: i }));
     loadSteak().then(() => { if ($('#v-night').classList.contains('on')) renderNight(); });
-    for (const r of DATA) if (HFIX[r.name]) { r.hours = HFIX[r.name]; r.corrected = 'your fix'; }   // fixes you chose in the hours review   // closed for good: drop, then renumber
+    const counts=new Map();
+    for(const r of DATA)counts.set(r.name,(counts.get(r.name)||0)+1);
+    for(const r of DATA){r.multiple=counts.get(r.name)>1;r.sourceHours=r.hours;r.sourceCorrection=r.corrected;applyHours(r);}
     { const od = await odP; if (od) { const S = (k) => new Set(od[k] || []); const P = S('patio'), R = S('rooftop'), D = S('dog');
       for (const r of DATA) { r.meals = r.meals || []; const add = (m) => { if (!r.meals.includes(m)) r.meals.push(m); };
         if (R.has(r.name)) { r.rooftop = true; add('Rooftop'); add('Patio'); } if (P.has(r.name)) add('Patio'); if (D.has(r.name)) add('Pet Friendly'); } OUTDOOR_SRC = od.src || {}; } }
     refreshKinds();
-    { const seen = new Set(); DATA = DATA.filter((r) => { const k = r.name.toLowerCase() + '|' + (r.address || '').match(/^\d*/)[0]; if (seen.has(k)) return false; seen.add(k); return true; }); DATA.forEach((r, i) => (r.id = i)); FOOD = DATA.filter((r) => r.day); window._DATA = DATA; window._walkTo = (r) => walkTo(r); window._openSheet = (id) => openSheet(id); window._B = () => BUILDINGS; }
+    { const seen = new Set(); DATA = DATA.filter((r) => { const k = r.name.toLowerCase() + '|' + (r.address || '').match(/^\d*/)[0]; if (seen.has(k)) return false; seen.add(k); return true; }); DATA.forEach((r, i) => (r.id = i)); for(const r of DATA)branches.set(placeKey(r),r); FOOD = DATA.filter((r) => r.day); window._DATA = DATA; window._walkTo = (r) => walkTo(r); window._openSheet = (id) => openSheet(id); window._B = () => BUILDINGS; }
   } catch (e) { $('#hdr').textContent = 'Could not load restaurant data.'; document.getElementById('splash')?.classList.add('gone'); return; }
-  const openNow = DATA.filter((r) => !r.beyond && isOpen(r)).length;
+  const openNow = DATA.filter((r) => !r.soon && !r.beyond && isOpen(r)).length;
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
   try { localStorage.setItem('de_hdr', $('#hdr').innerHTML.replace(/<b>\d+<\/b>/, '<b>·</b>')); } catch (_) {}
   renderPick();
+  const refreshClock=()=>{
+    if(document.hidden)return;
+    refreshStats();
+    if($('#v-home').classList.contains('on'))renderHome();
+    if($('#v-browse').classList.contains('on') && open1)renderBrowse();
+  };
+  setInterval(refreshClock,60000);
+  document.addEventListener('visibilitychange',refreshClock);
   const h = location.hash.slice(1); if (['home', 'pick', 'ask', 'week', 'browse', 'map', 'night', 'coffee', 'steak', 'ayce', 'live', 'holiday', 'tonight'].includes(h)) show(h); else show('home');
   document.getElementById('splash')?.classList.add('gone'); setTimeout(() => document.getElementById('splash')?.remove(), 600); 
   if (h.startsWith('vote=')) openVote(h.slice(5));
   if (h.startsWith('sync=')) { SYNC = h.slice(5); store.set('syncKey', SYNC); syncPull(); toast('🔄 This device is now synced'); show('week'); }
-  if (h.startsWith('poll=')) { const opts = decodeURIComponent(h.slice(5)).split('|').map((n) => DATA.find((x) => x.name === n)).filter(Boolean); if (opts.length) { show('pick'); $('#pickOut').innerHTML = `<div class="card poll"><h3>🗳️ Where should we eat?</h3><div class="meta">Tap your vote — it opens your messages so you can send it back.</div>${opts.map((x) => `<button class="pollopt" data-vote="${x.id}">${tile(x)}<span><b>${esc(x.name)}</b><em>${$$(x.price)} · ${esc(x.type)} · ${esc(openLabel(x).label || '')}</em></span></button>`).join('')}</div>`; $('#pickOut').onclick = (e) => { const v = e.target.closest('[data-vote]'); if (v) { const x = DATA[+v.dataset.vote]; shareText('My vote', `I vote ${x.name} 👍`, appUrl() + '#p=' + encodeURIComponent(x.name)); } }; } }
+  if (h.startsWith('poll=')) { const opts = pollOptions(h.slice(5)); if (opts.length) { show('pick'); $('#pickOut').innerHTML = `<div class="card poll"><h3>🗳️ Where should we eat?</h3><div class="meta">Tap your vote — it opens your messages so you can send it back.</div>${opts.map((x) => `<button class="pollopt" data-vote="${x.id}">${tile(x)}<span><b>${esc(branchLabel(x))}</b><em>${$$(x.price)} · ${esc(x.type)} · ${esc(openLabel(x).label || '')}</em></span></button>`).join('')}</div>`; $('#pickOut').onclick = (e) => { const v = e.target.closest('[data-vote]'); if (v) { const x = DATA[+v.dataset.vote]; shareText('My vote', `I vote ${x.name} 👍`, appUrl() + '#p=' + sharedKey(x)); } }; } }
   if (h === 'surprise') { show('pick'); setTimeout(() => $('#pickBtn').click(), 300); }
-  if (h.startsWith('p=')) { const r = DATA.find((x) => x.name === decodeURIComponent(h.slice(2))); if (r) openSheet(r.id); }
-  if (h.startsWith('plan=')) { const [slot, ...names] = decodeURIComponent(h.slice(5)).split('|'); week.slot = slot || week.slot; DAYS.forEach((d, i) => { const r = DATA.find((x) => x.name === names[i]); if (r) week.days[d] = { name: r.name, address: r.address, lock: true }; }); save(); show('week'); toast('Plan loaded — 🔒 days are from the link'); }
+  if (h.startsWith('p=')) { const r = locate(decodeLink(h.slice(2))); if(!r)toast('Location unavailable'); else if(r.multiple && !branches.has(decodeLink(h.slice(2))))listSheet(DATA.filter(x=>x.name===r.name),'Choose a location'); else openSheet(r.id); }
+  if (h.startsWith('plan=')) { const [slot, ...names] = decodePlan(h.slice(5)); week.slot = slot || week.slot; DAYS.forEach((d, i) => { const r = locate(names[i]); if (r) week.days[d] = { name: r.name, address: r.address, lock: true }; }); save(); show('week'); toast('Plan loaded — 🔒 days are from the link'); }
   loadWeather(); syncPull();
 
   // inside another app (the toolbox opens this in a frame): no offline copy at all, always the live site

@@ -57,6 +57,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 <section class="view" id="v-pick">
   <h2 class="pickh">What are you after?</h2>
   <input type="search" id="craving" aria-label="Dish, cuisine or neighborhood" placeholder="Try sushi in Midtown or lunch under $15" autocomplete="off" enterkeyhint="search">
+  <div class="meta" id="pickHint" style="margin:0 0 10px" aria-live="polite">Prices are estimates per person before drinks.</div>
   <div class="chips whenrow" id="meal"></div>
   <details class="pickfilters" id="filtBox"><summary><span>Filters<b class="fcount" id="filtCount" hidden></b></span><em id="filtSum">Any budget · Anywhere</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
     <label for="breakTime">Round trip </label><select id="breakTime"><option value="0">Any length</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select><p class="meta">Includes both walks and 20 minutes to order and eat. Uses your office or GPS location and places open now.</p>
