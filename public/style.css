@@ -574,8 +574,7 @@ header h1{font-size:22px !important;margin:2px 0 0;padding-right:84px}
 .weekacts #planBtn{grid-column:1/-1}
 .weekacts .btn{width:100%;justify-content:center;text-align:center;padding:9px 6px;font-size:13.5px;white-space:nowrap}
 .officerow{font-size:12.5px}
-/* ask */
-#v-ask textarea{font-size:14.5px;border-radius:12px;min-height:84px}
+#craving{width:100%;box-sizing:border-box;border:1px solid var(--line);padding:12px 14px;border-radius:14px;background:var(--card);color:inherit;font:inherit;font-size:16px;margin:0 0 12px} #breakTime{font:inherit;font-size:16px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
 #v-pick .mood button{padding:5px 10px;font-size:12.5px}
 #v-pick .mood button b{font-size:14px}
 .pickfilters summary{padding:7px 12px;font-size:13px}

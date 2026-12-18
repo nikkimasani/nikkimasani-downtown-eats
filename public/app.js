@@ -1,4 +1,4 @@
-const APP_V = 'de-v113';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v114';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -264,7 +264,9 @@ function score(r) {
   if (isSaved(r)) s += 1; if (isOpen(r)) s += 0.5; return Math.max(0.1, s + timeFit(r) * 0.6 + weatherFit(r) * 0.6 + historyFit(r) * 0.6);
 }
 function ranked(opt) {
-  const ms0 = (opt?.meal ?? st.meal).split('|'); const list = ((ms0.includes('Happy Hour') && !ms0.some((m) => MEAL_AT[m] != null)) ? DATA : FOOD).filter((r) => matches(r, opt));   // happy hour: bars count too
+  const ms0 = (opt?.meal ?? st.meal).split('|'); const q=opt ? '' : $('#craving').value.trim(), minutes=opt ? 0 : Number($('#breakTime').value);
+  const source=q || minutes ? localPicks(q,minutes,st.extras.has('open')).map(x=>x.r) : null;
+  const list = (source ?? ((ms0.includes('Happy Hour') && !ms0.some((m) => MEAL_AT[m] != null)) ? DATA : FOOD)).filter((r) => matches(r, opt));   // happy hour: bars count too
   if (!st.moods.size) {   // no mood picked: open now first, then happy hour, favourites, closest
     const k = (r) => (isOpen(r) === true ? 4 : isOpen(r) === false ? 0 : 2) + (hhNow(r) ? 1.5 : 0) + (isSaved(r) ? 1 : 0) - (walkMinsTo(r) ?? 8) / 40 + timeFit(r) + weatherFit(r) + historyFit(r) + drinkFit(r) + rateFit(r);
     return list.map((r) => [r, 1 + (isOpen(r) ? 0.5 : 0), k(r)]).sort((x, y) => y[2] - x[2] || x[0].name.localeCompare(y[0].name)).map(([r, s]) => [r, s]);
@@ -427,18 +429,19 @@ function renderPick() {
   $('#diet').innerHTML = DIETS.map((d) => `<button class="chip ${DIET.has(d.k) ? 'on' : ''}" data-diet="${d.k}">${d.l}</button>`).join('');
   chipRow($('#area'), AREA_OPTS, (x) => (x.k === 'any' ? st.area === 'any' : st.area.split('|').includes(x.k)), (x) => (st.area = multiPick(st.area, x.k, 'any')));
   chipRow($('#extras'), EXTRAS, (x) => st.extras.has(x.k), (x) => (st.extras.has(x.k) ? st.extras.delete(x.k) : st.extras.add(x.k)));
+  const minutes=Number($('#breakTime').value);
   const ex0 = DIET.size ? ` · ${[...DIET].map((k) => DIETS.find((d) => d.k === k).l.split(' ').pop()).join(', ')}` : '';
   const areas = st.area === 'any' ? [] : st.area.split('|');
-  const ex = ex0 + (areas.length ? ` · ${areas.length > 2 ? areas.length + ' areas' : areas.map(areaLabel).join(' + ')}` : ' · Anywhere') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
-  $('#pickClear').hidden = !(st.moods.size || st.meal !== 'Any' || st.budget || DIET.size || st.extras.size || st.area !== 'any');
+  const ex = (minutes ? ' · '+minutes+' min round trip' : '') + ex0 + (areas.length ? ` · ${areas.length > 2 ? areas.length + ' areas' : areas.map(areaLabel).join(' + ')}` : ' · Anywhere') + (st.extras.size ? ` · ${st.extras.size} extra${st.extras.size > 1 ? 's' : ''}` : '');
+  $('#pickClear').hidden = !($('#craving').value || minutes || st.moods.size || st.meal !== 'Any' || st.budget || DIET.size || st.extras.size || st.area !== 'any');
   const bl = (BUDGET.find((b) => b.k === st.budget) || {}).l; $('#filtSum').textContent = `${!bl || bl === 'Any' ? 'Any budget' : bl}${ex}`;
-  const nf = (st.budget ? 1 : 0) + DIET.size + areas.length + st.extras.size; $('#filtCount').hidden = !nf; $('#filtCount').textContent = nf; $('#filtBox').classList.toggle('active', nf > 0);
+  const nf = Number(!!minutes) + (st.budget ? 1 : 0) + DIET.size + areas.length + st.extras.size; $('#filtCount').hidden = !nf; $('#filtCount').textContent = nf; $('#filtBox').classList.toggle('active', nf > 0);
   const list = ranked();
-  $('#matchCount').textContent = list.length ? `See all ${list.length} matches` : '';
-  if (list.length && list.length < 6) $('#matchBox').open = true;
+  $('#matchCount').textContent = list.length ? `See all ${list.length} matches` : 'No matches';
+  if (list.length < 6) $('#matchBox').open = true;
   $('#wxLine').textContent = [wxLine(), eventLine(), historyLine()].filter(Boolean).join('  ·  ');
   pickList = list; pickShown = 0;
-  $('#matches').innerHTML = list.length ? '' : '<div class="empty">Nothing matches all of that.</div>';
+  $('#matches').innerHTML = list.length ? '' : (minutes && !USER && !OFFICE ? '<div class="empty">Set your office or enable location to estimate the round trip.</div>' : '<div class="empty">Try fewer keywords or remove a filter.</div>');
   morePicks(30);
   if (list.length < 6) {   // few matches: show what each filter is costing, and the closest spots that just miss
     const have = new Set(list.map(([r]) => r.id)), tries = [];
@@ -456,7 +459,7 @@ function renderPick() {
   }
   if (city) city.setHighlight(mapFocus || (mapMatch ? new Set(list.map(([r]) => r.id)) : null));
 }
-$('#pickClear').onclick = (e) => { e.preventDefault(); e.stopPropagation(); st.moods.clear(); st.meal = 'Any'; st.budget = 0; st.extras.clear(); st.area = 'any'; DIET.clear(); store.set('diet', []); save(); renderPick(); };
+$('#pickClear').onclick = (e) => { e.preventDefault(); e.stopPropagation(); $('#craving').value=''; $('#breakTime').value='0'; $('#pickOut').replaceChildren(); st.moods.clear(); st.meal = 'Any'; st.budget = 0; st.extras.clear(); st.area = 'any'; DIET.clear(); store.set('diet', []); save(); renderPick(); };
 $('#diet').onclick = (e) => { const b = e.target.closest('[data-diet]'); if (!b) return; const k = b.dataset.diet; DIET.has(k) ? DIET.delete(k) : DIET.add(k); store.set('diet', [...DIET]); renderPick(); };
 $('#moods').onclick = (e) => { const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; st.moods.has(k) ? st.moods.delete(k) : st.moods.add(k); save(); renderPick(); };
 let lastPick = null;
@@ -466,7 +469,8 @@ $('#pickBtn').onclick = () => {
   const r = weightedPick(pool, new Set(lastPick ? [lastPick] : []));
   if (!r) { $('#pickOut').innerHTML = '<div class="empty">No matches — loosen a filter.</div>'; return; }
   lastPick = r.name;
-  $('#pickOut').innerHTML = card(r, true).replace('hero spin', 'rolled') + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${walkMode(r) ? '<span>🧭</span>Walk there' : '<span>🚗</span>Directions'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
+  const estimate = Number($('#breakTime').value) ? '<p class="meta">About '+(walkMinsTo(r)*2+20)+' min including both walks and 20 min to eat</p>' : '';
+  $('#pickOut').innerHTML = estimate + card(r, true).replace('hero spin', 'rolled') + `<div class="heroacts"><button id="again"><span>🎲</span>Spin again</button><button id="seeMap">${walkMode(r) ? '<span>🧭</span>Walk there' : '<span>🚗</span>Directions'}</button><button id="going"><span>✅</span>I'm going</button><button id="sharePick"><span>📤</span>Share</button><button id="calPick"><span>📅</span>Calendar</button></div>`;
   $('#sharePick').onclick = () => sharePlace(r);
   $('#calPick').onclick = () => { const d = nextSlot(); downloadIcs('downtown-eats.ics', [{ r, start: d, mins: st.meal.split('|')[0] === 'Happy Hour' ? 90 : 60 }]); };
   $('#again').onclick = () => $('#pickBtn').click();
@@ -849,8 +853,8 @@ function openSheet(id, from = null) {
     <button class="ds-chip" id="sGo">✅ I'm going${visitCount(r) ? ` · ${visitCount(r)}×` : ''}</button>
     <button class="ds-chip" id="sDay">🗓️ Add to today</button>
   </div>
-  <button class="btn" id="sAsk" style="margin-top:10px;width:100%;display:none">✨ What should I order here?</button>
-  <div class="ai h" id="sAi"></div>
+
+
 
   <details class="ds-more"><summary>More links</summary>
     ${ext(N.apple, 'Directions in Apple Maps', '')}
@@ -872,7 +876,7 @@ function openSheet(id, from = null) {
   $('#sMap').onclick = (e) => { e.preventDefault(); if (r.beyond) { window.open(links(r).maps, '_blank', 'noopener'); return; } closeSheet(); onMap(()=>{ if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); city?.setPick(r.id); }); };
   if (!PARK) loadParking().then(() => { const el = $('#sPark'); if (el && DATA[id] === r) el.innerHTML = parkText(r); });
   $('#sNav').onclick = () => walkTo(r);
-  { const b = $('#sAsk'); b.style.display = 'block'; b.onclick = () => aboutPlace(r); }
+
 }
 let listCtx = null;
 function listSheet(places, title, walk) {
@@ -1347,7 +1351,7 @@ const ICON = {
   explore: '<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   map: '<path d="M9 4.5L4 6.5v13l5-2 6 2 5-2v-13l-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
   week: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
-  ask: '<path d="M12 4l1.8 4.2L18 10l-4.2 1.8L12 16l-1.8-4.2L6 10l4.2-1.8z"/>',
+
   food: '<path d="M6 3v5a2 2 0 0 0 4 0V3M8 10v11M16.5 3c-2.2 2.2-2.2 6.5 0 8.5V21"/>',
   coffee: '<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5c-1 1 1 2 0 3.5M12.5 3.5c-1 1 1 2 0 3.5"/>',
   night: '<path d="M5 5h14l-7 8zM12 13v7M8 20h8M15.5 5L18 2.5"/>',
@@ -1680,6 +1684,7 @@ document.addEventListener('click', (e) => { const b = e.target.closest('.subtabs
 document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => show(b.dataset.v)));
 function onMap(fn){ show('map'); if(city) fn(); else loadGeo().then(()=>{if(city && $('#v-map').classList.contains('on')) fn();}); }
 function show(v) {
+  if (v === 'ask') v = 'pick';
   const grp = ['browse', 'coffee', 'night', 'steak', 'ayce', 'live'].includes(v) ? 'explore' : null;
   document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x.dataset.v === v || (grp && x.dataset.group === grp)));
   document.querySelectorAll('.subtabs button').forEach((x) => x.classList.toggle('on', x.dataset.v === v));
@@ -1695,16 +1700,21 @@ function show(v) {
 }
 
 // Local recommendations use the same catalog as Browse. No remote prompt.
-function setupAsk() { $('#askTab').style.display = ''; }
-const IDEAS = ['Quick lunch in the tunnels', 'Sushi', 'Vegetarian tacos', 'Happy hour', 'Coffee', 'Patio'];
-$('#askIdeas').innerHTML = IDEAS.map(i => '<button class="chip">'+esc(i)+'</button>').join('');
-$('#askIdeas').onclick = e => { if(e.target.matches('.chip')) $('#askTxt').value=e.target.textContent; };
+let cravingTimer;
+function updateCraving(){
+  clearTimeout(cravingTimer);
+  $('#pickOut').replaceChildren();
+  renderPick();
+}
+$('#craving').oninput=()=>{clearTimeout(cravingTimer); cravingTimer=setTimeout(updateCraving,220);};
+$('#craving').onkeydown=e=>{if(e.key==='Enter'){ e.preventDefault(); updateCraving(); e.target.blur(); $('#matchBox').open=true; $('#matchBox').scrollIntoView({block:'center'}); }};
+$('#breakTime').onchange=updateCraving;
 function localPicks(input, minutes, nowOnly) {
   const q=input.toLowerCase(), budget=q.match(/(?:under|below|max|\$)\s*\$?(\d+)/);
   const cap=budget ? (+budget[1]<=15?1:+budget[1]<=25?2:3) : /cheap|budget/.test(q)?1:4;
   const meal=['Breakfast','Brunch','Lunch','Dinner'].find(m=>q.includes(m.toLowerCase()));
   const hh=/happy hour/.test(q), tunnel=/tunnel/.test(q), patio=/patio|outdoor/.test(q);
-  const terms=q.replace(/happy hour|open now|gluten[- ]free/g,' ').split(/[^a-z0-9]+/).filter(t=>t.length>2 && !/^(want|looking|need|the|for|and|with|some|near|under|below|max|quick|cheap|budget|breakfast|brunch|lunch|dinner|tunnels?|patio|outdoors?|vegan|vegetarian|halal|please|something|minutes?|around|downtown|houston|today|right|now|that|from|would|like|eat|find|show|food)$/.test(t));
+  const terms=q.replace(/happy hour|open now|gluten[- ]free/g,' ').split(/[^a-z0-9]+/).filter(t=>t.length>2 && !/^(want|looking|need|the|try|nearby|for|and|with|some|near|under|below|max|quick|cheap|budget|breakfast|brunch|lunch|dinner|tunnels?|patio|outdoors?|vegan|vegetarian|halal|please|something|minutes?|around|downtown|houston|today|right|now|that|from|would|like|eat|find|show|food)$/.test(t));
   const diet=DIETS.filter(d=>q.includes(d.l.split(' ').pop().toLowerCase()) || (d.k==='gf' && /gluten.free/.test(q)));
   const rows=[], now=houstonNow();
   for(const r of DATA){
@@ -1716,20 +1726,12 @@ function localPicks(input, minutes, nowOnly) {
     const txt=[r.name,dietText(r),r.address,areaTag(r)].join(' ').toLowerCase();
     if(!diet.every(d=>d.re.test(dietText(r)))) continue;
     const hits=terms.filter(t=>txt.includes(t) || (t.endsWith('s') && txt.includes(t.slice(0,-1))));
-    if(terms.length && !hits.length) continue;
+    if(hits.length<terms.length) continue;
     rows.push({r,w,hits,score:hits.length*10+(o.open?4:o.known?0:1)+rateFit(r)+(isSaved(r)?1:0)-(w??30)/40});
   }
-  return rows.sort((a,b)=>b.score-a.score).slice(0,5);
+  return rows.sort((a,b)=>b.score-a.score);
 }
-$('#askBtn').onclick=()=>{
-  const q=$('#askTxt').value.trim(), minutes=Number($('#breakTime').value);
-  const rows=localPicks(q,minutes,$('#askOpen').checked);
-  $('#askOut').innerHTML=rows.length ? rows.map(({r,w,hits})=>'<p class="sub">'+esc([hits.join(', '),r.tunnel?'Tunnel':'Street level',w?w+' min walk each way':'',minutes?(w*2+20)+' min total estimate':''].filter(Boolean).join(' · '))+'</p>'+card(r)).join('') : '<p class="empty">No matches. Try fewer keywords, a longer break or turn off Open now. Timed breaks need an office or GPS location.</p>';
-};
-function aboutPlace(r) {
-  const box=$('#sAi'); box.classList.remove('h');
-  box.textContent=[r.tryit?'Try '+r.tryit:'No specific dishes listed. Check the current menu.',r.note,hhFor(r)?.when,openLabel(r).label].filter(Boolean).join('\n');
-}
+
 
 
 
@@ -1829,7 +1831,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
   if (h.startsWith('p=')) { const r = DATA.find((x) => x.name === decodeURIComponent(h.slice(2))); if (r) openSheet(r.id); }
   if (h.startsWith('plan=')) { const [slot, ...names] = decodeURIComponent(h.slice(5)).split('|'); week.slot = slot || week.slot; DAYS.forEach((d, i) => { const r = DATA.find((x) => x.name === names[i]); if (r) week.days[d] = { name: r.name, address: r.address, lock: true }; }); save(); show('week'); toast('Plan loaded — 🔒 days are from the link'); }
   loadWeather(); syncPull();
-  setupAsk();
+
   // inside another app (the toolbox opens this in a frame): no offline copy at all, always the live site
   const framed = (() => { try { return window.top !== window.self; } catch { return true; } })();
   if (framed && 'serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});

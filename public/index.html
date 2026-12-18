@@ -56,8 +56,10 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 
 <section class="view" id="v-pick">
   <h2 class="pickh">What are you after?</h2>
+  <input type="search" id="craving" aria-label="Dish, cuisine or neighborhood" placeholder="Try sushi in Midtown or lunch under $15" autocomplete="off" enterkeyhint="search">
   <div class="chips whenrow" id="meal"></div>
   <details class="pickfilters" id="filtBox"><summary><span>Filters<b class="fcount" id="filtCount" hidden></b></span><em id="filtSum">Any budget · Anywhere</em><button type="button" class="clearf" id="pickClear" hidden>✕ Clear</button></summary>
+    <label for="breakTime">Round trip </label><select id="breakTime"><option value="0">Any length</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select><p class="meta">Includes both walks and 20 minutes to order and eat. Uses your office or GPS location and places open now.</p>
     <h3>Budget</h3>
     <div class="chips" id="budget"></div>
     <h3>Diet <small class="meta">— stays on · best guess from listings</small></h3>
@@ -87,14 +89,7 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <p class="buildtag" id="buildTag"></p>
 </section>
 
-<section class="view" id="v-ask">
-  <h2>What sounds good?</h2>
-  <p class="sub">Search locally by dish, meal, neighborhood or vibe. Prices are approximate. Check dietary needs with the restaurant.</p>
-  <textarea id="askTxt" placeholder="e.g. sushi lunch under $25"></textarea>
-  <div class="chips" style="margin:10px 0" id="askIdeas"></div>
-  <p><label><input type="checkbox" id="askOpen" checked> Open now</label> · <label>Round trip <select id="breakTime"><option value="0">Any length</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label></p><p class="sub">Timed breaks include both walks and 20 minutes to order and eat. Wait times vary.</p><button class="btn big" id="askBtn">✨ Get recommendations</button>
-  <div id="askOut" aria-live="polite" style="margin-top:14px"></div>
-</section>
+
 
 <section class="view" id="v-week">
   <h2>This week's plan</h2>
@@ -325,8 +320,6 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <button data-v="browse" data-group="explore"><span>🔎</span>Explore</button>
   <button data-v="map"><span>🗺️</span>Map</button>
   <button data-v="week"><span>🗓️</span>Plan</button>
-  <button data-v="ask" id="askTab" style="display:none"><span>✨</span>Ask</button>
-  <script>try{if(localStorage.getItem('de_ask')==="1")document.getElementById('askTab').style.display='';}catch(e){}</script>
 </nav>
 
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
