@@ -1,5 +1,5 @@
 {
- "note": "Holiday pop-up bars and events around Houston, pulled from Houston on the Cheap, Houstonia, DiningOut, CultureMap and Houston Press. The Houston Chronicle article blocks automated reading, so it isn't a source. Dates can change; ones marked check may differ between sources.",
+ "note": "Season dates and venue hours can differ. Check the event link before leaving, especially on holidays.",
  "checked": "2026-12-14",
  "spots": [
   {
@@ -44,7 +44,16 @@
    "what": "Tropical, kitschy tiki take on Christmas, with Santa-shaped mugs. Walk-ins welcome.",
    "src": "Houston on the Cheap, CultureMap",
    "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Nickel City"
+   "m": "Nickel City",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "n": "Jingle Bell Bar at Hugh O'Connor's",
@@ -55,7 +64,16 @@
    "what": "Two holiday worlds: a Christmas lodge and a Candyland patio, plus burlesque, craft classes and cookie-decorating nights.",
    "src": "Houstonia, Houston Press",
    "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
-   "m": "Hugh O'Connors"
+   "m": "Hugh O'Connors",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "n": "Christmas at the End of the Universe (Betelgeuse Betelgeuse)",
@@ -66,7 +84,16 @@
    "what": "Goth-tropical Christmas at both locations; drinks $13–$16, first come first served.",
    "src": "Houston on the Cheap, Houstonia",
    "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Betelgeuse Betelgeuse"
+   "m": "Betelgeuse Betelgeuse",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "n": "Holiday in Havana at Emilia's Havana",
@@ -77,7 +104,13 @@
    "what": "Palm-meets-poinsettia Cuban speakeasy with live music, photo spots and holiday cocktails. Reserve ahead.",
    "src": "Houston on the Cheap, DiningOut",
    "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Emilia's Havana"
+   "m": "Emilia's Havana",
+   "days": [
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "n": "Christmas Lights at Bandista",
@@ -88,7 +121,13 @@
    "what": "A 20-seat speakeasy inside the Four Seasons covered in holiday lights. Seats are released weeks ahead.",
    "src": "DiningOut, Houston on the Cheap",
    "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Bandista"
+   "m": "Bandista",
+   "days": [
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "n": "Mariah Carey's Holiday Bar at Spindletop",
@@ -121,7 +160,22 @@
    "what": "Christmas pop-up bar inside the Chifley Hotel. Walk-ins welcome; free self-parking.",
    "src": "Tinseltown Houston",
    "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "The Chifley"
+   "m": "The Chifley",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": 1020,
+   "end": 1440,
+   "lateDays": [
+    5,
+    6
+   ]
   },
   {
    "n": "Best Regards: Après Ski Lodge",
@@ -132,7 +186,16 @@
    "what": "The Heights bar is now a cozy après-ski lodge: twinkling lights, snowy décor and a holiday menu with tamales, turkey-and-stuffing empanadas, pistachio martinis and “Not Your Abuelita's” hot cocoa.",
    "src": "Best Regards & Stuff To Do In Houston (Instagram), Houstonia",
    "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
-   "m": "Best Regards"
+   "m": "Best Regards",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "n": "Julep: Holiday Spectacular",
@@ -150,23 +213,41 @@
    "n": "HiFi at The Finn: Groovy Wonderland",
    "addr": "712 Main St",
    "to": "2026-12-26",
-   "when": "Dec 16 Dirty Santa plant swap 6–8pm · Dec 19 & 26 burlesque 9pm–midnight",
-   "cost": "Burlesque $45+",
-   "what": "Holiday events at the downtown listening bar.",
-   "src": "Houstonia",
-   "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
-   "m": "The Finn"
+   "when": "Burlesque show · 9pm to midnight",
+   "cost": "Check tickets",
+   "what": "Upstairs at HiFi. The food hall keeps separate hours.",
+   "src": "The Finn · official show listing",
+   "url": "https://thefinnhou.com/event/groovy-wonderland-burlesque-show-at-hifi-at-the-finn-again/",
+   "m": "HiFi at The Finn",
+   "dates": [
+    "2026-12-19",
+    "2026-12-26"
+   ],
+   "start": 1260,
+   "end": 1440,
+   "checked": "2026-12-20"
   },
   {
    "n": "Jingle & Mingle at Lyric Market",
    "addr": "411 Smith St",
    "to": "2026-12-30",
-   "when": "Daily 11am–9pm · live music Thu/Fri through Dec 18",
+   "when": "Daily 11am–9pm",
    "cost": "See event",
    "what": "Holiday programming at the downtown food hall.",
    "src": "Houstonia",
    "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
-   "m": "Lyric Market"
+   "m": "Lyric Market",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "start": 660,
+   "end": 1260
   },
   {
    "n": "Santa Baby (Alba Huerta × Ben Berg)",
@@ -179,5 +260,6 @@
    "url": "https://houston.culturemap.com/news/restaurants-bars/santa-baby-ben-berg-alba-huerta/",
    "verify": true
   }
- ]
+ ],
+ "reviewUntil": "2027-01-03"
 }

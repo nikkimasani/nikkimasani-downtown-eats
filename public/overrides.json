@@ -101,10 +101,11 @@
       "lng": -95.363809,
       "street": "712 Main St",
       "venue": "The Finn",
-      "source": "https://whatnow.com/?p=352528",
-      "checked": "2026-11-17",
+      "source": "https://thefinnhou.com/hifi-at-the-finn/",
+      "checked": "2026-12-20",
       "notInDirectory": true,
-      "hours": "Wed–Sat evenings — check before you go"
+      "hours": "Wed 4pm–9pm, Thu–Fri 4pm–12am, Sat 6pm–12am, Sun–Tue closed",
+      "website": "https://thefinnhou.com/hifi-at-the-finn/"
     },
     "Dozier's BBQ": {
       "lat": 29.758677,
@@ -17779,6 +17780,11 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-15"
+    },
+    "The Finn|712": {
+      "hours": "Mon–Wed 8am–9pm, Thu–Sat 8am–12am, Sun closed",
+      "source": "https://thefinnhou.com/",
+      "checked": "2026-12-20"
     }
   }
 }
