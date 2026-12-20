@@ -1,39 +1,92 @@
 {
- "note": "Season dates and venue hours can differ. Check the event link before leaving, especially on holidays.",
+ "note": "Houston time. Holiday events have separate hours. Check the venue link for entry times and availability.",
  "checked": "2026-12-14",
  "spots": [
   {
    "n": "Frosty's Christmas Bar",
    "addr": "2106 Dallas St, Ste 100",
    "to": "2026-12-30",
-   "when": "Evenings · all ages until 8pm, then 21+",
-   "cost": "Ticket from ~$26",
+   "when": "Timed entry · check last admission",
+   "cost": "Check ticket price",
    "what": "Three bars over two levels in EaDo, with a dance floor, roaming Santas and holiday music. Tickets required; arrive within 30 min of your time slot; cards only.",
-   "src": "Houston on the Cheap, Houstonia",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Frosty's Christmas Bar"
+   "src": "Frosty's · daily hours",
+   "url": "https://www.frostyshouston.com/hours",
+   "m": "Frosty's Christmas Bar",
+   "checked": "2026-12-20",
+   "windows": {
+    "2026-12-19": [
+     900,
+     1560
+    ],
+    "2026-12-20": [
+     900,
+     1440
+    ],
+    "2026-12-21": [
+     1020,
+     1440
+    ],
+    "2026-12-22": [
+     1020,
+     1440
+    ],
+    "2026-12-23": [
+     1020,
+     1440
+    ],
+    "2026-12-24": [
+     900,
+     1230
+    ],
+    "2026-12-25": [
+     1020,
+     1350
+    ],
+    "2026-12-26": [
+     1080,
+     1560
+    ],
+    "2026-12-27": [
+     960,
+     1440
+    ],
+    "2026-12-28": [
+     1080,
+     1440
+    ],
+    "2026-12-29": [
+     1080,
+     1440
+    ],
+    "2026-12-30": [
+     1080,
+     1440
+    ]
+   }
   },
   {
    "n": "Miracle at Johnny's Gold Brick",
    "addr": "2518 Yale St",
    "to": "2026-12-30",
-   "when": "Slots 4–11pm · 21+ after 7pm",
+   "when": "Check reservation slots · 21+ after 7pm",
    "cost": "No cover",
    "what": "The original holiday pop-up: over-the-top decorations, holiday mugs and Christmas cocktails ($12–$15). Reserve on Resy up to 14 days out; walk-ins possible.",
-   "src": "Houston on the Cheap, Houstonia",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Johnny's Gold Brick"
+   "src": "Miracle Houston",
+   "url": "https://miracleinhouston.com/miracle-at-johnnys",
+   "m": "Johnny's Gold Brick",
+   "checked": "2026-12-20"
   },
   {
    "n": "Miracle at Winnie's",
    "addr": "3622 Main St, Ste A",
    "to": "2026-12-30",
-   "when": "Slots 11am–8pm · 21+ after 8pm",
+   "when": "Check reservation slots · 21+ after 8pm",
    "cost": "No cover",
    "what": "Miracle's Midtown location, with lunch and brunch slots. Resy tables open 14 days ahead; 90-minute limit in the evening.",
-   "src": "Houston on the Cheap, Houstonia",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
-   "m": "Winnie's"
+   "src": "Miracle Houston",
+   "url": "https://miracleinhouston.com/miracle-at-winnies",
+   "m": "Winnie's",
+   "checked": "2026-12-20"
   },
   {
    "n": "Sippin' Santa at Nickel City",
@@ -59,11 +112,11 @@
    "n": "Jingle Bell Bar at Hugh O'Connor's",
    "addr": "5010 Dincans St",
    "to": "2026-12-27",
-   "when": "Open daily · 21+ after 7pm",
+   "when": "Open Dec 24 & 25 · confirm holiday hours",
    "cost": "Free (some events ticketed)",
    "what": "Two holiday worlds: a Christmas lodge and a Candyland patio, plus burlesque, craft classes and cookie-decorating nights.",
-   "src": "Houstonia, Houston Press",
-   "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
+   "src": "Jingle Bell Bar",
+   "url": "https://www.jinglebellbarhtx.com/",
    "m": "Hugh O'Connors",
    "days": [
     0,
@@ -73,17 +126,46 @@
     4,
     5,
     6
-   ]
+   ],
+   "checked": "2026-12-20",
+   "windows": {
+    "2026-12-20": [
+     960,
+     1320
+    ],
+    "2026-12-21": [
+     960,
+     1440
+    ],
+    "2026-12-22": [
+     960,
+     1440
+    ],
+    "2026-12-23": [
+     960,
+     1440
+    ],
+    "2026-12-24": [],
+    "2026-12-25": [],
+    "2026-12-26": [
+     960,
+     1500
+    ],
+    "2026-12-27": [
+     960,
+     1320
+    ]
+   }
   },
   {
-   "n": "Christmas at the End of the Universe (Betelgeuse Betelgeuse)",
-   "addr": "2101 Washington Ave & 4500 Montrose Blvd",
+   "n": "Christmas at the End of the Universe · Washington",
+   "addr": "2101 Washington Ave",
    "to": "2026-12-31",
-   "when": "Mon–Thu 4pm · Fri–Sun noon (to 12–2am)",
+   "when": "Mon–Thu 4pm–2am · Fri–Sun noon–2am",
    "cost": "No cover",
-   "what": "Goth-tropical Christmas at both locations; drinks $13–$16, first come first served.",
-   "src": "Houston on the Cheap, Houstonia",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
+   "what": "Christmas cocktails and a holiday tent off Henderson Street.",
+   "src": "Betelgeuse Betelgeuse",
+   "url": "https://betelgeusehou.com/christmas-bar-houston/",
    "m": "Betelgeuse Betelgeuse",
    "days": [
     0,
@@ -93,6 +175,14 @@
     4,
     5,
     6
+   ],
+   "checked": "2026-12-20",
+   "start": 960,
+   "end": 1560,
+   "noonDays": [
+    5,
+    6,
+    0
    ]
   },
   {
@@ -157,9 +247,9 @@
    "to": "2026-12-27",
    "when": "Sun–Thu 5pm–midnight · Fri–Sat 5pm–1am",
    "cost": "No cover",
-   "what": "Christmas pop-up bar inside the Chifley Hotel. Walk-ins welcome; free self-parking.",
-   "src": "Tinseltown Houston",
-   "url": "https://www.houstononthecheap.com/christmas-pop-up-bars-houston/",
+   "what": "Closed Dec 24 and 25. Walk-ins only. Live DJ Friday and Saturday.",
+   "src": "Tinsel Town",
+   "url": "https://tinseltownhouston.com/contact-us/",
    "m": "The Chifley",
    "days": [
     0,
@@ -175,7 +265,8 @@
    "lateDays": [
     5,
     6
-   ]
+   ],
+   "checked": "2026-12-20"
   },
   {
    "n": "Best Regards: Après Ski Lodge",
@@ -234,8 +325,8 @@
    "when": "Daily 11am–9pm",
    "cost": "See event",
    "what": "Holiday programming at the downtown food hall.",
-   "src": "Houstonia",
-   "url": "https://www.houstoniamag.com/eat-and-drink/bars-and-nightlife/houston-holiday-christmas-pop-up-bars/",
+   "src": "Lyric Market",
+   "url": "https://www.lyricmarket.com/events/",
    "m": "Lyric Market",
    "days": [
     0,
@@ -247,18 +338,65 @@
     6
    ],
    "start": 660,
-   "end": 1260
+   "end": 1260,
+   "checked": "2026-12-20"
   },
   {
    "n": "Santa Baby (Alba Huerta × Ben Berg)",
-   "addr": "The Heights",
+   "addr": "600 N Shepherd Dr, Suite 250",
    "to": null,
-   "when": "Opened Dec 11 · hours not listed",
-   "cost": "—",
-   "what": "New holiday pop-up from Julep's Alba Huerta and Ben Berg, running through the holiday season.",
-   "src": "CultureMap",
-   "url": "https://houston.culturemap.com/news/restaurants-bars/santa-baby-ben-berg-alba-huerta/",
-   "verify": true
+   "when": "21+ · check reservation times",
+   "cost": "See menu",
+   "what": "Holiday cocktails, live DJs and small bites in the Heights.",
+   "src": "Santa Baby at MKT",
+   "url": "https://www.santa-baby.com/",
+   "verify": true,
+   "checked": "2026-12-20"
+  },
+  {
+   "n": "Christmas at the End of the Universe · Montrose",
+   "addr": "4500 Montrose Blvd",
+   "to": "2026-12-31",
+   "when": "Mon–Fri 4pm–midnight · Sat–Sun noon–midnight",
+   "cost": "No cover",
+   "what": "Holiday cocktails at the Montrose location.",
+   "src": "Betelgeuse Betelgeuse",
+   "url": "https://betelgeusehou.com/christmas-bar-houston/",
+   "m": "Betelgeuse Betelgeuse II",
+   "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "checked": "2026-12-20",
+   "start": 960,
+   "end": 1440,
+   "noonDays": [
+    6,
+    0
+   ]
+  },
+  {
+   "n": "Christmas Eve Eve · Steak Night at William Price Distilling",
+   "m": "William Price Distilling",
+   "addr": "970 Wakefield Dr",
+   "dates": [
+    "2026-12-23"
+   ],
+   "to": "2026-12-23",
+   "start": 1020,
+   "end": 1260,
+   "when": "Wed, Dec 23 · steak 5–9pm",
+   "cost": "$30 steak dinner · free party entry",
+   "what": "Christmas cocktails and free holiday bingo at 7pm. Dinner is sold separately. Call 713-364-9225 for availability.",
+   "src": "William Price · party details",
+   "url": "https://www.eventbrite.com/e/christmas-eve-eve-party-at-william-price-distilling-in-houston-tickets-2005658764355",
+   "steakUrl": "https://www.williampricedistilling.com/tastingroom",
+   "checked": "2026-12-20"
   }
  ],
  "reviewUntil": "2027-01-03"

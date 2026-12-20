@@ -636,9 +636,9 @@
     },
     "By The Wayside": {
       "street": "5644 Navigation Blvd",
-      "checked": "2026-11-23",
+      "checked": "2026-12-20",
       "notInDirectory": true,
-      "hours": "Wed–Thu 4pm–12am, Fri 2pm–2am, Sat 11am–2am, Sun 11am–12am",
+      "hours": "Mon–Wed 7am–12am, Thu–Fri 7am–2am, Sat 8am–2am, Sun 8am–12am",
       "lat": 29.747952,
       "lng": -95.317337
     },

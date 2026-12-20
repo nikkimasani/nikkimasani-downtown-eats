@@ -1,4 +1,4 @@
-const APP_V = 'de-v116';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v117';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -169,7 +169,7 @@ const hhFor = r => HH.spots[r.name+'|'+((r.address||'').match(/^\d+/)||[''])[0]]
 // is happy hour on right now? (the "when" text uses the same day/time grammar as opening hours)
 // Not on days the place is closed, and never past closing time; "till" is shown as a clock time.
 const closedAllDay = (r, d) => { const p = parseHours(r.hours); if (!p || p.always) return false; const day = d.getDay(); return !p.rules.some((x) => !x.closed && x.days.includes(day)); };
-const hhNow = (r, d = houstonNow()) => { const h = hhFor(r); if (!h) return null; const s = openState(h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, ''), d); if (!(s.known && s.open)) return null;
+const hhNow = (r, d = houstonNow()) => { if(holidayException(d))return null; const h = hhFor(r); if (!h) return null; const s = openState(h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, ''), d); if (!(s.known && s.open)) return null;
   const o = openState(r.hours, d); if (o.known && !o.open) return null; let end = s.closesAt; if (o.known && o.open && o.closesAt != null && o.closesAt < end) end = o.closesAt;
   return { ...s, end, closesAt: end != null ? fmt(end) : null }; };
 const navLinks = (r) => { const w = walkMode(r); const dest = r.lat ? `${r.lat},${r.lng}` : encodeURIComponent(r.address); return { apple: `https://maps.apple.com/?daddr=${dest}&dirflg=${w ? 'w' : 'd'}`, google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${w ? 'walking' : 'driving'}` }; };
@@ -612,9 +612,9 @@ async function renderHome() {
   $('#helloSub').textContent = (WX ? wxLine().split(' — ')[0].replace(' downtown', '') + ' · ' : '') + `${DATA.filter((r) => !r.soon && !r.beyond && isOpen(r)).length} places open right now`;
   drawHomeMeal();
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
-  await loadSteak(); const sk = STEAK.nights.filter((x) => !x.hiatus && x.days.includes(steakToday())).length;
-  await loadLive(); const lv = LIVE.spots.filter((x) => !x.flex && x.days.includes(steakToday())).length;
-  await Promise.all([loadWeekly(),loadHoliday()]); const tn = hh + sk + lv + HOL.spots.filter(x=>holidayState(x).on).length + WEEK.spots.filter((x) => !x.flex && x.days.includes(steakToday())).length;
+  await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
+  await loadLive(); const lv = LIVE.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
+  await Promise.all([loadWeekly(),loadHoliday()]); const tn = hh + sk + lv + HOL.spots.filter(x=>holidayState(x).on).length + WEEK.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
   const T = [
     ['tonight', '✨', 'Tonight', `${tn} things on tonight`, '#e8336a'],
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
@@ -1376,12 +1376,38 @@ document.addEventListener('click', (e) => { const o = e.target.closest('#coffeeL
 const SDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], SDAY_L = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 let STEAK = null, steakDay = 'today';
 const snorm = (s) => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
-const steakSpot = (n, addr) => { const k = snorm(n), num = (addr || '').match(/^\d+/)?.[0]; const L = DATA.filter((r) => snorm(r.name) === k); return (num && L.find((r) => (r.address || '').startsWith(num + ' '))) || L[0] || null; };   // same-name chains: the address number picks the right location
+let venueData, venueIndex;
+function matchingVenues(k){
+  if(venueData!==DATA){
+    venueIndex=new Map();
+    for(const r of DATA){
+      const key=snorm(r.name);
+      if(!venueIndex.has(key))venueIndex.set(key,[]);
+      venueIndex.get(key).push(r);
+    }
+    venueData=DATA;
+  }
+  return venueIndex.get(k)||[];
+}
+const steakSpot = (n, addr) => { const k = snorm(n), num = (addr || '').match(/^\d+/)?.[0]; const L = matchingVenues(k); const matches=num ? L.filter(r=>r.address?.match(/^\d+/)?.[0]===num) : L; return matches.length===1 ? matches[0] : null; };   // same-name chains: the address number picks the right location
+function holidayException(d){return ['2026-12-24','2026-12-25'].includes(localYmd(d));}
+function weeklyOK(x,d){
+  if(x.time && localYmd(d)===localYmd(houstonNow())){
+    const end=eventTime(x.time)?.end;
+    if(end!=null && d.getHours()*60+d.getMinutes()>=end)return false;
+  }
+  if(x.verify || x.flex || x.hiatus || holidayException(d))return false;
+  const r=steakSpot(x.m||x.n,x.addr);
+  return !r || !closedAllDay(r,d);
+}
+function featuredSteak(x,d){return x.holidayDate===localYmd(nextDate(d));}
+function steakOrder(d){return (a,b)=>Number(featuredSteak(b,d))-Number(featuredSteak(a,d)) || Number(!!a.verify)-Number(!!b.verify);}
+
 const steakToday = () => SDAYS[houstonNow().getDay()];
 // Seasonal pop-ups: overrides carry popup {from:'MM-DD', to:'MM-DD', label}. popupOn → true in season, false out of season, null if not a pop-up.
 function popupOn(r) { const p = r && r.popup; if (!p) return null; const t = houstonNow(), md = String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); return p.from <= p.to ? md >= p.from && md <= p.to : md >= p.from || md <= p.to; }
 function popupEnd(r) { const [m, d] = r.popup.to.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + d; }
-function steakTonight(r) { if (!STEAK) return null; const d = steakToday(), k = snorm(r.name); return STEAK.nights.find((x) => snorm(x.n) === k && x.days.includes(d)) || null; }
+function steakTonight(r) { if (!STEAK) return null; const d = steakToday(), k = snorm(r.name); return STEAK.nights.find((x) => x.days.includes(d) && snorm(x.m||x.n)===k && steakSpot(x.m||x.n,x.addr)===r && weeklyOK(x,houstonNow())) || null; }
 async function loadSteak() { if (STEAK) return STEAK; try { STEAK = await (await fetch('steak-nights.json')).json(); } catch { STEAK = { nights: [] }; } return STEAK; }
 async function renderSteak() {
   await loadSteak();
@@ -1391,20 +1417,21 @@ async function renderSteak() {
   $('#sClear').disabled = steakDay === 'today' && barea === 'any';
   const rows = STEAK.nights.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = steakDay === 'all' ? order : [day];
-  const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
+  const cardOf = (x, selected) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#a33">🥩</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
     <div class="meta">${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
     ${x.time || x.price ? `<div class="facts">${x.time ? `<span>${esc(x.time)}</span>` : ''}${x.price ? `<span class="hot">${esc(x.price)}</span>` : ''}</div>` : ''}
     <p class="desc">${esc(x.deal)}</p>
-    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length > 1 ? `<span class="tag">${x.days.join(' · ')}</span>` : ''}${x.hiatus ? '<span class="tag closed">On hiatus</span>' : x.verify ? '<span class="tag closed">Call ahead</span>' : ''}</div>
+    ${featuredSteak(x,selected)?'<a class="linkbtn" target="_blank" rel="noopener" href="'+esc(x.holidayUrl)+'">🎄 '+esc(x.holidayNote)+'</a>':''}
+    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length > 1 ? `<span class="tag">${x.days.join(' · ')}</span>` : ''}${x.hiatus ? '<span class="tag closed">On hiatus</span>' : !weeklyOK(x,nextDate(selected)) ? '<span class="tag closed">Call ahead</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ' · older or undated'}</div>
-    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Not on our map (outside the 610 area)</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '').replace(/\s*\(.*\)/, '') + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
+    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Use the address to get directions</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '').replace(/\s*\(.*\)/, '') + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
   let n = 0;
-  $('#steakList').innerHTML = days.map((d) => { const list = rows.filter((x) => x.days.includes(d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
-    return `${days.length > 1 || steakDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(cardOf).join('') || `<div class="empty">No steak nights on ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
+  $('#steakList').innerHTML = days.map((d) => { const list = rows.filter((x) => x.days.includes(d)).sort((a, b) => steakOrder(d)(a,b) || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
+    return `${days.length > 1 || steakDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(x=>cardOf(x,d)).join('') || `<div class="empty">No steak nights on ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
   $('#steakSub').textContent = `${STEAK.nights.length} weekly steak nights across the inner loop`;
   $('#steakCount').textContent = `${n} deal${n === 1 ? '' : 's'}`;
-  $('#steakNote').textContent = `Checked ${STEAK.checked || ''} from CultureMap, DiningOut, venue pages and Instagram/Facebook posts. Deals change and some sell out early — "Call ahead" means the source is older or undated.`;
+  $('#steakNote').textContent = 'Weekly schedule. Check individual sources for dates. Confirm holiday service before going.';
 }
 $('#sClear').onclick = () => { steakDay = 'today'; barea = 'any'; store.set('barea', barea); renderSteak(); };
 $('#steakDays').onclick = (e) => { const b = e.target.closest('[data-sd]'); if (!b) return; steakDay = b.dataset.sd; renderSteak(); };
@@ -1438,7 +1465,7 @@ document.addEventListener('click', (e) => { const o = e.target.closest('#ayceLis
 document.addEventListener('click', (e) => { const o = e.target.closest('#steakList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
 $('#steakMap').onclick = async () => {
   await loadSteak(); const d = steakDay === 'today' ? steakToday() : steakDay;
-  const ids = STEAK.nights.filter((x) => steakDay === 'all' || x.days.includes(d)).map((x) => steakSpot(x.m || x.n)).filter(Boolean);
+  const ids = STEAK.nights.filter((x) => steakDay === 'all' || (x.days.includes(d) && weeklyOK(x,nextDate(d)))).map((x) => steakSpot(x.m || x.n,x.addr)).filter(Boolean);
   onMap(()=>{ mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120); });
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>🥩 Steak nights${steakDay === 'all' ? '' : ' · ' + SDAY_L[d]}</b><div class="meta">${ids.length} steak spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit steak view</button>`;
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
@@ -1496,9 +1523,23 @@ const KIND = { trivia: ['🧠', 'Trivia'], karaoke: ['🎤', 'Karaoke'], comedy:
 // ---------- add-to-calendar reminders (.ics with a 1-hour alert) ----------
 let CAL = [];
 function nextDate(k) { const K = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], t = houstonNow(); if (k === 'today') return t; for (let i = 0; i < 7; i++) { const d = new Date(t); d.setDate(t.getDate() + i); if (K[d.getDay()] === k) return d; } return t; }
-function parseClock(s) { const m = /(\d{1,2})(?::(\d\d))?\s*(am|pm)/i.exec(s || ''); if (!m) return [19, 0]; return [(+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0), +(m[2] || 0)]; }
+function eventTime(s){
+  const m=/^(?:from\s+|~)?(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm)?(?:\s*[-–]\s*(1[0-2]|[1-9])(?::([0-5]\d))?\s*(am|pm))?\b/i.exec((s||'').trim());
+  if(!m || !(m[3]||m[6]))return null;
+  const mins=(h,min,ap)=>(+h%12+(/pm/i.test(ap)?12:0))*60+Number(min||0);
+  const start=mins(m[1],m[2],m[3]||m[6]);
+  let end=m[4]?mins(m[4],m[5],m[6]):null;
+  if(end!==null && end<=start){
+    if(!m[3])return null;
+    end+=1440;
+  }
+  return {start,end};
+}
 function addToCal(c) {
-  const d = nextDate(c.day), [h, mi] = parseClock(c.time); d.setHours(h, mi, 0, 0); const e = new Date(d.getTime() + 2 * 36e5);
+  const slot=eventTime(c.time);
+  if(!slot)return;
+  const d=nextDate(c.day), e=new Date(d);
+  d.setHours(0,slot.start,0,0); e.setHours(0,slot.end??slot.start+120,0,0);
   const f = (x) => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}T${String(x.getHours()).padStart(2, '0')}${String(x.getMinutes()).padStart(2, '0')}00`;
   const clean = (s) => String(s || '').replace(/[,;\\]/g, (m) => '\\' + m).replace(/\n/g, ' ');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Inner Loop Eats//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@innerloopeats`, `DTSTAMP:${f(new Date())}`, `DTSTART;TZID=America/Chicago:${f(d)}`, `DTEND;TZID=America/Chicago:${f(e)}`, `SUMMARY:${clean(c.title)}`, `LOCATION:${clean(c.where)}`, `DESCRIPTION:${clean(c.notes)}`, 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', `DESCRIPTION:${clean(c.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
@@ -1518,14 +1559,16 @@ async function renderTonight() {
   const row = (r, name, line, emoji, c) => `<div class="trow">${r ? tile(r) : `<span class="ctile">${emoji}</span>`}<div class="tmain"><b>${esc(name)}</b><span>${esc(line)}</span></div><div class="tact">${c ? calBtn(c) : ''}${r ? `<button class="tbtn" data-topen="${r.id}">Details</button>` : `<a class="tbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(name + ' Houston TX')}">Map</a>`}</div></div>`;
   const sec = (title, ico, items, go) => items.length ? `<section class="tsec"><div class="thead"><h3>${icon(ico)}<span>${title}</span></h3><span class="tcount">${items.length}</span>${go && items.length > 6 ? `<button class="tsee" data-v="${go}">See all</button>` : ''}</div>${items.slice(0, go ? 6 : 12).join('')}</section>` : '';
   const at = (x) => (x.time ? x.time + ' · ' : '');
-  const hh = isToday ? DATA.filter((r) => !r.beyond && hhNow(r)).map((r) => [r, hhNow(r)]).sort((a, b) => (rateFor(b[0])?.r || 0) - (rateFor(a[0])?.r || 0)).map(([r, h]) => row(r, r.name, `Happy hour till ${h.closesAt}`, '🍹')) : [];
-  const steak = STEAK.nights.filter((x) => x.days.includes(d) && !x.hiatus).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, at(x) + (x.price ? x.price + ' · ' : '') + x.deal, '🥩', { title: `Steak night: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.deal }); });
-  const live = LIVE.spots.filter((x) => !x.flex && x.days.includes(d)).sort((a, b) => !!a.verify - !!b.verify).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, ((x.jazz || []).includes(d) ? 'Jazz · ' : '') + at(x) + x.what, '🎵', { title: `Live music: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
-  const wk = WEEK.spots.filter((x) => !x.flex && x.days.includes(d)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, (r ? r.name : x.n), KIND[x.kind][1] + ' · ' + at(x) + x.what, KIND[x.kind][0], { title: `${KIND[x.kind][1]}: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
   const eventDate=nextDate(d);
-  const hol=HOL.spots.filter(x=>holidayState(x,eventDate).on).sort((a,b)=>Number(!!b.dates)-Number(!!a.dates)).map(x=>row(holidayVenue(x),x.n,x.when,'🎄'));
+  const hh = isToday ? DATA.filter((r) => !r.beyond && hhNow(r)).map((r) => [r, hhNow(r)]).sort((a, b) => (rateFor(b[0])?.r || 0) - (rateFor(a[0])?.r || 0)).map(([r, h]) => row(r, r.name, `Happy hour till ${h.closesAt}`, '🍹')) : [];
+  const steak = STEAK.nights.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).sort(steakOrder(d)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, (featuredSteak(x,d)?'🎄 '+x.holidayNote+' · ':'') + at(x) + (x.price ? x.price + ' · ' : '') + x.deal, '🥩', !eventTime(x.time) ? null : { title: `Steak night: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.deal }); });
+  const live = LIVE.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).sort((a, b) => !!a.verify - !!b.verify).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, ((x.jazz || []).includes(d) ? 'Jazz · ' : '') + at(x) + x.what, '🎵', !eventTime(x.time) ? null : { title: `Live music: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
+  const wk = WEEK.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, (r ? r.name : x.n), KIND[x.kind][1] + ' · ' + at(x) + x.what, KIND[x.kind][0], !eventTime(x.time) ? null : { title: `${KIND[x.kind][1]}: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
+
+  const hol=HOL.spots.filter(x=>holidayState(x,eventDate).on).sort((a,b)=>Number(!!b.dates)-Number(!!a.dates)).map(x=>row(holidayVenue(x),x.n,holidayState(x,eventDate).when,'🎄'));
   const n = hh.length + steak.length + live.length + wk.length + hol.length;
   $('#tonSub').textContent = `${n} things on${isToday ? ' tonight' : ' ' + SDAY_L[d]} in and around the inner loop`;
+  if(holidayException(eventDate))$('#tonSub').textContent+=' · Weekly specials excluded for the holiday.';
   $('#tonList').innerHTML = sec('Happy hour now', 'night', hh, 'night') + sec('Steak nights', 'steak', steak, 'steak') + sec('Live music', 'live', live, 'live') + sec('Trivia, karaoke & comedy', 'pick', wk, null) + sec('Holiday pop-ups', 'holiday', hol, 'holiday') || '<div class="empty">Nothing listed for this day yet.</div>';
 }
 $('#tonDays').onclick = (e) => { const b = e.target.closest('[data-td]'); if (!b) return; tonDay = b.dataset.td; renderTonight(); };
@@ -1579,7 +1622,7 @@ function importListFromHash() {
 // ---------- live music (public/live-music.json, gathered from press + venue pages; "verify" = older source) ----------
 let LIVE = null, liveDay = 'today', liveGenre = 'all';
 async function loadLive() { if (LIVE) return LIVE; try { LIVE = await (await fetch('live-music.json')).json(); } catch { LIVE = { spots: [] }; } return LIVE; }
-function liveTonight(r) { if (!LIVE) return null; const d = steakToday(), k = snorm(r.name); return LIVE.spots.find((x) => snorm(x.n) === k && x.days.includes(d) && !x.verify) || null; }
+function liveTonight(r) { if (!LIVE) return null; const d = steakToday(), k = snorm(r.name); return LIVE.spots.find((x) => x.days.includes(d) && snorm(x.m||x.n)===k && steakSpot(x.m||x.n,x.addr)===r && weeklyOK(x,houstonNow())) || null; }
 async function renderLive() {
   await loadLive();
   const today = steakToday(), day = liveDay === 'today' ? today : liveDay;
@@ -1590,17 +1633,17 @@ async function renderLive() {
   const dayHit = (x, d) => (liveGenre === 'jazz' ? (x.jazz || []).includes(d) : x.days.includes(d));
   const rows = LIVE.spots.map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
   const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days = liveDay === 'all' ? order : [day];
-  const cardOf = (x) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
+  const cardOf = (x, selected) => { const r = x.r, w = r ? walkMinsTo(r) : null, at = r ? areaTag(r) : '';
     return `<div class="card bar">${r ? `<div class="chead">${tile(r)}<div>` : '<div class="chead"><span class="ctile" style="--tc:#2f7d6d">🎵</span><div>'}<h3>${esc(r ? r.name : x.n)}</h3>
     <div class="meta">${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
     ${x.time || x.cost ? `<div class="facts">${x.time ? `<span>${esc(x.time)}</span>` : ''}${x.cost ? `<span class="hot">${esc(x.cost)}</span>` : ''}</div>` : ''}
     <p class="desc">${esc(x.what)}</p>
-    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${(x.jazz || []).length ? `<span class="tag">🎷 Jazz${x.jazz.length < 7 ? ' · ' + x.jazz.join(' · ') : ' · most nights'}</span>` : ''}${x.flex ? '<span class="tag closed">Call for nights</span>' : x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${x.verify ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
+    <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${(x.jazz || []).length ? `<span class="tag">🎷 Jazz${x.jazz.length < 7 ? ' · ' + x.jazz.join(' · ') : ' · most nights'}</span>` : ''}${x.flex ? '<span class="tag closed">Call for nights</span>' : x.days.length < 7 ? `<span class="tag">${x.days.join(' · ')}</span>` : '<span class="tag">Nightly</span>'}${(x.verify || (typeof selected==="string" && !weeklyOK(x,nextDate(selected)))) ? '<span class="tag closed">Check the calendar</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ''}</div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Outside our map area</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '') + ' Houston TX')}">Open in Maps</a></div>`}</div>`; };
   let n = 0;
   $('#liveList').innerHTML = days.map((d) => { const list = rows.filter((x) => dayHit(x, d)).sort((a, b) => !!a.verify - !!b.verify || (a.r && walkMinsTo(a.r) || 99) - (b.r && walkMinsTo(b.r) || 99)); n += list.length;
-    return `${days.length > 1 || liveDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(cardOf).join('') || `<div class="empty">No live music listed for ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
+    return `${days.length > 1 || liveDay !== 'today' ? `<h3 style="margin:14px 0 6px">${SDAY_L[d]}${d === today ? ' · tonight' : ''}</h3>` : ''}<div class="grid">${list.map(x=>cardOf(x,d)).join('') || `<div class="empty">No live music listed for ${SDAY_L[d]}${barea !== 'any' ? ' in this area' : ''}. Try another day.</div>`}</div>`; }).join('');
   const fl = liveGenre === 'all' && liveDay !== 'all' ? rows.filter((x) => x.flex) : [];
   if (fl.length) $('#liveList').insertAdjacentHTML('beforeend', `<h3 style="margin:18px 0 4px">Live music, nights vary</h3><p class="meta" style="margin:0 0 8px">These host music but don't publish fixed nights. Check their page or call before you go.</p><div class="grid">${fl.map(cardOf).join('')}</div>`);
   $('#liveSub').textContent = `${LIVE.spots.filter((x) => !x.flex).length} spots with weekly live music (${LIVE.spots.filter((x) => (x.jazz || []).length).length} with jazz) in and around the inner loop`;
@@ -1613,7 +1656,7 @@ $('#liveDays').onclick = (e) => { const b = e.target.closest('[data-ld]'); if (!
 document.addEventListener('click', (e) => { const o = e.target.closest('#liveList .bar-actions [data-open]'); if (o) openSheet(+o.dataset.open); });
 $('#liveMap').onclick = async () => {
   await loadLive(); const d = liveDay === 'today' ? steakToday() : liveDay;
-  const ids = LIVE.spots.filter((x) => liveDay === 'all' ? (liveGenre === 'jazz' ? (x.jazz || []).length : true) : (liveGenre === 'jazz' ? (x.jazz || []).includes(d) : x.days.includes(d))).map((x) => steakSpot(x.m || x.n, x.addr)).filter(Boolean);
+  const ids = LIVE.spots.filter((x) => liveDay === 'all' ? (liveGenre === 'jazz' ? (x.jazz || []).length : true) : weeklyOK(x,nextDate(d)) && (liveGenre === 'jazz' ? (x.jazz || []).includes(d) : x.days.includes(d))).map((x) => steakSpot(x.m || x.n, x.addr)).filter(Boolean);
   onMap(()=>{ mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120); });
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>🎵 Live music${liveDay === 'all' ? '' : ' · ' + SDAY_L[d]}</b><div class="meta">${ids.length} spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit live music view</button>`;
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
@@ -1632,30 +1675,34 @@ function holidayVenue(x) {
   const street=x.addr?.match(/^\d+/)?.[0];
   return r && (!street || r.address.startsWith(street+' ')) ? r : null;
 }
-function holidayState(x, day=houstonNow(), now=houstonNow()){
-  const date=localYmd(day), today=localYmd(now), minute=now.getHours()*60+now.getMinutes();
-  const venue=holidayVenue(x), end=x.lateDays?.includes(day.getDay())?1500:x.end;
-  const limit=x.to || HOL.reviewUntil;
-  const active=date>= (x.from || HOL.checked || today) && (!limit || date<=limit);
-  const scheduled=x.dates ? x.dates.includes(date) : x.days?.includes(day.getDay());
-  const timed=Number.isFinite(x.start) && Number.isFinite(end);
-  const isToday=date===today;
-  const result=(label,on=false,live=false)=>({label,on,live,r:venue});
-  if(isToday && minute<60 && x.lateDays){
+function holidaySlot(x,day){
+  const date=localYmd(day), dow=day.getDay();
+  if(x.verify || !x.to || date<(x.from||HOL.checked) || date>x.to)return null;
+  if(x.windows)return x.windows[date] || null;
+  if(x.dates)return x.dates.includes(date)?[x.start,x.end]:null;
+  if(holidayException(day) || !x.days?.includes(dow))return null;
+  return [x.noonDays?.includes(dow)?720:x.start,x.lateDays?.includes(dow)?1500:x.end];
+}
+function holidayState(x,day=houstonNow(),now=houstonNow()){
+  const venue=holidayVenue(x), today=localYmd(day)===localYmd(now);
+  const minute=now.getHours()*60+now.getMinutes();
+  const slot=holidaySlot(x,day), [start,end]=slot||[];
+  const timed=Number.isFinite(start)&&Number.isFinite(end);
+  const result=(label,on=false,live=false,when=x.windows&&timed?fmt(start)+'–'+fmt(end):x.when)=>({label,on,live,r:venue,when});
+  if(today && minute<720){
     const prev=new Date(day);prev.setDate(day.getDate()-1);
-    if(x.lateDays.includes(prev.getDay()) && localYmd(prev)<=limit && localYmd(prev)>=(x.from||HOL.checked) && (!venue || isOpen(venue,now)!==false))return result('In progress until 1am',true,true);
+    const last=holidaySlot(x,prev);
+    if(last && minute+1440<last[1])return result('In progress until '+fmt(last[1]),true,true,'Started yesterday · '+fmt(last[0])+'–'+fmt(last[1]));
   }
-  if(!active)return result('Outside event dates');
-  if(!scheduled || x.verify || !x.to)return result(scheduled===false?'Not scheduled':'Check dates');
-  if(venue && !x.dates && closedAllDay(venue,day))return result('Venue closed');
-  if(!isToday)return result('Scheduled',true);
+  if(!slot)return result(x.verify||(!x.days&&!x.windows&&!x.dates)?'Check dates':'Not scheduled');
+  if(venue && !x.windows && !x.dates && closedAllDay(venue,day))return result('Venue closed');
+  if(!today)return result('Scheduled',true);
   if(timed && minute>=end)return result('Ended today');
-  if(timed && minute<x.start)return result('Today at '+fmt(x.start),true);
-  if(timed && (!venue || isOpen(venue,now)!==false))return result('In progress until '+fmt(end),true,true);
-  if(venue && isOpen(venue,now)===false){
+  if(timed && minute<start)return result('Today at '+fmt(start),true);
+  if(timed)return result('In progress until '+fmt(end),true,true);
+  if(venue && !x.windows && isOpen(venue,now)===false){
     const o=openLabel(venue);
     if(!o.label.startsWith('Closed · opens ') || /tomorrow|Sun|Mon|Tue|Wed|Thu|Fri|Sat/.test(o.label))return result('Venue closed');
-    if(timed && o.opensAt>=end)return result('Venue closed');
   }
   return result('Today · check times',true);
 }
@@ -1664,10 +1711,10 @@ function holidayRows(now=houstonNow()){
     const state=holidayState(x,now,now);
     if(!state.live && localYmd(now)>(x.to||HOL.reviewUntil||'9999-12-31'))return null;
     if(state.on)return {...x,...state,rank:state.live?0:1};
-    if(!x.to || x.verify || (!x.days && !x.dates))return {...x,...state,rank:99};
+    if(!x.to || x.verify || (!x.days && !x.dates && !x.windows))return {...x,...state,rank:99};
     for(let i=1;i<=7;i++){
       const d=new Date(now); d.setDate(now.getDate()+i);
-      if(holidayState(x,d,now).on)return {...x,...state,rank:1+i,label:'Next · '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+      const next=holidayState(x,d,now); if(next.on)return {...x,...state,when:next.when,rank:1+i,label:'Next · '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
     }
     return null;
   }).filter(Boolean).sort((a,b)=>a.rank-b.rank || a.n.localeCompare(b.n));
@@ -1692,8 +1739,8 @@ async function renderHoliday() {
     return `${heading}<div class="card bar"><div class="chead">${r ? tile(r) : '<span class="ctile" style="--tc:#c0392b">🎄</span>'}<div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.addr)}</div></div></div>
     <div class="tags"><span class="tag ${x.live ? 'open' : ''}">${esc(end)}</span>${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
     <div class="facts"><span>${esc(x.when)}</span><span class="hot">${esc(x.cost)}</span></div><p class="desc">${esc(x.what)}</p>
-    <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a></div>
-    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Venue hours</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n.replace(/ at .*|:.*/, '') + ' ' + x.addr + ' Houston TX')}">Open in Maps</a></div>`}</div>`; }).join('')}</div>`;
+    <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.steakUrl?` · <a href="${esc(x.steakUrl)}" target="_blank" rel="noopener">Steak menu</a>`:""}</div>
+    ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Venue hours</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent((x.m||x.n) + ' ' + x.addr + ' Houston TX')}">Open in Maps</a></div>`}</div>`; }).join('')}</div>`;
   $('#holSub').textContent=rows.length ? rows.filter(x=>x.on).length+' scheduled today · Houston time' : 'No current holiday listings.';
   $('#holMap').hidden=!rows.some(x=>x.on && x.r);
   $('#holCount').textContent = '';

@@ -432,16 +432,14 @@
   },
   {
    "n": "By The Wayside",
+   "as": "2026-12-20",
    "days": [
     "Tue"
    ],
-   "time": "evening",
-   "deal": "Bourbon Butter Steaks pop-up",
-   "price": "$25",
-   "src": "Tip from a comment on the @foodiesinhouston guide",
-   "url": "https://www.instagram.com/foodiesinhouston/",
-   "as": "2026-10",
-   "verify": true
+   "addr": "5644 Navigation Blvd",
+   "deal": "Butter Bourbon Steaks. Confirm serving time and price with the bar.",
+   "src": "By The Wayside",
+   "url": "https://www.barbythewayside.com/whats-happening"
   },
   {
    "n": "Trash Panda Drinking Club",
@@ -840,15 +838,20 @@
   },
   {
    "n": "William Price Distilling",
+   "as": "2026-12-20",
    "days": [
     "Wed",
     "Fri"
    ],
-   "deal": "Steak night when available",
-   "src": "Houston Steak Night Guide (Google Doc)",
-   "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
-   "as": "2026-11",
-   "verify": true
+   "addr": "970 Wakefield Dr",
+   "time": "5–9pm",
+   "price": "$30",
+   "deal": "Steak dinner in the tasting room.",
+   "src": "William Price Distilling",
+   "url": "https://www.williampricedistilling.com/tastingroom",
+   "holidayDate": "2026-12-23",
+   "holidayUrl": "https://www.eventbrite.com/e/christmas-eve-eve-party-at-william-price-distilling-in-houston-tickets-2005658764355",
+   "holidayNote": "Christmas Eve Eve · holiday bingo at 7pm"
   },
   {
    "n": "Kirby Ice House",
@@ -1154,6 +1157,19 @@
    "src": "NettBar event listing, Atly",
    "url": "https://overlookmaps.com/places/6318693794151887",
    "as": "2026"
+  },
+  {
+   "n": "Urbe",
+   "days": [
+    "Wed"
+   ],
+   "addr": "1101 Uptown Park Boulevard",
+   "deal": "Arrachera y Vino · skirt steak, papas bravas, salad and a glass of red wine.",
+   "time": "4–9pm",
+   "price": "$28",
+   "src": "URBE events",
+   "url": "https://www.urbehouston.com/events",
+   "as": "2026-12-20"
   }
  ]
 }
