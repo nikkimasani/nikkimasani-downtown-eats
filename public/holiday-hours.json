@@ -1,0 +1,864 @@
+{
+ "checked": "2026-12-22",
+ "note": "Hours for the four holidays only, from local press. h null = open, times not published.",
+ "days": {
+  "2026-12-24": [
+   {
+    "n": "Picos",
+    "addr": "3736 Westheimer Rd",
+    "h": null,
+    "what": "Open regular hours",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/",
+    "m": "Pico's Restaurant"
+   },
+   {
+    "n": "AYLA",
+    "addr": "6750 Main St",
+    "h": null,
+    "what": "Mediterranean set menu, $90 and up",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/",
+    "m": "Ayla Mediterranean Kitchen"
+   },
+   {
+    "n": "Brennan's of Houston",
+    "addr": "3300 Smith St",
+    "h": "11am–7pm",
+    "what": "Creole menu; reservations required",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Brenner's on the Bayou",
+    "addr": "1 Birdsall St",
+    "h": "5pm–9:30pm",
+    "what": "Classic steakhouse menu",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Brenner's Steakhouse",
+    "addr": "10911 Katy Fwy",
+    "h": "4pm–9pm",
+    "what": "Classic steakhouse menu",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/",
+    "m": "Brenner's Steakhouse Katy Freeway"
+   },
+   {
+    "n": "Camaraderie",
+    "addr": "608 W 11th St",
+    "h": "4pm–9pm",
+    "what": "$85 set menu",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Caracol",
+    "addr": "2200 Post Oak Blvd",
+    "h": "5pm–8pm",
+    "what": "Nochebuena buffet, $58 adults, $17 kids, live music",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Doris Metropolitan",
+    "addr": "2815 S Shepherd Dr",
+    "h": "5pm–10pm",
+    "what": "Holiday dinner",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Duck N Bao",
+    "addr": "5535 Memorial Dr",
+    "h": null,
+    "what": "Open regular hours; walk-ins welcome",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Duck N Bao Rice Village",
+    "addr": "5215 Kelvin Dr",
+    "h": null,
+    "what": "Open regular hours; walk-ins welcome",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Étoile Cuisine et Bar",
+    "addr": "1101 Uptown Park Blvd",
+    "h": "11am–3pm, 4:30pm–8:30pm",
+    "what": "Three-course dinner, $89",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/",
+    "m": "Étoile"
+   },
+   {
+    "n": "Hamsa",
+    "addr": "5555 Morningside Dr",
+    "h": "11:30am–9:30pm",
+    "what": "Regular menu",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Hugo's",
+    "addr": "1600 Westheimer Rd",
+    "h": "5pm–8pm",
+    "what": "Nochebuena buffet, $58 adults, $17 kids",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Hypsi",
+    "addr": "347 W 20th St",
+    "h": null,
+    "what": "Feast of the Seven Fishes, $115",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "il Bracco",
+    "addr": "1705 Post Oak Blvd",
+    "h": null,
+    "what": "Regular menu plus a veal chop special",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Kenny & Ziggy's",
+    "addr": "2327 Post Oak Blvd",
+    "h": "8am–8pm",
+    "what": "New York-style deli. Listed at both 1743 and 2327 Post Oak, so check which before you go",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Októ",
+    "addr": "888 Westheimer Rd",
+    "h": "5pm–10pm",
+    "what": "Regular menu and cocktails",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Rainbow Lodge",
+    "addr": "2011 Ella Blvd",
+    "h": "5pm–9pm",
+    "what": "Three courses, $99",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Traveler's Table",
+    "addr": "520 Westheimer Rd",
+    "h": "5pm–10pm",
+    "what": "Holiday dinner",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "URBE",
+    "addr": "1101 Uptown Park Blvd",
+    "h": "5pm–8pm",
+    "what": "Nochebuena buffet, $47 adults, $17 kids, mariachi",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/",
+    "m": "Urbe"
+   },
+   {
+    "n": "Xochi",
+    "addr": "1777 Walker St",
+    "h": "5pm–8pm",
+    "what": "Nochebuena buffet, $58 adults, $17 kids, live music",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "Zaranda",
+    "addr": "1550 Lamar St",
+    "h": "5pm–8pm",
+    "what": "Full dinner menu",
+    "src": "Chili Chili",
+    "url": "https://www.chilichili.net/520166/from-wild-game-to-seven-fishes-houstons-christmas-eve-dining/"
+   },
+   {
+    "n": "The Audrey",
+    "addr": "1616 Post Oak Blvd",
+    "h": "11am–9pm",
+    "what": "Lunch and dinner",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Black Walnut Cafe",
+    "addr": "5512 Memorial Dr",
+    "h": "7am–8pm",
+    "what": "Regular menu",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Black Walnut Cafe Rice Village",
+    "addr": "5510 Morningside Dr",
+    "h": "7am–8pm",
+    "what": "Regular menu",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Fogo de Chão",
+    "addr": "8250 Westheimer Rd",
+    "h": "11am–8:30pm",
+    "what": "Brazilian steakhouse",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Morton's The Steakhouse",
+    "addr": "1001 McKinney St",
+    "h": "4pm–9pm",
+    "what": "Steakhouse menu",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Morton's The Steakhouse Galleria",
+    "addr": "5000 Westheimer Rd",
+    "h": "4pm–9pm",
+    "what": "Steakhouse menu",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Sixty Vines Rice Village",
+    "addr": "2540 University Blvd",
+    "h": "11am–10pm",
+    "what": "Regular menu",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   }
+  ],
+  "2026-12-25": [
+   {
+    "n": "The Audrey",
+    "addr": "1616 Post Oak Blvd",
+    "h": "2pm–9pm",
+    "what": "Three courses, $95",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "AYLA",
+    "addr": "6750 Main St",
+    "h": null,
+    "what": "Four-course Mediterranean menu, $90",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/",
+    "m": "Ayla Mediterranean Kitchen"
+   },
+   {
+    "n": "Baso",
+    "addr": "633 W 19th St",
+    "h": "4pm–10pm",
+    "what": "Basque-influenced regular menu",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Birdies Café & Bar at the Omni",
+    "addr": "4 Riverway",
+    "h": "11am–4pm",
+    "what": "Christmas brunch, $96 adults, $46 ages 6–12",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Brenner's on the Bayou",
+    "addr": "1 Birdsall St",
+    "h": null,
+    "what": "Sources disagree: 11am–7pm or 5–10pm, so call first",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Brenner's Steakhouse",
+    "addr": "10911 Katy Fwy",
+    "h": "11am–7pm",
+    "what": "Classic steakhouse menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/",
+    "m": "Brenner's Steakhouse Katy Freeway"
+   },
+   {
+    "n": "Cleburne Cafeteria",
+    "addr": "3606 Bissonnet St",
+    "h": "11am–8pm",
+    "what": "Comfort food, cakes and pies",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Davis Street at Hermann Park",
+    "addr": "5925 Almeda Rd",
+    "h": "12pm–8pm",
+    "what": "Three courses, $75",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Doris Metropolitan",
+    "addr": "2815 S Shepherd Dr",
+    "h": null,
+    "what": "Sources disagree: 4–9pm or 1–10pm, so call first",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Duck N Bao",
+    "addr": "5535 Memorial Dr",
+    "h": "11am–10pm",
+    "what": "Peking duck and dumplings",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Duck N Bao Rice Village",
+    "addr": "5215 Kelvin Dr",
+    "h": "11am–10pm",
+    "what": "Peking duck and dumplings",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Fielding's Steak",
+    "addr": "3750 Westheimer Rd",
+    "h": "11:30am–9pm",
+    "what": "Steakhouse menu",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/",
+    "m": "Fielding's River Oaks"
+   },
+   {
+    "n": "Fogo de Chão",
+    "addr": "8250 Westheimer Rd",
+    "h": "11am–8:30pm",
+    "what": "Brazilian steakhouse",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Hamsa",
+    "addr": "5555 Morningside Dr",
+    "h": "11:30am–9pm",
+    "what": "Regular menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Hongdae 33",
+    "addr": "9889 Bellaire Blvd",
+    "h": "11:30am–2am",
+    "what": "All-you-can-eat Korean BBQ, $36",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Juliet Steakhouse",
+    "addr": "5857 Westheimer Rd",
+    "h": "1pm–10pm",
+    "what": "Buffet, $49 adults, $28 kids",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/",
+    "m": "Juliet Restaurant"
+   },
+   {
+    "n": "King Ranch Texas Kitchen",
+    "addr": "1605 Post Oak Blvd",
+    "h": "12pm–4pm",
+    "what": "Buffet, $65 adults, $25 kids",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Leo's River Oaks",
+    "addr": "2009 W Gray St",
+    "h": null,
+    "what": "Three courses, $95",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Maison Chinoise",
+    "addr": "1958 W Gray St",
+    "h": "10:30am–9pm",
+    "what": "Dim sum and Peking duck",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Mastro's Steakhouse",
+    "addr": "1650 West Loop S",
+    "h": "2pm–9pm",
+    "what": "Regular dinner menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Morton's The Steakhouse",
+    "addr": "1001 McKinney St",
+    "h": "12pm–9pm",
+    "what": "Steakhouse menu, Chateaubriand for two $179",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Morton's The Steakhouse Galleria",
+    "addr": "5000 Westheimer Rd",
+    "h": "12pm–9pm",
+    "what": "Steakhouse menu, Chateaubriand for two $179",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/"
+   },
+   {
+    "n": "Musaafer",
+    "addr": "5115 Westheimer Rd",
+    "h": "12pm–11pm",
+    "what": "Michelin-starred Indian",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Ocean Palace",
+    "addr": "11215 Bellaire Blvd",
+    "h": "10am–5pm",
+    "what": "Dim sum",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Októ",
+    "addr": "888 Westheimer Rd",
+    "h": "5pm–10pm",
+    "what": "Regular menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "The Palm",
+    "addr": "1201 Fannin St",
+    "h": "12pm–8pm",
+    "what": "Prime rib, $59 or $69",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Perseid",
+    "addr": "4110 Loretto Dr",
+    "h": "7am–3pm, 5pm–8pm",
+    "what": "Brunch and dinner at Hotel Saint Augustine",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "The Red Lion",
+    "addr": "2316 S Shepherd Dr",
+    "h": null,
+    "what": "Holiday set menu at lunch and dinner",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Seven Sushi & Robata",
+    "addr": "9889 Bellaire Blvd",
+    "h": null,
+    "what": "Open regular hours; all-you-can-eat sushi, $37 or $57",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Silk Road",
+    "addr": "2929 Westpark Dr",
+    "h": "11am–2:30pm",
+    "what": "Dim sum",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/",
+    "m": "Silk Road Asian Tapas Bar"
+   },
+   {
+    "n": "Toro Toro",
+    "addr": "1300 Lamar St",
+    "h": "10am–3pm",
+    "what": "Buffet, $150 adults, $65 kids",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Vic & Anthony's",
+    "addr": "1510 Texas Ave",
+    "h": "4pm–9pm",
+    "what": "Downtown steakhouse",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Willie G's Seafood",
+    "addr": "1640 West Loop South",
+    "h": "11am–7pm",
+    "what": "Buffet, $65 adults, $25 kids",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houston-restaurants-open-on-christmas-day-2026/"
+   },
+   {
+    "n": "Winsome Prime",
+    "addr": "5888 Westheimer Rd",
+    "h": "4pm–10pm",
+    "what": "Southern-style steakhouse",
+    "src": "CultureMap",
+    "url": "https://houston.culturemap.com/news/restaurants-bars/houston-restaurants-open-christmas-2026/"
+   },
+   {
+    "n": "Black Walnut Cafe",
+    "addr": "5512 Memorial Dr",
+    "h": null,
+    "what": "",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/",
+    "closed": true
+   },
+   {
+    "n": "Black Walnut Cafe Rice Village",
+    "addr": "5510 Morningside Dr",
+    "h": null,
+    "what": "",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/",
+    "closed": true
+   },
+   {
+    "n": "Sixty Vines Rice Village",
+    "addr": "2540 University Blvd",
+    "h": null,
+    "what": "",
+    "src": "Community Impact",
+    "url": "https://communityimpact.com/the-woodlands/dining/11-restaurants-with-special-hours-for-the-christmas-holiday/",
+    "closed": true
+   }
+  ],
+  "2026-12-31": [
+   {
+    "n": "1111",
+    "addr": "1111 Westheimer Rd",
+    "h": null,
+    "what": "Five-course menu, $125 early or $175 late; nightlife from 10pm",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Angie's Pizza",
+    "addr": "1002 W 11th St",
+    "h": null,
+    "what": "Six-course Feast of the Seven Fishes, $125",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Picos",
+    "addr": "3736 Westheimer Rd",
+    "h": null,
+    "what": "Open regular hours",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/",
+    "m": "Pico's Restaurant"
+   },
+   {
+    "n": "Bandista",
+    "addr": "1300 Lamar St",
+    "h": "5pm–midnight",
+    "what": "90-minute reservations; midnight toast at the last seating",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Bayou & Bottle",
+    "addr": "1300 Lamar St",
+    "h": "9pm–1am",
+    "what": "DJ party, from $90",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Brasserie 19",
+    "addr": "1962 W Gray St",
+    "h": "8pm–1am",
+    "what": "DJ, dinner specials, midnight toast",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Camaraderie",
+    "addr": "608 W 11th St",
+    "h": null,
+    "what": "Set menu, $125",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Caracol",
+    "addr": "2200 Post Oak Blvd",
+    "h": "5pm–10pm",
+    "what": "Four courses, $85; live music till midnight",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Doris Metropolitan",
+    "addr": "2815 S Shepherd Dr",
+    "h": "5pm–midnight",
+    "what": "Steaks and cocktails",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Étoile Cuisine et Bar",
+    "addr": "1101 Uptown Park Blvd",
+    "h": null,
+    "what": "Dinner seatings from 4:30pm, $78 or $98",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/",
+    "m": "Étoile"
+   },
+   {
+    "n": "Hamsa",
+    "addr": "5555 Morningside Dr",
+    "h": "11:30am–10pm",
+    "what": "Regular menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Hugo's",
+    "addr": "1600 Westheimer Rd",
+    "h": "5pm–10pm",
+    "what": "Four courses, $85; live music till midnight",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Hypsi",
+    "addr": "347 W 20th St",
+    "h": null,
+    "what": "Four-course dinner; party 9pm–2am at Bar Daphne",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "La Lucha",
+    "addr": "1801 N Shepherd Dr",
+    "h": null,
+    "what": "Dinner specials and a midnight toast",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Maximo",
+    "addr": "6119 Edloe St",
+    "h": null,
+    "what": "Set menu, $95",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Milton's",
+    "addr": "5117 Kelvin Dr",
+    "h": null,
+    "what": "Five-course Italian dinner, $165",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Októ",
+    "addr": "888 Westheimer Rd",
+    "h": "5pm–midnight",
+    "what": "Live DJ",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Rainbow Lodge",
+    "addr": "2011 Ella Blvd",
+    "h": "5pm–10pm",
+    "what": "Three courses, $105",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Star Rover",
+    "addr": "1801 N Shepherd Dr",
+    "h": null,
+    "what": "Tomahawk for two; midnight toast",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "State of Grace",
+    "addr": "3258 Westheimer Rd",
+    "h": null,
+    "what": "Set menu, $145",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Toca Madera",
+    "addr": "1755 Allen Pkwy",
+    "h": "5pm–11pm",
+    "what": "Timed seatings with DJs, $175–$195 minimums",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Tony's",
+    "addr": "3755 Richmond Ave",
+    "h": "5:30pm–midnight",
+    "what": "Two seatings, four courses, $135 or $215",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Traveler's Table",
+    "addr": "520 Westheimer Rd",
+    "h": null,
+    "what": "Three courses and DJ, $95 ticket",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "URBE",
+    "addr": "1101 Uptown Park Blvd",
+    "h": "8pm–midnight",
+    "what": "Mariachi and DJ party, $85 with four cocktails",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/",
+    "m": "Urbe"
+   },
+   {
+    "n": "Xochi",
+    "addr": "1777 Walker St",
+    "h": "5pm–10pm",
+    "what": "Four courses, $85; live music till midnight",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   },
+   {
+    "n": "Zaranda",
+    "addr": "1550 Lamar St",
+    "h": null,
+    "what": "Full menu; live music 6pm–midnight",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/where-to-eat-drink-and-celebrate-new-years-eve-in-houston/"
+   }
+  ],
+  "2027-01-01": [
+   {
+    "n": "Picos",
+    "addr": "3736 Westheimer Rd",
+    "h": null,
+    "what": "Mexican breakfast all day from 10am",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/",
+    "m": "Pico's Restaurant"
+   },
+   {
+    "n": "Caracol",
+    "addr": "2200 Post Oak Blvd",
+    "h": "10am–3pm",
+    "what": "Brunch buffet, $48 adults, $17 kids, live music",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Hamsa",
+    "addr": "5555 Morningside Dr",
+    "h": "11:30am–10pm",
+    "what": "Regular menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Hugo's",
+    "addr": "1600 Westheimer Rd",
+    "h": "10am–3pm",
+    "what": "Brunch buffet, $48 adults, $17 kids, live music",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Kenny & Ziggy's",
+    "addr": "2327 Post Oak Blvd",
+    "h": null,
+    "what": "New York-style deli, opens 10am",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Liberty Kitchen",
+    "addr": "5212 Morningside Dr",
+    "h": "11am–3pm",
+    "what": "Brunch with the regular lunch menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Liberty Kitchen River Oaks",
+    "addr": "4224 San Felipe St",
+    "h": "11am–3pm",
+    "what": "Brunch with the regular lunch menu",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Long Weekend",
+    "addr": "2044 E T C Jester Blvd",
+    "h": null,
+    "what": "$25 Good Luck Board with black-eyed peas",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Rainbow Lodge",
+    "addr": "2011 Ella Blvd",
+    "h": "10:30am–3pm",
+    "what": "Southern-style brunch",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "Traveler's Table",
+    "addr": "520 Westheimer Rd",
+    "h": "10am–2:30pm, 5pm–11pm",
+    "what": "Brunch and dinner",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   },
+   {
+    "n": "URBE",
+    "addr": "1101 Uptown Park Blvd",
+    "h": "10am–3pm",
+    "what": "Street-food buffet, $42 adults, $17 kids",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/",
+    "m": "Urbe"
+   },
+   {
+    "n": "Xochi",
+    "addr": "1777 Walker St",
+    "h": "10am–3pm",
+    "what": "Brunch buffet, $48 adults, $17 kids, live music",
+    "src": "Houston Press",
+    "url": "https://www.houstonpress.com/restaurants/houstons-new-years-day-brunch-guide/"
+   }
+  ]
+ }
+}

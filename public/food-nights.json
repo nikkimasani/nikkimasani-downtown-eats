@@ -1,0 +1,335 @@
+{
+ "checked": "2026-12-22",
+ "note": "Weekly food deals. 'verify' means the source is older, undated or unclear.",
+ "spots": [
+  {
+   "n": "The Deuce",
+   "addr": "2418 Yale St",
+   "kind": "pizza",
+   "days": [
+    "Mon"
+   ],
+   "deal": "$5 pizzas",
+   "src": "TikTok, yourhoustonhappenings",
+   "url": "https://www.tiktok.com/@yourhoustonhappenings",
+   "as": "Dec 2026",
+   "price": "$5"
+  },
+  {
+   "n": "The Deuce",
+   "addr": "2418 Yale St",
+   "kind": "pizza",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Pizzas are 50% off",
+   "src": "TikTok, yourhoustonhappenings",
+   "url": "https://www.tiktok.com/@yourhoustonhappenings",
+   "as": "Dec 2026",
+   "price": "50% off"
+  },
+  {
+   "n": "Trash Panda Drinking Club",
+   "addr": "4203 Edison St",
+   "kind": "wing",
+   "days": [
+    "Mon"
+   ],
+   "deal": "$1 wings, six minimum, one flavor per order",
+   "src": "Their website",
+   "url": "https://www.trashpandahtx.com/dailytrashspecials",
+   "as": "Dec 2026",
+   "price": "$1 each"
+  },
+  {
+   "n": "Trash Panda Drinking Club",
+   "addr": "4203 Edison St",
+   "kind": "taco",
+   "days": [
+    "Tue"
+   ],
+   "deal": "$1 street tacos, three minimum: picadillo, chicken, birria or rajas",
+   "src": "Their website",
+   "url": "https://www.trashpandahtx.com/dailytrashspecials",
+   "as": "Dec 2026",
+   "price": "$1 each"
+  },
+  {
+   "n": "Trash Panda Drinking Club",
+   "addr": "4203 Edison St",
+   "kind": "pizza",
+   "days": [
+    "Fri"
+   ],
+   "deal": "$10 pizzas",
+   "src": "Their website",
+   "url": "https://www.trashpandahtx.com/dailytrashspecials",
+   "as": "Dec 2026",
+   "price": "$10"
+  },
+  {
+   "n": "Betelgeuse Betelgeuse Montrose",
+   "addr": "4500 Montrose Blvd",
+   "kind": "pizza",
+   "days": [
+    "Mon"
+   ],
+   "deal": "Large pizza and a bottle of wine, dine-in",
+   "src": "Their website",
+   "url": "https://betelgeusehou.com/specials/",
+   "as": "Dec 2026",
+   "price": "$35",
+   "m": "Betelgeuse Betelgeuse II"
+  },
+  {
+   "n": "Betelgeuse Betelgeuse Montrose",
+   "addr": "4500 Montrose Blvd",
+   "kind": "pizza",
+   "days": [
+    "Wed"
+   ],
+   "deal": "Large pizzas are half off, dine-in",
+   "src": "Their website",
+   "url": "https://betelgeusehou.com/specials/",
+   "as": "Dec 2026",
+   "price": "Half off",
+   "m": "Betelgeuse Betelgeuse II"
+  },
+  {
+   "n": "Betelgeuse Betelgeuse",
+   "addr": "2101 Washington Ave",
+   "kind": "burger",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Two burgers and two tall boys",
+   "src": "Their website",
+   "url": "https://betelgeusehou.com/specials/",
+   "as": "Dec 2026",
+   "price": "$20"
+  },
+  {
+   "n": "CRISP",
+   "addr": "2220 Bevis St",
+   "kind": "pizza",
+   "days": [
+    "Mon"
+   ],
+   "deal": "Buy one pizza, get the second half off",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "time": "11am–9pm",
+   "price": "2nd half off"
+  },
+  {
+   "n": "Simone on Sunset",
+   "addr": "2418 Sunset Blvd",
+   "kind": "pizza",
+   "days": [
+    "Wed"
+   ],
+   "deal": "Margherita pizza is 50% off",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "price": "50% off"
+  },
+  {
+   "n": "BLVD Park",
+   "addr": "1119 W 20th St",
+   "kind": "burger",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Cheeseburger with fries and a domestic beer; price is on the board",
+   "src": "Their website",
+   "url": "https://blvdpark.com/happy-hour-houston-heights",
+   "as": "Dec 2026"
+  },
+  {
+   "n": "BLVD Park",
+   "addr": "1119 W 20th St",
+   "kind": "wing",
+   "days": [
+    "Wed"
+   ],
+   "deal": "Wing Wednesday with shot specials; price is on the board",
+   "src": "Their website",
+   "url": "https://blvdpark.com/happy-hour-houston-heights",
+   "as": "Dec 2026"
+  },
+  {
+   "n": "Cottonwood",
+   "addr": "3422 N Shepherd Dr",
+   "kind": "wing",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Wings are half price",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "price": "Half off"
+  },
+  {
+   "n": "Cottonwood",
+   "addr": "3422 N Shepherd Dr",
+   "kind": "wing",
+   "days": [
+    "Sat"
+   ],
+   "deal": "30 wings for $20, all day",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "price": "$20"
+  },
+  {
+   "n": "BB's Tex-Orleans Montrose",
+   "addr": "515 Westheimer Rd",
+   "kind": "wing",
+   "days": [
+    "Thu"
+   ],
+   "deal": "Ten wings with fries, dine-in",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "price": "$15.99",
+   "m": "Bb's Tex-Orleans"
+  },
+  {
+   "n": "Lost & Found",
+   "addr": "160 W Gray St",
+   "kind": "wing",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "deal": "$1 wings, six minimum. 20% gratuity is added to every tab",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "time": "4pm–7pm",
+   "price": "$1 each"
+  },
+  {
+   "n": "Loro Heights",
+   "addr": "1001 W 11th St",
+   "kind": "burger",
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "deal": "$6 single smash burger; smoked wings are $7",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "time": "2pm–6pm",
+   "price": "$6"
+  },
+  {
+   "n": "Hungry's Rice Village",
+   "addr": "2356 Rice Blvd",
+   "kind": "burger",
+   "days": [
+    "Mon"
+   ],
+   "deal": "Burger and a beer. The listing doesn't say which Hungry's, so call first",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026",
+   "price": "$14",
+   "verify": true
+  },
+  {
+   "n": "Pacific Coast Tacos",
+   "addr": "3101 S Shepherd Dr",
+   "kind": "taco",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Happy hour prices on food and drinks all day",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026"
+  },
+  {
+   "n": "Pacific Coast Tacos",
+   "addr": "6329 Washington Ave",
+   "kind": "taco",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Happy hour prices on food and drinks all day",
+   "src": "Texas Restaurant Menus",
+   "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
+   "as": "Dec 2026"
+  },
+  {
+   "n": "Pistolero's",
+   "addr": "1517 Westheimer Rd",
+   "kind": "taco",
+   "days": [
+    "Tue"
+   ],
+   "deal": "$2 tacos and $4 margaritas",
+   "src": "Houston on the Cheap",
+   "url": "https://www.houstononthecheap.com/houston-cinco-de-mayo-deals/",
+   "as": "May 2026",
+   "price": "$2 each",
+   "m": "Pistoleros",
+   "verify": true
+  },
+  {
+   "n": "Down the Street",
+   "addr": "5746 Larkin St",
+   "kind": "taco",
+   "days": [
+    "Tue"
+   ],
+   "deal": "$5 tacos",
+   "src": "PennySaver",
+   "url": "https://www.pennysaverusa.com/texas/houston/eats",
+   "as": "undated",
+   "price": "$5",
+   "verify": true
+  },
+  {
+   "n": "Down the Street",
+   "addr": "5746 Larkin St",
+   "kind": "burger",
+   "days": [
+    "Wed"
+   ],
+   "deal": "$12 smash burgers",
+   "src": "PennySaver",
+   "url": "https://www.pennysaverusa.com/texas/houston/eats",
+   "as": "undated",
+   "price": "$12",
+   "verify": true
+  },
+  {
+   "n": "Dandelion Cafe",
+   "addr": "5405 Bellaire Blvd",
+   "kind": "taco",
+   "days": [
+    "Tue"
+   ],
+   "deal": "Tacos are buy one, get one free, dine-in",
+   "src": "PennySaver",
+   "url": "https://www.pennysaverusa.com/texas/houston/eats",
+   "as": "undated",
+   "price": "BOGO",
+   "m": "Dandelion Cafe Bellaire",
+   "verify": true
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "checked": "2026-12-22",
+ "note": "opened: YYYY-MM-DD, or YYYY-MM when only the month is known.",
+ "spots": [
+  {
+   "n": "Kōri",
+   "addr": "1431 N Shepherd Dr",
+   "opened": "2026-12-09",
+   "what": "À la carte sushi from the Hidden Omakase team",
+   "src": "Mason Circle",
+   "url": "https://www.masoncircle.com/new-houston-restaurants-december-2026/",
+   "m": "Kori"
+  },
+  {
+   "n": "Rosso Coffee Roasters",
+   "addr": "815 St Charles St",
+   "opened": "2026-12-12",
+   "what": "Calgary roaster's first US café",
+   "src": "Mason Circle",
+   "url": "https://www.masoncircle.com/new-houston-restaurants-december-2026/"
+  },
+  {
+   "n": "Kilwins EaDo",
+   "addr": "2118 Lamar St",
+   "opened": "2026-12-11",
+   "what": "Chocolate, fudge and ice cream",
+   "src": "Mason Circle",
+   "url": "https://www.masoncircle.com/new-houston-restaurants-december-2026/"
+  },
+  {
+   "n": "Goka",
+   "addr": "3503 W Dallas St",
+   "opened": "2026-12",
+   "what": "Sushi counter, rooftop patio and lounge upstairs at Georgia James",
+   "src": "Mason Circle",
+   "url": "https://www.masoncircle.com/new-houston-restaurants-december-2026/"
+  },
+  {
+   "n": "Casa Kenji",
+   "addr": "3201 Allen Pkwy",
+   "opened": "2026-11",
+   "what": "New Orleans import in the former Andiron space",
+   "src": "Resy",
+   "url": "https://blog.resy.com/new-on-resy/new-on-resy-houston/"
+  },
+  {
+   "n": "Bread Boat",
+   "addr": "3835 Richmond Ave",
+   "opened": "2026-11",
+   "what": "Georgian khachapuri, cheese bread baked in boat shapes",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Lila's",
+   "addr": "1201 Fannin St",
+   "opened": "2026-11",
+   "what": "All-day downtown spot; dinner comes in the new year",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Café Feuillette",
+   "addr": "4444 Westheimer Rd",
+   "opened": "2026-11",
+   "what": "French bakery's first café outside France",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Casalu",
+   "addr": "1001 Missouri St",
+   "opened": "2026-11",
+   "what": "Listening bar and café in an old Victorian",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Bungalow",
+   "addr": "909 Texas Ave",
+   "opened": "2026-11",
+   "what": "Moved into the historic Rice Hotel building",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Aroma",
+   "addr": "1800 Post Oak Blvd",
+   "opened": "2026-11",
+   "what": "Neapolitan sourdough pizza",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "The Branch",
+   "addr": "5501 La Branch St",
+   "opened": "2026-10",
+   "what": "Breakfast, raw bar and cocktails on a 12th floor",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Love Croissants Heights",
+   "addr": "801 W 16th St",
+   "opened": "2026-10",
+   "what": "Croissant café with a drive-thru",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Ayla",
+   "addr": "6750 Main St",
+   "opened": "2026-10",
+   "what": "Mediterranean restaurant in the InterContinental",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings",
+   "m": "Ayla Mediterranean Kitchen"
+  },
+  {
+   "n": "The Fifth Table Kitchen & Bar",
+   "addr": "4015 Washington Ave",
+   "opened": "2026-10",
+   "what": "Malaysian cooking meets Southern comfort food",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "The Riot Cafe & Bar",
+   "addr": "1925 Washington Ave",
+   "opened": "2026-10",
+   "what": "All-day café beside the Riot Comedy Club",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Little Bird",
+   "addr": "1815 N Durham Dr",
+   "opened": "2026-10",
+   "what": "Gulf Coast seafood from chef Graham Laborde",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Mack Allen's",
+   "addr": "4400 Post Oak Pkwy",
+   "opened": "2026-09",
+   "what": "Large Uptown steakhouse with a deep wine list",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Huynh",
+   "addr": "2720 Richmond Ave",
+   "opened": "2026-09",
+   "what": "Second home for the EaDo Vietnamese favorite",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "H&H Bagels River Oaks",
+   "addr": "2850 Westheimer Rd",
+   "opened": "2026-09",
+   "what": "New York bagel shop's first Texas location",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "House of Louie",
+   "addr": "1931 Fairview St",
+   "opened": "2026-09",
+   "what": "Italian with French technique from the Squable team",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Angie's Pizza",
+   "addr": "1002 W 11th St",
+   "opened": "2026-08",
+   "what": "Wood-fired pizza from a Bianco-trained chef",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "The Audrey",
+   "addr": "1616 Post Oak Blvd",
+   "opened": "2026-08",
+   "what": "Audrey Hepburn-themed restaurant",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Willow's Smokehouse & Tavern",
+   "addr": "4109 McKinney St",
+   "opened": "2026-08",
+   "what": "Barbecue tavern in a 1920s grocery building",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Buenos Dias",
+   "addr": "7300 Washington Ave",
+   "opened": "2026-08",
+   "what": "Breakfast in an old Denny's",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Terry Black's Barbecue",
+   "addr": "1329 N Shepherd Dr",
+   "opened": "2026-08",
+   "what": "First Houston location of the Texas smokehouse",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Flor Y Miel",
+   "addr": "4705 Inker St",
+   "opened": "2026-08",
+   "what": "Latin-Caribbean kitchen that began as a food truck",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  },
+  {
+   "n": "Atlas Heights",
+   "addr": "729 W 19th St",
+   "opened": "2026-07-16",
+   "what": "Cocktail bar with a hidden upstairs speakeasy",
+   "src": "DiningOut",
+   "url": "https://diningout.com/houston/dallas-atlas-cocktail-bar-sets-opening-date-for-first-houston-location-in-the-heights/"
+  },
+  {
+   "n": "Koyo Hand Roll Bar Heights",
+   "addr": "1835 N Shepherd Dr",
+   "opened": "2026-07",
+   "what": "26-seat hand roll bar",
+   "src": "The Infatuation",
+   "url": "https://www.theinfatuation.com/houston/guides/houston-new-restaurant-openings"
+  }
+ ]
+}

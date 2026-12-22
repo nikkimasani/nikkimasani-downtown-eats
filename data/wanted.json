@@ -3946,6 +3946,94 @@
    "a": "1002 W 11th St",
    "d": "Chef Angelo Emiliani's wood-fired pizzeria in the Heights (Bianco-trained), with small plates and pastas; Bar Angie cocktail bar is upstairs.",
    "p": 2
+  },
+  {
+   "n": "Goka",
+   "k": "rest",
+   "c": "Sushi",
+   "a": "3503 W Dallas St",
+   "d": "Sushi counter, rooftop patio and late-night lounge on the second floor of Georgia James.",
+   "p": 3
+  },
+  {
+   "n": "Rosso Coffee Roasters",
+   "k": "coffee",
+   "c": "Coffee",
+   "a": "815 St Charles St",
+   "d": "EaDo café and roastery, the first US location of a Calgary coffee roaster.",
+   "p": 1
+  },
+  {
+   "n": "Kilwins EaDo",
+   "k": "coffee",
+   "c": "Dessert",
+   "a": "2118 Lamar St",
+   "d": "Chocolate, fudge and ice cream shop in EaDo.",
+   "p": 1
+  },
+  {
+   "n": "Aroma",
+   "k": "rest",
+   "c": "Pizza",
+   "a": "1800 Post Oak Blvd",
+   "d": "Neapolitan sourdough pizza from pastry chef Salvatore Martone, made with a 55-year-old starter.",
+   "p": 2
+  },
+  {
+   "n": "The Branch",
+   "k": "rest",
+   "c": "American",
+   "a": "5501 La Branch St",
+   "d": "Breakfast, a raw bar and cocktails on the 12th floor in the Museum District.",
+   "p": 3
+  },
+  {
+   "n": "Café Feuillette",
+   "k": "coffee",
+   "c": "French Bakery",
+   "a": "4444 Westheimer Rd",
+   "d": "French bakery's first café outside France, in River Oaks District.",
+   "p": 2
+  },
+  {
+   "n": "Perseid",
+   "k": "rest",
+   "c": "French",
+   "a": "4110 Loretto Dr",
+   "d": "French restaurant at Hotel Saint Augustine in Montrose, open from breakfast through dinner.",
+   "p": 3
+  },
+  {
+   "n": "Davis Street at Hermann Park",
+   "k": "rest",
+   "c": "American",
+   "a": "5925 Almeda Rd",
+   "d": "Polished restaurant near Hermann Park and the Museum District.",
+   "p": 3
+  },
+  {
+   "n": "Cleburne Cafeteria",
+   "k": "rest",
+   "c": "Comfort Food",
+   "a": "3606 Bissonnet St",
+   "d": "Longtime Houston cafeteria for chicken fried steak, roast turkey, and house-made cakes and pies.",
+   "p": 1
+  },
+  {
+   "n": "Mastro's Steakhouse",
+   "k": "rest",
+   "c": "Steakhouse",
+   "a": "1650 West Loop S",
+   "d": "Upscale steakhouse beside The Post Oak hotel.",
+   "p": 4
+  },
+  {
+   "n": "Cottonwood",
+   "k": "bar",
+   "c": "Beer Garden",
+   "a": "3422 N Shepherd Dr",
+   "d": "Garden Oaks bar and beer garden with half-price wings on Tuesdays and steak night on Thursdays.",
+   "p": 2
   }
  ]
 }

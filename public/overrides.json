@@ -9444,7 +9444,8 @@
       "geocodedBy": "US Census geocoder",
       "notInDirectory": true,
       "checked": "2026-12-05",
-      "soon": "Opening spring 2027"
+      "soon": "Opens Mon, Dec 28",
+      "soonUntil": "2026-12-28"
     },
     "The Burger Palace": {
       "street": "5214 Bellaire Blvd",
@@ -17794,6 +17795,26 @@
       "hours": "Daily 4pm–2am",
       "geocodedBy": "OpenStreetMap",
       "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Goode Company BBQ Kirby|5109": {
+      "status": "duplicate",
+      "checked": "2026-12-22"
+    },
+    "Loro Kirby|5333": {
+      "status": "duplicate",
+      "checked": "2026-12-22"
+    },
+    "Houston's|4848": {
+      "status": "duplicate",
+      "checked": "2026-12-22"
+    },
+    "Teotihaucan Mexican Cafe|3707": {
+      "status": "duplicate",
+      "checked": "2026-12-22"
+    },
+    "Lila's on GreenStreet|1201": {
+      "status": "duplicate",
       "checked": "2026-12-22"
     }
   }

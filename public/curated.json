@@ -47437,27 +47437,6 @@
   "tryit": ""
  },
  {
-  "id": 2333,
-  "name": "Candente",
-  "address": "4306 Yoakum Blvd, Houston, TX",
-  "tunnel": null,
-  "cuisines": [
-   "Bar"
-  ],
-  "meals": [
-   "Happy Hour",
-   "Late Night"
-  ],
-  "price": 2,
-  "vibes": [
-   "drinks",
-   "nightlife"
-  ],
-  "type": "Bar",
-  "note": "",
-  "tryit": ""
- },
- {
   "id": 2334,
   "name": "Chili's Grill & Bar",
   "address": "2425 Katy Fwy, Houston, TX",
@@ -47502,27 +47481,6 @@
   "id": 2336,
   "name": "Uptown Lounge",
   "address": "5706 Richmond Ave, Houston, TX",
-  "tunnel": null,
-  "cuisines": [
-   "Bar"
-  ],
-  "meals": [
-   "Happy Hour",
-   "Late Night"
-  ],
-  "price": 2,
-  "vibes": [
-   "drinks",
-   "nightlife"
-  ],
-  "type": "Bar",
-  "note": "",
-  "tryit": ""
- },
- {
-  "id": 2337,
-  "name": "Kirby Ice House",
-  "address": "3333 Eastside St, Houston, TX",
   "tunnel": null,
   "cuisines": [
    "Bar"
@@ -48613,26 +48571,6 @@
   "tryit": ""
  },
  {
-  "id": 2391,
-  "name": "Mambo Seafood",
-  "address": "6697 Hillcroft St, Houston, TX",
-  "tunnel": null,
-  "cuisines": [
-   "Restaurant"
-  ],
-  "meals": [
-   "Lunch",
-   "Dinner"
-  ],
-  "price": 2,
-  "vibes": [
-   "casual"
-  ],
-  "type": "Restaurant",
-  "note": "",
-  "tryit": ""
- },
- {
   "id": 2392,
   "name": "Mediterra Cafe",
   "address": "6218 Richmond Ave, Houston, TX",
@@ -48919,26 +48857,6 @@
   "id": 2406,
   "name": "The Red Lion",
   "address": "2316 S Shepherd Dr, Houston, TX",
-  "tunnel": null,
-  "cuisines": [
-   "Restaurant"
-  ],
-  "meals": [
-   "Lunch",
-   "Dinner"
-  ],
-  "price": 2,
-  "vibes": [
-   "casual"
-  ],
-  "type": "Restaurant",
-  "note": "",
-  "tryit": ""
- },
- {
-  "id": 2407,
-  "name": "By Popular Demand",
-  "address": "2710 Bissonnet St, Houston, TX",
   "tunnel": null,
   "cuisines": [
    "Restaurant"
