@@ -16328,7 +16328,8 @@
   "address": "10275 S Post Oak Rd, Houston, TX",
   "tunnel": null,
   "cuisines": [
-   "Restaurant"
+   "Korean",
+   "BBQ"
   ],
   "meals": [
    "Lunch",
@@ -16336,10 +16337,11 @@
   ],
   "price": 2,
   "vibes": [
+   "groups",
    "casual"
   ],
-  "type": "Restaurant",
-  "note": "",
+  "type": "Korean BBQ",
+  "note": "Charcoal-grill Korean BBQ in Meyerland: high-quality marinated short rib, pork belly and ribeye cooked at the table, unlimited banchan and free soft serve. Not all-you-can-eat.",
   "tryit": ""
  },
  {
@@ -21086,8 +21088,8 @@
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
-  "note": "",
+  "type": "Cocktail Bar · Speakeasy",
+  "note": "Globe-trotting cocktail bar from Dallas in a two-story Heights space, with a hidden upstairs speakeasy (Library Bar) behind a bookshelf.",
   "tryit": ""
  },
  {
