@@ -489,6 +489,12 @@
    "deals": "Happy hour drinks and bites",
    "source": "https://pinstripes.com/houston/",
    "confidence": "Pinstripes Houston website"
+  },
+  "The Deuce": {
+   "when": "Daily 5–7 PM · Mon & Tue specials",
+   "deals": "Half-off pizza and drink specials at happy hour. Mondays: $5 pizzas. Tuesdays: 50% off pizzas.",
+   "source": "https://www.tiktok.com/@yourhoustonhappenings",
+   "confidence": "social post + listings (verify)"
   }
  }
 }

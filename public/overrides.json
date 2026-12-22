@@ -17785,6 +17785,16 @@
       "hours": "Mon–Wed 8am–9pm, Thu–Sat 8am–12am, Sun closed",
       "source": "https://thefinnhou.com/",
       "checked": "2026-12-20"
+    },
+    "The Deuce": {
+      "street": "2418 Yale St",
+      "lat": 29.8081799,
+      "lng": -95.3989658,
+      "website": "https://tnddeuce.com/",
+      "hours": "Daily 4pm–2am",
+      "geocodedBy": "OpenStreetMap",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
     }
   }
 }

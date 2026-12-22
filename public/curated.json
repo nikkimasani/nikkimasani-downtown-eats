@@ -49583,5 +49583,26 @@
   "type": "Restaurant",
   "note": "Chef Angelo Emiliani's wood-fired pizzeria in the Heights (Bianco-trained), with small plates and pastas; Bar Angie cocktail bar is upstairs.",
   "tryit": ""
+ },
+ {
+  "id": 512704,
+  "name": "The Deuce",
+  "address": "2418 Yale Street, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Bar",
+   "Pizza"
+  ],
+  "meals": [
+   "Happy Hour",
+   "Late Night"
+  ],
+  "price": 2,
+  "vibes": [
+   "nightlife"
+  ],
+  "type": "Dive Bar · Pizza",
+  "note": "Heights dive bar known for thin, crispy bar-pie pizza, hot honey wings, a W-shaped vintage bar, pinball, pool and a free jukebox. $5 pizzas Mondays, 50% off pizzas Tuesdays.",
+  "tryit": ""
  }
 ]
