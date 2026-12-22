@@ -1108,7 +1108,7 @@ svg.ico{width:22px;height:22px;display:block}
 #liveCount,#steakCount{white-space:nowrap}
 
 /* sticky sub-tabs stop showing content around them */
-.subtabs{box-shadow:0 0 0 8px var(--bg),0 -20px 0 8px var(--bg)}
+.subtabs{box-shadow:0 0 0 6px var(--bg)}
 
 /* cards: consistent rhythm */
 .card.bar{padding:16px}
@@ -1249,3 +1249,4 @@ html.holiday header#top.brandbar::after{content:'';position:absolute;left:0;righ
 html.holiday .htile[data-go=holiday]{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--edge) 12%,var(--card)),color-mix(in srgb,var(--accent) 12%,var(--card)))}
 html.holiday .tabs button.on{background:var(--edge) !important;color:#fbf1df !important}
 html.holiday #v-home .hello{padding-top:10px}
+html.holiday header#top.brandbar,html.holiday body:not([data-view=home]) header#top.brandbar{margin-bottom:18px}
