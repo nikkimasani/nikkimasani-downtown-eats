@@ -167,6 +167,61 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
   <p class="disclaim" id="holNote"></p>
 </section>
 
+<section class="view" id="v-xmas">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2>Open for the holidays</h2>
+  <p class="sub" id="xmSub"></p>
+  <div class="chips" id="xmDays"></div>
+  <div class="row" style="margin:10px 0"><select class="chip zonesel" id="xmArea" aria-label="Area"></select><button class="chip" id="xmMap">🗺️ On the map</button></div>
+  <div id="xmList"></div>
+</section>
+
+<section class="view" id="v-deals">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2>Food nights</h2>
+  <p class="sub" id="fnSub"></p>
+  <div class="chips" id="fnKinds"></div>
+  <div class="daygrid" id="fnDays" style="margin-top:10px"></div>
+  <div class="row" style="margin:10px 0"><select class="chip zonesel" id="fnArea" aria-label="Area"></select></div>
+  <div id="fnList"></div>
+</section>
+
+<section class="view" id="v-nightplan">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2>Plan my night</h2>
+  <p class="sub">Dinner, something to do, then a last drink, all close together.</p>
+  <div class="daygrid seven" id="npDays"></div>
+  <div class="chips" id="npVibes" style="margin-top:10px"></div>
+  <div class="row" style="margin:10px 0"><select class="chip zonesel" id="npArea" aria-label="Area"></select></div>
+  <div id="npOut" aria-live="polite"></div>
+</section>
+
+<section class="view" id="v-fresh">
+  <button class="chip" data-v="home" style="margin-bottom:8px">← Home</button>
+  <h2>New spots</h2>
+  <p class="sub" id="nwSub"></p>
+  <div class="row" style="margin:0 0 6px"><button class="chip" id="nwMap">🗺️ On the map</button></div>
+  <div id="nwList"></div>
+</section>
+
+<section class="view" id="v-been">
+  <button class="chip" data-v="week" style="margin-bottom:8px">← Plan</button>
+  <h2>Been there</h2>
+  <p class="sub" id="bnSub"></p>
+  <div class="row" id="bnTools" style="margin:0 0 10px"><select class="chip" id="bnSort" aria-label="Sort"><option value="last">Most recent</option><option value="top">Your top rated</option><option value="most">Most visited</option></select><button class="chip" id="bnMap">🗺️ On the map</button></div>
+  <div class="grid" id="bnList"></div>
+</section>
+
+<section class="view" id="v-paste">
+  <button class="chip" data-v="week" style="margin-bottom:8px">← Plan</button>
+  <h2>Paste a post</h2>
+  <p class="sub">Paste a caption from TikTok, Instagram or a text. It pulls out the place, days, time and price for you to check.</p>
+  <textarea id="ppIn" rows="5" aria-label="Post text" placeholder="$5 pizzas on Mondays at The Deuce in the Heights…"></textarea>
+  <div class="row" style="margin:10px 0 14px"><button class="btn" id="ppGo">Read it</button></div>
+  <div id="ppOut"></div>
+  <div id="ppMine"></div>
+</section>
+
 <section class="view" id="v-live">
   <div class="subtabs"><button data-v="browse" class=""><i>🍽️</i><span>Food</span></button><button data-v="coffee" class=""><i>☕</i><span>Coffee</span></button><button data-v="night" class=""><i>🌙</i><span>Bars</span></button><button data-v="steak" class=""><i>🥩</i><span>Steak</span></button><button data-v="ayce" class=""><i>🍣</i><span>AYCE</span></button><button data-v="live" class="on"><i>🎵</i><span>Live</span></button></div>
   <h2>Live music 🎵</h2>

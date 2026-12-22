@@ -1250,3 +1250,27 @@ html.holiday .htile[data-go=holiday]{border-color:color-mix(in srgb,var(--accent
 html.holiday .tabs button.on{background:var(--edge) !important;color:#fbf1df !important}
 html.holiday #v-home .hello{padding-top:10px}
 html.holiday header#top.brandbar,html.holiday body:not([data-view=home]) header#top.brandbar{margin-bottom:18px}
+
+/* ---------- holiday hours, food nights, night plan, been there, paste ---------- */
+.xh{color:var(--accent);font-weight:800}
+.tmain span a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.npline{list-style:none;margin:6px 0 0;padding:0}
+.npline li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;position:relative;padding-bottom:14px}
+.npline li:not(:last-child)::before{content:'';position:absolute;left:70px;top:14px;bottom:-14px;width:2px;background:var(--line);transform:translateX(-5px)}
+.npline time{font-weight:800;font-size:14px;text-align:right;padding-top:12px;white-space:nowrap}
+.npcard{position:relative;z-index:1;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:11px 14px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.npcard small{color:var(--accent);font-weight:700;font-size:12.5px}.npcard b{font-size:16.5px;line-height:1.2}.npcard span{font-size:13px;line-height:1.4;color:var(--muted)}
+.npcard .row{margin-top:7px;gap:8px}
+.npacts{margin-top:4px;gap:8px;flex-wrap:wrap}
+.mystars{display:inline-flex;margin-left:-6px}
+.mystars button{border:0;background:none;font-size:25px;line-height:1;width:40px;height:42px;padding:0;color:var(--line)}
+.mystars button.on{color:var(--accent2,#f4a234)}
+.mynote,#ppIn,.ppform input,.ppform select,.ppform textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:500 16px Archivo,system-ui,sans-serif;padding:11px 13px}
+.mynote{margin:4px 0 6px;resize:vertical}
+.ppform label,.ppform .pplab{display:block;font-weight:700;font-size:13px;margin:12px 0 0}.ppform label>*{margin-top:5px}
+.ppform .chips{margin-top:6px;flex-wrap:wrap}.ppform>.row{margin-top:16px}
+.pptwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#xmDays,#fnKinds,#npVibes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
+#xmDays::-webkit-scrollbar,#fnKinds::-webkit-scrollbar,#npVibes::-webkit-scrollbar{display:none}
+#xmDays .chip,#fnKinds .chip,#npVibes .chip{flex:none}
+#homeTiles .htile:last-child:nth-child(even){grid-column:1/-1}

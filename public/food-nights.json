@@ -9,7 +9,7 @@
    "days": [
     "Mon"
    ],
-   "deal": "$5 pizzas",
+   "deal": "All pizzas",
    "src": "TikTok, yourhoustonhappenings",
    "url": "https://www.tiktok.com/@yourhoustonhappenings",
    "as": "Dec 2026",
@@ -22,7 +22,7 @@
    "days": [
     "Tue"
    ],
-   "deal": "Pizzas are 50% off",
+   "deal": "All pizzas",
    "src": "TikTok, yourhoustonhappenings",
    "url": "https://www.tiktok.com/@yourhoustonhappenings",
    "as": "Dec 2026",
@@ -35,7 +35,7 @@
    "days": [
     "Mon"
    ],
-   "deal": "$1 wings, six minimum, one flavor per order",
+   "deal": "Wings, six minimum, one flavor per order",
    "src": "Their website",
    "url": "https://www.trashpandahtx.com/dailytrashspecials",
    "as": "Dec 2026",
@@ -48,7 +48,7 @@
    "days": [
     "Tue"
    ],
-   "deal": "$1 street tacos, three minimum: picadillo, chicken, birria or rajas",
+   "deal": "Street tacos, three minimum: picadillo, chicken, birria or rajas",
    "src": "Their website",
    "url": "https://www.trashpandahtx.com/dailytrashspecials",
    "as": "Dec 2026",
@@ -61,7 +61,7 @@
    "days": [
     "Fri"
    ],
-   "deal": "$10 pizzas",
+   "deal": "Pizzas",
    "src": "Their website",
    "url": "https://www.trashpandahtx.com/dailytrashspecials",
    "as": "Dec 2026",
@@ -88,7 +88,7 @@
    "days": [
     "Wed"
    ],
-   "deal": "Large pizzas are half off, dine-in",
+   "deal": "Large pizzas, dine-in",
    "src": "Their website",
    "url": "https://betelgeusehou.com/specials/",
    "as": "Dec 2026",
@@ -129,7 +129,7 @@
    "days": [
     "Wed"
    ],
-   "deal": "Margherita pizza is 50% off",
+   "deal": "Margherita pizza",
    "src": "Texas Restaurant Menus",
    "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
    "as": "Dec 2026",
@@ -166,7 +166,7 @@
    "days": [
     "Tue"
    ],
-   "deal": "Wings are half price",
+   "deal": "Wings",
    "src": "Texas Restaurant Menus",
    "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
    "as": "Dec 2026",
@@ -179,7 +179,7 @@
    "days": [
     "Sat"
    ],
-   "deal": "30 wings for $20, all day",
+   "deal": "30 wings, all day",
    "src": "Texas Restaurant Menus",
    "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
    "as": "Dec 2026",
@@ -210,7 +210,7 @@
     "Thu",
     "Fri"
    ],
-   "deal": "$1 wings, six minimum. 20% gratuity is added to every tab",
+   "deal": "Wings, six minimum. 20% gratuity is added to every tab",
    "src": "Texas Restaurant Menus",
    "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
    "as": "Dec 2026",
@@ -228,7 +228,7 @@
     "Thu",
     "Fri"
    ],
-   "deal": "$6 single smash burger; smoked wings are $7",
+   "deal": "Single smash burger; smoked wings are $7",
    "src": "Texas Restaurant Menus",
    "url": "https://texasrestaurantmenus.com/houston-restaurant-deals/",
    "as": "Dec 2026",
@@ -280,7 +280,7 @@
    "days": [
     "Tue"
    ],
-   "deal": "$2 tacos and $4 margaritas",
+   "deal": "Tacos, plus $4 margaritas",
    "src": "Houston on the Cheap",
    "url": "https://www.houstononthecheap.com/houston-cinco-de-mayo-deals/",
    "as": "May 2026",
@@ -295,7 +295,7 @@
    "days": [
     "Tue"
    ],
-   "deal": "$5 tacos",
+   "deal": "Tacos",
    "src": "PennySaver",
    "url": "https://www.pennysaverusa.com/texas/houston/eats",
    "as": "undated",
@@ -309,7 +309,7 @@
    "days": [
     "Wed"
    ],
-   "deal": "$12 smash burgers",
+   "deal": "Smash burgers",
    "src": "PennySaver",
    "url": "https://www.pennysaverusa.com/texas/houston/eats",
    "as": "undated",
@@ -323,7 +323,7 @@
    "days": [
     "Tue"
    ],
-   "deal": "Tacos are buy one, get one free, dine-in",
+   "deal": "Tacos, buy one get one free, dine-in",
    "src": "PennySaver",
    "url": "https://www.pennysaverusa.com/texas/houston/eats",
    "as": "undated",

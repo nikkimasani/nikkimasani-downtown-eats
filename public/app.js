@@ -1,4 +1,4 @@
-const APP_V = 'de-v121';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v122';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -21,6 +21,7 @@ const buzz = (p = 10) => { try { navigator.vibrate?.(p); } catch (e) {} };   // 
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._); t._ = setTimeout(() => t.classList.remove('on'), 2200); };
 
 let HFIX = store.get('hoursFix', {}), GEO_P = null, GEO_READY = false;
+let HOLH = { days: {} }, NOTES = {};   // holiday hours, hand-written descriptions
 let DATA = [], FOOD = [], HH = { spots: {} }, META = {}, HCHK = {}, EVENTS = [];
 const MOODS = [
   { k: 'quick', e: '⚡', l: 'Quick bite' }, { k: 'healthy', e: '🥗', l: 'Light & healthy' }, { k: 'comfort', e: '🍔', l: 'Comfort food' },
@@ -148,14 +149,15 @@ const visitCount=r=>visits[placeKey(r)] ?? visits[r.name] ?? 0;
 const isSaved=r=>favs.has(placeKey(r)) || favs.has(r.name);
 let week = store.get('week', { slot: 'Lunch', days: {} });
 let SYNC = store.get('syncKey', null), _syncT = null;
-function syncData() { return { v: 1, at: Date.now(), favs: [...favs], visits, log: store.get('log', []), week, diet: store.get('diet', []), office: store.get('office', null), hfix: store.get('hoursFix', {}) }; }
+function syncData() { return { v: 1, at: Date.now(), favs: [...favs], visits, log: store.get('log', []), week, diet: store.get('diet', []), office: store.get('office', null), hfix: store.get('hoursFix', {}), mine: MINE, finds: FINDS }; }
 function syncSoon() { if (!SYNC) return; clearTimeout(_syncT); _syncT = setTimeout(() => rpc('de_sync_put', { p_key: SYNC, p_data: syncData() }).catch(() => {}), 1500); }
 async function syncPull() {
   if (!SYNC) return; try { const d = await rpc('de_sync_get', { p_key: SYNC }); if (!d) { syncSoon(); return; }
     for (const n of d.favs || []) favs.add(n); for (const [n, c] of Object.entries(d.visits || {})) visits[n] = Math.max(visits[n] || 0, c);
     const seen = new Set(LOG.map((x) => x.t + x.n)); for (const x of d.log || []) if (!seen.has(x.t + x.n)) LOG.push(x); LOG.sort((a, b) => a.t - b.t); store.set('log', LOG);
     if (d.week && (d.at || 0) > (store.get('syncAt', 0))) week = d.week; if (d.diet) { DIET = new Set([...DIET, ...d.diet]); store.set('diet', [...DIET]); }
-    if (!OFFICE && d.office) { OFFICE = d.office; store.set('office', OFFICE); } Object.assign(HFIX, d.hfix || {}); store.set('hoursFix', HFIX); DATA.forEach(applyHours); _serves.clear();
+    if (!OFFICE && d.office) { OFFICE = d.office; store.set('office', OFFICE); } Object.assign(HFIX, d.hfix || {}); store.set('hoursFix', HFIX); for (const [k, v] of Object.entries(d.mine || {})) if (!MINE[k] || (v.t || 0) > (MINE[k].t || 0)) MINE[k] = v; store.set('mine', MINE);
+    { const have = new Set(FINDS.map((x) => x.t)); for (const x of d.finds || []) if (!have.has(x.t)) FINDS.push(x); store.set('finds', FINDS); } DATA.forEach(applyHours); _serves.clear();
     store.set('syncAt', Date.now()); save(); renderPick(); } catch (e) {}
 }
 // ---------- small backend (Supabase): live votes, sync across devices, push reminders ----------
@@ -169,7 +171,7 @@ const hhFor = r => HH.spots[r.name+'|'+((r.address||'').match(/^\d+/)||[''])[0]]
 // is happy hour on right now? (the "when" text uses the same day/time grammar as opening hours)
 // Not on days the place is closed, and never past closing time; "till" is shown as a clock time.
 const closedAllDay = (r, d) => { const p = parseHours(r.hours); if (!p || p.always) return false; const day = d.getDay(); return !p.rules.some((x) => !x.closed && x.days.includes(day)); };
-const hhNow = (r, d = houstonNow()) => { if(holidayException(d))return null; const h = hhFor(r); if (!h) return null; const s = openState(h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, ''), d); if (!(s.known && s.open)) return null;
+const hhNow = (r, d = houstonNow()) => { if(weeklyPaused(d))return null; const h = hhFor(r); if (!h) return null; const s = openState(h.when.replace(/[“”"][^“”"]*[“”"]/g, '').replace(/\(.*?\)/g, ''), d); if (!(s.known && s.open)) return null;
   const o = openState(r.hours, d); if (o.known && !o.open) return null; let end = s.closesAt; if (o.known && o.open && o.closesAt != null && o.closesAt < end) end = o.closesAt;
   return { ...s, end, closesAt: end != null ? fmt(end) : null }; };
 const navLinks = (r) => { const w = walkMode(r); const dest = r.lat ? `${r.lat},${r.lng}` : encodeURIComponent(r.address); return { apple: `https://maps.apple.com/?daddr=${dest}&dirflg=${w ? 'w' : 'd'}`, google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${w ? 'walking' : 'driving'}` }; };
@@ -189,8 +191,23 @@ function driveMinsTo(r) {   // rough: straight line x1.35 for the street grid, ~
   const U = USER || OFFICE; if (!U || !r.lat) return null; const dy = (r.lat - U.lat) * 110850, dx = (r.lng - U.lng) * 96680, m = Math.hypot(dx, dy) * 1.35;
   return m > 60000 ? null : Math.max(2, Math.round(m / 500) + 3);
 }
-const isOpen = (r, d) => { const s = openState(r.hours, d); return s.known ? s.open : (r.tunnel ? null : null); };
-const openLabel = (r) => openState(r.hours);
+// Christmas Eve/Day and New Year's: use the confirmed hours for that date; with none, don't claim a place is open
+const HOLI_MD = { '12-24': 'Christmas Eve', '12-25': 'Christmas Day', '12-31': 'New Year’s Eve', '01-01': 'New Year’s Day' };
+const holiName = (ymd) => HOLI_MD[String(ymd).slice(5)] || '';
+const weeklyPaused = (d) => !!holiName(localYmd(d));   // weekly specials don't run on these dates
+function holiHours(r, d) {
+  const ymd = localYmd(d), nm = holiName(ymd), m = d.getHours() * 60 + d.getMinutes(); if (!nm || m < 300) return null;
+  const e = r.holi?.[ymd];
+  if (e?.closed) return { known: true, open: false, label: `Closed ${nm}` };
+  if (e && !e.h) return { known: false, open: null, label: `Open ${nm} · call for times`, holi: true };
+  if (e) { const s = openState('Daily ' + e.h.replace(/midnight/g, '12am'), d); return s.open ? s : { ...s, label: /tomorrow/.test(s.label) || s.opensAt == null ? `Closed for ${nm}` : `Opens ${fmt(s.opensAt)}` }; }
+  const reg = openState(r.hours, d); if (reg.known && !reg.open) return null;
+  if (ymd.endsWith('12-25') || (ymd.endsWith('12-24') && m >= 1020)) return { known: false, open: null, label: `${nm} hours not confirmed`, holi: true };
+  return null;
+}
+const hoursAt = (r, d = houstonNow()) => holiHours(r, d) || openState(r.hours, d);
+const isOpen = (r, d) => { const s = hoursAt(r, d); return s.known ? s.open : (r.tunnel ? null : null); };
+const openLabel = (r) => hoursAt(r);
 const links = (r) => ({
   maps: 'https://www.google.com/maps/search/?api=1&query=' + q(destination(r)),
   menu: r.menuUrl || 'https://www.google.com/search?q=' + q(r.name + ' ' + r.address + ' menu'),
@@ -438,7 +455,7 @@ const hallOf = (r) => { if (r._hall !== undefined) return r._hall; const a = (r.
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
   const hol = HOL?.spots.find(x=>snorm(x.m||x.n)===snorm(r.name) && holidayVenue(x)===r && holidayState(x).on);
-  return `${hol ? '<span class="tag">🎄 Event today</span>' : ''}${/speakeasy/i.test(r.type||'') ? '<span class="tag hall">🤫 Speakeasy</span>' : ''}${hallOf(r) ? `<span class="tag hall">🍴 ${esc(hallOf(r))}</span>` : ''}${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : '<span class="tag">🕒 Hours not posted</span>'}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visitCount(r) ? `<span class="tag been">✅ Been there${visits[placeKey(r)] > 1 ? ' ×' + visits[placeKey(r)] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${hol ? '<span class="tag">🎄 Event today</span>' : ''}${/speakeasy/i.test(r.type||'') ? '<span class="tag hall">🤫 Speakeasy</span>' : ''}${hallOf(r) ? `<span class="tag hall">🍴 ${esc(hallOf(r))}</span>` : ''}${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : `<span class="tag">🕒 ${o.holi ? esc(o.label) : 'Hours not posted'}</span>`}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visitCount(r) ? `<span class="tag been">✅ Been there${visits[placeKey(r)] > 1 ? ' ×' + visits[placeKey(r)] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -614,13 +631,17 @@ async function renderHome() {
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
   await loadSteak(); const sk = STEAK.nights.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
   await loadLive(); const lv = LIVE.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
-  await Promise.all([loadWeekly(),loadHoliday()]); const tn = hh + sk + lv + HOL.spots.filter(x=>holidayState(x).on).length + WEEK.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
+  await Promise.all([loadWeekly(),loadHoliday(),loadFoodN()]); const fnN = FOODN.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length; const tn = hh + sk + fnN + FINDS.filter((x) => x.days.includes(steakToday())).length + lv + HOL.spots.filter(x=>holidayState(x).on).length + WEEK.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
   const T = [
     ['tonight', '✨', 'Tonight', `${tn} things on tonight`, '#e8336a'],
+    ...(xmasSeason() ? [['xmas', '🎄', localYmd(houstonNow()) <= localYmd(houstonNow()).slice(0, 4) + '-12-25' && localYmd(houstonNow()).slice(5) >= '12-01' ? 'Open for Christmas' : 'Open for New Year’s', `${xmasCount(xmasDates()[0])} confirmed ${holiName(xmasDates()[0])}`, '#1f5a43']] : []),
+    ['nightplan', '🗺️', 'Plan my night', 'Dinner, music, drinks', '#7a1a38'],
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#7a1a38'],
+    ['deals', '🍕', 'Food nights', fnN ? `${fnN} deals tonight` : 'Pizza, tacos, wings', '#f4a234'],
     ...(holidayRows().length ? [['holiday', '🎄', 'Holiday bars', 'Dates and times', '#ff7a55']] : []),
     ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#e8336a'],
+    ['fresh', '🆕', 'New spots', 'Recently opened', '#1f5a43'],
     ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#b8336a'],
     ['coffee', '☕', 'Coffee', 'Cafés to sit', '#8a5a3c'],
     ['brunch', '🍳', 'Brunch', 'Weekend spots', '#f2a33a'],
@@ -776,7 +797,7 @@ $('#toggleF').onclick = () => $('#filters').classList.toggle('on');
 $('#favOnly').onclick = () => { fav1 = !fav1; renderBrowse(); };
 $('#favTop').onclick = () => { fav1 = !fav1; renderBrowse(); };
 $('#compactBtn').onclick = () => { compact = !compact; store.set('compact', compact); renderBrowse(); };
-for (const id of ['#bArea', '#nArea', '#cArea', '#sArea', '#lArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
+for (const id of ['#bArea', '#nArea', '#cArea', '#sArea', '#lArea', '#xmArea', '#fnArea', '#npArea']) { $(id).innerHTML = AREA_OPTS.map((a) => `<option value="${a.k}">${esc(a.k === 'any' ? '📍 All areas' : a.l.replace(/^(\S+) (.*?)(,| &| \().*$/, '$1 $2'))}</option>`).join(''); $(id).value = barea; }
 $('#bArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderBrowse(); };
 $('#nArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderNight(); };
 $('#sArea').onchange = (e) => { barea = e.target.value; store.set('barea', barea); renderSteak(); };
@@ -798,7 +819,7 @@ function renderWeek() {
   $('#monthBox').innerHTML = monthLine() + officeLine() + catalogInfo() + `<div class="officerow">🔄 ${SYNC ? `Device sync on · <button class="linkbtn" id="syncLink">add another device</button> · <button class="linkbtn" id="syncOff">turn off</button>` : `<button class="linkbtn" id="syncOn">Sync favourites, history and plan across your devices</button>`}</div>`;
   $('#week').innerHTML = DAYS.map((d, i) => {
     const e = week.days[d] || {}; const r = DATA.find((x) => x.name === e.name && x.address === e.address);
-    const o = r ? openState(r.hours, dayDate(i, week.slot)) : null;
+    const o = r ? hoursAt(r, dayDate(i, week.slot)) : null;
     return `<div class="day" style="${today === i + 1 ? 'outline:2px solid var(--accent)' : ''}"><div class="d">${d}<small>${today === i + 1 ? 'Today' : ''}</small></div>
     ${r ? tile(r) : '<span class="ctile blank">＋</span>'}<div>${r ? `<div class="nm" data-open="${r.id}">${esc(r.name)}</div><div class="meta"><span class="price">${$$(r.price)}</span> · ${esc(r.type)}${r.tunnel ? ' · 🚇' : ''}${o?.known && !o.open ? ' · ⚠️ may be closed' : ''}</div>` : '<div class="meta">Not planned</div>'}</div>
     <div class="acts"><button class="icon ${e.lock ? 'on' : ''}" data-lock="${d}" title="Lock">${icon('lock')}</button><button class="icon" data-swap="${d}" title="Swap">${icon('swap')}</button></div></div>`;
@@ -916,6 +937,7 @@ function openSheet(id, from = null) {
   </div>
   <div class="tags">${statusTags(r)}</div>
   ${holidayDetail(r)}
+  ${holiBox(r)}
 
   <div class="ds-actions">
     <button class="ds-act main" id="sNav">${walkMode(r) ? '<span>🧭</span>Walk there' : '<span>🚗</span>Directions'}</button>
@@ -945,6 +967,8 @@ function openSheet(id, from = null) {
     <button class="ds-chip" id="sGo">✅ I'm going${visitCount(r) ? ` · ${visitCount(r)}×` : ''}</button>
     <button class="ds-chip" id="sDay">🗓️ Add to ${DAYS[houstonNow().getDay()-1] || "Mon"}</button>
   </div>
+
+  ${mineBox(r)}
 
   <div class="ds-card"><div class="ds-cap">Recommendations on this device</div>
   <div class="chips">${[['like','More often'],['less','Less often'],['hide','Never pick']].map(([k,l])=>`<button class="chip ${feedback(r)===k?'on':''}" data-taste="${k}" aria-pressed="${feedback(r)===k}">${l}</button>`).join('')}</div>
@@ -1309,9 +1333,9 @@ function renderNight() {
   const by = { now: (a, b) => nightScore(b) - nightScore(a) || a.name.localeCompare(b.name), near: (a, b) => (walkMinsTo(a) ?? 999) - (walkMinsTo(b) ?? 999), az: (a, b) => a.name.localeCompare(b.name) };
   list.sort(by[nightSort] || by.now);
   const onNow = bars.filter((r) => hhNow(r)), openNow = bars.filter((r) => isOpen(r) === true).length;
-  $('#nightSub').textContent = `${bars.length} downtown bars & lounges · ${openNow} open now · ${onNow.length} happy hour${onNow.length === 1 ? '' : 's'} on right now`;
+  $('#nightSub').textContent = `${bars.length} bars & lounges · ${openNow} open now · ${onNow.length} happy hour${onNow.length === 1 ? '' : 's'} on right now`;
   $('#hhNowRow').innerHTML = onNow.length ? `<h3 class="nh">🍹 Happy hour right now</h3><div class="hscroll">${onNow.map((r) => { const s = hhNow(r), h = hhFor(r); return `<button class="hhcard" data-open="${r.id}"><b>${esc(r.name)}</b><span>${esc(h.deals)}</span><em>${s.closesAt ? 'Ends ' + esc(s.closesAt) : 'On now'}${walkMinsTo(r) != null ? ' · 🚶 ' + walkMinsTo(r) + ' min' : ''}</em></button>`; }).join('')}</div>` : `<div class="meta" style="margin:6px 0 4px">No verified happy hours on right now — tap 🍹 on a bar to see when its next one starts.</div>`;
-  $('#nightList').innerHTML = list.map((r) => barCard(r)).join('') || '<div class="empty">No bars match all of those. Try removing a filter.</div>';
+  pagedList($('#nightList'), list, barCard, '<div class="empty">No bars match all of those. Try removing a filter.</div>');
   $('#nightCount').textContent = `${list.length} spot${list.length === 1 ? '' : 's'}`;
 }
 function barCard(r) {
@@ -1353,20 +1377,21 @@ function renderCoffee() {
   list.sort(by[coffeeSort] || by.now);
   const open = all.filter((r) => isOpen(r) === true).length;
   $('#coffeeSub').textContent = `${all.length} coffee shops, cafés & tea spots · ${open} open now · ${all.filter((r) => r.tunnel).length} in the tunnels`;
-  $('#coffeeList').innerHTML = list.map((r) => { const o = openLabel(r), w = walkMinsTo(r); return `<div class="card bar">
+  pagedList($('#coffeeList'), list, (r) => { const o = openLabel(r), w = walkMinsTo(r); return `<div class="card bar">
     <button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${isSaved(r) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${isSaved(r) ? '♥' : '♡'}</button>
     <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
     <div class="meta">${esc(r.type)} · ${esc((r.address || '').replace(', Houston, TX', ''))}${r.venue ? ' · ' + esc(r.venue) : ''}</div></div></div>
     <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${r.tunnel ? '<span class="tag">🚇 Tunnel</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
     ${r.note ? `<div class="meta" style="margin-top:6px">${esc(r.note)}</div>` : ''}
-    <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div></div>`; }).join('') || '<div class="empty">No coffee spots match all of those. Try removing a filter.</div>';
+    <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div></div>`; }, '<div class="empty">No coffee spots match all of those. Try removing a filter.</div>');
   $('#coffeeCount').textContent = `${list.length} spot${list.length === 1 ? '' : 's'}`;
 }
 $('#cClear').onclick = () => { coffeeF.clear(); barea = 'any'; store.set('barea', barea); renderCoffee(); };
 $('#coffeeChips').onclick = (e) => { const b = e.target.closest('[data-cf]'); if (!b) return; const k = b.dataset.cf; coffeeF.has(k) ? coffeeF.delete(k) : coffeeF.add(k); renderCoffee(); };
 $('#coffeeSort').onchange = (e) => { coffeeSort = e.target.value; if (coffeeSort === 'near' && !USER) startLocate(() => renderCoffee()); renderCoffee(); };
 $('#coffeeMap').onclick = () => {
-  onMap(()=>{ setScene('day', true); const ids = DATA.filter((r) => isCoffee(r) && !r.beyond); mapFocus = new Set(ids.map((r) => r.id)); chip = 'all'; renderChips(); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120); });
+  const ids = DATA.filter((r) => isCoffee(r) && !r.beyond);
+  onMap(()=>{ setScene('day', true); mapFocus = new Set(ids.map((r) => r.id)); chip = 'all'; renderChips(); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120); });
   const bar = $('#mapFound'); bar.innerHTML = `<div><b>☕ Coffee shops</b><div class="meta">${ids.filter((r) => !r.tunnel).length} coffee shops shown as ☕ pins · tap one for details${ids.some((r) => r.tunnel) ? ` · ${ids.filter((r) => r.tunnel).length} more in the tunnels` : ''}</div></div><button class="btn ghost" id="fX">✕ Exit coffee view</button>`;
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(mapOpen ? new Set(DATA.filter((r) => isOpen(r)).map((r) => r.id)) : null); };
 };
@@ -1396,7 +1421,7 @@ function weeklyOK(x,d){
     const end=eventTime(x.time)?.end;
     if(end!=null && d.getHours()*60+d.getMinutes()>=end)return false;
   }
-  if(x.verify || x.flex || x.hiatus || holidayException(d))return false;
+  if(x.verify || x.flex || x.hiatus || weeklyPaused(d))return false;
   const r=steakSpot(x.m||x.n,x.addr);
   return !r || !closedAllDay(r,d);
 }
@@ -1490,6 +1515,10 @@ const ICON = {
   holiday: '<path d="M12 3l5 7h-3l4.5 6.5H13.5V21h-3v-4.5H5.5L10 10H7z"/>',
 };
 ICON.browse = ICON.food;
+ICON.deals = '<path d="M12 21L4 7c5-3.4 11-3.4 16 0z"/><path d="M5.6 9.8c4-2.4 8.800-2.400 12.800 0"/><circle cx="10.500" cy="13" r="1"/><circle cx="13.500" cy="15" r="1"/>';
+ICON.nightplan = '<circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.500 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.500"/>';
+ICON.fresh = '<path d="M12 3l2.500 5.600 6 .6-4.500 4 1.300 6L12 16l-5.300 3.200 1.300-6-4.500-4 6-.6z"/>';
+ICON.xmas = '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16M12 9v11M12 9c-5 0-5-5-2-5 1.500 0 2 2 2 5zM12 9c5 0 5-5 2-5-1.500 0-2 2-2 5z"/>';
 ICON.tonight = '<path d="M14.5 4a7 7 0 1 0 5.5 11.4A8 8 0 0 1 14.5 4z"/><path d="M18 3v3M16.5 4.5h3"/>';
 ICON.brunch = '<circle cx="10" cy="13" r="6"/><circle cx="10" cy="13" r="2.2"/><path d="M16 13h5"/>';
 ICON.patio = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M5.2 18.8L7 17M17 7l1.8-1.8"/>';
@@ -1552,7 +1581,7 @@ const calBtn = (c) => `<button class="tbtn ico-only" data-cal="${CAL.push(c) - 1
 // ---------- Tonight: everything on for a day in one place ----------
 let tonDay = 'today';
 async function renderTonight() {
-  await Promise.all([loadSteak(), loadLive(), loadHoliday(), loadWeekly()]);
+  await Promise.all([loadSteak(), loadLive(), loadHoliday(), loadWeekly(), loadFoodN()]);
   CAL = []; const today = steakToday(), d = tonDay === 'today' ? today : tonDay, isToday = d === today;
   $('#tonDays').innerHTML = dayStrip(tonDay === 'all' ? 'today' : tonDay, 'td', false);
   $('#tonTitle').textContent = isToday ? 'Tonight' : SDAY_L[d];
@@ -1566,10 +1595,12 @@ async function renderTonight() {
   const wk = WEEK.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, (r ? r.name : x.n), KIND[x.kind][1] + ' · ' + at(x) + x.what, KIND[x.kind][0], !eventTime(x.time) ? null : { title: `${KIND[x.kind][1]}: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
 
   const hol=HOL.spots.filter(x=>holidayState(x,eventDate).on).sort((a,b)=>Number(!!b.dates)-Number(!!a.dates)).map(x=>row(holidayVenue(x),x.n,holidayState(x,eventDate).when,'🎄'));
-  const n = hh.length + steak.length + live.length + wk.length + hol.length;
-  $('#tonSub').textContent = `${n} things on${isToday ? ' tonight' : ' ' + SDAY_L[d]} in and around the inner loop`;
-  if(holidayException(eventDate))$('#tonSub').textContent+=' · Weekly specials excluded for the holiday.';
-  $('#tonList').innerHTML = sec('Happy hour now', 'night', hh, 'night') + sec('Steak nights', 'steak', steak, 'steak') + sec('Live music', 'live', live, 'live') + sec('Trivia, karaoke & comedy', 'pick', wk, null) + sec('Holiday pop-ups', 'holiday', hol, 'holiday') || '<div class="empty">Nothing listed for this day yet.</div>';
+  const food = FOODN.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, `${FKIND[x.kind][1]} · ${at(x)}${x.price ? x.price + ' · ' : ''}${x.deal}`, FKIND[x.kind][0]); });
+  const mine = FINDS.filter((x) => x.days.includes(d)).map((x) => { const r = findRef(x); return row(r, x.n, [PKIND[x.kind][1], x.time, x.price, x.what].filter(Boolean).join(' · '), PKIND[x.kind][0], eventTime(x.time) ? { title: `${PKIND[x.kind][1]}: ${x.n}`, where: x.addr, day: d, time: x.time, notes: x.what } : null); });
+  const n = hh.length + steak.length + live.length + wk.length + hol.length + food.length + mine.length;
+  $('#tonSub').textContent = `${n} thing${n === 1 ? '' : 's'} on${isToday ? ' tonight' : ' ' + SDAY_L[d]} in and around the inner loop`;
+  if(weeklyPaused(eventDate))$('#tonSub').textContent+=' · Weekly specials excluded for the holiday.';
+  $('#tonList').innerHTML = sec('Your finds', 'list', mine, null) + sec('Happy hour now', 'night', hh, 'night') + sec('Steak nights', 'steak', steak, 'steak') + sec('Pizza, taco, wing & burger nights', 'deals', food, 'deals') + sec('Live music', 'live', live, 'live') + sec('Trivia, karaoke & comedy', 'pick', wk, null) + sec('Holiday pop-ups', 'holiday', hol, 'holiday') || '<div class="empty">Nothing listed for this day yet.</div>';
 }
 $('#tonDays').onclick = (e) => { const b = e.target.closest('[data-td]'); if (!b) return; tonDay = b.dataset.td; renderTonight(); };
 $('#tonList').addEventListener('click', (e) => { const o = e.target.closest('[data-topen]'); if (o) openSheet(+o.dataset.topen); const s = e.target.closest('.tsee'); if (s) show(s.dataset.v); });
@@ -1602,8 +1633,8 @@ function shareList(nm) {
   if (navigator.share) navigator.share({ title: `${nm} · Inner Loop Eats`, url }).catch(() => {}); else navigator.clipboard?.writeText(url).then(() => toast('Link copied'));
 }
 function renderLists() {
-  const el = $('#listsBox'); if (!el) return; const names = Object.keys(LISTS);
-  el.innerHTML = `<h3 class="sec" style="margin-top:22px">Your lists</h3>${names.length ? names.map((n) => `<div class="trow"><span class="ctile">${icon('list')}</span><div class="tmain"><b>${esc(n)}</b><span>${LISTS[n].length} spot${LISTS[n].length === 1 ? '' : 's'}</span></div><div class="tact"><button class="tbtn" data-lshare="${esc(n)}">Share</button><button class="tbtn" data-lview="${esc(n)}">Open</button></div></div>`).join('') : '<p class="meta">Make lists like “Date night” or “Out-of-towners”: open any place and tap “Add to a list”.</p>'}`;
+  const el = $('#listsBox'); if (!el) return; const names = Object.keys(LISTS), bn = beenList().length;
+  el.innerHTML = `<h3 class="sec" style="margin-top:22px">Yours</h3><div class="trow"><span class="ctile">${icon('map')}</span><div class="tmain"><b>Been there</b><span>${bn ? `${bn} place${bn === 1 ? '' : 's'}, with your stars and notes` : 'Your visits, stars and notes'}</span></div><div class="tact"><button class="tbtn" data-pg="been">Open</button></div></div><div class="trow"><span class="ctile">${icon('list')}</span><div class="tmain"><b>Paste a post</b><span>${FINDS.length ? `${FINDS.length} saved find${FINDS.length === 1 ? '' : 's'}` : 'Turn a TikTok or Instagram caption into a listing'}</span></div><div class="tact"><button class="tbtn" data-pg="paste">Open</button></div></div><h3 class="sec" style="margin-top:22px">Your lists</h3>${names.length ? names.map((n) => `<div class="trow"><span class="ctile">${icon('list')}</span><div class="tmain"><b>${esc(n)}</b><span>${LISTS[n].length} spot${LISTS[n].length === 1 ? '' : 's'}</span></div><div class="tact"><button class="tbtn" data-lshare="${esc(n)}">Share</button><button class="tbtn" data-lview="${esc(n)}">Open</button></div></div>`).join('') : '<p class="meta">Make lists like “Date night” or “Out-of-towners”: open any place and tap “Add to a list”.</p>'}`;
 }
 document.addEventListener('click', (e) => {
   const ad = e.target.closest('[data-addlist]'); if (ad) { const r = DATA[+ad.dataset.addlist], names = Object.keys(LISTS);
@@ -1755,6 +1786,194 @@ $('#holMap').onclick = async () => {
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
 };
 
+// ---------- shared helpers for the pages below ----------
+const venueRow = (r, name, line, extra = '', emoji = '🍽️') => `<div class="trow">${r ? tile(r) : `<span class="ctile">${emoji}</span>`}<div class="tmain"><b>${esc(name)}</b><span>${line}</span></div><div class="tact">${extra}${r ? `<button class="tbtn" data-vopen="${r.id}">Details</button>` : `<a class="tbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(name + ' Houston TX')}">Map</a>`}</div></div>`;
+document.addEventListener('click', (e) => { const o = e.target.closest('[data-vopen]'); if (o) openSheet(+o.dataset.vopen); });
+function pinsOnMap(list, title, exit) {
+  const ids = new Set(list.filter(Boolean).map((r) => r.id));
+  onMap(() => { mapFocus = ids; city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120); });
+  const bar = $('#mapFound'); bar.innerHTML = `<div><b>${esc(title)}</b><div class="meta">${ids.size} spot${ids.size === 1 ? '' : 's'} shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ ${esc(exit)}</button>`;
+  bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) { city.focusPins = false; city.setHighlight(null); } };
+}
+// long lists: draw 40 cards, then the next 40 as you scroll near the end
+function pagedList(el, list, draw, empty) {
+  el._io?.disconnect(); let n = 40;
+  const more = () => (n < list.length ? `<button class="chip morebtn">Show more · ${list.length - n} left</button>` : '');
+  const watch = () => { const b = el.querySelector(':scope > .morebtn'); if (!b) return; const next = () => { el._io?.disconnect(); b.remove(); el.insertAdjacentHTML('beforeend', list.slice(n, n + 40).map(draw).join('')); n += 40; el.insertAdjacentHTML('beforeend', more()); watch(); };
+    b.onclick = next; if ('IntersectionObserver' in window) { el._io = new IntersectionObserver((x) => { if (x[0].isIntersecting) next(); }, { rootMargin: '600px' }); el._io.observe(b); } };
+  el.innerHTML = list.slice(0, n).map(draw).join('') + more() || empty; watch();
+}
+
+// ---------- open on the holidays (public/holiday-hours.json) ----------
+let xmasDay = null;
+const xmasDates = () => { const t = localYmd(houstonNow()); return Object.keys(HOLH.days || {}).filter((d) => d >= t).sort(); };
+const xmasSeason = () => { const f = xmasDates()[0]; return !!f && (new Date(f + 'T12:00') - houstonNow()) / 864e5 < 8; };
+const xmasCount = (d) => (HOLH.days[d] || []).filter((x) => !x.closed).length;
+function renderXmas() {
+  const ds = xmasDates(); if (!ds.length) { $('#xmList').innerHTML = '<div class="empty">No holiday hours listed right now.</div>'; $('#xmDays').innerHTML = ''; return; }
+  if (!ds.includes(xmasDay)) xmasDay = ds[0];
+  $('#xmDays').innerHTML = ds.map((d) => `<button class="chip ${d === xmasDay ? 'on' : ''}" data-xd="${d}">${esc(holiName(d))}</button>`).join('');
+  $('#xmArea').value = barea; $('#xmArea').classList.toggle('on', barea !== 'any');
+  const rows = HOLH.days[xmasDay].filter((x) => !x.closed).map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea))).sort((a, b) => !a.h - !b.h || a.n.localeCompare(b.n));
+  $('#xmSub').textContent = `${rows.length} confirmed open ${holiName(xmasDay)}. Hours can still change, so call ahead.`;
+  $('#xmList').innerHTML = rows.map((x) => venueRow(x.r, x.n, `<strong class="xh">${esc(x.h ? x.h.replace(/-/g, '–') : 'Call for times')}</strong> ${esc(x.what)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`)).join('') || '<div class="empty">Nothing confirmed in this area. Try All areas.</div>';
+}
+$('#xmDays').onclick = (e) => { const b = e.target.closest('[data-xd]'); if (b) { xmasDay = b.dataset.xd; renderXmas(); } };
+$('#xmMap').onclick = () => pinsOnMap((HOLH.days[xmasDay] || []).filter((x) => !x.closed).map((x) => steakSpot(x.m || x.n, x.addr)), `Open ${holiName(xmasDay)}`, 'Exit holiday view');
+
+// ---------- pizza, taco, wing and burger nights (public/food-nights.json) ----------
+let FOODN = null, fnDay = 'today', fnKind = 'all';
+const FKIND = { pizza: ['🍕', 'Pizza'], taco: ['🌮', 'Tacos'], wing: ['🍗', 'Wings'], burger: ['🍔', 'Burgers'] };
+async function loadFoodN() { if (FOODN) return FOODN; try { FOODN = await (await fetch('food-nights.json')).json(); } catch { FOODN = { spots: [] }; } return FOODN; }
+async function renderDeals() {
+  await loadFoodN(); CAL = [];
+  const today = steakToday(), d = fnDay === 'today' ? today : fnDay, days = fnDay === 'all' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : [d];
+  $('#fnDays').innerHTML = dayStrip(fnDay, 'fd');
+  $('#fnKinds').innerHTML = [['all', '', 'All'], ...Object.entries(FKIND).map(([k, [e, l]]) => [k, e, l])].map(([k, e, l]) => `<button class="chip ${fnKind === k ? 'on' : ''}" data-fk="${k}">${e} ${l}</button>`).join('');
+  $('#fnArea').value = barea; $('#fnArea').classList.toggle('on', barea !== 'any');
+  let n = 0; const rows = FOODN.spots.filter((x) => fnKind === 'all' || x.kind === fnKind).map((x) => ({ ...x, r: steakSpot(x.m || x.n, x.addr) })).filter((x) => barea === 'any' || (x.r && areaOk(x.r, barea)));
+  $('#fnList').innerHTML = days.map((k) => { const L = rows.filter((x) => x.days.includes(k)).sort((a, b) => !!a.verify - !!b.verify); n += L.length; const off = weeklyPaused(nextDate(k));
+    return `${days.length > 1 || fnDay !== 'today' ? `<h3 class="sec">${SDAY_L[k]}</h3>` : ''}${off && L.length ? `<p class="meta">It's a holiday, so these may not run. Call first.</p>` : ''}${L.map((x) => venueRow(x.r, x.n, `${x.price ? `<strong class="xh">${esc(x.price)}</strong> ` : ''}${esc(x.deal)}${x.time ? ` · ${esc(x.time)}` : ''}${x.verify ? ' · <em>call to confirm</em>' : ''} · <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`, '', FKIND[x.kind][0])).join('') || `<div class="empty">No food nights listed for ${SDAY_L[k]}. Try another day.</div>`}`; }).join('');
+  $('#fnSub').textContent = `${n} deal${n === 1 ? '' : 's'}${fnDay === 'all' ? ' across the week' : fnDay === 'today' ? ' today' : ' on ' + SDAY_L[d]}`;
+}
+$('#fnDays').onclick = (e) => { const b = e.target.closest('[data-fd]'); if (b) { fnDay = b.dataset.fd; renderDeals(); } };
+$('#fnKinds').onclick = (e) => { const b = e.target.closest('[data-fk]'); if (b) { fnKind = b.dataset.fk; renderDeals(); } };
+
+// ---------- plan my night: dinner, something on, a last drink ----------
+let npDay = 'today', npVibe = 'any', npArea = 'any', NP = null;
+const NVIBE = [['any', 'Surprise me'], ['live', 'Live music'], ['trivia', 'Trivia'], ['karaoke', 'Karaoke'], ['comedy', 'Comedy']];
+const kmApart = (a, b) => (a?.lat && b?.lat ? Math.hypot((a.lat - b.lat) * 110.85, (a.lng - b.lng) * 96.68) : 99);
+const atMin = (base, m) => { const x = new Date(base); x.setHours(0, m, 0, 0); return x; };
+const wpick = (L) => { let t = L.reduce((s, x) => s + x[1], 0) * Math.random(); for (const [r, w] of L) if ((t -= w) <= 0) return r; return L[L.length - 1]?.[0] || null; };
+const starW = (r) => { const g = rateFor(r); return g ? Math.max(0.2, (g.r - 3.6) * 2) * Math.min(2, Math.log10(g.n + 1)) : 0.3; };
+function npEvents(d) {
+  const day = nextDate(d), now = houstonNow(), nowM = localYmd(day) === localYmd(now) ? now.getHours() * 60 + now.getMinutes() : 0, out = [];
+  const add = (x, kind, label) => { if (!x.days.includes(d) || !weeklyOK(x, day)) return; const r = steakSpot(x.m || x.n, x.addr); if (!r?.lat || !allowed(r)) return; const t = eventTime(x.time); if (t && t.start < 1020) return; if (t && nowM > t.start + 60) return; out.push({ r, kind, label, what: x.what, start: t?.start ?? null, end: t?.end ?? null }); };
+  LIVE.spots.forEach((x) => add(x, 'live', 'Live music')); WEEK.spots.forEach((x) => add(x, x.kind, KIND[x.kind][1]));
+  return out.filter((x) => (npVibe === 'any' || x.kind === npVibe) && areaOk(x.r, npArea));
+}
+function npBuild(keep = {}) {
+  const d = npDay === 'today' ? steakToday() : npDay, day = nextDate(d), now = houstonNow(), nowM = localYmd(day) === localYmd(now) ? now.getHours() * 60 + now.getMinutes() : 0;
+  const old = NP || {}, evs = npEvents(d), pool = evs.filter((x) => x.r.id !== old.ev?.r.id);
+  const ev = keep.ev ? old.ev : wpick((pool.length ? pool : evs).map((x) => [x, starW(x.r)]));
+  const evStart = ev ? ev.start ?? 1200 : null;
+  let dinM = Math.min(1170, Math.max(1050, (evStart ?? 1230) - 105)); if (nowM) dinM = Math.max(dinM, Math.ceil((nowM + 20) / 15) * 15);
+  const anchor = ev?.r || (keep.din && old.din) || null;
+  const near = (r, km) => (anchor ? kmApart(anchor, r) <= km : areaOk(r, npArea));
+  const find = (ok, not) => { for (const km of [1.6, 3, 6]) { const L = DATA.filter((r) => r.lat && !r.beyond && allowed(r) && !not.includes(r.id) && near(r, km) && ok(r)); if (L.length >= 3 || km === 6) return L.length ? wpick(L.map((r) => [r, starW(r)])) : null; } };
+  const din = keep.din ? old.din : find((r) => r.kind === 'rest' && dietOk(r) && (rateFor(r)?.r || 0) >= 4.2 && !isCoffee(r) && (r.price || 2) >= 2 && !/fast_food|salad|sandwich|deli|donut|dessert|ice_cream|breakfast|brunch|bakery|juice|food_court|buffet|hotel|event|bowling|golf/.test(rateRaw(r)?.t || '') && isOpen(r, atMin(day, dinM)) === true && isOpen(r, atMin(day, dinM + 45)) === true, [ev?.r.id, old.din?.id]);
+  const lateM = Math.max(ev ? (ev.end && ev.end < 1500 ? ev.end : evStart + 120) : dinM + 105, dinM + 105);
+  const bar = keep.bar ? old.bar : find((r) => r.night && r.kind !== 'rest' && (rateFor(r)?.r || 0) >= 4 && isOpen(r, atMin(day, lateM)) === true && isOpen(r, atMin(day, lateM + 30)) === true, [ev?.r.id, din?.id, old.bar?.id]);
+  NP = { d, day, ev, din, bar, dinM, evStart, lateM };
+}
+const npStops = () => [NP.din && ['din', fmt(NP.dinM), 'Dinner', NP.din, NP.din.type], NP.ev && ['ev', NP.ev.start != null ? fmt(NP.ev.start) : 'Evening', NP.ev.label, NP.ev.r, NP.ev.what + (NP.ev.start == null ? ' (start time not posted, so check first)' : '')], NP.bar && ['bar', fmt(NP.lateM), 'Last drink', NP.bar, NP.bar.type]].filter(Boolean).sort((a, b) => ({ din: NP.dinM, ev: NP.evStart, bar: NP.lateM }[a[0]] - { din: NP.dinM, ev: NP.evStart, bar: NP.lateM }[b[0]]));
+function drawNight() {
+  const S = npStops(), hops = S.slice(1).map((s, i) => kmApart(S[i][3], s[3]) / 1.609 * 1.3);
+  const holi = weeklyPaused(NP.day);
+  $('#npOut').innerHTML = (holi ? `<p class="meta">${esc(holiName(localYmd(NP.day)))}: weekly events are off and many places close early. Only spots with known hours are used.</p>` : '') + (S.length ? `<ol class="npline">${S.map((s, i) => `<li><time>${s[1]}</time><div class="npcard"><small>${s[2]}</small><b>${esc(s[3].name)}</b><span>${esc(s[4] || '')}</span><span class="meta">${esc(shortAddr(s[3]))}${i ? ` · ${hops[i - 1] < 0.15 ? 'next door' : hops[i - 1].toFixed(1) + ' mi from the last stop'}` : ''}</span><div class="row"><button class="tbtn" data-vopen="${s[3].id}">Details</button><button class="tbtn" data-npswap="${s[0]}">Swap</button></div></div></li>`).join('')}</ol>${!NP.ev ? '<p class="meta">Nothing scheduled fits that night, so this is dinner and drinks.</p>' : ''}<div class="row npacts"><button class="btn" id="npNew">Plan another</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${S[S.length - 1][3].lat},${S[S.length - 1][3].lng}${S.length > 1 ? '&waypoints=' + S.slice(0, -1).map((s) => s[3].lat + ',' + s[3].lng).join('%7C') : ''}">Route</a><button class="btn ghost" id="npShare">Share</button></div>` : '<div class="empty">Couldn’t build a night there. Try All areas or another day.</div>');
+}
+async function renderNightPlan(fresh) {
+  await Promise.all([loadLive(), loadWeekly()]);
+  $('#npDays').innerHTML = dayStrip(npDay, 'nd', false);
+  $('#npVibes').innerHTML = NVIBE.map(([k, l]) => `<button class="chip ${npVibe === k ? 'on' : ''}" data-nv="${k}">${l}</button>`).join('');
+  $('#npArea').value = npArea; if (fresh || !NP) npBuild(); drawNight();
+}
+$('#npDays').onclick = (e) => { const b = e.target.closest('[data-nd]'); if (b) { npDay = b.dataset.nd; NP = null; renderNightPlan(true); } };
+$('#npVibes').onclick = (e) => { const b = e.target.closest('[data-nv]'); if (b) { npVibe = b.dataset.nv; NP = null; renderNightPlan(true); } };
+$('#npArea').onchange = (e) => { npArea = e.target.value; NP = null; renderNightPlan(true); };
+$('#npOut').onclick = (e) => {
+  const s = e.target.closest('[data-npswap]'); if (s) { const k = s.dataset.npswap; npBuild({ din: k !== 'din', ev: k !== 'ev', bar: k !== 'bar' }); drawNight(); return; }
+  if (e.target.closest('#npNew')) { buzz(8); npBuild(); drawNight(); }
+  if (e.target.closest('#npShare')) shareText('Our night', `${SDAY_L[NP.d]}\n` + npStops().map((x) => `${x[1]} ${x[2]}: ${x[3].name}, ${shortAddr(x[3])}`).join('\n'), appUrl());
+};
+
+// ---------- new spots (public/new-spots.json) + places marked as coming soon ----------
+let NEWS = null;
+async function renderNew() {
+  if (!NEWS) { try { NEWS = await (await fetch('new-spots.json')).json(); } catch { NEWS = { spots: [] }; } }
+  const t = houstonNow(), ym = localYmd(t).slice(0, 7), M = (s) => new Date(s.slice(0, 7) + '-15T12:00').toLocaleString('en-US', { month: 'long' });
+  const cut = new Date(t); cut.setMonth(cut.getMonth() - 5); const L = NEWS.spots.filter((x) => x.opened.slice(0, 7) > localYmd(cut).slice(0, 7)).sort((a, b) => b.opened.localeCompare(a.opened));
+  const when = (x) => (x.opened.length > 7 ? 'Opened ' + new Date(x.opened + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Listed ' + M(x.opened));
+  const by = [...new Set(L.map((x) => x.opened.slice(0, 7)))];
+  const soon = DATA.filter((r) => r.soon && !r.beyond);
+  $('#nwList').innerHTML = by.map((k) => `<h3 class="sec">${k === ym ? 'This month' : M(k)}</h3>` + L.filter((x) => x.opened.startsWith(k)).map((x) => venueRow(steakSpot(x.m || x.n, x.addr), x.n, `${esc(x.what)} · ${when(x)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`)).join('')).join('') + (soon.length ? '<h3 class="sec">Coming soon</h3>' + soon.map((r) => venueRow(r, r.name, esc(`${r.soon} · ${shortAddr(r)}`))).join('') : '');
+  $('#nwSub').textContent = `${L.filter((x) => x.opened.startsWith(ym)).length} this month, ${L.length} since ${M(L[L.length - 1]?.opened || ym)}`;
+}
+$('#nwMap').onclick = () => pinsOnMap(NEWS.spots.map((x) => steakSpot(x.m || x.n, x.addr)), 'New spots', 'Exit new spots');
+
+// ---------- been there: visits, your stars and notes (kept on this device, plus your sync link if it's on) ----------
+let MINE = store.get('mine', {});   // placeKey -> { s: 1..5, n: note, t: when }
+const saveMine = () => { store.set('mine', MINE); syncSoon(); };
+function beenList() {
+  const m = new Map(), of = (n, a) => (a && branches.get(JSON.stringify([n, a]))) || DATA.find((r) => r.name === n);
+  const put = (r) => { if (!r) return null; const k = placeKey(r); if (!m.has(k)) m.set(k, { r, n: 0, last: 0, $: 0 }); return m.get(k); };
+  for (const x of LOG) { const o = put(of(x.n, x.address)); if (o) { o.n++; o.last = Math.max(o.last, x.t); o.$ += x.$ || 0; } }
+  for (const [k, c] of Object.entries(visits)) { let r = branches.get(k) || DATA.find((q) => q.name === k); const o = put(r); if (o) o.n = Math.max(o.n, c); }
+  for (const [k, v] of Object.entries(MINE)) { const o = put(branches.get(k)); if (o) { o.s = v.s; o.note = v.n; o.last = Math.max(o.last, v.t || 0); } }
+  return [...m.values()];
+}
+const starBar = (r) => { const s = MINE[placeKey(r)]?.s || 0; return `<span class="mystars" role="group" aria-label="Your rating">${[1, 2, 3, 4, 5].map((i) => `<button data-star="${i}" data-sid="${r.id}" class="${i <= s ? 'on' : ''}" aria-label="${i} star${i > 1 ? 's' : ''}" aria-pressed="${i === s}">★</button>`).join('')}</span>`; };
+const mineBox = (r) => `<div class="ds-card"><div class="ds-cap">Your rating</div>${starBar(r)}<textarea class="mynote" data-nid="${r.id}" rows="2" aria-label="Your note" placeholder="What to order, who you went with…">${esc(MINE[placeKey(r)]?.n || '')}</textarea><div class="meta">Saved on this device${SYNC ? ' and your synced ones' : ''}. Shows up in Plan → Been there.</div></div>`;
+let beenSort = 'last';
+function renderBeen() {
+  const L = beenList().sort(beenSort === 'top' ? (a, b) => (b.s || 0) - (a.s || 0) || b.n - a.n : beenSort === 'most' ? (a, b) => b.n - a.n : (a, b) => b.last - a.last), sp = L.reduce((s, x) => s + x.$, 0);
+  $('#bnSub').textContent = L.length ? `${L.length} place${L.length === 1 ? '' : 's'}, ${L.reduce((s, x) => s + x.n, 0)} logged visits${sp ? `, about $${Math.round(sp)} spent` : ''}` : '';
+  $('#bnTools').hidden = !L.length; $('#bnSort').value = beenSort;
+  $('#bnList').innerHTML = L.map((x) => `<div class="card bar"><div class="chead">${tile(x.r)}<div><h3>${esc(x.r.name)}</h3><div class="meta">${x.n ? `${x.n} visit${x.n === 1 ? '' : 's'}` : 'Rated'}${x.last ? ' · ' + new Date(x.last).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}${x.$ ? ` · $${Math.round(x.$)}` : ''}</div></div></div>${starBar(x.r)}${x.note ? `<p class="desc">${esc(x.note)}</p>` : ''}<div class="row bar-actions"><button class="btn ghost sm" data-vopen="${x.r.id}">Details</button></div></div>`).join('') || '<div class="empty">Nothing yet. Open a place and tap “I’m going”, or give it stars, and it lands here.</div>';
+}
+$('#bnSort').onchange = (e) => { beenSort = e.target.value; renderBeen(); };
+$('#bnMap').onclick = () => pinsOnMap(beenList().map((x) => x.r), 'Been there', 'Exit been there');
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-star]'); if (!b) return; e.stopPropagation(); const r = DATA[+b.dataset.sid], k = placeKey(r), v = +b.dataset.star, o = MINE[k] || {}; o.s = o.s === v ? 0 : v; o.t = Date.now(); if (!o.s && !o.n) delete MINE[k]; else MINE[k] = o; saveMine(); buzz(6);
+  document.querySelectorAll(`[data-sid="${r.id}"]`).forEach((x) => x.classList.toggle('on', +x.dataset.star <= (o.s || 0))); });
+document.addEventListener('change', (e) => { if (!e.target.matches?.('.mynote')) return; const k = placeKey(DATA[+e.target.dataset.nid]), o = MINE[k] || {}; o.n = e.target.value.trim().slice(0, 400); o.t = Date.now(); if (!o.s && !o.n) delete MINE[k]; else MINE[k] = o; saveMine(); toast('Note saved'); });
+
+// ---------- paste a post: reads the text on the device and drafts a listing (no AI service, no cost) ----------
+let FINDS = store.get('finds', []), PDRAFT = null;
+const saveFinds = () => { store.set('finds', FINDS); syncSoon(); };
+const PKIND = { steak: ['🥩', 'Steak night'], pizza: ['🍕', 'Pizza night'], taco: ['🌮', 'Tacos'], wing: ['🍗', 'Wings'], burger: ['🍔', 'Burgers'], live: ['🎵', 'Live music'], trivia: ['🧠', 'Trivia'], karaoke: ['🎤', 'Karaoke'], comedy: ['😂', 'Comedy'], hh: ['🍹', 'Happy hour'], brunch: ['🍳', 'Brunch'], other: ['✨', 'Other'] };
+const PRE = [['steak', /steak|ribeye|sirloin|filet/i], ['pizza', /pizza/i], ['taco', /taco/i], ['wing', /\bwings?\b/i], ['burger', /burger/i], ['trivia', /trivia|quiz/i], ['karaoke', /karaoke/i], ['comedy', /comedy|stand-?up|open mic/i], ['live', /live (music|jazz|band)|\bjazz\b|\bband\b|\bdj\b/i], ['brunch', /brunch/i], ['hh', /happy hour/i]];
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], WRE = { Mon: 'mon(?:day)?s?', Tue: 'tue(?:s|sday)?s?', Wed: 'wed(?:nesday)?s?', Thu: 'thu(?:r|rs|rsday)?s?', Fri: 'fri(?:day)?s?', Sat: 'sat(?:urday)?s?', Sun: 'sun(?:day)?s?' };
+function readPost(raw) {
+  const text = String(raw || '').slice(0, 6000), f = ' ' + fold(text).replace(/\s+/g, ' ') + ' ', sq = snorm(text), days = new Set();
+  const addr = (text.match(/\b\d{2,5}\s+(?:[NSEW]\.?\s+)?[A-Z0-9][\w.'’-]*(?:\s+[A-Z0-9][\w.'’-]*){0,3}?\s+(?:St(?:reet)?|Ave(?:nue)?|Blvd|Boulevard|Rd|Road|Dr(?:ive)?|Ln|Lane|Pkwy|Parkway|Fwy|Freeway|Hwy|Way|Loop)\b\.?/) || [''])[0], num = (addr.match(/^\d+/) || [''])[0];
+  for (const m of text.matchAll(new RegExp(`\\b(${Object.values(WRE).join('|')})\\s*(?:-|–|—|to|through|thru)\\s*(${Object.values(WRE).join('|')})\\b`, 'gi'))) { const ix = (s) => WD.findIndex((d) => s.toLowerCase().startsWith(d.toLowerCase())); let a = ix(m[1]); const b = ix(m[2]); if (a < 0 || b < 0) continue; for (let i = 0; i < 7; i++) { days.add(WD[a]); if (a === b) break; a = (a + 1) % 7; } }
+  for (const d of WD) if (new RegExp(`\\b${WRE[d]}\\b`, 'i').test(text)) days.add(d);
+  if (/\b(every ?day|daily|nightly|every night|7 days)\b/i.test(text)) WD.forEach((d) => days.add(d)); if (/\bweekdays?\b/i.test(text)) WD.slice(0, 5).forEach((d) => days.add(d)); if (/\bweekends?\b/i.test(text)) ['Sat', 'Sun'].forEach((d) => days.add(d));
+  let best = null, sc = 0; for (const r of DATA) { const n = fold(r.name).trim(), s = snorm(r.name); if (s.length < 4) continue; const hit = f.includes(' ' + n + ' ') ? n.length + 4 : s.length >= 7 && sq.includes(s) ? s.length : 0; if (!hit) continue; const v = hit + (num && (r.address || '').startsWith(num + ' ') ? 30 : 0); if (v > sc) { sc = v; best = r; } }
+  if (!best && num) best = DATA.find((r) => (r.address || '').startsWith(num + ' ') && fold(addr).split(' ')[1] && fold(r.address).includes(fold(addr).split(' ').filter(Boolean)[1])) || null;
+  const lines = text.split(/\n|(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean), time = (text.match(/\b\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?\s*(?:-|–|—|to|until|till?)\s*\d{1,2}(?::\d{2})?\s*[ap]\.?m\.?|\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\b\.?/i) || [''])[0].replace(/\./g, '').replace(/\s+(am|pm)/gi, '$1');
+  const price = (text.match(/\$\d+(?:\.\d{2})?|\b\d{1,2}% off|half[- ](?:off|price)/i) || [''])[0], deal = lines.filter((l) => /\$\d|% off|half[- ](off|price)|free\b/i.test(l) || (PRE.some(([, re]) => re.test(l)) && l.length < 140)).slice(0, 3).join(' · ').slice(0, 220);
+  return { n: best ? best.name : (lines[0] || '').replace(addr, '').replace(/^\s*(new|now open|opening|just opened)\s*[:!-]\s*/i, '').replace(/[^\p{L}\p{N} &'’.-]/gu, '').replace(/\bHouston\b\.?\s*$/i, '').trim().slice(0, 60), addr: best ? best.address : addr, k: best ? placeKey(best) : null, kind: (PRE.find(([, re]) => re.test(text)) || ['other'])[0], days: WD.filter((d) => days.has(d)), time, price, what: deal || (lines[1] || lines[0] || '').slice(0, 220) };
+}
+function drawDraft() {
+  const x = PDRAFT; if (!x) { $('#ppOut').innerHTML = ''; return; } const r = x.k && branches.get(x.k);
+  $('#ppOut').innerHTML = `<div class="card ppform"><h3>${r ? 'Matched to ' + esc(r.name) : 'Not in the app yet'}</h3><p class="meta">${r ? esc(shortAddr(r)) : 'You can still save it. Check the name and address.'}</p>
+  <label>Name<input id="ppN" value="${esc(x.n)}"></label><label>Address<input id="ppA" value="${esc(x.addr)}"></label>
+  <label>What it is<select id="ppK">${Object.entries(PKIND).map(([k, [, l]]) => `<option value="${k}"${k === x.kind ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+  <div class="pplab">Days</div><div class="chips" id="ppD">${WD.map((d) => `<button class="chip ${x.days.includes(d) ? 'on' : ''}" data-pd="${d}" aria-pressed="${x.days.includes(d)}">${d}</button>`).join('')}</div>
+  <div class="pptwo"><label>Time<input id="ppT" value="${esc(x.time)}" placeholder="6pm–9pm"></label><label>Price<input id="ppP" value="${esc(x.price)}" placeholder="$25"></label></div>
+  <label>Details<textarea id="ppW" rows="3">${esc(x.what)}</textarea></label><div class="row"><button class="btn" id="ppSave">Save</button><button class="btn ghost" id="ppX">Cancel</button></div></div>`;
+}
+const readDraft = () => Object.assign(PDRAFT, { n: $('#ppN').value.trim(), addr: $('#ppA').value.trim(), kind: $('#ppK').value, time: $('#ppT').value.trim(), price: $('#ppP').value.trim(), what: $('#ppW').value.trim() });
+const findRef = (x) => (x.k && branches.get(x.k)) || null;
+const findLine = (x) => `Add to Inner Loop Eats: ${x.n}${x.addr ? ', ' + x.addr : ''}. ${PKIND[x.kind][1]}${x.days.length ? ', ' + x.days.join('/') : ''}${x.time ? ', ' + x.time : ''}${x.price ? ', ' + x.price : ''}. ${x.what}`;
+function renderPaste() {
+  drawDraft();
+  $('#ppMine').innerHTML = FINDS.length ? `<h3 class="sec">Your finds</h3>${FINDS.map((x, i) => venueRow(findRef(x), x.n, `${esc([PKIND[x.kind][1], x.days.join(' · '), x.time, x.price].filter(Boolean).join(' · '))}${x.what ? '<br>' + esc(x.what) : ''}`, `<button class="tbtn" data-fdel="${i}" aria-label="Delete ${esc(x.n)}">Delete</button>`, PKIND[x.kind][0])).join('')}<button class="btn ghost" id="ppCopy" style="margin-top:12px">Copy all for Claude</button><p class="meta">Finds are only on your devices. Copy them into our chat to add them for everyone.</p>` : '';
+}
+$('#ppGo').onclick = () => { const v = $('#ppIn').value.trim(); if (!v) { toast('Paste the post’s text first'); return; } PDRAFT = readPost(v); drawDraft(); $('#ppOut').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); };
+$('#v-paste').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-pd]'); if (d) { readDraft(); const k = d.dataset.pd; PDRAFT.days = WD.filter((x) => (x === k ? !PDRAFT.days.includes(k) : PDRAFT.days.includes(x))); d.classList.toggle('on'); d.setAttribute('aria-pressed', PDRAFT.days.includes(k)); return; }
+  if (e.target.closest('#ppX')) { PDRAFT = null; drawDraft(); }
+  if (e.target.closest('#ppSave')) { readDraft(); if (!PDRAFT.n) { toast('Add a name first'); return; } const r = findRef(PDRAFT); if (r && snorm(r.name) !== snorm(PDRAFT.n)) PDRAFT.k = null; if (!PDRAFT.k) { const m = steakSpot(PDRAFT.n, PDRAFT.addr); if (m) PDRAFT.k = placeKey(m); } FINDS.unshift({ ...PDRAFT, t: Date.now() }); saveFinds(); PDRAFT = null; $('#ppIn').value = ''; renderPaste(); toast('Saved to your finds'); }
+  const x = e.target.closest('[data-fdel]'); if (x) { FINDS.splice(+x.dataset.fdel, 1); saveFinds(); renderPaste(); }
+  if (e.target.closest('#ppCopy')) navigator.clipboard?.writeText(FINDS.map(findLine).join('\n')).then(() => toast('Copied')).catch(() => toast('Couldn’t copy'));
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'xmArea' || e.target.id === 'fnArea') { barea = e.target.value; store.set('barea', barea); e.target.id === 'xmArea' ? renderXmas() : renderDeals(); } });
+const PAGES = { xmas: renderXmas, deals: renderDeals, nightplan: () => renderNightPlan(false), fresh: renderNew, been: renderBeen, paste: renderPaste };
+const holiBox = (r) => { const L = r.holi ? xmasDates().filter((d) => r.holi[d]) : []; return L.length ? `<div class="ds-card"><div class="ds-cap">Holiday hours</div>${L.map((d) => { const x = r.holi[d]; return `<div><b>${esc(holiName(d))}:</b> ${x.closed ? 'closed' : esc(x.h ? x.h.replace(/-/g, '–') : 'open, call for times')}${x.what ? ' · ' + esc(x.what) : ''}</div>`; }).join('')}<div class="meta">From <a href="${esc(r.holi[L[0]].url)}" target="_blank" rel="noopener">${esc(r.holi[L[0]].src)}</a>. Call ahead.</div></div>` : ''; };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (b) show(b.dataset.pg); });
+
 // ---------- you are here + walking navigation ----------
 let watchId = null, compass = null;
 const DEMO = { lat: 29.75935, lng: -95.36345, acc: 8, heading: null, demo: true };   // Main Street Square
@@ -1901,7 +2120,7 @@ function show(v) {
   document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === 'v-' + v));
   $('#top').style.display = v === 'map' ? 'none' : ''; document.body.dataset.view = v;
   if (v === 'home') renderHome();
-  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive(); if (v === 'holiday') renderHoliday(); if (v === 'tonight') renderTonight(); if (v === 'collect') renderCollect(); if (v === 'week') renderLists();
+  if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive(); if (v === 'holiday') renderHoliday(); if (v === 'tonight') renderTonight(); if (v === 'collect') renderCollect(); if (PAGES[v]) PAGES[v](); if (v === 'week') renderLists();
   if (v === 'map' && !GEO_READY && !city) { loadGeo().then(() => { if ($('#v-map').classList.contains('on')) show('map'); }); return; }
   if (v === 'map') { const returning=city?.paused; initMap(); if(returning){ city.paused=false; pollMetro(); } city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
   if (city) city.paused = v !== 'map' || !$('#areaView').hidden;
@@ -1930,7 +2149,7 @@ function localPicks(input, minutes, nowOnly) {
   for(const r of DATA){
     if(/\b(?:no|without) pork\b/i.test(input) && /\b(pork|ham|bacon|prosciutto|pepperoni|pancetta|lard|carnitas|chorizo)\b/i.test(dietText(r)))continue;
     if(r.soon || !dietOk(r) || r.price>cap || (meal && !mealFit(r,meal)) || (tunnel&&!r.tunnel) || (patio&&!r.meals.includes('Patio'))) continue;
-    const w=walkMinsTo(r), o=openState(r.hours,now);
+    const w=walkMinsTo(r), o=hoursAt(r,now);
     if((minutes || nowOnly || /open now/.test(q)) && !o.open) continue;
     if(minutes && (!w || w*2+20>minutes || (o.closesAt!=null && o.closesAt<=now.getHours()*60+now.getMinutes()+w+20))) continue;
     if(hh && !(nowOnly || minutes ? hhNow(r) : hhFor(r))) continue;
@@ -1994,6 +2213,7 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
     const odP = fetch('outdoor.json').then((r) => r.json()).catch(() => null);
     const [pj, hj, oj, ms] = await Promise.all([fetch('places.json').then((r) => r.json()), fetch('happyhour.json').then((r) => r.json()).catch(() => ({ spots: {} })), fetch('overrides.json').then((r) => r.json()).catch(() => ({ spots: {} })), fetch('metro-static.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
     metroStatic = ms;
+    [HOLH, NOTES] = await Promise.all([fetch('holiday-hours.json').then((r) => r.json()).catch(() => ({ days: {} })), fetch('notes.json').then((r) => r.json()).then((j) => j.notes || {}).catch(() => ({}))]);
     META = { refreshed: pj.refreshed }; HH = hj;
     fetch('hours-check.json').then((r) => r.json()).then((j) => { HCHK = j.flags || {}; for(const n of Object.keys(HCHK)){const r=DATA.find(x=>x.name===n); if(!r || r.multiple || savedHours(r))delete HCHK[n];} if($('#v-week').classList.contains('on'))renderWeek(); if ($('#v-browse').classList.contains('on')) renderBrowse(); }).catch(() => {});
     // Each deployment serves its local snapshots.
@@ -2009,7 +2229,8 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
       if (o.facebook && /Downtown-Houston|115104521841645|\s/.test(o.facebook)) o.facebook = null;   // directory's own page, not the restaurant's
       const fix = (oj.spots || {})[p.name + '|' + ((p.address || '').match(/^\d+/) || [''])[0]] || (oj.spots || {})[p.name];
       if (fix) { Object.assign(o, fix); if (fix.hours) o.corrected = fix.source; o.aliases = fix.aliases || []; o.extraSource = fix.notInDirectory ? fix.source : null; }
-      const cats = (p.official && p.official.cats) || {};
+      const cats = (p.official && p.official.cats) || {}, hn = NOTES[p.name + '|' + ((p.address || '').match(/^\d+/) || [''])[0]];
+      if (hn && ((p.note || '').length < 30 || GENERIC_NOTE.test(p.note))) p.note = hn;
       return { ...p, ...(o.rename ? { name: o.rename, note: o.note || p.note } : {}), id: i, status: o.status || null, movedTo: o.movedTo || null, bar: !!cats.bar || /\b(bar|pub|lounge|saloon|tavern|brew|nightclub|wine bar)\b/i.test(p.type || ''), hhListed: !!cats.hh, lateListed: !!cats.late, cuisines: p.cuisines || [], meals: p.meals || [], vibes: p.vibes || [], lat: o.lat, lng: o.lng, hours: o.hours, phone: o.phone, website: o.website, instagram: o.instagram, facebook: o.facebook, url: o.url, venue: o.venue && !/^(suite|unit|#|\()/i.test(String(o.venue).trim()) ? String(o.venue).replace(/ Houston$/, '').trim() : null, corrected: o.corrected, aliases: o.aliases || [], extraSource: o.extraSource, popup: o.popup || null, soon: (o.soon && !(o.soonUntil && new Date().toISOString().slice(0, 10) >= o.soonUntil)) ? o.soon : null };
     });
     DATA = DATA.filter((r) => r.status !== 'closed' && r.status !== 'duplicate' && popupOn(r) !== false);
@@ -2029,7 +2250,8 @@ function loadGeo() { if (GEO_P) return GEO_P; const get = (f) => fetch(f).then((
       for (const r of DATA) { r.meals = r.meals || []; const add = (m) => { if (!r.meals.includes(m)) r.meals.push(m); };
         if (R.has(r.name)) { r.rooftop = true; add('Rooftop'); add('Patio'); } if (P.has(r.name)) add('Patio'); if (D.has(r.name)) add('Pet Friendly'); } OUTDOOR_SRC = od.src || {}; } }
     refreshKinds();
-    { const seen = new Set(); DATA = DATA.filter((r) => { const k = r.name.toLowerCase() + '|' + (r.address || '').match(/^\d*/)[0]; if (seen.has(k)) return false; seen.add(k); return true; }); DATA.forEach((r, i) => (r.id = i)); for(const r of DATA)branches.set(placeKey(r),r); FOOD = DATA.filter((r) => r.day); window._DATA = DATA; window._walkTo = (r) => walkTo(r); window._openSheet = (id) => openSheet(id); window._B = () => BUILDINGS; }
+    { const seen = new Set(); DATA = DATA.filter((r) => { const k = r.name.toLowerCase() + '|' + (r.address || '').match(/^\d*/)[0]; if (seen.has(k)) return false; seen.add(k); return true; }); DATA.forEach((r, i) => (r.id = i)); for(const r of DATA)branches.set(placeKey(r),r);
+      for (const [day, L] of Object.entries(HOLH.days)) for (const x of L) { const r = steakSpot(x.m || x.n, x.addr); if (r) (r.holi ||= {})[day] = x; } FOOD = DATA.filter((r) => r.day); window._DATA = DATA; window._walkTo = (r) => walkTo(r); window._openSheet = (id) => openSheet(id); window._B = () => BUILDINGS; }
   } catch (e) { $('#hdr').textContent = 'Could not load restaurant data.'; document.getElementById('splash')?.classList.add('gone'); return; }
   const openNow = DATA.filter((r) => !r.soon && !r.beyond && isOpen(r)).length;
   $('#hdr').innerHTML = `<span class="st open"><b>${openNow}</b>open now</span><span class="st"><b>${FOOD.filter((r) => !r.beyond).length}</b>places</span><span class="st"><b>${DATA.filter((r) => r.night && !r.beyond).length}</b>bars</span><span class="st"><b>${DATA.filter((r) => r.tunnel).length}</b>in tunnels</span>`;
