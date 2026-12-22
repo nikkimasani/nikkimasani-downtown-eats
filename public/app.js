@@ -1,4 +1,4 @@
-const APP_V = 'de-v123';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v124';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -443,7 +443,7 @@ function refreshKinds() {
     r.night = r.bar && (barish || barName || !food);            // night map: bars, lounges, clubs
     if (r.kind === 'bar') { r.food = false; r.night = true; }   // Google says it is a bar, not a restaurant: no breakfast/lunch/dinner picks
     else if (r.kind === 'pubfood') { r.food = true; r.night = true; }
-    else if (r.kind === 'rest' || r.kind === 'cafe') { r.food = true; if (!barName) r.night = false; }
+    else if (r.kind === 'rest' || r.kind === 'cafe') { r.food = true; if (/^restaurant & lounge$/i.test(r.type0)) r.night = true; else if (!barName) r.night = false; }
     r.day = true;   // the day map shows every spot (bars too — many open in the afternoon); the night map highlights the bars
     r.note = !r.note0 || GENERIC_NOTE.test(r.note0) ? blurb(r) : r.note0;   // one clear, inviting line on every card
   }
