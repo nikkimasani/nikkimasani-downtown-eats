@@ -17816,6 +17816,86 @@
     "Lila's on GreenStreet|1201": {
       "status": "duplicate",
       "checked": "2026-12-22"
+    },
+    "Goka": {
+      "street": "3503 W Dallas St",
+      "lat": 29.757163,
+      "lng": -95.403022,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Rosso Coffee Roasters": {
+      "street": "815 St Charles St",
+      "lat": 29.750519,
+      "lng": -95.350948,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Kilwins EaDo": {
+      "street": "2118 Lamar St",
+      "lat": 29.750358,
+      "lng": -95.355922,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Aroma": {
+      "street": "1800 Post Oak Blvd",
+      "lat": 29.74731,
+      "lng": -95.461248,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "The Branch": {
+      "street": "5501 La Branch St",
+      "lat": 29.723976,
+      "lng": -95.384615,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Café Feuillette": {
+      "street": "4444 Westheimer Rd",
+      "lat": 29.741468,
+      "lng": -95.452041,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Perseid": {
+      "street": "4110 Loretto Dr",
+      "lat": 29.735942,
+      "lng": -95.397966,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Davis Street at Hermann Park": {
+      "street": "5925 Almeda Rd",
+      "lat": 29.715395,
+      "lng": -95.381244,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Cleburne Cafeteria": {
+      "street": "3606 Bissonnet St",
+      "lat": 29.725336,
+      "lng": -95.432466,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
+    },
+    "Mastro's Steakhouse": {
+      "street": "1650 West Loop S",
+      "lat": 29.750937,
+      "lng": -95.456247,
+      "geocodedBy": "US Census geocoder",
+      "notInDirectory": true,
+      "checked": "2026-12-22"
     }
   }
 }

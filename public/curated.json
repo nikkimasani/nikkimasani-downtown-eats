@@ -49522,5 +49522,208 @@
   "type": "Dive Bar · Pizza",
   "note": "Heights dive bar known for thin, crispy bar-pie pizza, hot honey wings, a W-shaped vintage bar, pinball, pool and a free jukebox. $5 pizzas Mondays, 50% off pizzas Tuesdays.",
   "tryit": ""
+ },
+ {
+  "id": 512705,
+  "name": "Goka",
+  "address": "3503 W Dallas St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Sushi"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Sushi counter, rooftop patio and late-night lounge on the second floor of Georgia James.",
+  "tryit": ""
+ },
+ {
+  "id": 512706,
+  "name": "Rosso Coffee Roasters",
+  "address": "815 St Charles St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Coffee"
+  ],
+  "meals": [
+   "Breakfast",
+   "Lunch"
+  ],
+  "price": 1,
+  "vibes": [
+   "coffee",
+   "work"
+  ],
+  "type": "Coffee Shop",
+  "note": "EaDo café and roastery, the first US location of a Calgary coffee roaster.",
+  "tryit": ""
+ },
+ {
+  "id": 512707,
+  "name": "Kilwins EaDo",
+  "address": "2118 Lamar St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Dessert"
+  ],
+  "meals": [
+   "Breakfast",
+   "Lunch"
+  ],
+  "price": 1,
+  "vibes": [
+   "coffee",
+   "work"
+  ],
+  "type": "Coffee Shop",
+  "note": "Chocolate, fudge and ice cream shop in EaDo.",
+  "tryit": ""
+ },
+ {
+  "id": 512708,
+  "name": "Aroma",
+  "address": "1800 Post Oak Blvd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Pizza"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 2,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Neapolitan sourdough pizza from pastry chef Salvatore Martone, made with a 55-year-old starter.",
+  "tryit": ""
+ },
+ {
+  "id": 512709,
+  "name": "The Branch",
+  "address": "5501 La Branch St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "American"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Breakfast, a raw bar and cocktails on the 12th floor in the Museum District.",
+  "tryit": ""
+ },
+ {
+  "id": 512710,
+  "name": "Café Feuillette",
+  "address": "4444 Westheimer Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "French Bakery"
+  ],
+  "meals": [
+   "Breakfast",
+   "Lunch"
+  ],
+  "price": 2,
+  "vibes": [
+   "coffee",
+   "work"
+  ],
+  "type": "Bakery & Café",
+  "note": "French bakery's first café outside France, in River Oaks District.",
+  "tryit": ""
+ },
+ {
+  "id": 512711,
+  "name": "Perseid",
+  "address": "4110 Loretto Dr, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "French"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "French restaurant at Hotel Saint Augustine in Montrose, open from breakfast through dinner.",
+  "tryit": ""
+ },
+ {
+  "id": 512712,
+  "name": "Davis Street at Hermann Park",
+  "address": "5925 Almeda Rd, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "American"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 3,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Polished restaurant near Hermann Park and the Museum District.",
+  "tryit": ""
+ },
+ {
+  "id": 512713,
+  "name": "Cleburne Cafeteria",
+  "address": "3606 Bissonnet St, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Comfort Food"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 1,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Longtime Houston cafeteria for chicken fried steak, roast turkey, and house-made cakes and pies.",
+  "tryit": ""
+ },
+ {
+  "id": 512714,
+  "name": "Mastro's Steakhouse",
+  "address": "1650 West Loop S, Houston, TX",
+  "tunnel": null,
+  "cuisines": [
+   "Steakhouse"
+  ],
+  "meals": [
+   "Lunch",
+   "Dinner"
+  ],
+  "price": 4,
+  "vibes": [
+   "casual"
+  ],
+  "type": "Restaurant",
+  "note": "Upscale steakhouse beside The Post Oak hotel.",
+  "tryit": ""
  }
 ]
