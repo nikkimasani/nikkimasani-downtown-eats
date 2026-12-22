@@ -21481,19 +21481,20 @@
   "address": "1120 Dennis St, Houston, TX",
   "tunnel": null,
   "cuisines": [
+   "Mexican",
    "Bar"
   ],
   "meals": [
-   "Happy Hour",
+   "Dinner",
    "Late Night"
   ],
-  "price": 2,
+  "price": 3,
   "vibes": [
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
-  "note": "",
+  "type": "Restaurant & Lounge",
+  "note": "Tulum-inspired Midtown restaurant and lounge with coastal Mexican plates, cocktails, shisha and a big open-air patio. DJs and dancers take over after 9pm.",
   "tryit": ""
  },
  {
@@ -47465,16 +47466,15 @@
    "Bar"
   ],
   "meals": [
-   "Happy Hour",
    "Late Night"
   ],
-  "price": 2,
+  "price": 1,
   "vibes": [
    "drinks",
    "nightlife"
   ],
-  "type": "Bar",
-  "note": "",
+  "type": "Dance Club",
+  "note": "Midtown dance club and dive bar with music videos and themed nights. Open late Thursday through Saturday.",
   "tryit": ""
  },
  {
