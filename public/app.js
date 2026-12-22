@@ -1,4 +1,4 @@
-const APP_V = 'de-v118';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v119';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -2174,3 +2174,35 @@ $('#bCount').addEventListener('click', (e) => { if (e.target.closest('#bBeyond')
 decorateIcons(); importListFromHash(); loadHoliday();
 ['homeRoll','pickBtn'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }); });
 document.addEventListener('click', (e) => { const b = e.target.closest('section.view > .chip[data-v]'); if (b) show(b.dataset.v); });
+
+// ---------- holiday theme: on Dec 1 – Jan 6 unless switched off ----------
+(function holiday() {
+  const d = new Date(), season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  const bar = $('#holiBar'), btn = $('#holiToggle'), cv = $('#snow');
+  if (!season) { bar.hidden = true; return; }
+  let on = store.get('holiday', true), raf = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function snow(run) {
+    cancelAnimationFrame(raf); const c = cv.getContext('2d');
+    if (!run || still) { c.clearRect(0, 0, cv.width, cv.height); return; }
+    const dpr = Math.min(devicePixelRatio || 1, 2); const fit = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }; fit(); addEventListener('resize', fit);
+    const F = Array.from({ length: 38 }, () => ({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 1.8, s: 0.15 + Math.random() * 0.35, w: Math.random() * 6.28 }));
+    const tick = () => {
+      if (document.hidden) { raf = requestAnimationFrame(tick); return; }
+      c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = 'rgba(255,250,240,.75)';
+      for (const f of F) { f.y += f.s / 600; f.w += 0.01; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+        c.beginPath(); c.arc((f.x + Math.sin(f.w) * 0.01) * cv.width, f.y * cv.height, f.r * dpr, 0, 6.28); c.fill(); }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function apply() {
+    document.documentElement.classList.toggle('holiday', on);
+    bar.hidden = false; bar.classList.toggle('off', !on);
+    bar.querySelector('span').textContent = on ? '❄️ Happy holidays from the inner loop' : 'Holiday theme is off';
+    btn.textContent = on ? 'Turn off' : 'Turn on';
+    snow(on);
+  }
+  btn.onclick = () => { on = !on; store.set('holiday', on); apply(); };
+  apply();
+})();

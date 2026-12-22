@@ -1223,3 +1223,29 @@ button.wico svg.ico{width:17px;height:17px;color:var(--accent)}
 .card h3,.card .chead h3,.tmain b,.mini-card b{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;overflow-wrap:break-word}
 /* footnotes at the bottom of pages removed */
 .disclaim{display:none !important}
+
+/* ================= holiday theme (html.holiday) ================= */
+#snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+html:not(.holiday) #snow{display:none}
+html.holiday{--bg:#fbf6ea;--card:#fffdf6;--ink:#2a1712;--muted:#7d5b4f;--line:#e6d9bf;--edge:#1f5a43;--accent:#c8243d;--accent2:#d9a032;--soft:#fbe1e1;--chip:#f1e9d4;--grad:linear-gradient(120deg,#e0384f,#b81d36)}
+html.holiday[data-theme=dark]{--bg:#0f1a16;--card:#17261f;--ink:#fbf1df;--muted:#c4b69c;--line:#26402f;--edge:#356b52;--accent:#ff4d63;--accent2:#f2b33d;--soft:#3a1a1f;--chip:#1d3026;--grad:linear-gradient(120deg,#ff5a6c,#d42a43)}
+@media (prefers-color-scheme:dark){html.holiday:not([data-theme=light]){--bg:#0f1a16;--card:#17261f;--ink:#fbf1df;--muted:#c4b69c;--line:#26402f;--edge:#356b52;--accent:#ff4d63;--accent2:#f2b33d;--soft:#3a1a1f;--chip:#1d3026;--grad:linear-gradient(120deg,#ff5a6c,#d42a43)}}
+html.holiday[data-theme=dark] body{background-image:linear-gradient(rgba(251,241,223,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(251,241,223,.03) 1px,transparent 1px)}
+/* string of lights under the header */
+html.holiday header#top.brandbar{position:relative}
+html.holiday header#top.brandbar::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:14px;pointer-events:none;
+  background:
+   radial-gradient(circle at 50% 70%,#ff4d5e 0 3.2px,transparent 3.8px) 0 0/56px 14px repeat-x,
+   radial-gradient(circle at 50% 70%,#f6c544 0 3.2px,transparent 3.8px) 14px 0/56px 14px repeat-x,
+   radial-gradient(circle at 50% 70%,#46c07a 0 3.2px,transparent 3.8px) 28px 0/56px 14px repeat-x,
+   radial-gradient(circle at 50% 70%,#5aa9ff 0 3.2px,transparent 3.8px) 42px 0/56px 14px repeat-x,
+   radial-gradient(ellipse 60% 50% at 50% 0,transparent 62%,color-mix(in srgb,var(--edge) 70%,transparent) 64% 70%,transparent 72%) 0 -2px/28px 10px repeat-x}
+@media (prefers-reduced-motion:no-preference){html.holiday header#top.brandbar::after{animation:twinkle 2.4s ease-in-out infinite alternate}}
+@keyframes twinkle{0%{filter:brightness(.8) saturate(.9)}50%{filter:brightness(1.25) drop-shadow(0 0 3px rgba(255,220,150,.7))}100%{filter:brightness(.9)}}
+/* home banner + festive touches */
+#holiBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;padding:9px 12px 9px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--edge) 12%,var(--card)),color-mix(in srgb,var(--accent) 10%,var(--card)));font-size:13.5px;font-weight:600}
+#holiBar.off{background:var(--card);border-color:var(--line);color:var(--muted);font-weight:500}
+#holiBar button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px;flex:none}
+html.holiday .htile[data-go=holiday]{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--edge) 12%,var(--card)),color-mix(in srgb,var(--accent) 12%,var(--card)))}
+html.holiday .tabs button.on{background:var(--edge) !important;color:#fbf1df !important}
+html.holiday #v-home .hello{padding-top:10px}
