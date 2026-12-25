@@ -858,11 +858,12 @@
    "days": [
     "Wed"
    ],
-   "deal": "Steak night",
-   "src": "Houston Steak Night Guide (Google Doc)",
-   "url": "https://docs.google.com/document/d/1bi57RnvD316MW6X-Da0GVGvC0TjXZ541U2oFeDZhwvk/mobilebasic",
-   "as": "2026-11",
-   "verify": true
+   "deal": "16-oz ribeye with a loaded baked potato or salad. Last price we found was $26, so ask first",
+   "src": "Kirby Ice House staff study guide",
+   "url": "https://quizlet.com/798231353/kirby-ice-house-staff-study-guide-flash-cards/",
+   "as": "undated",
+   "addr": "3333 Eastside St",
+   "time": "5–11pm"
   },
   {
    "n": "Glitter Karaoke",
@@ -1170,6 +1171,30 @@
    "src": "URBE events",
    "url": "https://www.urbehouston.com/events",
    "as": "2026-12-20"
+  },
+  {
+   "n": "BPD West U",
+   "addr": "2710 Bissonnet St",
+   "days": [
+    "Mon"
+   ],
+   "deal": "12-oz ribeye or 6-oz filet mignon with two sides. The bar opens at 4pm",
+   "price": "$20",
+   "src": "CultureMap",
+   "url": "https://houston.culturemap.com/08-07-19-mama-ninfas-tacos-y-tortas-new-restaurant-understory-food-hall-legacy-restaurants-jonathan-horowitz/",
+   "as": "2026",
+   "m": "By Popular Demand"
+  },
+  {
+   "n": "Porch Swing Pub",
+   "addr": "69 Heights Blvd",
+   "days": [
+    "Wed"
+   ],
+   "deal": "Steak night. Price and start time aren't posted, so call first",
+   "src": "Their website",
+   "url": "https://porchswingpub.com/food",
+   "as": "2026-12"
   }
  ]
 }
