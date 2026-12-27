@@ -1260,72 +1260,26 @@ html:root.new-year{
 }
 html.new-year[data-theme=dark]{--bg:#0b142a;--card:#152342;--ink:#fff8e8;--muted:#bac5df;--line:#364666;--edge:#405883;--accent:#ffda84;--soft:#303e5c;--chip:#233354;--accent2:#efbc53;--grad:linear-gradient(115deg,#29487c,#4265aa)}
 @media (prefers-color-scheme:dark){html.new-year:not([data-theme=light]){--bg:#0b142a;--card:#152342;--ink:#fff8e8;--muted:#bac5df;--line:#364666;--edge:#405883;--accent:#ffda84;--soft:#303e5c;--chip:#233354;--accent2:#efbc53;--grad:linear-gradient(115deg,#29487c,#4265aa)}}
-.new-year #holiBar{
-  color:#ffe1a0;border:1px solid #d0a453;padding:10px 12px;
-  background:radial-gradient(ellipse at 5% 140%,#364f8c,transparent 60%),linear-gradient(110deg,#101c3d,#203668);
-  box-shadow:inset 0 0 0 3px #101f3e, inset 0 0 0 4px #ffdf9033;
-}
-.new-year #holiBar span{flex:1;text-align:center;font:italic bold clamp(18px,5vw,24px)/1.1 Georgia,serif}
-.new-year #holiBar button{background:#13234c;color:#fff4da;border-color:#e8c77988;min-height:36px}
-.new-year #holiBar::before,.new-year #holiBar::after{
-  content:'';flex:0 0 38px;height:38px;
-  background:radial-gradient(circle,#fff5d0 0 7%,transparent 9%),
-    repeating-conic-gradient(#ffda85 0 5deg,transparent 5deg 22.5deg);
-  mask-image:radial-gradient(circle,black 6%,transparent 9% 16%,black 19% 41%,transparent 44% 48%,black 50% 60%,transparent 63%);
-}
-.new-year #holiBar::after{order:1;flex-basis:28px;height:28px;transform:rotate(12deg)}
-.new-year #holiToggle{order:2}
-@media(max-width:440px){.new-year #holiBar::after{display:none}}
-@media(max-width:350px){.new-year #holiBar::before{display:none}}
-@media(prefers-reduced-motion:no-preference){
-  .new-year #holiBar::before,.new-year #holiBar::after{animation:twinkle 2.8s ease-in-out infinite alternate}
-  .new-year #holiBar::after{animation-delay:-2s}
-}
-
-/* Two independently glowing strands, with a static fallback. */
-.new-year header#top.brandbar{position:relative;padding-bottom:20px}
-.new-year header#top.brandbar::before,.new-year header#top.brandbar::after{
-  content:'';position:absolute;inset:auto 0 0;height:18px;pointer-events:none;
-  background:
-    radial-gradient(circle at 6px 6px,#fffde0 1px,#ffce54 2px,#cc8a20 3px,transparent 3.6px),
-    radial-gradient(circle at 42px 10px,#fff 1px,#8adfff 2px,#518cda 3px,transparent 3.6px),
-    linear-gradient(90deg,#b79154,#eccb82,#b79154) 0 5px/100% 1px no-repeat;
-  background-size:72px 18px,72px 18px,100% 1px;
-  filter:drop-shadow(0 0 3px #ffce54aa);
-}
-.new-year header#top.brandbar::after{
-  background:
-    radial-gradient(circle at 24px 9px,#fff 1px,#fff1c5 2px,#cb9d51 3px,transparent 3.6px),
-    radial-gradient(circle at 60px 7px,#fff 1px,#d5caff 2px,#9586e2 3px,transparent 3.6px);
-  background-size:72px 18px;
-  filter:drop-shadow(0 0 3px #b9caff);
-}
-.ny-confetti{display:none}
-@media(prefers-reduced-motion:no-preference){
-  .new-year header#top.brandbar::before{animation:nyGlow 1.7s ease-in-out infinite alternate}
-  .new-year header#top.brandbar::after{animation:nyGlow 2.1s ease-in-out -1.8s infinite alternate}
-  .new-year #holiBar::before,.new-year #holiBar::after{animation-name:nyBurst;animation-direction:normal}
-  .new-year .ny-confetti{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
-  .ny-confetti i{position:absolute;top:-12px;width:4px;height:9px;border-radius:1px;background:#e6ae37;animation:nyFall linear infinite}
-  .ny-confetti i:nth-child(3n){background:#78baff}
-  .ny-confetti i:nth-child(4n){background:#af90ee}
-  .ny-confetti i:nth-child(5n){background:#ffcb5d;width:11px;height:11px;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%)}
-}
-@media(max-width:600px){.ny-confetti i:nth-child(n+25){display:none}}
-@keyframes nyGlow{from{opacity:.58}to{opacity:1}}
-@keyframes nyBurst{
-  0%{scale:.3;opacity:0}
-  24%{scale:1;opacity:1;filter:drop-shadow(0 0 4px #ffc65d)}
-  75%{scale:1.13;opacity:.86}
-  100%{scale:1.22;opacity:0}
-}
-@keyframes nyFall{
-  0%{transform:translate(0,0) rotate(0);opacity:0}
-  10%,80%{opacity:.75}
-  35%{transform:translate(18px,36vh) rotate(240deg) rotateY(150deg)}
-  70%{transform:translate(-16px,72vh) rotate(465deg) rotateY(325deg)}
-  100%{transform:translate(6px,104vh) rotate(720deg) rotateY(530deg);opacity:0}
-}
+/* 2027 banner: midnight Houston skyline, fireworks and glitter numerals, all drawn on one canvas */
+.new-year #holiBar:not(.off){position:relative;display:block;height:172px;padding:0;margin:4px 0 14px;border:0;border-radius:22px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#0f1a42 0%,#1b2a60 46%,#3b3568 76%,#8a5672 100%);cursor:pointer}
+.new-year #holiBar canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.new-year #holiBar:not(.off) span{position:absolute;left:20px;top:84px;color:#fff3d6;font:600 14.5px/1.3 Archivo,system-ui,sans-serif}
+.new-year #holiBar:not(.off) button{position:absolute;top:4px;right:4px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff3d6;opacity:.75;font:500 17px/1 Archivo,system-ui,sans-serif}
+#holiBar.off canvas,html:not(.new-year) #holiBar canvas{display:none}
+/* string lights under the logo, confetti behind the cards */
+#nyLights{display:none}
+.new-year #nyLights{display:block;width:100%;height:24px;margin:6px 0 -8px;pointer-events:none}
+.new-year body{isolation:isolate}
+html.new-year #snow{display:block;z-index:-1}
+/* selected buttons are pale gold after dark, so their text goes navy */
+html.new-year[data-theme=dark] :is(.chip.on,.subtabs button.on,.subtabs button.on *){color:#13204a !important}
+@media (prefers-color-scheme:dark){html.new-year:not([data-theme=light]) :is(.chip.on,.subtabs button.on,.subtabs button.on *){color:#13204a !important}}
+.mini-card .ctile{display:grid;place-items:center;flex:none}
+/* calmer type on the way in */
+.hello h2{font-size:21px !important;font-stretch:108%;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.new-year[data-theme=dark] .tabs button.on{color:#13204a}
+@media (prefers-color-scheme:dark){html.new-year:not([data-theme=light]) .tabs button.on{color:#13204a}}
 
 /* ---------- holiday hours, food nights, night plan, been there, paste ---------- */
 .xh{color:var(--accent);font-weight:800}

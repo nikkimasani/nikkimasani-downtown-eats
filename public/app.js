@@ -1,4 +1,4 @@
-const APP_V = 'de-v128';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v129';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -2397,6 +2397,75 @@ decorateIcons(); importListFromHash(); loadHoliday();
 ['homeRoll','pickBtn'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }); });
 document.addEventListener('click', (e) => { const b = e.target.closest('section.view > .chip[data-v]'); if (b) show(b.dataset.v); });
 
+// ---------- New Year's scene: one loop draws the string lights, the confetti and the banner.
+// Phones can freeze looping animations when the app is hidden or sits inside another page,
+// so a timer checks for a stalled loop and starts it again.
+function newYearScene(bar, conf, year) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, rnd = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2;
+  const lights = document.createElement('canvas'); lights.id = 'nyLights'; lights.setAttribute('aria-hidden', 'true'); $('#top').append(lights);
+  const sky = document.createElement('canvas'); sky.setAttribute('aria-hidden', 'true'); bar.prepend(sky);
+  const fit = (c) => { const w = c.clientWidth, h = c.clientHeight, r = Math.min(devicePixelRatio || 1, 2); if (!w || !h) return null; if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); c._new = true; } const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); return { x, w, h }; };
+  const seen = (c) => { const b = c.getBoundingClientRect(); return b.height > 0 && b.bottom > 0 && b.top < innerHeight; };
+  const glow = (rgb) => { const g = document.createElement('canvas'); g.width = g.height = 48; const x = g.getContext('2d'), k = x.createRadialGradient(24, 24, 0, 24, 24, 24); k.addColorStop(0, `rgba(${rgb},.9)`); k.addColorStop(.25, `rgba(${rgb},.38)`); k.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = k; x.fillRect(0, 0, 48, 48); return g; };
+  const BULB = ['255,200,87', '255,240,214', '124,190,255', '244,143,160'].map((c) => [c, glow(c)]);
+  const phase = Array.from({ length: 60 }, () => [rnd(0, TAU), rnd(1.1, 2.6)]);
+  function drawLights(t) {
+    const f = fit(lights); if (!f) return; const { x, w } = f, n = Math.max(3, Math.round(w / 120)), span = w / n, per = 5;
+    x.strokeStyle = 'rgba(190,150,84,.8)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, 3); for (let i = 0; i < n; i++) x.quadraticCurveTo((i + .5) * span, 21, (i + 1) * span, 3); x.stroke();
+    for (let i = 0; i < n * per; i++) { const u = (i % per + .5) / per, px = (Math.floor(i / per) + u) * span, py = 3 + 18 * 2 * u * (1 - u) + 3.4, [ph, sp] = phase[i % 60], b = .3 + .7 * Math.pow(.5 + .5 * Math.sin(t * sp + ph), 1.6), [c, g] = BULB[i % 4];
+      x.globalAlpha = b; x.drawImage(g, px - 10, py - 10, 20, 20); x.globalAlpha = .45 + .55 * b; x.fillStyle = `rgb(${c})`; x.beginPath(); x.ellipse(px, py, 2.1, 2.9, 0, 0, TAU); x.fill(); }
+    x.globalAlpha = 1;
+  }
+  const COL = ['#e6ae37', '#f7d98a', '#7cb6f2', '#e98a9c'];
+  const flake = () => ({ x: Math.random(), y: Math.random(), v: rnd(16, 34), a: rnd(0, TAU), s: rnd(.8, 2.2), d: rnd(6, 20), w: rnd(3, 5), h: rnd(6, 10), c: COL[Math.floor(rnd(0, 4))] }), C = Array.from({ length: 34 }, flake);
+  function drawConfetti(t, dt) {
+    const f = fit(conf); if (!f) return; const { x, w, h } = f;
+    for (const p of C) { p.y += p.v * dt / h; if (p.y > 1.03) { p.y = -.03; p.x = Math.random(); }
+      x.save(); x.translate(p.x * w + Math.sin(t * .7 + p.a) * p.d, p.y * h); x.rotate(p.a + t * p.s * .5); x.scale(1, .25 + .75 * Math.abs(Math.cos(t * p.s + p.a))); x.globalAlpha = .8; x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+  }
+  // downtown Houston, left to right: [x, width, height, roof] in a 360-wide scene
+  const TOWERS = [[0, 26, 20], [24, 20, 28], [46, 30, 18], [78, 18, 32], [98, 26, 24], [126, 20, 40], [148, 24, 34, 'step'], [174, 20, 54], [196, 15, 60, 'slantL'], [212, 15, 60, 'slantR'], [230, 23, 78, 'step'], [255, 21, 92], [278, 22, 86, 'round'], [302, 20, 66, 'peak'], [324, 18, 48], [342, 20, 34]];
+  let city2, WIN = [], DOTS = [], shells = [], sparks = [], next = 0;
+  function build(w, h) {
+    const r = sky.width / w; city2 = document.createElement('canvas'); city2.width = sky.width; city2.height = sky.height; const x = city2.getContext('2d'); x.scale(r, r); WIN = [];
+    const k = w / 360; x.fillStyle = '#0a1128'; x.fillRect(0, h - 12, w, 12);
+    for (const [a, b, c, roof] of TOWERS) { const l = a * k, W = b * k, top = h - c, R = l + W; x.beginPath(); x.moveTo(l, h);
+      if (roof === 'slantL') { x.lineTo(l, top + 14); x.lineTo(R, top); } else if (roof === 'slantR') { x.lineTo(l, top); x.lineTo(R, top + 14); }
+      else if (roof === 'step') { x.lineTo(l, top + 14); x.lineTo(l + W * .2, top + 14); x.lineTo(l + W * .2, top + 7); x.lineTo(l + W * .38, top + 7); x.lineTo(l + W * .5, top); x.lineTo(l + W * .62, top + 7); x.lineTo(l + W * .8, top + 7); x.lineTo(l + W * .8, top + 14); x.lineTo(R, top + 14); }
+      else if (roof === 'round') { x.lineTo(l, top + W * .45); x.quadraticCurveTo(l, top, l + W * .5, top); x.quadraticCurveTo(R, top, R, top + W * .45); }
+      else if (roof === 'peak') { x.lineTo(l, top + 10); x.lineTo(l + W / 2, top); x.lineTo(R, top + 10); } else { x.lineTo(l, top); x.lineTo(R, top); }
+      x.lineTo(R, h); x.fill();
+      for (let yy = top + 18; yy < h - 4; yy += 6) for (let xx = l + 4; xx < R - 4; xx += 5) if (Math.random() < .3) WIN.push([xx, yy, rnd(0, TAU), rnd(.2, .7)]); }
+    const g = document.createElement('canvas'), S = 3, gw = 190, gh = 66; g.width = gw * S; g.height = gh * S; const q = g.getContext('2d'); q.scale(S, S); q.font = '900 60px Archivo, system-ui, sans-serif'; try { q.fontStretch = 'expanded'; q.letterSpacing = '-1px'; } catch (_) {} q.textBaseline = 'alphabetic'; q.fillStyle = '#fff'; q.fillText(year, 0, 54, gw - 4);
+    const D = q.getImageData(0, 0, g.width, g.height).data; DOTS = []; for (let i = 0, tries = 0; i < 950 && tries < 30000; tries++) { const px = Math.floor(rnd(0, g.width)), py = Math.floor(rnd(0, g.height)); if (D[(py * g.width + px) * 4 + 3] > 200) { DOTS.push([px / S, py / S, rnd(0, TAU), rnd(1.5, 5), rnd(.5, 1.25)]); i++; } }
+    q.globalCompositeOperation = 'source-in'; const lg = q.createLinearGradient(0, 8, 0, 56); lg.addColorStop(0, '#ffe7ab'); lg.addColorStop(.5, '#e2a63c'); lg.addColorStop(1, '#b8772a'); q.fillStyle = lg; q.fillRect(0, 0, gw, gh); DOTS.face = g; DOTS.w = gw; DOTS.h = gh;
+  }
+  const FW = ['255,214,122', '255,241,214', '132,196,255', '255,150,170'];
+  const burst = (x, y, big) => { const c = FW[Math.floor(rnd(0, 4))], n = big ? 46 : 34, v = big ? 62 : 48; for (let i = 0; i < n; i++) { const a = i / n * TAU + rnd(-.05, .05), s = v * (i % 2 ? 1 : .62) * rnd(.92, 1.06); sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, l: rnd(1.1, 1.7), c }); } };
+  function drawSky(t, dt) {
+    const f = fit(sky); if (!f) return; const { x, w, h } = f; if (sky._new || !city2) { sky._new = false; build(w, h); if (still) burst(w * .72, 44, true); }
+    if (!still && t > next) { next = t + rnd(.9, 1.9); shells.push({ x: rnd(w * .5, w * .93), y: h - 50, to: rnd(24, 62) }); }
+    x.lineCap = 'round';
+    shells = shells.filter((s) => { const y0 = s.y; s.y -= (40 + (s.y - s.to) * 1.9) * dt; x.strokeStyle = 'rgba(255,226,160,.8)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(s.x, y0 + 7); x.lineTo(s.x, s.y); x.stroke(); if (s.y <= s.to + 2) { burst(s.x, s.y, Math.random() < .35); return false; } return true; });
+    if (still) for (const p of sparks) if (!p.t) { p.x += p.vx * .55; p.y += p.vy * .55; p.t = .5; }
+    sparks = sparks.filter((p) => { if (!still) { p.t += dt; const k = Math.exp(-1.7 * dt); p.vx *= k; p.vy = p.vy * k + 20 * dt; p.x += p.vx * dt; p.y += p.vy * dt; } const a = 1 - p.t / p.l; if (a <= 0) return false; x.strokeStyle = `rgba(${p.c},${Math.min(1, a * 1.3)})`; x.lineWidth = 1.7; x.beginPath(); x.moveTo(p.x - p.vx * .09, p.y - p.vy * .09); x.lineTo(p.x, p.y); x.stroke(); return true; });
+    x.drawImage(city2, 0, 0, w, h);
+    for (const [a, b, ph, sp] of WIN) { x.globalAlpha = .35 + .5 * (.5 + .5 * Math.sin(t * sp + ph)); x.fillStyle = '#ffd98c'; x.fillRect(a, b, 1.8, 2.4); }
+    const ox = 19, oy = 20; x.globalAlpha = 1; x.drawImage(DOTS.face, ox, oy, DOTS.w, DOTS.h);
+    for (const [a, b, ph, sp, r] of DOTS) { const s = Math.sin(t * sp + ph), k = still ? .35 + .3 * s : Math.pow(Math.max(0, s), 5); if (k < .05) continue; x.globalAlpha = k; x.fillStyle = '#fffbe9'; x.beginPath(); x.arc(ox + a, oy + b, r, 0, TAU); x.fill(); }
+    x.globalAlpha = 1;
+  }
+  let on = false, raf = 0, last = 0, clock = 0;
+  const frame = () => { const n = performance.now(), dt = Math.min(.05, (n - last) / 1000); if (n - last < 30) return; last = n; clock += dt; drawConfetti(clock, dt); if (seen(lights)) drawLights(clock); if (seen(sky)) drawSky(clock, dt); };
+  const loop = () => { raf = 0; if (!on) return; frame(); if (!still) raf = requestAnimationFrame(loop); };
+  const wake = () => { if (!on || document.hidden) return; cancelAnimationFrame(raf); loop(); };
+  if (!still) { setInterval(() => { if (on && !document.hidden && performance.now() - last > 400) wake(); }, 250); ['pageshow', 'focus', 'touchstart'].forEach((e) => addEventListener(e, () => { if (performance.now() - last > 400) wake(); }, { passive: true })); }
+  document.addEventListener('visibilitychange', wake); addEventListener('resize', () => { last = 0; wake(); });
+  document.fonts?.load('900 60px Archivo').then(() => { city2 = null; last = 0; wake(); }).catch(() => {});
+  bar.addEventListener('click', (e) => { if (!on || still || e.target.closest('button')) return; const b = bar.getBoundingClientRect(); burst(e.clientX - b.left, e.clientY - b.top, true); buzz(8); });
+  return { run(v) { on = v; if (!v) { cancelAnimationFrame(raf); raf = 0; conf.getContext('2d').clearRect(0, 0, conf.width, conf.height); } else { last = 0; requestAnimationFrame(wake); } } };
+}
+
 // ---------- holiday theme: on Dec 1 – Jan 6 unless switched off ----------
 (function holiday() {
   const d = houstonNow(), season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
@@ -2404,20 +2473,9 @@ document.addEventListener('click', (e) => { const b = e.target.closest('section.
   if (!season) { bar.hidden = true; return; }
   const newYear = d.getMonth() === 0 || d.getDate() > 25;
   const year = d.getFullYear() + (d.getMonth() === 11 ? 1 : 0);
-  if (newYear) {
-    const confetti = document.createElement('div');
-    confetti.className = 'ny-confetti';
-    confetti.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 44; i++) {
-      const piece = document.createElement('i');
-      piece.style.left = (2 + Math.random() * 96) + '%';
-      piece.style.animationDuration = (8 + Math.random() * 7) + 's';
-      piece.style.animationDelay = (-Math.random() * 15) + 's';
-      confetti.append(piece);
-    }
-    document.body.append(confetti);
-  }
-  const greeting = d.getMonth() === 11 ? 'Cheers to ' + year + '!' : 'Happy New Year!';
+  const daysTo = Math.round((new Date(year, 0, 1) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const greeting = d.getMonth() === 0 ? 'Happy New Year, Houston' : daysTo === 1 ? 'Tonight’s the night, Houston' : daysTo + ' days to go, Houston';
+  const party = newYear ? newYearScene(bar, cv, String(year)) : null;
   let on = store.get('holiday', true), raf = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function snow(run) {
@@ -2441,9 +2499,10 @@ document.addEventListener('click', (e) => { const b = e.target.closest('section.
     bar.querySelector('span').textContent = newYear
       ? (on ? greeting : 'New Year’s theme is off')
       : (on ? '❄️ Happy holidays from the inner loop' : 'Holiday theme is off');
-    btn.textContent = on ? 'Turn off' : 'Turn on';
-    if (!newYear) snow(on);
+    btn.textContent = newYear && on ? '✕' : on ? 'Turn off' : 'Turn on';
+    btn.setAttribute('aria-label', (on ? 'Turn off' : 'Turn on') + (newYear ? ' the New Year’s theme' : ' the holiday theme'));
+    if (newYear) party.run(on); else snow(on);
   }
-  btn.onclick = () => { on = !on; store.set('holiday', on); apply(); };
+  btn.onclick = (e) => { e.stopPropagation(); on = !on; store.set('holiday', on); apply(); };
   apply();
 })();
