@@ -1,4 +1,4 @@
-const APP_V = 'de-v125';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v126';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -81,7 +81,8 @@ const areaBox = (r, useDowntownBox) => { const k = areaBox0(r, useDowntownBox); 
 const areaBox0 = (r, useDowntownBox) => { for (const [s0, w0, n0, e0] of [DT_EDGE, DT_EDGE2]) if (r.lat >= s0 && r.lat <= n0 && r.lng >= w0 && r.lng <= e0) return 'downtown'; for (const a of MAP_AREAS) { if (a.k === 'downtown' && !useDowntownBox) continue; const [s0, w0, n0, e0] = a.b; if (r.lat >= s0 && r.lat <= n0 && r.lng >= w0 && r.lng <= e0) return a.k; } return null; };
 const areaTag = (r) => { const a = AREAS.find((x) => x.k === areaOf(r)); return a ? `${a.e} ${a.l.split(/,| &/)[0]}` : ''; };
 const AREA_OPTS = [{ k: 'any', l: '📍 Anywhere' }, ...MAP_AREAS.map((a) => ({ k: a.k, l: `${a.e} ${a.l}` })), { k: 'beyond', l: '🚗 Beyond the Loop (all)' }, ...AREAS.filter((a) => a.beyond).map((a) => ({ k: a.k, l: `${a.e} ${a.l}` }))];
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const todayName = () => DAYS[(houstonNow().getDay() + 6) % 7];
 const st = { moods: new Set(store.get('moods', [])), meal: store.get('meal', 'Any'), budget: store.get('budget', 0), extras: new Set(store.get('extras', [])), area: store.get('area', 'any') };
 let favs = new Set(store.get('favs', [])), visits = store.get('visits', {});
 const placeKey=r=>JSON.stringify([r.name,r.address]);
@@ -625,7 +626,7 @@ function drawHomeMeal() {
 }
 async function renderHome() {
   const h = houstonNow().getHours();
-  $('#helloTxt').textContent = h < 5 ? 'Up late?' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  $('#helloTxt').textContent = h < 4 ? 'Where this late?' : h < 11 ? 'Where for breakfast?' : h < 16 ? 'Where for lunch?' : 'Where tonight?';
   $('#helloSub').textContent = (WX ? wxLine().split(' — ')[0].replace(' downtown', '') + ' · ' : '') + `${DATA.filter((r) => !r.soon && !r.beyond && isOpen(r)).length} places open right now`;
   drawHomeMeal();
   const hh = DATA.filter((r) => !r.beyond && hhNow(r)).length;
@@ -633,12 +634,12 @@ async function renderHome() {
   await loadLive(); const lv = LIVE.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
   await Promise.all([loadWeekly(),loadHoliday(),loadFoodN()]); const fnN = FOODN.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length; const tn = hh + sk + fnN + FINDS.filter((x) => x.days.includes(steakToday())).length + lv + HOL.spots.filter(x=>holidayState(x).on).length + WEEK.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
   const T = [
-    ['tonight', '✨', 'Tonight', `${tn} things on tonight`, '#e8336a'],
+    ['tonight', '✨', 'Tonight', `${tn} thing${tn === 1 ? '' : 's'} on tonight`, '#e8336a'],
     ...(xmasSeason() ? [['xmas', '🎄', localYmd(houstonNow()) <= localYmd(houstonNow()).slice(0, 4) + '-12-25' && localYmd(houstonNow()).slice(5) >= '12-01' ? 'Open for Christmas' : 'Open for New Year’s', `${xmasCount(xmasDates()[0])} confirmed ${holiName(xmasDates()[0])}`, '#1f5a43']] : []),
     ['nightplan', '🗺️', 'Plan my night', 'Dinner, music, drinks', '#7a1a38'],
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#7a1a38'],
-    ['deals', '🍕', 'Food nights', fnN ? `${fnN} deals tonight` : 'Pizza, tacos, wings', '#f4a234'],
+    ['deals', '🍕', 'Food nights', fnN ? `${fnN} deal${fnN === 1 ? '' : 's'} tonight` : 'Pizza, tacos, wings', '#f4a234'],
     ...(holidayRows().length ? [['holiday', '🎄', 'Holiday bars', 'Dates and times', '#ff7a55']] : []),
     ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#e8336a'],
     ['fresh', '🆕', 'New spots', 'Recently opened', '#1f5a43'],
@@ -812,15 +813,14 @@ $('#sort').onchange = (e) => { sortBy = e.target.value; renderBrowse(); };
 $('#fCuisine').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; const c = b.dataset.c; fc.has(c) ? fc.delete(c) : fc.add(c); renderBrowse(); };
 
 // ---------- Week ----------
-const dayDate = (i, slot) => { const d = houstonNow(); const diff = (i + 1) - d.getDay(); d.setDate(d.getDate() + diff + (diff < 0 ? 7 : 0)); d.setHours({ Breakfast: 8, Lunch: 12, Dinner: 19, 'Happy Hour': 17 }[slot] || 12, 15, 0, 0); return d; };
+const dayDate = (i, slot) => { const d = houstonNow(); d.setDate(d.getDate() + ((i + 1) % 7 - d.getDay() + 7) % 7); d.setHours({ Breakfast: 8, Lunch: 12, Dinner: 19, 'Happy Hour': 17 }[slot] || 12, 15, 0, 0); return d; };
 function renderWeek() {
   chipRow($('#weekSlot'), ['Breakfast', 'Lunch', 'Dinner', 'Happy Hour'], (x) => x === week.slot, (x) => { week.slot = x; }, renderWeek);
-  const today = houstonNow().getDay();
   $('#monthBox').innerHTML = monthLine() + officeLine() + catalogInfo() + `<div class="officerow">🔄 ${SYNC ? `Device sync on · <button class="linkbtn" id="syncLink">add another device</button> · <button class="linkbtn" id="syncOff">turn off</button>` : `<button class="linkbtn" id="syncOn">Sync favourites, history and plan across your devices</button>`}</div>`;
   $('#week').innerHTML = DAYS.map((d, i) => {
     const e = week.days[d] || {}; const r = DATA.find((x) => x.name === e.name && x.address === e.address);
     const o = r ? hoursAt(r, dayDate(i, week.slot)) : null;
-    return `<div class="day" style="${today === i + 1 ? 'outline:2px solid var(--accent)' : ''}"><div class="d">${d}<small>${today === i + 1 ? 'Today' : ''}</small></div>
+    return `<div class="day" style="${d === todayName() ? 'outline:2px solid var(--accent)' : ''}"><div class="d">${d}<small>${d === todayName() ? 'Today' : ''}</small></div>
     ${r ? tile(r) : '<span class="ctile blank">＋</span>'}<div>${r ? `<div class="nm" data-open="${r.id}">${esc(r.name)}</div><div class="meta"><span class="price">${$$(r.price)}</span> · ${esc(r.type)}${r.tunnel ? ' · 🚇' : ''}${o?.known && !o.open ? ' · ⚠️ may be closed' : ''}</div>` : '<div class="meta">Not planned</div>'}</div>
     <div class="acts"><button class="icon ${e.lock ? 'on' : ''}" data-lock="${d}" title="Lock">${icon('lock')}</button><button class="icon" data-swap="${d}" title="Swap">${icon('swap')}</button></div></div>`;
   }).join('');
@@ -965,7 +965,7 @@ function openSheet(id, from = null) {
   <div class="ds-quick">
     <button class="ds-chip" id="sFav">${isSaved(r) ? '♥ Saved' : '♡ Save'}</button>
     <button class="ds-chip" id="sGo">✅ I'm going${visitCount(r) ? ` · ${visitCount(r)}×` : ''}</button>
-    <button class="ds-chip" id="sDay">🗓️ Add to ${DAYS[houstonNow().getDay()-1] || "Mon"}</button>
+    <button class="ds-chip" id="sDay">🗓️ Add to ${todayName()}</button>
   </div>
 
   ${mineBox(r)}
@@ -994,7 +994,7 @@ function openSheet(id, from = null) {
     updatePreference(r,b.dataset.taste); openSheet(id,from);
   });
   $('#sGo').dataset.place=String(id); $('#sGo').onclick = () => { closeSheet(); logVisit(r); };
-  $('#sDay').onclick = () => { const d = DAYS[houstonNow().getDay() - 1] || 'Mon'; week.days[d] = { name: r.name, address: r.address, lock: true }; save(); renderWeek(); toast('Added to ' + d); };
+  $('#sDay').onclick = () => { const d = todayName(); week.days[d] = { name: r.name, address: r.address, lock: true }; save(); renderWeek(); toast('Added to ' + d); };
   $('#sMap').onclick = (e) => { e.preventDefault(); if (r.beyond) { window.open(links(r).maps, '_blank', 'noopener'); return; } closeSheet(); onMap(()=>{ if (city && !city.sceneOk(r)) setScene(r.day ? 'day' : 'night', true); city?.setPick(r.id); }); };
   if (!PARK) loadParking().then(() => { const el = $('#sPark'); if (el && DATA[id] === r) el.innerHTML = parkText(r); });
   $('#sNav').onclick = () => walkTo(r);
