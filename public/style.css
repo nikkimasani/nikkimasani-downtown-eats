@@ -1282,6 +1282,51 @@ html.new-year[data-theme=dark]{--bg:#0b142a;--card:#152342;--ink:#fff8e8;--muted
   .new-year #holiBar::after{animation-delay:-2s}
 }
 
+/* Two independently glowing strands, with a static fallback. */
+.new-year header#top.brandbar{position:relative;padding-bottom:20px}
+.new-year header#top.brandbar::before,.new-year header#top.brandbar::after{
+  content:'';position:absolute;inset:auto 0 0;height:18px;pointer-events:none;
+  background:
+    radial-gradient(circle at 6px 6px,#fffde0 1px,#ffce54 2px,#cc8a20 3px,transparent 3.6px),
+    radial-gradient(circle at 42px 10px,#fff 1px,#8adfff 2px,#518cda 3px,transparent 3.6px),
+    linear-gradient(90deg,#b79154,#eccb82,#b79154) 0 5px/100% 1px no-repeat;
+  background-size:72px 18px,72px 18px,100% 1px;
+  filter:drop-shadow(0 0 3px #ffce54aa);
+}
+.new-year header#top.brandbar::after{
+  background:
+    radial-gradient(circle at 24px 9px,#fff 1px,#fff1c5 2px,#cb9d51 3px,transparent 3.6px),
+    radial-gradient(circle at 60px 7px,#fff 1px,#d5caff 2px,#9586e2 3px,transparent 3.6px);
+  background-size:72px 18px;
+  filter:drop-shadow(0 0 3px #b9caff);
+}
+.ny-confetti{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .new-year header#top.brandbar::before{animation:nyGlow 1.7s ease-in-out infinite alternate}
+  .new-year header#top.brandbar::after{animation:nyGlow 2.1s ease-in-out -1.8s infinite alternate}
+  .new-year #holiBar::before,.new-year #holiBar::after{animation-name:nyBurst;animation-direction:normal}
+  .new-year .ny-confetti{display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+  .ny-confetti i{position:absolute;top:-12px;width:4px;height:9px;border-radius:1px;background:#e6ae37;animation:nyFall linear infinite}
+  .ny-confetti i:nth-child(3n){background:#78baff}
+  .ny-confetti i:nth-child(4n){background:#af90ee}
+  .ny-confetti i:nth-child(5n){background:#ffcb5d;width:11px;height:11px;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%)}
+}
+@media(max-width:600px){.ny-confetti i:nth-child(n+25){display:none}}
+@keyframes nyGlow{from{opacity:.58}to{opacity:1}}
+@keyframes nyBurst{
+  0%{scale:.3;opacity:0}
+  24%{scale:1;opacity:1;filter:drop-shadow(0 0 4px #ffc65d)}
+  75%{scale:1.13;opacity:.86}
+  100%{scale:1.22;opacity:0}
+}
+@keyframes nyFall{
+  0%{transform:translate(0,0) rotate(0);opacity:0}
+  10%,80%{opacity:.75}
+  35%{transform:translate(18px,36vh) rotate(240deg) rotateY(150deg)}
+  70%{transform:translate(-16px,72vh) rotate(465deg) rotateY(325deg)}
+  100%{transform:translate(6px,104vh) rotate(720deg) rotateY(530deg);opacity:0}
+}
+
 /* ---------- holiday hours, food nights, night plan, been there, paste ---------- */
 .xh{color:var(--accent);font-weight:800}
 .tmain span a{color:inherit;text-decoration:underline;text-underline-offset:2px}

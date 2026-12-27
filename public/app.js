@@ -1,4 +1,4 @@
-const APP_V = 'de-v127';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v128';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -2404,6 +2404,19 @@ document.addEventListener('click', (e) => { const b = e.target.closest('section.
   if (!season) { bar.hidden = true; return; }
   const newYear = d.getMonth() === 0 || d.getDate() > 25;
   const year = d.getFullYear() + (d.getMonth() === 11 ? 1 : 0);
+  if (newYear) {
+    const confetti = document.createElement('div');
+    confetti.className = 'ny-confetti';
+    confetti.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 44; i++) {
+      const piece = document.createElement('i');
+      piece.style.left = (2 + Math.random() * 96) + '%';
+      piece.style.animationDuration = (8 + Math.random() * 7) + 's';
+      piece.style.animationDelay = (-Math.random() * 15) + 's';
+      confetti.append(piece);
+    }
+    document.body.append(confetti);
+  }
   const greeting = d.getMonth() === 11 ? 'Cheers to ' + year + '!' : 'Happy New Year!';
   let on = store.get('holiday', true), raf = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
