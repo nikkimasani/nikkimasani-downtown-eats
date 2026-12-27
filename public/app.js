@@ -1,4 +1,4 @@
-const APP_V = 'de-v129';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v130';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -2444,7 +2444,7 @@ function newYearScene(bar, conf, year) {
   const burst = (x, y, big) => { const c = FW[Math.floor(rnd(0, 4))], n = big ? 46 : 34, v = big ? 62 : 48; for (let i = 0; i < n; i++) { const a = i / n * TAU + rnd(-.05, .05), s = v * (i % 2 ? 1 : .62) * rnd(.92, 1.06); sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, l: rnd(1.1, 1.7), c }); } };
   function drawSky(t, dt) {
     const f = fit(sky); if (!f) return; const { x, w, h } = f; if (sky._new || !city2) { sky._new = false; build(w, h); if (still) burst(w * .72, 44, true); }
-    if (!still && t > next) { next = t + rnd(.9, 1.9); shells.push({ x: rnd(w * .5, w * .93), y: h - 50, to: rnd(24, 62) }); }
+    if (!still && t > next) { next = t + rnd(.9, 1.9); shells.push({ x: rnd(w * .66, w * .9), y: h - 50, to: rnd(24, 62) }); }
     x.lineCap = 'round';
     shells = shells.filter((s) => { const y0 = s.y; s.y -= (40 + (s.y - s.to) * 1.9) * dt; x.strokeStyle = 'rgba(255,226,160,.8)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(s.x, y0 + 7); x.lineTo(s.x, s.y); x.stroke(); if (s.y <= s.to + 2) { burst(s.x, s.y, Math.random() < .35); return false; } return true; });
     if (still) for (const p of sparks) if (!p.t) { p.x += p.vx * .55; p.y += p.vy * .55; p.t = .5; }
@@ -2501,6 +2501,7 @@ function newYearScene(bar, conf, year) {
       : (on ? '❄️ Happy holidays from the inner loop' : 'Holiday theme is off');
     btn.textContent = newYear && on ? '✕' : on ? 'Turn off' : 'Turn on';
     btn.setAttribute('aria-label', (on ? 'Turn off' : 'Turn on') + (newYear ? ' the New Year’s theme' : ' the holiday theme'));
+    const hi = $('#v-home .hello'); if (newYear && on) hi.before(bar); else hi.after(bar);   // banner leads; the question sits on the dice box
     if (newYear) party.run(on); else snow(on);
   }
   btn.onclick = (e) => { e.stopPropagation(); on = !on; store.set('holiday', on); apply(); };

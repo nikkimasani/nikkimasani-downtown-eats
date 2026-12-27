@@ -1304,3 +1304,6 @@ html.new-year[data-theme=dark] :is(.chip.on,.subtabs button.on,.subtabs button.o
 #xmDays::-webkit-scrollbar,#fnKinds::-webkit-scrollbar,#npVibes::-webkit-scrollbar{display:none}
 #xmDays .chip,#fnKinds .chip,#npVibes .chip{flex:none}
 #homeTiles .htile:last-child:nth-child(even){grid-column:1/-1}
+
+.new-year #holiBar:not(.off){margin:12px 0 16px}
+.new-year #holiBar:not(.off)+.hello .sub{margin-bottom:12px}
