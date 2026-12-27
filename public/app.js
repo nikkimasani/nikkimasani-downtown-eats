@@ -1,4 +1,4 @@
-const APP_V = 'de-v126';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v127';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -11,7 +11,7 @@ const q = encodeURIComponent;
 // app theme: follows the phone by default; the header button cycles Auto → Light → Dark
 const THEMES = ['auto', 'light', 'dark'], THEME_ICON = { auto: '🌓', light: '☀️', dark: '🌙' };
 function applyTheme(t) { const h = document.documentElement; if (t === 'auto') delete h.dataset.theme; else h.dataset.theme = t; const b = document.querySelector('#themeBtn'); if (b) { b.textContent = THEME_ICON[t]; b.title = 'Theme: ' + t; }
-  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1c0910' : '#fff5dc'); }
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.querySelector('meta[name=theme-color]')?.setAttribute('content', h.classList.contains('new-year') ? (dark ? '#0b142a' : '#faf7ef') : dark ? '#1c0910' : '#fff5dc'); }
 let THEME = (() => { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } })(); applyTheme(THEME);
 document.addEventListener('click', (e) => { if (e.target.id !== 'themeBtn') return; THEME = THEMES[(THEMES.indexOf(THEME) + 1) % 3]; try { localStorage.setItem('theme', THEME); } catch (_) {} applyTheme(THEME); toast(THEME === 'auto' ? '🌓 Theme follows your phone' : THEME === 'dark' ? '🌙 Dark theme' : '☀️ Light theme'); });
 // bigger text for easier reading: the header "A" button steps 100% → 115% → 130%
@@ -456,7 +456,7 @@ const hallOf = (r) => { if (r._hall !== undefined) return r._hall; const a = (r.
 function statusTags(r) {
   const o = openLabel(r), hh = hhFor(r), hn = hhNow(r), w = walkMinsTo(r);
   const hol = HOL?.spots.find(x=>snorm(x.m||x.n)===snorm(r.name) && holidayVenue(x)===r && holidayState(x).on);
-  return `${hol ? '<span class="tag">🎄 Event today</span>' : ''}${/speakeasy/i.test(r.type||'') ? '<span class="tag hall">🤫 Speakeasy</span>' : ''}${hallOf(r) ? `<span class="tag hall">🍴 ${esc(hallOf(r))}</span>` : ''}${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : `<span class="tag">🕒 ${o.holi ? esc(o.label) : 'Hours not posted'}</span>`}${popupOn(r) ? `<span class="tag open">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visitCount(r) ? `<span class="tag been">✅ Been there${visits[placeKey(r)] > 1 ? ' ×' + visits[placeKey(r)] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
+  return `${hol ? '<span class="tag">✨ Event today</span>' : ''}${/speakeasy/i.test(r.type||'') ? '<span class="tag hall">🤫 Speakeasy</span>' : ''}${hallOf(r) ? `<span class="tag hall">🍴 ${esc(hallOf(r))}</span>` : ''}${rateTag(r)}${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : `<span class="tag">🕒 ${o.holi ? esc(o.label) : 'Hours not posted'}</span>`}${popupOn(r) ? `<span class="tag open">✨ ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${hn ? `<span class="tag hh on">🍹 Happy hour now${hn.closesAt ? ' · till ' + esc(hn.closesAt) : ''}</span>` : hh ? '<span class="tag hh">🍹 Happy hour</span>' : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${visitCount(r) ? `<span class="tag been">✅ Been there${visits[placeKey(r)] > 1 ? ' ×' + visits[placeKey(r)] : ''}</span>` : ''}${(() => { if (walkMode(r) && w != null) return ''; const dm = driveMinsTo(r); return dm != null ? `<span class="tag">🚗 ${dm} min</span>` : ''; })()}${DT && w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${r.tunnel ? `<span class="tag t">🚇 ${esc(r.tunnel)}</span>` : ''}`;
 }
 const tile = (r) => `<span class="ctile" style="--tc:${styleFor(r).color || '#e8590c'}">${styleFor(r).emoji}</span>`;
 // where a place sits on the street grid: nearest corner + a tiny block map (needs the city model, built in the background)
@@ -635,12 +635,12 @@ async function renderHome() {
   await Promise.all([loadWeekly(),loadHoliday(),loadFoodN()]); const fnN = FOODN.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length; const tn = hh + sk + fnN + FINDS.filter((x) => x.days.includes(steakToday())).length + lv + HOL.spots.filter(x=>holidayState(x).on).length + WEEK.spots.filter((x) => x.days.includes(steakToday()) && weeklyOK(x,houstonNow())).length;
   const T = [
     ['tonight', '✨', 'Tonight', `${tn} thing${tn === 1 ? '' : 's'} on tonight`, '#e8336a'],
-    ...(xmasSeason() ? [['xmas', '🎄', localYmd(houstonNow()) <= localYmd(houstonNow()).slice(0, 4) + '-12-25' && localYmd(houstonNow()).slice(5) >= '12-01' ? 'Open for Christmas' : 'Open for New Year’s', `${xmasCount(xmasDates()[0])} confirmed ${holiName(xmasDates()[0])}`, '#1f5a43']] : []),
+    ...(xmasSeason() ? [['xmas', '✨', localYmd(houstonNow()) <= localYmd(houstonNow()).slice(0, 4) + '-12-25' && localYmd(houstonNow()).slice(5) >= '12-01' ? 'Open for Christmas' : 'Open for New Year’s', `${xmasCount(xmasDates()[0])} confirmed ${holiName(xmasDates()[0])}`, '#b58735']] : []),
     ['nightplan', '🗺️', 'Plan my night', 'Dinner, music, drinks', '#7a1a38'],
     ['night', '🍹', 'Happy hour', hh ? `${hh} on right now` : 'Times for today', '#f4a234'],
     ['steak', '🥩', 'Steak night', sk ? `${sk} tonight` : 'This week’s deals', '#7a1a38'],
     ['deals', '🍕', 'Food nights', fnN ? `${fnN} deal${fnN === 1 ? '' : 's'} tonight` : 'Pizza, tacos, wings', '#f4a234'],
-    ...(holidayRows().length ? [['holiday', '🎄', 'Holiday bars', 'Dates and times', '#ff7a55']] : []),
+    ...(holidayRows().length ? [['holiday', '✨', 'Holiday bars', 'Dates and times', '#ff7a55']] : []),
     ['live', '🎵', 'Live music', lv ? `${lv} tonight` : 'Weekly nights', '#e8336a'],
     ['fresh', '🆕', 'New spots', 'Recently opened', '#1f5a43'],
     ['ayce', '🍣', 'AYCE', 'Buffets, KBBQ, sushi', '#b8336a'],
@@ -959,7 +959,7 @@ function openSheet(id, from = null) {
   ${hh ? `<div class="ds-card hh"><div class="ds-cap">🍹 Happy hour</div><b>${esc(hh.when)}</b><div style="margin-top:4px">${esc(hh.deals)}</div>${!hhNow(r) && nextHH(r) ? `<button class="btn ghost sm" data-remind="${r.id}" style="margin-top:8px">🔔 Remind me before it starts (${esc(fmt(nextHH(r).m))})</button>` : ''}<div class="meta" style="margin-top:6px"><a href="${esc(hh.source)}" target="_blank" rel="noopener">${esc(new URL(hh.source).hostname.replace('www.', ''))}</a> · ${hh.confidence === 'verify' ? 'double-check before you go' : esc(hh.confidence)} · checked ${esc(HH.checked)}</div></div>`
     : r.meals.includes('Happy Hour') ? `<div class="ds-card hh"><div class="ds-cap">🍹 Happy hour</div>Listed as offering happy hour — times and prices aren't verified yet. <a href="${L.specials}" target="_blank" rel="noopener">Look up today's deals</a></div>` : ''}
 
-  ${r.note || r.tryit || (popupOn(r) && r.popup.note) ? `<div class="ds-card"><div class="ds-cap">About</div>${popupOn(r) && r.popup.note ? `<div class="popnote">🎄 <b>${esc(r.popup.label || 'Pop-up')}</b> · thru ${esc(popupEnd(r))}<br>${esc(r.popup.note)}${r.popup.url ? ` <a href="${esc(r.popup.url)}" target="_blank" rel="noopener">More ›</a>` : ''}</div>` : ''}${r.note ? `<div>${esc(r.note)}</div>` : ''}${r.tryit ? `<div class="meta" style="margin-top:6px"><b>Try:</b> ${esc(r.tryit)}</div>` : ''}
+  ${r.note || r.tryit || (popupOn(r) && r.popup.note) ? `<div class="ds-card"><div class="ds-cap">About</div>${popupOn(r) && r.popup.note ? `<div class="popnote">✨ <b>${esc(r.popup.label || 'Pop-up')}</b> · thru ${esc(popupEnd(r))}<br>${esc(r.popup.note)}${r.popup.url ? ` <a href="${esc(r.popup.url)}" target="_blank" rel="noopener">More ›</a>` : ''}</div>` : ''}${r.note ? `<div>${esc(r.note)}</div>` : ''}${r.tryit ? `<div class="meta" style="margin-top:6px"><b>Try:</b> ${esc(r.tryit)}</div>` : ''}
     <div class="tags" style="margin-top:8px">${[...r.cuisines, ...r.meals].map((c) => `<span class="tag">${esc(c)}</span>`).join('')}</div></div>` : ''}
 
   <div class="ds-quick">
@@ -1344,7 +1344,7 @@ function barCard(r) {
   <button class="fav" data-fav="${r.id}" title="Favorite" aria-label="${isSaved(r) ? 'Remove ' + esc(r.name) + ' from favorites' : 'Save ' + esc(r.name) + ' to favorites'}">${isSaved(r) ? '♥' : '♡'}</button>
   <div class="chead">${tile(r)}<div><h3>${esc(r.name)}</h3>
   <div class="meta">${esc(r.type)} · ${esc((r.address || '').replace(', Houston, TX', ''))}${r.tunnel ? ' · 🚇 tunnel' : ''}</div></div></div>
-  <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag">🎄 ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${liveTonight(r) ? `<span class="tag open">🎵 Live music tonight</span>` : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
+  <div class="tags">${o.known ? `<span class="tag ${o.open ? 'open' : 'closed'}">${esc(o.label)}</span>` : ''}${popupOn(r) ? `<span class="tag">✨ ${esc(r.popup.label || 'Pop-up')} · thru ${esc(popupEnd(r))}</span>` : ''}${r.soon ? `<span class="tag soon">🚧 ${esc(r.soon)}</span>` : ''}${openLate(r) ? '<span class="tag">🌃 Late</span>' : ''}${liveTonight(r) ? `<span class="tag open">🎵 Live music tonight</span>` : ''}${steakTonight(r) ? `<span class="tag open">🥩 Steak night ${esc(steakTonight(r).price || '')}</span>` : ''}${(r.meals || []).includes('Rooftop') ? '<span class="tag out">🏙️ Rooftop</span>' : (r.meals || []).includes('Patio') ? '<span class="tag out">☀️ Patio</span>' : ''}${(r.meals || []).includes('Pet Friendly') ? '<span class="tag out">🐶 Dogs OK</span>' : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
   ${h ? `<div class="hhbox ${hn ? 'on' : ''}"><b>🍹 ${hn ? 'Happy hour now' + (hn.closesAt ? ' · till ' + esc(hn.closesAt) : '') : esc(h.when)}</b><span>${esc(h.deals)}</span>${h.confidence === 'verify' ? '<em>Double-check before you go</em>' : ''}</div>`
       : r.hhListed ? `<div class="hhbox"><b>🍹 Listed for happy hour</b><span>Times and prices aren't published yet — check with the bar.</span></div>` : ''}
   <div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div></div>`;
@@ -1447,7 +1447,7 @@ async function renderSteak() {
     <div class="meta">${esc(r ? (r.address || '').replace(', Houston, TX', '') : x.addr || '')}</div></div></div>
     ${x.time || x.price ? `<div class="facts">${x.time ? `<span>${esc(x.time)}</span>` : ''}${x.price ? `<span class="hot">${esc(x.price)}</span>` : ''}</div>` : ''}
     <p class="desc">${esc(x.deal)}</p>
-    ${featuredSteak(x,selected)?'<a class="linkbtn" target="_blank" rel="noopener" href="'+esc(x.holidayUrl)+'">🎄 '+esc(x.holidayNote)+'</a>':''}
+    ${featuredSteak(x,selected)?'<a class="linkbtn" target="_blank" rel="noopener" href="'+esc(x.holidayUrl)+'">✨ '+esc(x.holidayNote)+'</a>':''}
     <div class="tags">${at ? `<span class="tag">${esc(at)}</span>` : ''}${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}${x.days.length > 1 ? `<span class="tag">${x.days.join(' · ')}</span>` : ''}${x.hiatus ? '<span class="tag closed">On hiatus</span>' : !weeklyOK(x,nextDate(selected)) ? '<span class="tag closed">Call ahead</span>' : ''}</div>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.as ? ' · ' + esc(x.as) : ' · older or undated'}</div>
     ${r ? `<div class="row bar-actions"><button class="btn ghost sm" data-open="${r.id}">Details</button><button class="btn sm" data-walk="${r.id}">${dirLabel(r)}</button></div>` : `<div class="row bar-actions"><span class="meta">Use the address to get directions</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(x.n + ' ' + (x.addr || '').replace(/\s*\(.*\)/, '') + ' Houston')}">🗺️ Maps</a></div>`}</div>`; };
@@ -1512,7 +1512,7 @@ const ICON = {
   steak: '<path d="M7 7.5c3.2-4 10-3.6 12.4.6 1.8 3.2-.4 7.6-4.4 8.4-2.8.6-3.6 3.5-7 3.5-2.8 0-4.6-2.6-3.8-5.4.5-2 1.4-4.9 2.8-7.1z"/><circle cx="14.5" cy="11" r="2"/>',
   ayce: '<path d="M4 12h16a8 8 0 0 1-16 0zM9.5 20.5h5M13 3.5l-3.5 7M18.5 4.5L12 10.5"/>',
   live: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
-  holiday: '<path d="M12 3l5 7h-3l4.5 6.5H13.5V21h-3v-4.5H5.5L10 10H7z"/>',
+  holiday: '<path d="M10 3l2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3zM19 2v6m-3-3h6"/>',
 };
 ICON.browse = ICON.food;
 ICON.deals = '<path d="M12 21L4 7c5-3.4 11-3.4 16 0z"/><path d="M5.6 9.8c4-2.4 8.800-2.400 12.800 0"/><circle cx="10.500" cy="13" r="1"/><circle cx="13.500" cy="15" r="1"/>';
@@ -1590,11 +1590,11 @@ async function renderTonight() {
   const at = (x) => (x.time ? x.time + ' · ' : '');
   const eventDate=nextDate(d);
   const hh = isToday ? DATA.filter((r) => !r.beyond && hhNow(r)).map((r) => [r, hhNow(r)]).sort((a, b) => (rateFor(b[0])?.r || 0) - (rateFor(a[0])?.r || 0)).map(([r, h]) => row(r, r.name, `Happy hour till ${h.closesAt}`, '🍹')) : [];
-  const steak = STEAK.nights.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).sort(steakOrder(d)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, (featuredSteak(x,d)?'🎄 '+x.holidayNote+' · ':'') + at(x) + (x.price ? x.price + ' · ' : '') + x.deal, '🥩', !eventTime(x.time) ? null : { title: `Steak night: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.deal }); });
+  const steak = STEAK.nights.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).sort(steakOrder(d)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, (featuredSteak(x,d)?'✨ '+x.holidayNote+' · ':'') + at(x) + (x.price ? x.price + ' · ' : '') + x.deal, '🥩', !eventTime(x.time) ? null : { title: `Steak night: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.deal }); });
   const live = LIVE.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).sort((a, b) => !!a.verify - !!b.verify).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, ((x.jazz || []).includes(d) ? 'Jazz · ' : '') + at(x) + x.what, '🎵', !eventTime(x.time) ? null : { title: `Live music: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
   const wk = WEEK.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, (r ? r.name : x.n), KIND[x.kind][1] + ' · ' + at(x) + x.what, KIND[x.kind][0], !eventTime(x.time) ? null : { title: `${KIND[x.kind][1]}: ${x.n}`, where: r ? r.address : x.addr, day: d, time: x.time, notes: x.what }); });
 
-  const hol=HOL.spots.filter(x=>holidayState(x,eventDate).on).sort((a,b)=>Number(!!b.dates)-Number(!!a.dates)).map(x=>row(holidayVenue(x),x.n,holidayState(x,eventDate).when,'🎄'));
+  const hol=HOL.spots.filter(x=>holidayState(x,eventDate).on).sort((a,b)=>Number(!!b.dates)-Number(!!a.dates)).map(x=>row(holidayVenue(x),x.n,holidayState(x,eventDate).when,'✨'));
   const food = FOODN.spots.filter((x) => x.days.includes(d) && weeklyOK(x,eventDate)).map((x) => { const r = steakSpot(x.m || x.n, x.addr); return row(r, r ? r.name : x.n, `${FKIND[x.kind][1]} · ${at(x)}${x.price ? x.price + ' · ' : ''}${x.deal}`, FKIND[x.kind][0]); });
   const mine = FINDS.filter((x) => x.days.includes(d)).map((x) => { const r = findRef(x); return row(r, x.n, [PKIND[x.kind][1], x.time, x.price, x.what].filter(Boolean).join(' · '), PKIND[x.kind][0], eventTime(x.time) ? { title: `${PKIND[x.kind][1]}: ${x.n}`, where: x.addr, day: d, time: x.time, notes: x.what } : null); });
   const n = hh.length + steak.length + live.length + wk.length + hol.length + food.length + mine.length;
@@ -1767,7 +1767,7 @@ async function renderHoliday() {
     const title=x.on?'Today':x.rank===99?'Dates to confirm':'Upcoming';
     const heading=section===title?'':'<h3 class="sec" style="grid-column:1/-1">'+title+'</h3>';
     section=title;
-    return `${heading}<div class="card bar"><div class="chead">${r ? tile(r) : '<span class="ctile" style="--tc:#c0392b">🎄</span>'}<div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.addr)}</div></div></div>
+    return `${heading}<div class="card bar"><div class="chead">${r ? tile(r) : '<span class="ctile" style="--tc:#c0392b">✨</span>'}<div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.addr)}</div></div></div>
     <div class="tags"><span class="tag ${x.live ? 'open' : ''}">${esc(end)}</span>${w != null ? `<span class="tag">🚶 ${w} min</span>` : ''}</div>
     <div class="facts"><span>${esc(x.when)}</span><span class="hot">${esc(x.cost)}</span></div><p class="desc">${esc(x.what)}</p>
     <div class="meta" style="margin-top:6px">Source: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>${x.steakUrl?` · <a href="${esc(x.steakUrl)}" target="_blank" rel="noopener">Steak menu</a>`:""}</div>
@@ -1782,7 +1782,7 @@ $('#holMap').onclick = async () => {
   await loadHoliday();
   const ids=holidayRows().filter(x=>x.on && x.r).map(x=>x.r);
   onMap(()=>{ mapFocus = new Set(ids.map((r) => r.id)); city?.setHighlight(mapFocus); setTimeout(() => focusSpots(mapFocus), 120); });
-  const bar = $('#mapFound'); bar.innerHTML = `<div><b>🎄 Holiday events today</b><div class="meta">${ids.length} spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit holiday view</button>`;
+  const bar = $('#mapFound'); bar.innerHTML = `<div><b>✨ Holiday events today</b><div class="meta">${ids.length} spots shown as pins · tap one for details</div></div><button class="btn ghost" id="fX">✕ Exit holiday view</button>`;
   bar.classList.add('on'); $('#fX').onclick = () => { bar.classList.remove('on'); mapFocus = null; if (city) city.focusPins = false; city.setHighlight(null); };
 };
 
@@ -2399,9 +2399,12 @@ document.addEventListener('click', (e) => { const b = e.target.closest('section.
 
 // ---------- holiday theme: on Dec 1 – Jan 6 unless switched off ----------
 (function holiday() {
-  const d = new Date(), season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  const d = houstonNow(), season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
   const bar = $('#holiBar'), btn = $('#holiToggle'), cv = $('#snow');
   if (!season) { bar.hidden = true; return; }
+  const newYear = d.getMonth() === 0 || d.getDate() > 25;
+  const year = d.getFullYear() + (d.getMonth() === 11 ? 1 : 0);
+  const greeting = d.getMonth() === 11 ? 'Cheers to ' + year + '!' : 'Happy New Year!';
   let on = store.get('holiday', true), raf = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function snow(run) {
@@ -2419,11 +2422,14 @@ document.addEventListener('click', (e) => { const b = e.target.closest('section.
     tick();
   }
   function apply() {
-    document.documentElement.classList.toggle('holiday', on);
+    document.documentElement.classList.toggle(newYear ? 'new-year' : 'holiday', on);
+    applyTheme(THEME);
     bar.hidden = false; bar.classList.toggle('off', !on);
-    bar.querySelector('span').textContent = on ? '❄️ Happy holidays from the inner loop' : 'Holiday theme is off';
+    bar.querySelector('span').textContent = newYear
+      ? (on ? greeting : 'New Year’s theme is off')
+      : (on ? '❄️ Happy holidays from the inner loop' : 'Holiday theme is off');
     btn.textContent = on ? 'Turn off' : 'Turn on';
-    snow(on);
+    if (!newYear) snow(on);
   }
   btn.onclick = () => { on = !on; store.set('holiday', on); apply(); };
   apply();

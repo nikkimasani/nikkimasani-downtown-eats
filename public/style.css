@@ -1251,6 +1251,37 @@ html.holiday .tabs button.on{background:var(--edge) !important;color:#fbf1df !im
 html.holiday #v-home .hello{padding-top:10px}
 html.holiday header#top.brandbar,html.holiday body:not([data-view=home]) header#top.brandbar{margin-bottom:18px}
 
+/* New Year in Houston, Dec 26 through Jan 6 */
+#holiBar[hidden]{display:none}
+html:root.new-year{
+  --bg:#faf7ef;--card:#fffefa;--ink:#101f3e;--muted:#51617c;--line:#dcd7c8;
+  --edge:#13274c;--accent:#294e94;--accent2:#efbc53;--soft:#f9ebc5;--chip:#e8eef8;
+  --grad:linear-gradient(115deg,#152951,#365aa6)
+}
+html.new-year[data-theme=dark]{--bg:#0b142a;--card:#152342;--ink:#fff8e8;--muted:#bac5df;--line:#364666;--edge:#405883;--accent:#ffda84;--soft:#303e5c;--chip:#233354;--accent2:#efbc53;--grad:linear-gradient(115deg,#29487c,#4265aa)}
+@media (prefers-color-scheme:dark){html.new-year:not([data-theme=light]){--bg:#0b142a;--card:#152342;--ink:#fff8e8;--muted:#bac5df;--line:#364666;--edge:#405883;--accent:#ffda84;--soft:#303e5c;--chip:#233354;--accent2:#efbc53;--grad:linear-gradient(115deg,#29487c,#4265aa)}}
+.new-year #holiBar{
+  color:#ffe1a0;border:1px solid #d0a453;padding:10px 12px;
+  background:radial-gradient(ellipse at 5% 140%,#364f8c,transparent 60%),linear-gradient(110deg,#101c3d,#203668);
+  box-shadow:inset 0 0 0 3px #101f3e, inset 0 0 0 4px #ffdf9033;
+}
+.new-year #holiBar span{flex:1;text-align:center;font:italic bold clamp(18px,5vw,24px)/1.1 Georgia,serif}
+.new-year #holiBar button{background:#13234c;color:#fff4da;border-color:#e8c77988;min-height:36px}
+.new-year #holiBar::before,.new-year #holiBar::after{
+  content:'';flex:0 0 38px;height:38px;
+  background:radial-gradient(circle,#fff5d0 0 7%,transparent 9%),
+    repeating-conic-gradient(#ffda85 0 5deg,transparent 5deg 22.5deg);
+  mask-image:radial-gradient(circle,black 6%,transparent 9% 16%,black 19% 41%,transparent 44% 48%,black 50% 60%,transparent 63%);
+}
+.new-year #holiBar::after{order:1;flex-basis:28px;height:28px;transform:rotate(12deg)}
+.new-year #holiToggle{order:2}
+@media(max-width:440px){.new-year #holiBar::after{display:none}}
+@media(max-width:350px){.new-year #holiBar::before{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .new-year #holiBar::before,.new-year #holiBar::after{animation:twinkle 2.8s ease-in-out infinite alternate}
+  .new-year #holiBar::after{animation-delay:-2s}
+}
+
 /* ---------- holiday hours, food nights, night plan, been there, paste ---------- */
 .xh{color:var(--accent);font-weight:800}
 .tmain span a{color:inherit;text-decoration:underline;text-underline-offset:2px}
