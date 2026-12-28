@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-28",
  "sitesWithHours": 23,
  "flags": {
   "Artistry": {
@@ -16,11 +16,6 @@
    "site": "Sun closed · Mon 8am–7pm · Tue 8am–7pm · Wed 8am–7pm · Thu 8am–7pm · Fri 8am–7pm · Sat 8am–7pm",
    "url": "https://www.bubblebobahouston.com/",
    "slots": 47
-  },
-  "Bungalow": {
-   "site": "Sun 9am–5pm · Mon 9am–5pm · Tue 9am–5pm · Wed 9am–5pm · Thu 9am–5pm · Fri 9am–5pm · Sat 9am–5pm",
-   "url": "https://bungalowdining.com/",
-   "slots": 168
   },
   "The Grove": {
    "site": "Sun closed · Mon closed · Tue 11:30am–8pm · Wed 11:30am–8pm · Thu 11:30am–8pm · Fri 11:30am–8pm · Sat 11:30am–8pm",

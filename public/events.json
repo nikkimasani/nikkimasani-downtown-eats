@@ -1,14 +1,7 @@
 {
- "updated": "2026-12-25T18:12:09.150Z",
+ "updated": "2026-12-28T21:52:25.923Z",
  "source": "ESPN public schedules",
  "events": [
-  {
-   "team": "Rockets",
-   "emoji": "🏀",
-   "venue": "Toyota Center",
-   "vs": "Oklahoma City Thunder",
-   "start": "2026-12-27T20:30:00.000Z"
-  },
   {
    "team": "Rockets",
    "emoji": "🏀",
@@ -36,6 +29,20 @@
    "venue": "Toyota Center",
    "vs": "Memphis Grizzlies",
    "start": "2027-01-08T01:30:00.000Z"
+  },
+  {
+   "team": "Rockets",
+   "emoji": "🏀",
+   "venue": "Toyota Center",
+   "vs": "Washington Wizards",
+   "start": "2027-01-16T01:30:00.000Z"
+  },
+  {
+   "team": "Rockets",
+   "emoji": "🏀",
+   "venue": "Toyota Center",
+   "vs": "Detroit Pistons",
+   "start": "2027-01-17T01:30:00.000Z"
   }
  ]
 }
