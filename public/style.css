@@ -1307,3 +1307,16 @@ html.new-year[data-theme=dark] :is(.chip.on,.subtabs button.on,.subtabs button.o
 
 .new-year #holiBar:not(.off){margin:12px 0 16px}
 .new-year #holiBar:not(.off)+.hello .sub{margin-bottom:12px}
+
+/* map loading screen: a small skyline that rises block by block. Only transforms move, so it keeps going while the phone builds the map */
+.mapload{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:var(--bg);transition:opacity .3s ease}
+.mapload[hidden]{display:none}.mapload.gone{opacity:0;pointer-events:none}
+.mapload p{margin:0;max-width:26ch;font:700 16px/1.35 Archivo,system-ui,sans-serif;color:var(--ink)}
+.ml-city{display:flex;align-items:flex-end;gap:5px;height:92px;overflow:hidden;border-bottom:2px solid var(--edge,var(--line))}
+.ml-city i{width:17px;background:var(--accent);transform-origin:bottom;will-change:transform;animation:mlRise 2.1s cubic-bezier(.3,.8,.3,1) infinite both}
+.ml-city i:nth-child(1){height:34px;animation-delay:0s}.ml-city i:nth-child(2){height:52px;animation-delay:.12s}.ml-city i:nth-child(3){height:42px;animation-delay:.24s}.ml-city i:nth-child(4){height:88px;animation-delay:.36s}
+.ml-city i:nth-child(5){height:74px;border-radius:9px 9px 0 0;animation-delay:.48s}.ml-city i:nth-child(6){height:58px;clip-path:polygon(50% 0,100% 14%,100% 100%,0 100%,0 14%);animation-delay:.6s}.ml-city i:nth-child(7){height:30px;animation-delay:.72s}
+@keyframes mlRise{0%{transform:translateY(100%)}32%,74%{transform:none}100%{transform:translateY(100%)}}
+.mapload.failed .ml-city{display:none}
+@media (prefers-reduced-motion:reduce){.ml-city i{animation:none}}
+#mlRetry{background:var(--ink);color:var(--bg);border-color:var(--ink)}#mlRetry[hidden]{display:none}

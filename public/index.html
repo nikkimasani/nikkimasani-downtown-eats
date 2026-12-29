@@ -294,6 +294,11 @@ try{var t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElemen
 
 <section class="view" id="v-map">
   <canvas id="city" aria-label="Isometric map of downtown Houston restaurants"></canvas>
+  <div class="mapload" id="mapLoad" hidden>
+    <div class="ml-city" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="mlMsg" role="status"></p>
+    <button type="button" class="btn" id="mlRetry" hidden>Try again</button>
+  </div>
   <button class="backpill" id="mapBack" aria-label="Back to previous view">‹ Back</button>
   <div class="hud">
     <form class="searchbar" id="findForm" autocomplete="off">

@@ -1,4 +1,4 @@
-const APP_V = 'de-v131';   // keep in step with V in sw.js (scripts/bump.sh does both)
+const APP_V = 'de-v132';   // keep in step with V in sw.js (scripts/bump.sh does both)
 import { houstonNow, openState, parseHours, fmt } from './hours.js';
 import { CityMap, styleFor, parseStreetQuery } from './map.js';
 
@@ -1106,10 +1106,28 @@ $('#simStats').onclick = () => { simOpen = !simOpen; if (lastStats) renderSimSta
 
 // ---------- map ----------
 let city = null, mapMatch = false, mapOpen = false;
-// the map model (buildings + streets) builds in the background after the first screen; the tabs can lag meanwhile, so say so
-let _busyEl = null, _busyT = 0;
-function showBusy() { if (_busyEl) return; _busyEl = document.createElement('div'); _busyEl.id = 'bgBusy'; _busyEl.setAttribute('role', 'status'); _busyEl.innerHTML = '<i></i><span>Getting the map ready… tabs may lag briefly</span>'; document.body.appendChild(_busyEl); _busyT = setTimeout(hideBusy, 90000); }
-function hideBusy() { clearTimeout(_busyT); if (!_busyEl) return; const e = _busyEl; _busyEl = null; e.classList.add('gone'); setTimeout(() => e.remove(), 400); }
+// Opening the map: show the loading screen, fetch the city, build it, and take the screen away only once the map has painted.
+let MAP_P = null, _mlSlow = 0;
+function mapLoad(state) {
+  const el = $('#mapLoad'), msg = $('#mlMsg'), retry = $('#mlRetry'); clearTimeout(_mlSlow);
+  if (!state) { el.classList.add('gone'); setTimeout(() => { if (el.classList.contains('gone')) el.hidden = true; }, 350); return; }
+  el.hidden = false; el.classList.remove('gone'); el.classList.toggle('failed', state === 'failed'); retry.hidden = state !== 'failed';
+  msg.textContent = state === 'fetch' ? 'Loading Houston’s streets and buildings' : state === 'build' ? 'Drawing the city' : 'The map didn’t load. Check your connection and try again.';
+  if (state === 'fetch') _mlSlow = setTimeout(() => { msg.textContent = 'Still loading. The map is a big download on a slow connection'; }, 9000);
+}
+const painted = () => new Promise((ok) => { let done = false; const go = () => { if (!done) { done = true; ok(); } }; requestAnimationFrame(() => setTimeout(go, 40)); setTimeout(go, 400); });
+function openMap() {
+  if (city) return Promise.resolve(); if (MAP_P) return MAP_P;
+  if (!GEO_READY) mapLoad('fetch');
+  return (MAP_P = loadGeo().then(() => {
+    if (!BUILDINGS || !STREETS) { GEO_P = null; GEO_READY = false; throw new Error('map files did not load'); }   // forget the failed download so Try again fetches it
+    mapLoad('build'); return painted(); }).then(() => {   // the build holds up the phone for a moment, so let the message paint first
+    if (!$('#v-map').classList.contains('on')) return;
+    initMap(); const draw = city.draw;
+    city.draw = function (t) { draw.call(this, t); delete this.draw; requestAnimationFrame(() => requestAnimationFrame(() => mapLoad(null))); };
+  }).catch((e) => { console.warn(e); city = null; mapLoad('failed'); }).finally(() => { MAP_P = null; }));
+}
+$('#mlRetry').onclick = () => show('map');
 function initMap() {
   if (city) return;
   city = new CityMap($('#city'), DATA.filter((r) => !r.beyond), {
@@ -2111,7 +2129,7 @@ $('#zloc').onclick = findMe;
 document.addEventListener('click', (e) => { const b = e.target.closest('.subtabs [data-v]'); if (b) show(b.dataset.v); });
 // ---------- tabs ----------
 document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => show(b.dataset.v)));
-function onMap(fn){ show('map'); if(city) fn(); else loadGeo().then(()=>{if(city && $('#v-map').classList.contains('on')) fn();}); }
+function onMap(fn){ show('map'); if(city) fn(); else openMap().then(()=>{if(city && $('#v-map').classList.contains('on')) fn();}); }
 function show(v) {
   if (v === 'ask') v = 'pick';
   const grp = ['browse', 'coffee', 'night', 'steak', 'ayce', 'live'].includes(v) ? 'explore' : null;
@@ -2121,8 +2139,8 @@ function show(v) {
   $('#top').style.display = v === 'map' ? 'none' : ''; document.body.dataset.view = v;
   if (v === 'home') renderHome();
   if (v === 'browse') renderBrowse(); if (v === 'week') renderWeek(); if (v === 'night') renderNight(); if (v === 'coffee') renderCoffee(); if (v === 'steak') renderSteak(); if (v === 'ayce') renderAyce(); if (v === 'live') renderLive(); if (v === 'holiday') renderHoliday(); if (v === 'tonight') renderTonight(); if (v === 'collect') renderCollect(); if (PAGES[v]) PAGES[v](); if (v === 'week') renderLists();
-  if (v === 'map' && !GEO_READY && !city) { loadGeo().then(() => { if ($('#v-map').classList.contains('on')) show('map'); }); return; }
-  if (v === 'map') { const returning=city?.paused; initMap(); if(returning){ city.paused=false; pollMetro(); } city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
+  if (v === 'map' && !city) { try { history.replaceState(null, '', '#map'); } catch (e) {} openMap().then(() => { if (city && $('#v-map').classList.contains('on')) show('map'); }); return; }
+  if (v === 'map') { const returning=city?.paused; if(returning){ city.paused=false; pollMetro(); } city.resize(); if (city._bgBuilt) { city._bgBuilt = false; city.anim = null; city.fit(); } }
   if (city) city.paused = v !== 'map' || !$('#areaView').hidden;
   if (v !== 'map') window.scrollTo(0, 0);
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
